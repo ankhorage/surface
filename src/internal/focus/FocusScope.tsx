@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 
+import { useOverlayEntry, useOverlayStackActions } from '../overlay/useOverlayStack.js';
 import { useFocusManager } from './useFocusManager.js';
 
 export interface FocusScopeProps {
@@ -12,6 +13,8 @@ export interface FocusScopeProps {
 
 export function FocusScope({ active, children, onEscape, testID }: FocusScopeProps) {
   const containerRef = React.useRef<React.ElementRef<typeof View> | null>(null);
+  const overlay = useOverlayEntry();
+  const overlayActions = useOverlayStackActions();
   const { bindKeydown, capturePreviousFocus, cycleFocus, focusFirst, restorePreviousFocus } =
     useFocusManager();
 
@@ -32,7 +35,8 @@ export function FocusScope({ active, children, onEscape, testID }: FocusScopePro
       }
 
       if (event.key === 'Escape') {
-        onEscape?.();
+        if (overlay === null || overlayActions === null || overlayActions.isTopmost(overlay.id))
+          onEscape?.();
       }
     });
 
@@ -48,19 +52,16 @@ export function FocusScope({ active, children, onEscape, testID }: FocusScopePro
     cycleFocus,
     focusFirst,
     onEscape,
+    overlay,
+    overlayActions,
     restorePreviousFocus,
   ]);
 
   return (
-    <View
-      collapsable={false}
-      ref={containerRef}
-      testID={testID}
-      style={{
-        flex: 1,
-      }}
-    >
+    <View collapsable={false} ref={containerRef} testID={testID} style={styles.fill}>
       {children}
     </View>
   );
 }
+
+const styles = { fill: { flex: 1 } };

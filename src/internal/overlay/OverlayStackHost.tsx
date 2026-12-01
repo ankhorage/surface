@@ -1,7 +1,7 @@
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { resolvePointerEvents } from '../resolvePointerEvents.js';
-import type { OverlayEntry } from './useOverlayStack.js';
+import { type OverlayEntry, OverlayEntryContext } from './useOverlayStack.js';
 
 const boxNonePointerEvents = resolvePointerEvents('box-none');
 const styles = StyleSheet.create({
@@ -24,7 +24,7 @@ export function OverlayStackHost({ overlays }: { overlays: readonly OverlayEntry
           key={overlay.id}
           style={[boxNonePointerEvents.style, styles.fill, overlayZIndex(overlay.zIndex)]}
         >
-          {overlay.node}
+          <OverlayEntryContext value={overlay}>{overlay.node}</OverlayEntryContext>
         </View>
       ))}
     </View>

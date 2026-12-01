@@ -1,7 +1,7 @@
 import React from 'react';
 
 import type { OverlayLayer } from '../resolvers/resolveOverlayZIndex.js';
-import { useOverlayStackActions } from './useOverlayStack.js';
+import { useOverlayEntry, useOverlayStackActions } from './useOverlayStack.js';
 
 let portalCounter = 0;
 
@@ -14,6 +14,7 @@ export interface PortalProps {
 
 export function Portal({ children, layer = 'modal', onDismiss, visible = true }: PortalProps) {
   const overlayActions = useOverlayStackActions();
+  const parentId = useOverlayEntry()?.id;
   const idRef = React.useRef(`surface-portal-${portalCounter++}`);
 
   React.useEffect(() => {
@@ -41,8 +42,9 @@ export function Portal({ children, layer = 'modal', onDismiss, visible = true }:
       layer,
       node: children,
       onDismiss,
+      ...(parentId === undefined ? {} : { parentId }),
     });
-  }, [children, layer, onDismiss, overlayActions, visible]);
+  }, [children, layer, onDismiss, overlayActions, parentId, visible]);
 
   if (!overlayActions) {
     return visible ? <>{children}</> : null;

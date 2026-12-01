@@ -24,7 +24,7 @@ export function PopoverOverlay({
   });
 
   return (
-    <Portal layer="popover" visible={ready}>
+    <Portal layer="popover" onDismiss={passive ? undefined : onClose} visible={ready}>
       <View pointerEvents="box-none" style={styles.overlay}>
         {closeOnOutsidePress ? (
           <Pressable

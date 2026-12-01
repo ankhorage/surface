@@ -28,29 +28,49 @@ export function useOverlayStackRuntime(): OverlayStackRuntimeResult {
       const existing = current.find((entry) => entry.id === id);
       const nextEntry = createOverlayEntry(id, existing?.order ?? orderRef.current++, descriptor);
 
-      if (!existing) return sortOverlayEntries([...current, nextEntry]);
+      const next = !existing
+        ? sortOverlayEntries([...current, nextEntry])
+        : sortOverlayEntries(current.map((entry) => (entry.id === id ? nextEntry : entry)));
+      overlaysRef.current = next;
 
-      return sortOverlayEntries(current.map((entry) => (entry.id === id ? nextEntry : entry)));
+      return next;
     });
   }, []);
 
   const removeOverlay = React.useCallback((id: string) => {
-    setOverlays((current) => current.filter((entry) => entry.id !== id));
+    setOverlays((current) => {
+      const next = current.filter((entry) => !isOverlayDescendantOf(entry, id, current));
+      overlaysRef.current = next;
+      return next;
+    });
   }, []);
 
   const dismissTopmost = React.useCallback(() => {
     const topmost = overlaysRef.current.at(-1);
     topmost?.onDismiss?.();
   }, []);
+  const isTopmost = React.useCallback((id: string) => overlaysRef.current.at(-1)?.id === id, []);
 
   const actions = React.useMemo(
-    () => ({ dismissTopmost, removeOverlay, setOverlay }),
-    [dismissTopmost, removeOverlay, setOverlay],
+    () => ({ dismissTopmost, isTopmost, removeOverlay, setOverlay }),
+    [dismissTopmost, isTopmost, removeOverlay, setOverlay],
   );
   const value = React.useMemo(
-    () => ({ dismissTopmost, overlays, removeOverlay, setOverlay }),
-    [dismissTopmost, overlays, removeOverlay, setOverlay],
+    () => ({ dismissTopmost, isTopmost, overlays, removeOverlay, setOverlay }),
+    [dismissTopmost, isTopmost, overlays, removeOverlay, setOverlay],
   );
 
   return { actions, value };
+}
+
+/*** Reports whether an entry is the removed overlay or descends from it in the shared stack. */
+function isOverlayDescendantOf(
+  entry: OverlayEntry,
+  removedId: string,
+  overlays: readonly OverlayEntry[],
+): boolean {
+  if (entry.id === removedId) return true;
+  const parent =
+    entry.parentId === undefined ? undefined : overlays.find((item) => item.id === entry.parentId);
+  return parent === undefined ? false : isOverlayDescendantOf(parent, removedId, overlays);
 }
