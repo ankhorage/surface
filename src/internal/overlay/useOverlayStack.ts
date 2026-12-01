@@ -8,14 +8,20 @@ export interface OverlayEntry {
   node: React.ReactNode;
   order: number;
   zIndex: number;
+  parentId?: string;
+  onDismiss?: () => void;
 }
 
 export interface OverlayDescriptor {
   layer: OverlayLayer;
   node: React.ReactNode;
+  parentId?: string;
+  onDismiss?: () => void;
 }
 
 export interface OverlayStackActions {
+  dismissTopmost: () => void;
+  isTopmost: (id: string) => boolean;
   setOverlay: (id: string, overlay: OverlayDescriptor) => void;
   removeOverlay: (id: string) => void;
 }
@@ -47,8 +53,15 @@ export const OverlayStackContext = React.createContext<OverlayStackRuntime | nul
 
 export const OverlayStackActionsContext = React.createContext<OverlayStackActions | null>(null);
 
+export const OverlayEntryContext = React.createContext<OverlayEntry | null>(null);
+
 export function useOverlayStackActions(): OverlayStackActions | null {
   return React.use(OverlayStackActionsContext);
+}
+
+/*** Gets the current shared stack entry while rendering its portal content. */
+export function useOverlayEntry(): OverlayEntry | null {
+  return React.use(OverlayEntryContext);
 }
 
 export function createOverlayEntry(
@@ -62,5 +75,7 @@ export function createOverlayEntry(
     node: descriptor.node,
     order,
     zIndex: resolveOverlayZIndex(descriptor.layer, 0),
+    ...(descriptor.parentId === undefined ? {} : { parentId: descriptor.parentId }),
+    ...(descriptor.onDismiss === undefined ? {} : { onDismiss: descriptor.onDismiss }),
   };
 }

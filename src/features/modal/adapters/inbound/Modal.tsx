@@ -29,7 +29,7 @@ export function Modal({
   if (!visible) return null;
 
   return (
-    <Portal layer="modal" visible={visible}>
+    <Portal layer="modal" onDismiss={passive ? undefined : onDismiss} visible={visible}>
       <ReactNativeView
         {...boxNonePointerEvents.props}
         style={[boxNonePointerEvents.style, styles.fill]}

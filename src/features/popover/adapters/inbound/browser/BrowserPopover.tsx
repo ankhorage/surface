@@ -1,6 +1,10 @@
 import React from 'react';
-import { createPortal } from 'react-dom';
 
+import { Portal } from '../../../../../internal/overlay/Portal.js';
+import {
+  useOverlayEntry,
+  useOverlayStackActions,
+} from '../../../../../internal/overlay/useOverlayStack.js';
 import { useControllableState } from '../../../../../internal/useControllableState.js';
 import type { PopoverProps } from '../../../../../types/popover.js';
 import { resolvePopoverPosition } from '../../../utils/resolvePopoverPosition.js';
@@ -23,9 +27,22 @@ export function BrowserPopover(props: PopoverProps) {
   const toggle = React.useCallback(() => {
     if (!passive) setOpen(!open);
   }, [open, passive, setOpen]);
-  useBrowserPopoverDismissal(anchorRef, close, contentElement, open, props.closeOnOutsidePress);
   const layout = useBrowserPopoverLayout(anchorRef, contentElement, open);
-  const content = renderBrowserPopoverContent(props, layout, setContentElement, open);
+  const content = open ? (
+    <BrowserPopoverContent
+      anchorRef={anchorRef}
+      close={close}
+      closeOnOutsidePress={props.closeOnOutsidePress}
+      contentElement={contentElement}
+      layout={layout}
+      offset={props.offset}
+      placement={props.placement}
+      setContentElement={setContentElement}
+      testID={props.testID}
+    >
+      {props.children}
+    </BrowserPopoverContent>
+  ) : null;
   return (
     <>
       <div
@@ -35,9 +52,9 @@ export function BrowserPopover(props: PopoverProps) {
       >
         {props.anchor({ close, open, toggle })}
       </div>
-      {content === null || typeof document === 'undefined'
-        ? null
-        : createPortal(content, document.body)}
+      <Portal layer="popover" onDismiss={close} visible={open}>
+        {content}
+      </Portal>
     </>
   );
 }
@@ -50,16 +67,25 @@ function useBrowserPopoverDismissal(
   open: boolean,
   closeOnOutsidePress: boolean | undefined,
 ): void {
+  const overlay = useOverlayEntry();
+  const overlayActions = useOverlayStackActions();
   React.useEffect(() => {
     if (!open) return;
     const closeOnPointerDown = (event: PointerEvent) => {
       const { target } = event;
       if (!(target instanceof Node)) return;
-      if (anchorRef.current?.contains(target) || contentElement?.contains(target)) return;
+      if (
+        anchorRef.current?.contains(target) ||
+        contentElement?.contains(target) ||
+        isDescendantOverlayTarget(target, overlay?.id)
+      )
+        return;
       if (closeOnOutsidePress !== false) close();
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close();
+      if (event.key !== 'Escape') return;
+      if (overlay === null || overlayActions === null || overlayActions.isTopmost(overlay.id))
+        close();
     };
     document.addEventListener('pointerdown', closeOnPointerDown);
     document.addEventListener('keydown', closeOnEscape);
@@ -67,27 +93,54 @@ function useBrowserPopoverDismissal(
       document.removeEventListener('pointerdown', closeOnPointerDown);
       document.removeEventListener('keydown', closeOnEscape);
     };
-  }, [anchorRef, close, closeOnOutsidePress, contentElement, open]);
+  }, [anchorRef, close, closeOnOutsidePress, contentElement, open, overlay, overlayActions]);
 }
 
-/*** Create portal content only after the browser anchor has viewport coordinates. */
-function renderBrowserPopoverContent(
-  props: PopoverProps,
-  layout: BrowserPopoverLayout | null,
-  setContentElement: React.Dispatch<React.SetStateAction<HTMLDivElement | null>>,
-  open: boolean,
-): React.ReactNode {
-  if (!open) return null;
+/*** Reports whether a browser event target belongs to a directly nested portal overlay. */
+function isDescendantOverlayTarget(target: Node, overlayId: string | undefined): boolean {
+  if (overlayId === undefined || !(target instanceof Element)) return false;
+  return target.closest(`[data-surface-overlay-parent-id="${overlayId}"]`) !== null;
+}
+
+/*** Renders one browser Popover body within its shared stack entry. */
+function BrowserPopoverContent({
+  anchorRef,
+  children,
+  close,
+  closeOnOutsidePress,
+  contentElement,
+  layout,
+  offset,
+  placement,
+  setContentElement,
+  testID,
+}: BrowserPopoverContentProps) {
+  const overlay = useOverlayEntry();
+  useBrowserPopoverDismissal(anchorRef, close, contentElement, true, closeOnOutsidePress);
   return (
     <div
       ref={setContentElement}
-      data-testid={props.testID ? `${props.testID}-content` : undefined}
+      data-surface-overlay-parent-id={overlay?.parentId}
+      data-testid={testID ? `${testID}-content` : undefined}
       role="dialog"
-      style={contentStyle(props, layout)}
+      style={contentStyle({ offset, placement }, layout)}
     >
-      {props.children}
+      {children}
     </div>
   );
+}
+
+interface BrowserPopoverContentProps {
+  anchorRef: React.RefObject<HTMLDivElement | null>;
+  children?: React.ReactNode;
+  close: () => void;
+  closeOnOutsidePress: boolean | undefined;
+  contentElement: HTMLDivElement | null;
+  layout: BrowserPopoverLayout | null;
+  offset: PopoverProps['offset'];
+  placement: PopoverProps['placement'];
+  setContentElement: React.Dispatch<React.SetStateAction<HTMLDivElement | null>>;
+  testID?: string;
 }
 
 /*** Tracks the anchor in viewport coordinates while the browser overlay is visible. */
@@ -134,7 +187,7 @@ function useBrowserPopoverLayout(
 
 /*** Position browser content in the document overlay using the shared Popover placement contract. */
 function contentStyle(
-  props: PopoverProps,
+  props: Pick<PopoverProps, 'offset' | 'placement'>,
   layout: BrowserPopoverLayout | null,
 ): React.CSSProperties {
   if (layout === null)
@@ -165,5 +218,4 @@ const anchorStyle: React.CSSProperties = { display: 'inline-block' };
 const baseContentStyle: React.CSSProperties = {
   pointerEvents: 'auto',
   position: 'fixed',
-  zIndex: 1000,
 };
