@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 9.8.6
+
+### Patch Changes
+
+- 7ba0a0a: Portal web overlays to the document body so clipped application roots cannot hide them.
+
 ## 9.8.5
 
 ### Patch Changes

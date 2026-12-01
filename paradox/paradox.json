@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.8.5",
+      "value": "v9.8.6",
       "color": "cb3837"
     },
     {
@@ -1431,6 +1431,8 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/popover/utils/resolvePopoverPosition.ts",
+        "src/internal/overlay/Portal.tsx",
+        "src/internal/overlay/useOverlayStack.ts",
         "src/internal/useControllableState.ts",
         "src/types/popover.ts"
       ],
@@ -2407,7 +2409,8 @@
       "path": "src/internal/focus/FocusScope.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/internal/focus/useFocusManager.ts"
+        "src/internal/focus/useFocusManager.ts",
+        "src/internal/overlay/useOverlayStack.ts"
       ],
       "exports": [
         "FocusScope",
@@ -2435,11 +2438,35 @@
       "path": "src/internal/overlay/OverlayProvider.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/internal/overlay/OverlayStackHost.tsx",
+        "src/internal/overlay/useOverlayStack.ts",
+        "src/internal/overlay/useOverlayStackRuntime.ts"
+      ],
+      "exports": [
+        "OverlayProvider"
+      ]
+    },
+    {
+      "path": "src/internal/overlay/OverlayProvider.web.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/internal/overlay/OverlayStackHost.tsx",
+        "src/internal/overlay/useOverlayStack.ts",
+        "src/internal/overlay/useOverlayStackRuntime.ts"
+      ],
+      "exports": [
+        "OverlayProvider"
+      ]
+    },
+    {
+      "path": "src/internal/overlay/OverlayStackHost.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
         "src/internal/overlay/useOverlayStack.ts",
         "src/internal/resolvePointerEvents.ts"
       ],
       "exports": [
-        "OverlayProvider"
+        "OverlayStackHost"
       ]
     },
     {
@@ -2472,12 +2499,24 @@
         "createOverlayEntry",
         "OverlayDescriptor",
         "OverlayEntry",
+        "OverlayEntryContext",
         "OverlayStackActions",
         "OverlayStackActionsContext",
         "OverlayStackContext",
         "OverlayStackRuntime",
         "sortOverlayEntries",
+        "useOverlayEntry",
         "useOverlayStackActions"
+      ]
+    },
+    {
+      "path": "src/internal/overlay/useOverlayStackRuntime.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/internal/overlay/useOverlayStack.ts"
+      ],
+      "exports": [
+        "useOverlayStackRuntime"
       ]
     },
     {
@@ -36122,7 +36161,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx",
-        "line": 69,
+        "line": 109,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderNestedBrowserPopovers",
+      "description": "Mount nested browser-only Popovers through the canonical document overlay provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "clickButton",
+      "description": "Clicks a named button and allows React to flush the resulting overlay update.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx",
+        "line": 188,
+        "column": 1
+      }
+    },
+    {
+      "name": "isButton",
+      "description": "Narrows a button from the isolated happy-dom document without mixing its DOM types.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx",
+        "line": 198,
         "column": 1
       }
     },
@@ -36133,7 +36205,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx",
-        "line": 104,
+        "line": 210,
         "column": 1
       }
     },
@@ -36144,7 +36216,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 11,
+        "line": 15,
         "column": 1
       }
     },
@@ -36155,7 +36227,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 46,
+        "line": 63,
         "column": 1
       }
     },
@@ -36166,7 +36238,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 55,
+        "line": 74,
         "column": 11
       }
     },
@@ -36177,18 +36249,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 61,
+        "line": 85,
         "column": 11
       }
     },
     {
-      "name": "renderBrowserPopoverContent",
-      "description": "Create portal content only after the browser anchor has viewport coordinates.",
+      "name": "isDescendantOverlayTarget",
+      "description": "Reports whether a browser event target belongs to a directly nested portal overlay.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 74,
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "BrowserPopoverContent",
+      "description": "Renders one browser Popover body within its shared stack entry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
+        "line": 106,
         "column": 1
       }
     },
@@ -36199,7 +36282,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 94,
+        "line": 147,
         "column": 1
       }
     },
@@ -36210,7 +36293,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 104,
+        "line": 157,
         "column": 11
       }
     },
@@ -36221,7 +36304,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 136,
+        "line": 189,
         "column": 1
       }
     },
@@ -37200,7 +37283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/focus/FocusScope.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -37255,18 +37338,73 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/OverlayProvider.tsx",
-        "line": 26,
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "OverlayProvider",
+      "description": "Installs the shared overlay stack in a document-level browser portal after hydration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/OverlayProvider.web.tsx",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "subscribeToBrowserPortal",
+      "description": "Subscribes to the stable browser document portal container.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/OverlayProvider.web.tsx",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "getBrowserPortalContainer",
+      "description": "Resolves the document body only after browser hydration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/OverlayProvider.web.tsx",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "getServerPortalContainer",
+      "description": "Preserves server markup by withholding the portal until the browser snapshot is active.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/OverlayProvider.web.tsx",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "OverlayStackHost",
+      "description": "Renders the ordered shared overlay stack into the active platform host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/OverlayStackHost.tsx",
+        "line": 18,
         "column": 1
       }
     },
     {
       "name": "overlayZIndex",
-      "description": "Resolves a per-entry z-index style for the overlay host.",
+      "description": "Resolves a per-entry z-index style for the shared overlay host.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/internal/overlay/OverlayProvider.tsx",
-        "line": 85,
+        "filePath": "src/internal/overlay/OverlayStackHost.tsx",
+        "line": 35,
         "column": 1
       }
     },
@@ -37277,7 +37415,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/Portal.tsx",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -37288,7 +37426,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 27,
+        "line": 33,
         "column": 1
       }
     },
@@ -37299,7 +37437,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 50,
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "useOverlayEntry",
+      "description": "Gets the current shared stack entry while rendering its portal content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/useOverlayStack.ts",
+        "line": 63,
         "column": 1
       }
     },
@@ -37310,7 +37459,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 54,
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "useOverlayStackRuntime",
+      "description": "Owns overlay ordering and actions independently from the platform-specific host placement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOverlayDescendantOf",
+      "description": "Reports whether an entry is the removed overlay or descends from it in the shared stack.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "line": 67,
         "column": 1
       }
     },
@@ -37695,7 +37866,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/webAcceptance.test.tsx",
-        "line": 33,
+        "line": 37,
         "column": 1
       }
     },
@@ -37706,7 +37877,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/webAcceptance.test.tsx",
-        "line": 59,
+        "line": 63,
         "column": 1
       }
     },
@@ -37717,7 +37888,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/webAcceptance.test.tsx",
-        "line": 63,
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "OverlayPortalAcceptanceTree",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/webAcceptance.test.tsx",
+        "line": 78,
         "column": 1
       }
     },
@@ -37728,7 +37910,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/webAcceptance.test.tsx",
-        "line": 189,
+        "line": 205,
         "column": 1
       }
     }
@@ -39344,6 +39526,11 @@
       },
       {
         "fromPath": "src/internal/focus/FocusScope.tsx",
+        "toPath": "src/internal/overlay/useOverlayStack.ts",
+        "sourcePath": "src/internal/focus/FocusScope.tsx"
+      },
+      {
+        "fromPath": "src/internal/focus/FocusScope.tsx",
         "toPath": "src/internal/focus/useFocusManager.ts",
         "sourcePath": "src/internal/focus/FocusScope.tsx"
       },
@@ -39354,13 +39541,43 @@
       },
       {
         "fromPath": "src/internal/overlay/OverlayProvider.tsx",
-        "toPath": "src/internal/resolvePointerEvents.ts",
+        "toPath": "src/internal/overlay/OverlayStackHost.tsx",
         "sourcePath": "src/internal/overlay/OverlayProvider.tsx"
       },
       {
         "fromPath": "src/internal/overlay/OverlayProvider.tsx",
         "toPath": "src/internal/overlay/useOverlayStack.ts",
         "sourcePath": "src/internal/overlay/OverlayProvider.tsx"
+      },
+      {
+        "fromPath": "src/internal/overlay/OverlayProvider.tsx",
+        "toPath": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "sourcePath": "src/internal/overlay/OverlayProvider.tsx"
+      },
+      {
+        "fromPath": "src/internal/overlay/OverlayProvider.web.tsx",
+        "toPath": "src/internal/overlay/OverlayStackHost.tsx",
+        "sourcePath": "src/internal/overlay/OverlayProvider.web.tsx"
+      },
+      {
+        "fromPath": "src/internal/overlay/OverlayProvider.web.tsx",
+        "toPath": "src/internal/overlay/useOverlayStack.ts",
+        "sourcePath": "src/internal/overlay/OverlayProvider.web.tsx"
+      },
+      {
+        "fromPath": "src/internal/overlay/OverlayProvider.web.tsx",
+        "toPath": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "sourcePath": "src/internal/overlay/OverlayProvider.web.tsx"
+      },
+      {
+        "fromPath": "src/internal/overlay/OverlayStackHost.tsx",
+        "toPath": "src/internal/resolvePointerEvents.ts",
+        "sourcePath": "src/internal/overlay/OverlayStackHost.tsx"
+      },
+      {
+        "fromPath": "src/internal/overlay/OverlayStackHost.tsx",
+        "toPath": "src/internal/overlay/useOverlayStack.ts",
+        "sourcePath": "src/internal/overlay/OverlayStackHost.tsx"
       },
       {
         "fromPath": "src/internal/overlay/Portal.tsx",
@@ -39381,6 +39598,11 @@
         "fromPath": "src/internal/overlay/useOverlayStack.ts",
         "toPath": "src/internal/resolvers/resolveOverlayZIndex.ts",
         "sourcePath": "src/internal/overlay/useOverlayStack.ts"
+      },
+      {
+        "fromPath": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "toPath": "src/internal/overlay/useOverlayStack.ts",
+        "sourcePath": "src/internal/overlay/useOverlayStackRuntime.ts"
       },
       {
         "fromPath": "src/internal/resolvers/index.ts",
@@ -41429,6 +41651,16 @@
       },
       {
         "fromPath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
+        "toPath": "src/internal/overlay/Portal.tsx",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
+        "toPath": "src/internal/overlay/useOverlayStack.ts",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
         "toPath": "src/internal/useControllableState.ts",
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
       },
@@ -42262,6 +42494,18 @@
       },
       {
         "fromSymbol": "FocusScope",
+        "toSymbol": "useOverlayEntry",
+        "callExpression": "useOverlayEntry",
+        "sourcePath": "src/internal/focus/FocusScope.tsx"
+      },
+      {
+        "fromSymbol": "FocusScope",
+        "toSymbol": "useOverlayStackActions",
+        "callExpression": "useOverlayStackActions",
+        "sourcePath": "src/internal/focus/FocusScope.tsx"
+      },
+      {
+        "fromSymbol": "FocusScope",
         "toSymbol": "useFocusManager",
         "callExpression": "useFocusManager",
         "sourcePath": "src/internal/focus/FocusScope.tsx"
@@ -42294,6 +42538,12 @@
         "fromSymbol": "src/internal/focus/FocusScope.tsx",
         "toSymbol": "cycleFocus",
         "callExpression": "cycleFocus",
+        "sourcePath": "src/internal/focus/FocusScope.tsx"
+      },
+      {
+        "fromSymbol": "src/internal/focus/FocusScope.tsx",
+        "toSymbol": "isTopmost",
+        "callExpression": "overlayActions.isTopmost",
         "sourcePath": "src/internal/focus/FocusScope.tsx"
       },
       {
@@ -42399,39 +42649,45 @@
         "sourcePath": "src/internal/focus/useFocusManager.ts"
       },
       {
-        "fromSymbol": "src/internal/overlay/OverlayProvider.tsx",
+        "fromSymbol": "OverlayProvider",
+        "toSymbol": "useOverlayStackRuntime",
+        "callExpression": "useOverlayStackRuntime",
+        "sourcePath": "src/internal/overlay/OverlayProvider.tsx"
+      },
+      {
+        "fromSymbol": "OverlayProvider",
+        "toSymbol": "useOverlayStackRuntime",
+        "callExpression": "useOverlayStackRuntime",
+        "sourcePath": "src/internal/overlay/OverlayProvider.web.tsx"
+      },
+      {
+        "fromSymbol": "OverlayProvider",
+        "toSymbol": "createPortal",
+        "callExpression": "createPortal",
+        "sourcePath": "src/internal/overlay/OverlayProvider.web.tsx"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/OverlayStackHost.tsx",
         "toSymbol": "resolvePointerEvents",
         "callExpression": "resolvePointerEvents",
-        "sourcePath": "src/internal/overlay/OverlayProvider.tsx"
+        "sourcePath": "src/internal/overlay/OverlayStackHost.tsx"
       },
       {
-        "fromSymbol": "src/internal/overlay/OverlayProvider.tsx",
-        "toSymbol": "setOverlays",
-        "callExpression": "setOverlays",
-        "sourcePath": "src/internal/overlay/OverlayProvider.tsx"
-      },
-      {
-        "fromSymbol": "src/internal/overlay/OverlayProvider.tsx",
-        "toSymbol": "createOverlayEntry",
-        "callExpression": "createOverlayEntry",
-        "sourcePath": "src/internal/overlay/OverlayProvider.tsx"
-      },
-      {
-        "fromSymbol": "src/internal/overlay/OverlayProvider.tsx",
-        "toSymbol": "sortOverlayEntries",
-        "callExpression": "sortOverlayEntries",
-        "sourcePath": "src/internal/overlay/OverlayProvider.tsx"
-      },
-      {
-        "fromSymbol": "src/internal/overlay/OverlayProvider.tsx",
+        "fromSymbol": "src/internal/overlay/OverlayStackHost.tsx",
         "toSymbol": "overlayZIndex",
         "callExpression": "overlayZIndex",
-        "sourcePath": "src/internal/overlay/OverlayProvider.tsx"
+        "sourcePath": "src/internal/overlay/OverlayStackHost.tsx"
       },
       {
         "fromSymbol": "Portal",
         "toSymbol": "useOverlayStackActions",
         "callExpression": "useOverlayStackActions",
+        "sourcePath": "src/internal/overlay/Portal.tsx"
+      },
+      {
+        "fromSymbol": "Portal",
+        "toSymbol": "useOverlayEntry",
+        "callExpression": "useOverlayEntry",
         "sourcePath": "src/internal/overlay/Portal.tsx"
       },
       {
@@ -42481,6 +42737,42 @@
         "toSymbol": "resolveOverlayZIndex",
         "callExpression": "resolveOverlayZIndex",
         "sourcePath": "src/internal/overlay/useOverlayStack.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "toSymbol": "setOverlays",
+        "callExpression": "setOverlays",
+        "sourcePath": "src/internal/overlay/useOverlayStackRuntime.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "toSymbol": "createOverlayEntry",
+        "callExpression": "createOverlayEntry",
+        "sourcePath": "src/internal/overlay/useOverlayStackRuntime.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "toSymbol": "sortOverlayEntries",
+        "callExpression": "sortOverlayEntries",
+        "sourcePath": "src/internal/overlay/useOverlayStackRuntime.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "toSymbol": "isOverlayDescendantOf",
+        "callExpression": "isOverlayDescendantOf",
+        "sourcePath": "src/internal/overlay/useOverlayStackRuntime.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/useOverlayStackRuntime.ts",
+        "toSymbol": "onDismiss",
+        "callExpression": "topmost?.onDismiss",
+        "sourcePath": "src/internal/overlay/useOverlayStackRuntime.ts"
+      },
+      {
+        "fromSymbol": "isOverlayDescendantOf",
+        "toSymbol": "isOverlayDescendantOf",
+        "callExpression": "isOverlayDescendantOf",
+        "sourcePath": "src/internal/overlay/useOverlayStackRuntime.ts"
       },
       {
         "fromSymbol": "src/internal/resolvers/resolveControlSize.test.ts",
@@ -45669,6 +45961,18 @@
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
       },
       {
+        "fromSymbol": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx",
+        "toSymbol": "renderNestedBrowserPopovers",
+        "callExpression": "renderNestedBrowserPopovers",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx",
+        "toSymbol": "clickButton",
+        "callExpression": "clickButton",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
+      },
+      {
         "fromSymbol": "renderBrowserPopover",
         "toSymbol": "createRoot",
         "callExpression": "createRoot",
@@ -45687,6 +45991,42 @@
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
       },
       {
+        "fromSymbol": "renderNestedBrowserPopovers",
+        "toSymbol": "createRoot",
+        "callExpression": "createRoot",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
+      },
+      {
+        "fromSymbol": "renderNestedBrowserPopovers",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
+      },
+      {
+        "fromSymbol": "renderNestedBrowserPopovers",
+        "toSymbol": "resetBrowserGlobals",
+        "callExpression": "resetBrowserGlobals",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
+      },
+      {
+        "fromSymbol": "clickButton",
+        "toSymbol": "isButton",
+        "callExpression": "isButton",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
+      },
+      {
+        "fromSymbol": "clickButton",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx",
+        "toSymbol": "click",
+        "callExpression": "button.click",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.test.tsx"
+      },
+      {
         "fromSymbol": "BrowserPopover",
         "toSymbol": "useControllableState",
         "callExpression": "useControllableState",
@@ -45700,20 +46040,8 @@
       },
       {
         "fromSymbol": "BrowserPopover",
-        "toSymbol": "useBrowserPopoverDismissal",
-        "callExpression": "useBrowserPopoverDismissal",
-        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
-      },
-      {
-        "fromSymbol": "BrowserPopover",
         "toSymbol": "useBrowserPopoverLayout",
         "callExpression": "useBrowserPopoverLayout",
-        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
-      },
-      {
-        "fromSymbol": "BrowserPopover",
-        "toSymbol": "renderBrowserPopoverContent",
-        "callExpression": "renderBrowserPopoverContent",
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
       },
       {
@@ -45723,9 +46051,21 @@
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
       },
       {
-        "fromSymbol": "BrowserPopover",
-        "toSymbol": "createPortal",
-        "callExpression": "createPortal",
+        "fromSymbol": "useBrowserPopoverDismissal",
+        "toSymbol": "useOverlayEntry",
+        "callExpression": "useOverlayEntry",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromSymbol": "useBrowserPopoverDismissal",
+        "toSymbol": "useOverlayStackActions",
+        "callExpression": "useOverlayStackActions",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromSymbol": "closeOnPointerDown",
+        "toSymbol": "isDescendantOverlayTarget",
+        "callExpression": "isDescendantOverlayTarget",
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
       },
       {
@@ -45736,12 +46076,30 @@
       },
       {
         "fromSymbol": "closeOnEscape",
+        "toSymbol": "isTopmost",
+        "callExpression": "overlayActions.isTopmost",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromSymbol": "closeOnEscape",
         "toSymbol": "close",
         "callExpression": "close",
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
       },
       {
-        "fromSymbol": "renderBrowserPopoverContent",
+        "fromSymbol": "BrowserPopoverContent",
+        "toSymbol": "useOverlayEntry",
+        "callExpression": "useOverlayEntry",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromSymbol": "BrowserPopoverContent",
+        "toSymbol": "useBrowserPopoverDismissal",
+        "callExpression": "useBrowserPopoverDismissal",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromSymbol": "BrowserPopoverContent",
         "toSymbol": "contentStyle",
         "callExpression": "contentStyle",
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
@@ -48491,7 +48849,7 @@
       {
         "fromComponent": "Modal",
         "toComponent": "Portal",
-        "jsxElement": "<Portal layer=\"modal\" visible={visible}>",
+        "jsxElement": "<Portal layer=\"modal\" onDismiss={passive ? undefined : onDismiss} visible={visible}>",
         "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
       },
       {
