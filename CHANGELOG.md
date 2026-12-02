@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 9.8.9
+
+### Patch Changes
+
+- bafdf2d: Update dependencies: `@ankhorage/contracts`.
+
 ## 9.8.8
 
 ### Patch Changes
