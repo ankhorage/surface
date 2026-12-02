@@ -1,8 +1,4 @@
-import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
-
-const require = createRequire(import.meta.url);
-const reactNativeWebEntrypoint = require.resolve('react-native-web');
 
 const sharedOptions = {
   external: [
@@ -11,13 +7,17 @@ const sharedOptions = {
     'react-dom/client',
     'react/jsx-dev-runtime',
     'react/jsx-runtime',
+    'react-native-web',
   ],
   format: 'esm',
   plugins: [
     {
       name: 'surface-web-platform',
       setup(build) {
-        build.onResolve({ filter: /^react-native$/u }, () => ({ path: reactNativeWebEntrypoint }));
+        build.onResolve({ filter: /^react-native$/u }, () => ({
+          path: 'react-native-web',
+          external: true,
+        }));
         build.onResolve({ filter: /^react-native-safe-area-context$/u }, (arguments_) =>
           arguments_.importer.endsWith('/features/app-bar/adapters/inbound/AppBar.tsx')
             ? {
@@ -29,6 +29,18 @@ const sharedOptions = {
           arguments_.importer.endsWith('/features/icon/public.ts')
             ? { path: resolve(dirname(arguments_.importer), './adapters/inbound/Icon.web.tsx') }
             : undefined,
+        );
+        build.onResolve(
+          { filter: /^(\.\.\/){4}internal\/overlay\/OverlayProvider\.js$/u },
+          (arguments_) =>
+            arguments_.importer.endsWith('/features/theme/adapters/inbound/ThemeProvider.tsx')
+              ? {
+                  path: resolve(
+                    dirname(arguments_.importer),
+                    '../../../../internal/overlay/OverlayProvider.web.tsx',
+                  ),
+                }
+              : undefined,
         );
       },
     },

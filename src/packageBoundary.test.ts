@@ -33,6 +33,7 @@ test('emits a compiled web facade without source-path declaration leaks', async 
   expect(webDeclaration).not.toContain('/src/');
   expect(webRuntime).not.toContain("from 'react-native'");
   expect(webRuntime).not.toMatch(/from\s+['"][^'"]*\/src\//u);
+  expect(webRuntime).toMatch(/from\s+['"]react-native-web['"]/u);
 
   const webApi = await import('../web-dist/web.js');
   expect(webApi.Button).toBeDefined();
