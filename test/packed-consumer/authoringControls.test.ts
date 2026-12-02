@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 const packageRoot = new URL('../..', import.meta.url).pathname;
 
-test('packed authoring-controls consumer typechecks, bundles, and mounts the browser Surface graph', async () => {
+test('packed authoring-controls consumer typechecks, bundles, mounts, and production-renders the browser Surface graph', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'surface-authoring-controls-consumer-'));
   const tarballDirectory = join(directory, 'tarball');
   const consumerDirectory = join(directory, 'consumer');
@@ -18,6 +18,7 @@ test('packed authoring-controls consumer typechecks, bundles, and mounts the bro
     await runBun(consumerDirectory, ['run', 'typecheck']);
     await runBun(consumerDirectory, ['run', 'bundle']);
     await runBun(consumerDirectory, ['run', 'runtime']);
+    await runBun(consumerDirectory, ['run', 'production-ssr']);
 
     const graph = JSON.parse(
       await readFile(join(consumerDirectory, 'dist', 'metafile.json'), 'utf8'),
@@ -63,6 +64,7 @@ async function writeConsumer(directory: string, tarballPath: string): Promise<vo
         private: true,
         scripts: {
           bundle: 'bun build.ts',
+          'production-ssr': 'NODE_ENV=production node ssr.mjs',
           runtime: 'bun runtime.build.ts && bun dist/runtime/runtime.js',
           typecheck: 'tsc --noEmit',
         },
@@ -235,6 +237,19 @@ Object.assign(runtime, {
 runtime.IS_REACT_ACT_ENVIRONMENT = true;
 
 await import('./runtimeComponent');
+`,
+  );
+  await writeFile(
+    join(directory, 'ssr.mjs'),
+    `import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { ThemeProvider, View } from '@ankhorage/surface/web';
+
+const markup = renderToString(
+  React.createElement(ThemeProvider, undefined, React.createElement(View, undefined, 'Surface SSR')),
+);
+
+if (!markup.includes('Surface SSR')) throw new Error('Expected Surface production SSR markup.');
 `,
   );
   await writeFile(

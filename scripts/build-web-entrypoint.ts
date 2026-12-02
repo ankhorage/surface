@@ -10,6 +10,10 @@ const sharedOptions = {
     'react-native-web',
   ],
   format: 'esm',
+  jsx: {
+    development: false,
+    runtime: 'automatic',
+  },
   plugins: [
     {
       name: 'surface-web-platform',
