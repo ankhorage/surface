@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 9.8.10
+
+### Patch Changes
+
+- dac893a: Preserve browser Popover ancestors during pointer interaction with nested portal overlays.
+
 ## 9.8.9
 
 ### Patch Changes

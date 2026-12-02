@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.8.9",
+      "value": "v9.8.10",
       "color": "cb3837"
     },
     {
@@ -36255,7 +36255,7 @@
     },
     {
       "name": "isDescendantOverlayTarget",
-      "description": "Reports whether a browser event target belongs to a directly nested portal overlay.",
+      "description": "Reports whether a browser event target belongs to a descendant portal overlay.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -36271,7 +36271,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 106,
+        "line": 115,
         "column": 1
       }
     },
@@ -36282,7 +36282,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 147,
+        "line": 156,
         "column": 1
       }
     },
@@ -36293,7 +36293,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 157,
+        "line": 166,
         "column": 11
       }
     },
@@ -36304,7 +36304,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 189,
+        "line": 198,
         "column": 1
       }
     },
@@ -37426,7 +37426,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -37437,7 +37437,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 58,
+        "line": 59,
         "column": 1
       }
     },
@@ -37448,7 +37448,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       }
     },
@@ -37459,7 +37459,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -37481,7 +37481,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStackRuntime.ts",
-        "line": 67,
+        "line": 73,
         "column": 1
       }
     },
@@ -46089,6 +46089,12 @@
         "fromSymbol": "closeOnEscape",
         "toSymbol": "close",
         "callExpression": "close",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromSymbol": "isDescendantOverlayTarget",
+        "toSymbol": "isDescendantOf",
+        "callExpression": "overlayActions.isDescendantOf",
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
       },
       {
