@@ -1,5 +1,12 @@
 # @ankhorage/surface
 
+## 9.8.8
+
+### Patch Changes
+
+- 983d656: Publish browser artifacts with the production React JSX runtime for production SSR compatibility.
+- cf1c465: Update dependencies: `@ankhorage/contracts`.
+
 ## 9.8.7
 
 ### Patch Changes
