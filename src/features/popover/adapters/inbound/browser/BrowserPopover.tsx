@@ -77,7 +77,7 @@ function useBrowserPopoverDismissal(
       if (
         anchorRef.current?.contains(target) ||
         contentElement?.contains(target) ||
-        isDescendantOverlayTarget(target, overlay?.id)
+        isDescendantOverlayTarget(target, overlay?.id, overlayActions)
       )
         return;
       if (closeOnOutsidePress !== false) close();
@@ -96,10 +96,19 @@ function useBrowserPopoverDismissal(
   }, [anchorRef, close, closeOnOutsidePress, contentElement, open, overlay, overlayActions]);
 }
 
-/*** Reports whether a browser event target belongs to a directly nested portal overlay. */
-function isDescendantOverlayTarget(target: Node, overlayId: string | undefined): boolean {
+/*** Reports whether a browser event target belongs to a descendant portal overlay. */
+function isDescendantOverlayTarget(
+  target: Node,
+  overlayId: string | undefined,
+  overlayActions: ReturnType<typeof useOverlayStackActions>,
+): boolean {
   if (overlayId === undefined || !(target instanceof Element)) return false;
-  return target.closest(`[data-surface-overlay-parent-id="${overlayId}"]`) !== null;
+  const targetParentId = target
+    .closest('[data-surface-overlay-parent-id]')
+    ?.getAttribute('data-surface-overlay-parent-id');
+  return targetParentId === null || targetParentId === undefined || overlayActions === null
+    ? false
+    : overlayActions.isDescendantOf(targetParentId, overlayId);
 }
 
 /*** Renders one browser Popover body within its shared stack entry. */
