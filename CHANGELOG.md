@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 9.8.7
+
+### Patch Changes
+
+- 3efa95f: Fix the web entrypoint to use the browser Popover and the consumer React Native Web runtime.
+
 ## 9.8.6
 
 ### Patch Changes

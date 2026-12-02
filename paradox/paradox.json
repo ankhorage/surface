@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.8.6",
+      "value": "v9.8.7",
       "color": "cb3837"
     },
     {
@@ -38502,6 +38502,11 @@
       {
         "fromPath": "src/web.ts",
         "toPath": "src/features/bottom-sheet/browser.ts",
+        "sourcePath": "src/web.ts"
+      },
+      {
+        "fromPath": "src/web.ts",
+        "toPath": "src/features/popover/browser.ts",
         "sourcePath": "src/web.ts"
       },
       {
