@@ -29,6 +29,7 @@ test('web Popover uses the shared browser overlay stack across clipped and modal
       await page.goto(server.url.toString());
       await page.locator('[data-testid="popover-content"]').waitFor();
       await page.locator('[data-testid="nested-popover-content"]').waitFor();
+      await page.locator('[data-testid="nested-option-popover-content"]').waitFor();
       await page.locator('[data-testid="modal-popover-content"]').waitFor();
       await page.locator('[data-testid="modal-nested-popover-content"]').waitFor();
 
@@ -43,6 +44,30 @@ test('web Popover uses the shared browser overlay stack across clipped and modal
           .locator('[data-testid="canvas"]')
           .evaluate((canvas) => canvas instanceof HTMLCanvasElement),
       ).toBe(true);
+
+      await page.locator('[data-testid="nested-option-24"]').click();
+      expect(await page.locator('[data-testid="nested-option-selection"]').textContent()).toBe(
+        '24',
+      );
+      expect(await page.locator('[data-testid="modal-popover-content"]').isVisible()).toBe(true);
+      expect(await page.locator('[data-testid="modal-nested-popover-content"]').isVisible()).toBe(
+        true,
+      );
+      expect(
+        await page.locator('[data-testid="nested-option-popover-content"]').evaluate((element) => {
+          element.scrollTop = 24;
+          return element.scrollTop;
+        }),
+      ).toBe(24);
+      expect(await page.locator('[data-testid="modal-popover-content"]').isVisible()).toBe(true);
+
+      await page.keyboard.press('Escape');
+      await page
+        .locator('[data-testid="nested-option-popover-content"]')
+        .waitFor({ state: 'detached' });
+      expect(await page.locator('[data-testid="modal-nested-popover-content"]').isVisible()).toBe(
+        true,
+      );
 
       await page.keyboard.press('Escape');
       await page
@@ -77,11 +102,55 @@ async function buildBrowserPopoverFixture(bundlePath: string): Promise<void> {
 import { createRoot } from ${JSON.stringify(join(process.cwd(), 'node_modules/react-dom/client.js'))};
 import { Modal, Popover, ThemeProvider } from ${JSON.stringify(join(process.cwd(), 'web-dist/web.js'))};
 
+function NestedOptionPopover() {
+  const [selected, setSelected] = React.useState('');
+  return (
+    <Popover
+      defaultOpen
+      placement="bottom-start"
+      testID="nested-option-popover"
+      anchor={() => <button>Open options</button>}
+    >
+      <div style={{ height: 1000, width: 180 }}>
+        <button data-testid="nested-option-24" onClick={() => setSelected('24')}>Option 24</button>
+        <output data-testid="nested-option-selection">{selected}</output>
+      </div>
+    </Popover>
+  );
+}
+
 const root = createRoot(document.querySelector('#root'));
-root.render(React.createElement(ThemeProvider, null, React.createElement('main', null, React.createElement('header', null, 'Atlas workspace'), React.createElement('section', { 'data-testid': 'clipping-container', style: { height: 80, marginTop: 80, overflow: 'hidden', position: 'relative' } }, React.createElement(Popover, { defaultOpen: true, placement: 'top-start', testID: 'popover', anchor: () => React.createElement('button', null, 'Open') }, React.createElement('div', { style: { height: 80, width: 180 } }, React.createElement(Popover, { defaultOpen: true, placement: 'bottom-start', testID: 'nested-popover', anchor: () => React.createElement('button', null, 'Open nested') }, React.createElement('div', { style: { height: 40, width: 100 } }, 'Nested Popover'))))), React.createElement(Modal, { visible: true, testID: 'modal' }, React.createElement(Popover, { defaultOpen: true, placement: 'bottom-start', testID: 'modal-popover', anchor: () => React.createElement('button', null, 'Open modal popover') }, React.createElement('div', { style: { height: 1000, width: 180 } }, React.createElement('p', { 'data-testid': 'modal-selection' }, 'Selectable modal content'), React.createElement(Popover, { defaultOpen: true, placement: 'bottom-start', testID: 'modal-nested-popover', anchor: () => React.createElement('button', null, 'Open nested modal popover') }, React.createElement('div', { style: { height: 40, width: 100 } }, 'Nested modal Popover'))))), React.createElement('canvas', { 'data-testid': 'canvas', height: '400', style: { display: 'block', height: 400, marginTop: 20, width: 800 }, width: '800' }))));`,
+root.render(
+  <ThemeProvider>
+    <main>
+      <header>Atlas workspace</header>
+      <section data-testid="clipping-container" style={{ height: 80, marginTop: 80, overflow: 'hidden', position: 'relative' }}>
+        <Popover defaultOpen placement="top-start" testID="popover" anchor={() => <button>Open</button>}>
+          <div style={{ height: 80, width: 180 }}>
+            <Popover defaultOpen placement="bottom-start" testID="nested-popover" anchor={() => <button>Open nested</button>}>
+              <div style={{ height: 40, width: 100 }}>Nested Popover</div>
+            </Popover>
+          </div>
+        </Popover>
+      </section>
+      <Modal visible testID="modal">
+        <Popover defaultOpen placement="bottom-start" testID="modal-popover" anchor={() => <button>Open modal popover</button>}>
+          <div style={{ height: 1000, width: 180 }}>
+            <p data-testid="modal-selection">Selectable modal content</p>
+            <Popover defaultOpen placement="bottom-start" testID="modal-nested-popover" anchor={() => <button>Open nested modal popover</button>}>
+              <div style={{ height: 40, width: 100 }}><NestedOptionPopover /></div>
+            </Popover>
+          </div>
+        </Popover>
+      </Modal>
+      <canvas data-testid="canvas" height="400" style={{ display: 'block', height: 400, marginTop: 20, width: 800 }} width="800" />
+    </main>
+  </ThemeProvider>,
+);`,
   );
   const result = await Bun.build({
     entrypoints: [sourcePath],
+    jsx: { runtime: 'classic' },
     minify: true,
     outdir: join(bundlePath, '..'),
     plugins: [

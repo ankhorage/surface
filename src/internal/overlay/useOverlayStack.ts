@@ -21,6 +21,7 @@ export interface OverlayDescriptor {
 
 export interface OverlayStackActions {
   dismissTopmost: () => void;
+  isDescendantOf: (id: string, ancestorId: string) => boolean;
   isTopmost: (id: string) => boolean;
   setOverlay: (id: string, overlay: OverlayDescriptor) => void;
   removeOverlay: (id: string) => void;
