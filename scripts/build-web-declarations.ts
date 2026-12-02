@@ -4,7 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 function rewriteWebDeclaration(source: string): string {
   return source
     .replaceAll("'./features/bottom-sheet/browser.js'", "'./bottom-sheet.js'")
-    .replaceAll("'./index.js'", "'../dist/index.js'");
+    .replaceAll("'./index.js'", "'../dist/index.js'")
+    .replaceAll("'./features/popover/browser.js'", "'../dist/features/popover/browser.js'");
 }
 
 /*** Rewrites browser bottom-sheet declarations to their compiled declaration owners. */

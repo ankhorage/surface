@@ -11,6 +11,7 @@ test('routes the dedicated web facade through the public Surface API', () => {
   const webFacade = readFileSync(new URL('./web.ts', import.meta.url), 'utf8');
 
   expect(webFacade).toContain("export * from './index.js';");
+  expect(webFacade).toContain("export { Popover } from './features/popover/browser.js';");
 });
 
 test('exports the canonical SSR-safe bottom-sheet boundary through the web facade', async () => {
