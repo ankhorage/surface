@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@ankhorage/color-theory": "^0.3.4",
-    "@ankhorage/contracts": "^27.0.1",
+    "@ankhorage/contracts": "^27.1.0",
     "@ankhorage/utility": "^1.11.0",
     "@gorhom/bottom-sheet": "^5.2.14"
   },
