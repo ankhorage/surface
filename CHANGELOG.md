@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 9.8.13
+
+### Patch Changes
+
+- 115ed9f: Update dependencies: `@ankhorage/color-theory`.
+
 ## 9.8.12
 
 ### Patch Changes
