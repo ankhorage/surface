@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
 const sharedOptions = {
@@ -15,6 +16,7 @@ const sharedOptions = {
     runtime: 'automatic',
   },
   plugins: [
+    createEmbeddedFontPlugin(),
     {
       name: 'surface-web-platform',
       setup(build) {
@@ -52,6 +54,24 @@ const sharedOptions = {
   sourcemap: 'external' as const,
   target: 'browser' as const,
 };
+
+/*** Embed TrueType fonts so published browser artifacts never resolve relative font assets. */
+function createEmbeddedFontPlugin() {
+  return {
+    name: 'surface-web-embedded-fonts',
+    setup(
+      build: Parameters<
+        NonNullable<Parameters<typeof Bun.build>[0]['plugins']>[number]['setup']
+      >[0],
+    ) {
+      build.onLoad({ filter: /\.ttf$/u }, async (arguments_) => {
+        const font = await readFile(arguments_.path);
+        const dataUrl = `data:font/ttf;base64,${font.toString('base64')}`;
+        return { contents: `export default ${JSON.stringify(dataUrl)};`, loader: 'js' as const };
+      });
+    },
+  };
+}
 
 const results = [
   await Bun.build({ ...sharedOptions, entrypoints: ['src/web.ts'], outdir: 'web-dist' }),

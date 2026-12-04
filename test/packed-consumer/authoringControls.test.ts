@@ -19,6 +19,7 @@ test('packed authoring-controls consumer typechecks, bundles, mounts, and produc
     await runBun(consumerDirectory, ['run', 'bundle']);
     await runBun(consumerDirectory, ['run', 'runtime']);
     await runBun(consumerDirectory, ['run', 'production-ssr']);
+    await assertEmbeddedWebFonts(consumerDirectory);
 
     const graph = JSON.parse(
       await readFile(join(consumerDirectory, 'dist', 'metafile.json'), 'utf8'),
@@ -34,6 +35,17 @@ test('packed authoring-controls consumer typechecks, bundles, mounts, and produc
     await rm(directory, { force: true, recursive: true });
   }
 }, 120_000);
+
+/*** Confirms the packed browser entrypoint embeds icon fonts instead of publishing relative assets. */
+async function assertEmbeddedWebFonts(directory: string): Promise<void> {
+  const packageDirectory = join(directory, 'node_modules', '@ankhorage', 'surface');
+  const browserEntrypoint = await readFile(join(packageDirectory, 'web-dist', 'web.js'), 'utf8');
+  const packageFiles = await readdir(join(packageDirectory, 'web-dist'));
+
+  expect(browserEntrypoint).toContain('data:font/ttf;base64,');
+  expect(browserEntrypoint).not.toMatch(/\.\/[^"']+\.ttf/u);
+  expect(packageFiles.some((file) => file.endsWith('.ttf'))).toBe(false);
+}
 
 /*** Packs the current checkout so the consumer cannot reach source files directly. */
 async function packSurface(destination: string): Promise<void> {
