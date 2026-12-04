@@ -1,5 +1,12 @@
 # @ankhorage/surface
 
+## 9.8.11
+
+### Patch Changes
+
+- ca1a986: Align the Expo 58 packed-consumer dependency with Expo's required compatible patch range.
+- f3d27b4: Embed browser icon fonts in the published web artifact so external consumers do not request relative font assets.
+
 ## 9.8.10
 
 ### Patch Changes
