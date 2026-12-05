@@ -17,6 +17,7 @@ export function View({
   children,
   nativeID,
   pointerEvents,
+  selectionDecoration,
   style,
   testID,
   ...props
@@ -25,6 +26,7 @@ export function View({
   const { breakpoint } = useResponsiveRuntime();
   const resolved = resolveViewStyles(theme, breakpoint, props);
   const resolvedPointerEvents = pointerEvents ? resolvePointerEvents(pointerEvents) : null;
+  const selectionResponder = resolveSelectionResponder(selectionDecoration);
 
   return (
     <ReactNativeView
@@ -35,10 +37,39 @@ export function View({
       accessibilityRole={accessibilityRole}
       accessibilityState={accessibilityState}
       nativeID={nativeID}
+      onResponderRelease={selectionResponder.onResponderRelease}
+      onResponderTerminationRequest={selectionResponder.onResponderTerminationRequest}
+      onStartShouldSetResponder={selectionResponder.onStartShouldSetResponder}
       testID={testID}
-      style={[resolved, resolvedPointerEvents?.style, style]}
+      style={[
+        resolved,
+        resolvedPointerEvents?.style,
+        style,
+        resolveSelectionOutline(selectionDecoration, theme.semantics.highlight.outline),
+      ]}
     >
       {children}
     </ReactNativeView>
   );
+}
+
+/*** Resolves direct target responder behavior while allowing scroll views to take an active gesture. */
+function resolveSelectionResponder(selectionDecoration: ViewProps['selectionDecoration']) {
+  const enabled =
+    selectionDecoration?.interactionPolicy !== 'passive' &&
+    selectionDecoration?.onPress !== undefined;
+  return {
+    onResponderRelease: enabled ? selectionDecoration.onPress : undefined,
+    onResponderTerminationRequest: enabled ? () => true : undefined,
+    onStartShouldSetResponder: enabled ? () => true : undefined,
+  };
+}
+
+/*** Resolves a cross-platform outline that decorates the target box without changing its layout. */
+function resolveSelectionOutline(
+  selectionDecoration: ViewProps['selectionDecoration'],
+  outlineColor: string,
+) {
+  if (!selectionDecoration?.selected) return undefined;
+  return { outlineColor, outlineOffset: 0, outlineStyle: 'solid' as const, outlineWidth: 2 };
 }
