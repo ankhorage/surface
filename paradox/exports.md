@@ -867,6 +867,7 @@ Source: `src/types/app-bar.ts:6:1`
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | safeAreaTop | property | `boolean \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -1042,6 +1043,7 @@ Source: `src/types/button.ts:13:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -1138,6 +1140,7 @@ Source: `src/types/card.ts:5:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -1250,6 +1253,7 @@ Source: `src/types/checkbox.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -1321,7 +1325,7 @@ Renders a horizontal or vertical separator using layout tokens.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:82:1`
+Source: `src/types/layout.ts:85:1`
 
 ### Members
 
@@ -1375,6 +1379,7 @@ Source: `src/types/layout.ts:82:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | thickness | property | `number \| undefined` | no |  |
@@ -1547,7 +1552,7 @@ Lays out children in a responsive wrapping grid.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:88:1`
+Source: `src/types/layout.ts:91:1`
 
 ### Members
 
@@ -1604,6 +1609,7 @@ Source: `src/types/layout.ts:88:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -1779,6 +1785,7 @@ Source: `src/types/button.ts:28:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -2285,6 +2292,7 @@ Source: `src/types/pressable.ts:14:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -2396,6 +2404,7 @@ Source: `src/types/radio.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -2505,7 +2514,7 @@ Renders the token-aware responsive Surface adapter for React Native ScrollView.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:97:1`
+Source: `src/types/layout.ts:100:1`
 
 ### Members
 
@@ -2949,6 +2958,7 @@ Source: `src/types/surface.ts:5:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -3135,6 +3145,7 @@ Source: `src/types/switch.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -4012,6 +4023,7 @@ Renders the token-aware responsive Surface adapter for React Native View.
   children,
   nativeID,
   pointerEvents,
+  selectionDecoration,
   style,
   testID,
   ...props
@@ -4025,6 +4037,7 @@ Renders the token-aware responsive Surface adapter for React Native View.
   children,
   nativeID,
   pointerEvents,
+  selectionDecoration,
   style,
   testID,
   ...props
@@ -4035,7 +4048,7 @@ Renders the token-aware responsive Surface adapter for React Native View.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:70:1`
+Source: `src/types/layout.ts:71:1`
 
 ### Members
 
@@ -4089,6 +4102,7 @@ Source: `src/types/layout.ts:70:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |

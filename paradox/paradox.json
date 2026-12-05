@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.8.17",
+      "value": "v9.9.0",
       "color": "cb3837"
     },
     {
@@ -404,6 +404,24 @@
       ]
     },
     {
+      "path": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/layout.ts",
+        "src/types/selectionDecoration.ts"
+      ],
+      "exports": [
+        "SelectionDecoration",
+        "SelectionDecorationProps"
+      ]
+    },
+    {
       "path": "src/features/authoring/browser.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -421,6 +439,8 @@
         "Pressable",
         "PressableProps",
         "ResponsiveProvider",
+        "SelectionDecoration",
+        "SelectionDecorationProps",
         "Surface",
         "SurfaceProps",
         "SurfaceVariant",
@@ -458,6 +478,8 @@
         "Pressable",
         "PressableProps",
         "ResponsiveProvider",
+        "SelectionDecoration",
+        "SelectionDecorationProps",
         "Surface",
         "SurfaceProps",
         "SurfaceVariant",
@@ -3097,6 +3119,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/core/responsive/index.ts",
+        "src/types/selectionDecoration.ts",
         "src/types/theme.ts"
       ],
       "exports": [
@@ -3177,6 +3200,16 @@
       ],
       "exports": [
         "RadioProps"
+      ]
+    },
+    {
+      "path": "src/types/selectionDecoration.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/interactionPolicy.ts"
+      ],
+      "exports": [
+        "SelectionDecoration"
       ]
     },
     {
@@ -8539,6 +8572,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "kind": "property",
           "type": "StyleProp<ViewStyle> | undefined",
@@ -9303,6 +9343,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "size",
           "kind": "property",
           "type": "ControlSize | undefined",
@@ -9748,6 +9795,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -10243,6 +10297,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "size",
           "kind": "property",
           "type": "ControlSize | undefined",
@@ -10471,7 +10532,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 82,
+        "line": 85,
         "column": 1
       },
       "exportPaths": [
@@ -10815,6 +10876,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -11249,7 +11317,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 88,
+        "line": 91,
         "column": 1
       },
       "exportPaths": [
@@ -11614,6 +11682,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -12271,6 +12346,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -14004,6 +14086,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "kind": "property",
           "type": "StyleProp<ViewStyle> | undefined",
@@ -14488,6 +14577,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "size",
           "kind": "property",
           "type": "ControlSize | undefined",
@@ -14884,7 +14980,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 97,
+        "line": 100,
         "column": 1
       },
       "exportPaths": [
@@ -17346,6 +17442,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "kind": "property",
           "type": "StyleProp<ViewStyle> | undefined",
@@ -18136,6 +18239,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -21759,10 +21869,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  style,\n  testID,\n  ...props\n}: ViewProps) => React.JSX.Element",
+          "label": "({\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}: ViewProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  style,\n  testID,\n  ...props\n}",
+              "name": "{\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}",
               "type": "ViewProps",
               "required": true,
               "description": null
@@ -21786,7 +21896,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 70,
+        "line": 71,
         "column": 1
       },
       "exportPaths": [
@@ -22130,6 +22240,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -25472,6 +25589,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "type": "StyleProp<ViewStyle> | undefined",
           "required": false,
@@ -25913,6 +26036,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "size",
           "type": "ControlSize | undefined",
           "required": false,
@@ -26258,6 +26387,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -26652,6 +26787,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "size",
           "type": "ControlSize | undefined",
           "required": false,
@@ -26993,6 +27134,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -27473,6 +27620,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -27975,6 +28128,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -29482,6 +29641,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "type": "StyleProp<ViewStyle> | undefined",
           "required": false,
@@ -29861,6 +30026,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -31631,6 +31802,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "type": "StyleProp<ViewStyle> | undefined",
           "required": false,
@@ -32017,6 +32194,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -34531,6 +34714,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "type": "StyleProp<ViewStyle> | undefined",
           "required": false,
@@ -34798,6 +34987,39 @@
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
         "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderSelectionDecoration",
+      "description": "Renders a direct Surface target and captures its native target props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "onPress",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
+        "line": 40,
+        "column": 9
+      }
+    },
+    {
+      "name": "SelectionDecoration",
+      "description": "Attaches authoring selection input and highlighting to one View-compatible Surface target without adding a wrapper.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx",
+        "line": 11,
         "column": 1
       }
     },
@@ -35964,6 +36186,28 @@
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
         "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSelectionResponder",
+      "description": "Resolves direct target responder behavior while allowing scroll views to take an active gesture.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/adapters/inbound/View.tsx",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSelectionOutline",
+      "description": "Resolves a cross-platform outline that decorates the target box without changing its layout.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/adapters/inbound/View.tsx",
+        "line": 69,
         "column": 1
       }
     },
@@ -38641,6 +38885,11 @@
       },
       {
         "fromPath": "src/types/layout.ts",
+        "toPath": "src/types/selectionDecoration.ts",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromPath": "src/types/layout.ts",
         "toPath": "src/types/theme.ts",
         "sourcePath": "src/types/layout.ts"
       },
@@ -38693,6 +38942,11 @@
         "fromPath": "src/types/radio.ts",
         "toPath": "src/types/surfaceColor.ts",
         "sourcePath": "src/types/radio.ts"
+      },
+      {
+        "fromPath": "src/types/selectionDecoration.ts",
+        "toPath": "src/types/interactionPolicy.ts",
+        "sourcePath": "src/types/selectionDecoration.ts"
       },
       {
         "fromPath": "src/types/surface.ts",
@@ -39045,6 +39299,11 @@
         "sourcePath": "src/features/authoring/browser.ts"
       },
       {
+        "fromPath": "src/features/authoring/browser.ts",
+        "toPath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx",
+        "sourcePath": "src/features/authoring/browser.ts"
+      },
+      {
         "fromPath": "src/features/authoring/public.ts",
         "toPath": "src/core/responsive/index.ts",
         "sourcePath": "src/features/authoring/public.ts"
@@ -39102,6 +39361,11 @@
       {
         "fromPath": "src/features/authoring/public.ts",
         "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/authoring/public.ts"
+      },
+      {
+        "fromPath": "src/features/authoring/public.ts",
+        "toPath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx",
         "sourcePath": "src/features/authoring/public.ts"
       },
       {
@@ -40458,6 +40722,16 @@
         "fromPath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
         "toPath": "src/features/theme/runtime.ts",
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromPath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx"
+      },
+      {
+        "fromPath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx",
+        "toPath": "src/types/selectionDecoration.ts",
+        "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx"
       },
       {
         "fromPath": "src/features/badge/adapters/inbound/Badge.tsx",
@@ -44238,6 +44512,30 @@
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
       },
       {
+        "fromSymbol": "renderSelectionDecoration",
+        "toSymbol": "renderToString",
+        "callExpression": "renderToString",
+        "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
+        "toSymbol": "renderSelectionDecoration",
+        "callExpression": "renderSelectionDecoration",
+        "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"
+      },
+      {
         "fromSymbol": "Badge",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -44859,6 +45157,18 @@
         "fromSymbol": "View",
         "toSymbol": "resolvePointerEvents",
         "callExpression": "resolvePointerEvents",
+        "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromSymbol": "View",
+        "toSymbol": "resolveSelectionResponder",
+        "callExpression": "resolveSelectionResponder",
+        "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromSymbol": "View",
+        "toSymbol": "resolveSelectionOutline",
+        "callExpression": "resolveSelectionOutline",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       },
       {
@@ -46732,6 +47042,11 @@
       },
       {
         "fromSymbol": "AppBarProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/app-bar.ts"
+      },
+      {
+        "fromSymbol": "AppBarProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/app-bar.ts"
       },
@@ -46842,6 +47157,11 @@
       },
       {
         "fromSymbol": "ButtonProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/button.ts"
+      },
+      {
+        "fromSymbol": "ButtonProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/button.ts"
       },
@@ -46892,6 +47212,11 @@
       },
       {
         "fromSymbol": "IconButtonProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/button.ts"
+      },
+      {
+        "fromSymbol": "IconButtonProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/button.ts"
       },
@@ -46933,6 +47258,11 @@
       {
         "fromSymbol": "CardProps",
         "toType": "Responsive",
+        "sourcePath": "src/types/card.ts"
+      },
+      {
+        "fromSymbol": "CardProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/card.ts"
       },
       {
@@ -47017,6 +47347,11 @@
       },
       {
         "fromSymbol": "CheckboxProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/checkbox.ts"
+      },
+      {
+        "fromSymbol": "CheckboxProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/checkbox.ts"
       },
@@ -47092,6 +47427,11 @@
       },
       {
         "fromSymbol": "RadioProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/radio.ts"
+      },
+      {
+        "fromSymbol": "RadioProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/radio.ts"
       },
@@ -47143,6 +47483,11 @@
       {
         "fromSymbol": "SwitchProps",
         "toType": "Responsive",
+        "sourcePath": "src/types/switch.ts"
+      },
+      {
+        "fromSymbol": "SwitchProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/switch.ts"
       },
       {
@@ -47472,6 +47817,11 @@
       },
       {
         "fromSymbol": "DividerProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "DividerProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/layout.ts"
       },
@@ -47513,6 +47863,11 @@
       {
         "fromSymbol": "GridProps",
         "toType": "Responsive",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "GridProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -47723,6 +48078,11 @@
       {
         "fromSymbol": "ViewProps",
         "toType": "Responsive",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "ViewProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -47987,6 +48347,11 @@
       },
       {
         "fromSymbol": "PressableProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/pressable.ts"
+      },
+      {
+        "fromSymbol": "PressableProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/pressable.ts"
       },
@@ -48033,6 +48398,11 @@
       {
         "fromSymbol": "SurfaceProps",
         "toType": "Responsive",
+        "sourcePath": "src/types/surface.ts"
+      },
+      {
+        "fromSymbol": "SurfaceProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/surface.ts"
       },
       {
@@ -49136,7 +49506,7 @@
       {
         "fromComponent": "View",
         "toComponent": "ReactNativeView",
-        "jsxElement": "<ReactNativeView\n      {...resolvedPointerEvents?.props}\n      accessible={accessible}\n      accessibilityLabel={accessibilityLabel}\n      accessibilityLabelledBy={accessibilityLabelledBy}\n      accessibilityRole={accessibilityRole}\n      accessibilityState={accessibilityState}\n      nativeID={nativeID}\n      testID={testID}\n      style={[resolved, resolvedPointerEvents?.style, style]}\n    >",
+        "jsxElement": "<ReactNativeView\n      {...resolvedPointerEvents?.props}\n      accessible={accessible}\n      accessibilityLabel={accessibilityLabel}\n      accessibilityLabelledBy={accessibilityLabelledBy}\n      accessibilityRole={accessibilityRole}\n      accessibilityState={accessibilityState}\n      nativeID={nativeID}\n      onResponderRelease={selectionResponder.onResponderRelease}\n      onResponderTerminationRequest={selectionResponder.onResponderTerminationRequest}\n      onStartShouldSetResponder={selectionResponder.onStartShouldSetResponder}\n      testID={testID}\n      style={[\n        resolved,\n        resolvedPointerEvents?.style,\n        style,\n        resolveSelectionOutline(selectionDecoration, theme.semantics.highlight.outline),\n      ]}\n    >",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       }
     ]

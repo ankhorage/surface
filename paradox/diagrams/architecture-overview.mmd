@@ -94,6 +94,12 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_app_bar_adapters_inbound_SafeAreaInsetsContext_web_ts
   module_src_features_app_bar_public_ts["src/features/app-bar/public.ts"]
   package__ankhorage_surface -.-> module_src_features_app_bar_public_ts
+  module_src_features_authoring_adapters_inbound_SelectionDecoration_test_tsx["src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"]
+  package__ankhorage_surface -.-> module_src_features_authoring_adapters_inbound_SelectionDecoration_test_tsx
+  module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx["src/features/authoring/adapters/inbound/SelectionDecoration.tsx"]
+  package__ankhorage_surface -.-> module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx
+  module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx --> module_src_types_layout_ts
+  module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx --> module_src_types_selectionDecoration_ts
   module_src_features_authoring_browser_ts["src/features/authoring/browser.ts"]
   package__ankhorage_surface -.-> module_src_features_authoring_browser_ts
   module_src_features_authoring_public_ts["src/features/authoring/public.ts"]
@@ -978,6 +984,7 @@ graph TD
   module_src_types_layout_ts["src/types/layout.ts"]
   package__ankhorage_surface -.-> module_src_types_layout_ts
   module_src_types_layout_ts --> module_src_core_responsive_index_ts
+  module_src_types_layout_ts --> module_src_types_selectionDecoration_ts
   module_src_types_layout_ts --> module_src_types_theme_ts
   module_src_types_list_ts["src/types/list.ts"]
   package__ankhorage_surface -.-> module_src_types_list_ts
@@ -1001,6 +1008,9 @@ graph TD
   module_src_types_radio_ts --> module_src_types_control_ts
   module_src_types_radio_ts --> module_src_types_pressable_ts
   module_src_types_radio_ts --> module_src_types_surfaceColor_ts
+  module_src_types_selectionDecoration_ts["src/types/selectionDecoration.ts"]
+  package__ankhorage_surface -.-> module_src_types_selectionDecoration_ts
+  module_src_types_selectionDecoration_ts --> module_src_types_interactionPolicy_ts
   module_src_types_surface_ts["src/types/surface.ts"]
   package__ankhorage_surface -.-> module_src_types_surface_ts
   module_src_types_surface_ts --> module_src_types_layout_ts

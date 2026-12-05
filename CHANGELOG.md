@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 9.9.0
+
+### Minor Changes
+
+- 6231e0e: Expose `SelectionDecoration` from authoring controls to attach selection input and highlighting to a View-compatible target without adding a layout wrapper.
+
 ## 9.8.17
 
 ### Patch Changes

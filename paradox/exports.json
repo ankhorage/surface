@@ -5003,6 +5003,13 @@
         "description": null
       },
       {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "style",
         "kind": "property",
         "type": "StyleProp<ViewStyle> | undefined",
@@ -5767,6 +5774,13 @@
         "description": null
       },
       {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "size",
         "kind": "property",
         "type": "ControlSize | undefined",
@@ -6212,6 +6226,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
         "required": false,
         "description": null
       },
@@ -6707,6 +6728,13 @@
         "description": null
       },
       {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "size",
         "kind": "property",
         "type": "ControlSize | undefined",
@@ -6935,7 +6963,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 82,
+      "line": 85,
       "column": 1
     },
     "exportPaths": [
@@ -7279,6 +7307,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
         "required": false,
         "description": null
       },
@@ -7713,7 +7748,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 88,
+      "line": 91,
       "column": 1
     },
     "exportPaths": [
@@ -8078,6 +8113,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
         "required": false,
         "description": null
       },
@@ -8735,6 +8777,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
         "required": false,
         "description": null
       },
@@ -10468,6 +10517,13 @@
         "description": null
       },
       {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "style",
         "kind": "property",
         "type": "StyleProp<ViewStyle> | undefined",
@@ -10952,6 +11008,13 @@
         "description": null
       },
       {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "size",
         "kind": "property",
         "type": "ControlSize | undefined",
@@ -11348,7 +11411,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 97,
+      "line": 100,
       "column": 1
     },
     "exportPaths": [
@@ -13810,6 +13873,13 @@
         "description": null
       },
       {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "style",
         "kind": "property",
         "type": "StyleProp<ViewStyle> | undefined",
@@ -14600,6 +14670,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
         "required": false,
         "description": null
       },
@@ -18223,10 +18300,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  style,\n  testID,\n  ...props\n}: ViewProps) => React.JSX.Element",
+        "label": "({\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}: ViewProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  style,\n  testID,\n  ...props\n}",
+            "name": "{\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}",
             "type": "ViewProps",
             "required": true,
             "description": null
@@ -18250,7 +18327,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 70,
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
@@ -18594,6 +18671,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectionDecoration",
+        "kind": "property",
+        "type": "SelectionDecoration | undefined",
         "required": false,
         "description": null
       },

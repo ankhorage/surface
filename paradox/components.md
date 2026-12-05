@@ -589,6 +589,7 @@ Export paths: `src/index.ts`
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | safeAreaTop | `boolean \| undefined` | no | `true` |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -680,6 +681,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -748,6 +750,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -822,6 +825,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | `false` |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | `'m'` |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -889,6 +893,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | thickness | `number \| undefined` | no | `1` |  |
@@ -994,6 +999,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -1103,6 +1109,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | `'m'` |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -1418,6 +1425,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -1491,6 +1499,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | `false` |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | `'m'` |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -1830,6 +1839,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | `'m'` |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -1904,6 +1914,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | `false` |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | `'m'` |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
@@ -2425,6 +2436,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |

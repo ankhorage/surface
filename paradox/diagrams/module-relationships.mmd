@@ -27,6 +27,8 @@ graph LR
   module_src_features_app_bar_adapters_inbound_AppBar_tsx["src/features/app-bar/adapters/inbound/AppBar.tsx"]
   module_src_features_app_bar_adapters_inbound_SafeAreaInsetsContext_web_ts["src/features/app-bar/adapters/inbound/SafeAreaInsetsContext.web.ts"]
   module_src_features_app_bar_public_ts["src/features/app-bar/public.ts"]
+  module_src_features_authoring_adapters_inbound_SelectionDecoration_test_tsx["src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"]
+  module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx["src/features/authoring/adapters/inbound/SelectionDecoration.tsx"]
   module_src_features_authoring_browser_ts["src/features/authoring/browser.ts"]
   module_src_features_authoring_public_ts["src/features/authoring/public.ts"]
   module_src_features_badge_adapters_inbound_Badge_tsx["src/features/badge/adapters/inbound/Badge.tsx"]
@@ -263,6 +265,7 @@ graph LR
   module_src_types_popoverMenu_ts["src/types/popoverMenu.ts"]
   module_src_types_pressable_ts["src/types/pressable.ts"]
   module_src_types_radio_ts["src/types/radio.ts"]
+  module_src_types_selectionDecoration_ts["src/types/selectionDecoration.ts"]
   module_src_types_surface_ts["src/types/surface.ts"]
   module_src_types_surfaceColor_test_ts["src/types/surfaceColor.test.ts"]
   module_src_types_surfaceColor_ts["src/types/surfaceColor.ts"]
@@ -315,6 +318,8 @@ graph LR
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_layout_public_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_theme_runtime_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_types_app_bar_ts
+  module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx --> module_src_types_layout_ts
+  module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx --> module_src_types_selectionDecoration_ts
   module_src_features_badge_adapters_inbound_Badge_tsx --> module_src_features_layout_public_ts
   module_src_features_badge_adapters_inbound_Badge_tsx --> module_src_features_theme_runtime_ts
   module_src_features_badge_adapters_inbound_Badge_tsx --> module_src_features_typography_public_ts
@@ -740,6 +745,7 @@ graph LR
   module_src_types_interactionPolicy_test_ts --> module_src_features_pressable_public_ts
   module_src_types_interactionPolicy_test_ts --> module_src_types_interactionPolicy_ts
   module_src_types_layout_ts --> module_src_core_responsive_index_ts
+  module_src_types_layout_ts --> module_src_types_selectionDecoration_ts
   module_src_types_layout_ts --> module_src_types_theme_ts
   module_src_types_list_ts --> module_src_types_interactionPolicy_ts
   module_src_types_modal_ts --> module_src_types_interactionPolicy_ts
@@ -751,6 +757,7 @@ graph LR
   module_src_types_radio_ts --> module_src_types_control_ts
   module_src_types_radio_ts --> module_src_types_pressable_ts
   module_src_types_radio_ts --> module_src_types_surfaceColor_ts
+  module_src_types_selectionDecoration_ts --> module_src_types_interactionPolicy_ts
   module_src_types_surface_ts --> module_src_types_layout_ts
   module_src_types_surfaceColor_test_ts --> module_src_constants_surfaceColor_ts
   module_src_types_surfaceColor_test_ts --> module_src_types_surfaceColor_ts
