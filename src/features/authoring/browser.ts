@@ -26,3 +26,5 @@ export type { ThemeProviderProps, ThemeRuntime, ThemeScopeProps } from '../theme
 export { ThemeProvider, ThemeScope, useTheme } from '../theme/runtime.js';
 export type { TextProps } from '../typography/public.js';
 export { Text } from '../typography/public.js';
+export type { SelectionDecorationProps } from './adapters/inbound/SelectionDecoration.js';
+export { SelectionDecoration } from './adapters/inbound/SelectionDecoration.js';

@@ -7,6 +7,7 @@ import type {
 } from 'react-native';
 
 import type { Responsive } from '../core/responsive/index.js';
+import type { SelectionDecoration } from './selectionDecoration.js';
 import type { SurfaceTheme } from './theme.js';
 
 type SpaceToken = keyof SurfaceTheme['spacing'];
@@ -76,6 +77,8 @@ export interface ViewProps extends ViewStyleProps {
   children?: React.ReactNode;
   nativeID?: ReactNativeViewProps['nativeID'];
   pointerEvents?: ReactNativeViewProps['pointerEvents'];
+  /** Selection behavior and outline applied to this View without a wrapper. */
+  selectionDecoration?: SelectionDecoration;
   testID?: string;
 }
 
