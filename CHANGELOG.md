@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 9.8.16
+
+### Patch Changes
+
+- acd5fce: Update dependencies: `@ankhorage/contracts`.
+
 ## 9.8.15
 
 ### Patch Changes
