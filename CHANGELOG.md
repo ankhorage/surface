@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 9.9.1
+
+### Patch Changes
+
+- bdbcfd6: Update dependencies: `@ankhorage/contracts`.
+
 ## 9.9.0
 
 ### Minor Changes
