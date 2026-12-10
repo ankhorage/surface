@@ -22,6 +22,20 @@ export {
 } from './features/accordion/public.js';
 export type { AppBarProps } from './features/app-bar/public.js';
 export { AppBar } from './features/app-bar/public.js';
+export type {
+  BackgroundCornerRadii,
+  BackgroundGradientColors,
+  BackgroundGradientLocations,
+  BackgroundGradientPoint,
+  BackgroundLayer,
+  ColorBackgroundLayer,
+  GradientBackgroundLayer,
+  GradientRenderer,
+  GradientRendererProps,
+  GradientRendererProviderProps,
+  ImageBackgroundLayer,
+} from './features/background/public.js';
+export { GradientRendererProvider } from './features/background/public.js';
 export type { BadgeProps } from './features/badge/public.js';
 export { Badge } from './features/badge/public.js';
 export type {

@@ -7,6 +7,7 @@ import type {
 } from 'react-native';
 
 import type { Responsive } from '../core/responsive/index.js';
+import type { BackgroundLayer } from './background.js';
 import type { SelectionDecoration } from './selectionDecoration.js';
 import type { SurfaceTheme } from './theme.js';
 
@@ -74,6 +75,8 @@ export interface ViewProps extends ViewStyleProps {
   accessibilityRole?: ReactNativeViewProps['accessibilityRole'];
   accessibilityState?: ReactNativeViewProps['accessibilityState'];
   accessible?: ReactNativeViewProps['accessible'];
+  /** Ordered color, image and gradient layers painted bottom to top behind children. */
+  backgroundLayers?: readonly BackgroundLayer[];
   children?: React.ReactNode;
   nativeID?: ReactNativeViewProps['nativeID'];
   pointerEvents?: ReactNativeViewProps['pointerEvents'];
