@@ -25,10 +25,10 @@ export interface ButtonBaseProps extends Omit<PressableProps, 'children' | 'styl
   fullWidth?: boolean;
 }
 
-/*** Children that always render visible content, which provides the accessible name. */
+/*** Children that exclude null, undefined and boolean. This does not guarantee visible content or an accessible name (for example, an empty string or empty array). */
 type ButtonVisibleChildren = Exclude<React.ReactNode, null | undefined | boolean>;
 
-/*** Button whose children always render visible content; `accessibilityLabel` stays optional. */
+/*** Button whose children exclude null, undefined and boolean; `accessibilityLabel` stays optional. */
 type ButtonLabelledProps = ButtonBaseProps & { children: ButtonVisibleChildren };
 
 /*** Button whose children may be empty (null, undefined or boolean); an explicit accessible name is required. */
