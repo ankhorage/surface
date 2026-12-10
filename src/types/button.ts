@@ -9,12 +9,11 @@ import type { TextWeight } from './typography.js';
 export type ButtonIconSpec = IconSource;
 export type ButtonLabelWeight = Extract<TextWeight, 'semiBold' | 'bold'>;
 export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'soft';
+export type ButtonOrientation = 'horizontal' | 'vertical';
 
-export interface ButtonProps extends Omit<
-  PressableProps,
-  'accessibilityLabel' | 'children' | 'style'
-> {
+export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   children?: React.ReactNode;
+  orientation?: ButtonOrientation;
   variant?: ButtonVariant;
   color?: SurfaceColor;
   size?: ControlSize;
