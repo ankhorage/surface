@@ -5,6 +5,7 @@ import { useResponsiveRuntime } from '../../../../core/responsive/index.js';
 import { resolvePointerEvents } from '../../../../internal/resolvePointerEvents.js';
 import type { ViewProps } from '../../../../types/layout.js';
 import { resolveViewStyles } from '../../../../utils/resolveViewStyles.js';
+import { BackgroundLayers } from '../../../background/adapters/inbound/BackgroundLayers.js';
 import { useTheme } from '../../../theme/runtime.js';
 
 /*** Renders the token-aware responsive Surface adapter for React Native View. */
@@ -14,6 +15,7 @@ export function View({
   accessibilityLabelledBy,
   accessibilityRole,
   accessibilityState,
+  backgroundLayers,
   children,
   nativeID,
   pointerEvents,
@@ -48,6 +50,12 @@ export function View({
         resolveSelectionOutline(selectionDecoration, theme.semantics.highlight.outline),
       ]}
     >
+      {backgroundLayers && backgroundLayers.length > 0 ? (
+        <BackgroundLayers
+          layers={backgroundLayers}
+          radius={resolved.borderRadius as number | undefined}
+        />
+      ) : null}
       {children}
     </ReactNativeView>
   );
