@@ -162,7 +162,7 @@
     "react-native-svg": "15.16.2",
     "react-native-web": "~0.21.4",
     "react-native-worklets": "0.14.1",
-    "playwright-core": "^1.65.2",
+    "playwright-core": "^1.66.0",
     "typescript": "~6.0.3"
   },
   "packageManager": "bun@1.4.5",
