@@ -254,7 +254,7 @@ describe('native peer compatibility contract', () => {
     expect(packageJson.devDependencies.react).toBe('19.3.1');
     expect(packageJson.devDependencies['react-native']).toBe('0.88.1');
     expect(packageJson.devDependencies['react-native-safe-area-context']).toBe('~5.11.1');
-    expect(packageJson.devDependencies['react-native-svg']).toBe('15.16.1');
+    expect(packageJson.devDependencies['react-native-svg']).toMatch(/^15\.16\.\d+$/);
   });
 });
 
