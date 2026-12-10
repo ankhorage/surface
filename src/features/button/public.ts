@@ -1,6 +1,7 @@
 export type {
   ButtonIconSpec,
   ButtonLabelWeight,
+  ButtonOrientation,
   ButtonProps,
   IconButtonProps,
 } from '../../types/button.js';

@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'bun:test';
+import { afterEach, beforeEach, expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import * as ReactNativeWeb from 'react-native-web';
@@ -7,13 +7,19 @@ type RecordedViewProps = Readonly<Record<string, unknown>>;
 
 const recordedViewProps: RecordedViewProps[] = [];
 
-await mock.module('react-native', () => ({
-  ...ReactNativeWeb,
-  View: (props: RecordedViewProps) => {
-    recordedViewProps.push(props);
-    return null;
-  },
-}));
+beforeEach(async () => {
+  await mock.module('react-native', () => ({
+    ...ReactNativeWeb,
+    View: (props: RecordedViewProps) => {
+      recordedViewProps.push(props);
+      return null;
+    },
+  }));
+});
+
+afterEach(async () => {
+  await mock.module('react-native', () => ReactNativeWeb);
+});
 
 const { SelectionDecoration } = await import('./SelectionDecoration');
 const { View } = await import('../../../layout/public');

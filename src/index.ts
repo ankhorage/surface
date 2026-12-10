@@ -41,6 +41,7 @@ export { Badge } from './features/badge/public.js';
 export type {
   ButtonIconSpec,
   ButtonLabelWeight,
+  ButtonOrientation,
   ButtonProps,
   IconButtonProps,
 } from './features/button/public.js';

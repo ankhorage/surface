@@ -1,15 +1,19 @@
 import React from 'react';
-import { ActivityIndicator, View as ReactNativeView, type ViewStyle } from 'react-native';
+import {
+  ActivityIndicator,
+  type TextStyle,
+  View as ReactNativeView,
+  type ViewStyle,
+} from 'react-native';
 
 import {
   resolveButtonColors,
   resolveControlSize,
   resolveIconSize,
 } from '../../../../internal/resolvers/index.js';
-import type { ButtonProps } from '../../../../types/button.js';
+import type { ButtonBaseProps } from '../../../../types/button.js';
 import type { IconProps } from '../../../../types/icon.js';
-import type { InteractionState } from '../../../../types/pressable.js';
-import type { SurfaceTheme } from '../../../../types/theme.js';
+import type { InteractionState, PressableProps } from '../../../../types/pressable.js';
 import { View } from '../../../layout/public.js';
 import { Pressable } from '../../../pressable/public.js';
 import { useTheme } from '../../../theme/runtime.js';
@@ -17,152 +21,156 @@ import { Text } from '../../../typography/public.js';
 
 /*** Renders shared Button behavior with the platform-owned icon adapter. */
 export function ButtonPresentation({ Icon, ...props }: ButtonPresentationProps) {
-  const {
-    children,
-    variant = 'solid',
-    color = 'primary',
-    size = 'm',
-    labelWeight = 'semiBold',
-    disabled = false,
-    loading = false,
-    leadingIcon,
-    trailingIcon,
-    fullWidth = false,
-    onPress,
-    testID,
-    ...pressableProps
-  } = props;
-  const { theme } = useTheme();
-  const controlSize = resolveControlSize(theme, size);
+  const { disabled = false, loading = false, fullWidth = false, onPress, testID } = props;
+  const { children, leadingIcon, trailingIcon } = props;
+  const iconOnly = isIconOnly(children, leadingIcon, trailingIcon);
 
   return (
     <Pressable
-      {...pressableProps}
+      {...extractPressableProps(props)}
       disabled={disabled || loading}
       onPress={onPress}
-      style={resolvePressableStyle(fullWidth)}
+      style={resolvePressableStyle(fullWidth, iconOnly)}
       testID={testID}
     >
-      {(state) => (
-        <ButtonContent
-          Icon={Icon}
-          color={color}
-          controlSize={controlSize}
-          fullWidth={fullWidth}
-          leadingIcon={leadingIcon}
-          labelWeight={labelWeight}
-          loading={loading}
-          size={size}
-          state={state}
-          theme={theme}
-          trailingIcon={trailingIcon}
-          variant={variant}
-        >
-          {children}
-        </ButtonContent>
-      )}
+      {(state) => <ButtonContent Icon={Icon} iconOnly={iconOnly} state={state} {...props} />}
     </Pressable>
   );
 }
 
+/*** Removes Button-only props so the remainder can be forwarded to Pressable. */
+function extractPressableProps(props: ButtonBaseProps): PressableProps {
+  const {
+    children: _children,
+    orientation: _orientation,
+    variant: _variant,
+    color: _color,
+    size: _size,
+    labelWeight: _labelWeight,
+    loading: _loading,
+    leadingIcon: _leadingIcon,
+    trailingIcon: _trailingIcon,
+    fullWidth: _fullWidth,
+    ...pressableProps
+  } = props;
+  return pressableProps;
+}
+
 /*** Renders Button content after interaction colors have been resolved. */
-function ButtonContent({
-  Icon,
-  children,
-  color,
-  controlSize,
-  fullWidth,
-  leadingIcon,
-  labelWeight,
-  loading,
-  size,
-  state,
-  theme,
-  trailingIcon,
-  variant,
-}: ButtonContentProps) {
+function ButtonContent({ Icon, iconOnly, state, ...props }: ButtonContentProps) {
+  const { orientation = 'horizontal', variant = 'solid', color = 'primary', size = 'm' } = props;
+  const { fullWidth = false, loading = false, labelWeight = 'semiBold' } = props;
+  const { theme } = useTheme();
+  const controlSize = resolveControlSize(theme, size);
   const colors = resolveButtonColors(theme, { variant, color, state });
+  const layout: ButtonLayout = { orientation, fullWidth, iconOnly, variant };
   const iconSize = resolveIconSize(theme, size);
+  const renderIcon = (
+    icon: NonNullable<ButtonBaseProps['leadingIcon']>,
+    position: AccessoryPosition,
+  ) => (
+    <ReactNativeView style={resolveAccessoryStyle(theme.spacing.s, layout, position)}>
+      <Icon {...icon} color={colors.contentColor} size={iconSize} />
+    </ReactNativeView>
+  );
 
   return (
     <View
-      px={controlSize.paddingHorizontal}
-      py={controlSize.paddingVertical}
+      px={iconOnly ? undefined : controlSize.paddingHorizontal}
+      py={iconOnly ? undefined : controlSize.paddingVertical}
       radius={controlSize.borderRadius}
-      style={resolveButtonContentStyle(controlSize, colors, fullWidth, variant)}
+      style={resolveButtonContentStyle(controlSize, colors, layout)}
     >
       {loading ? (
         <ActivityIndicator color={colors.contentColor} size="small" />
       ) : (
         <>
-          {leadingIcon ? (
-            <ReactNativeView style={resolveAccessoryStyle(theme.spacing.s, 'leading')}>
-              <Icon {...leadingIcon} color={colors.contentColor} size={iconSize} />
-            </ReactNativeView>
-          ) : null}
-          <Text
-            style={{ color: colors.contentColor }}
-            variant={controlSize.textVariant}
-            weight={labelWeight}
-          >
-            {children}
-          </Text>
-          {trailingIcon ? (
-            <ReactNativeView style={resolveAccessoryStyle(theme.spacing.s, 'trailing')}>
-              <Icon {...trailingIcon} color={colors.contentColor} size={iconSize} />
-            </ReactNativeView>
-          ) : null}
+          {props.leadingIcon ? renderIcon(props.leadingIcon, 'leading') : null}
+          {iconOnly ? null : (
+            <Text
+              style={resolveLabelStyle(colors.contentColor)}
+              variant={controlSize.textVariant}
+              weight={labelWeight}
+            >
+              {props.children}
+            </Text>
+          )}
+          {props.trailingIcon ? renderIcon(props.trailingIcon, 'trailing') : null}
         </>
       )}
     </View>
   );
 }
 
+/*** Resolves the centered label style for the resolved content color. */
+function resolveLabelStyle(color: string): TextStyle {
+  return { color, textAlign: 'center' };
+}
+
+/*** Reports whether a Button has an icon and no label, which selects the compact icon-only mode. */
+function isIconOnly(
+  children: ButtonBaseProps['children'],
+  leadingIcon: ButtonBaseProps['leadingIcon'],
+  trailingIcon: ButtonBaseProps['trailingIcon'],
+): boolean {
+  const hasLabel =
+    children !== undefined && children !== null && children !== false && children !== '';
+  return !hasLabel && (leadingIcon !== undefined) !== (trailingIcon !== undefined);
+}
+
 /*** Resolves the outer Pressable layout style. */
-function resolvePressableStyle(fullWidth: boolean): ViewStyle {
-  return { alignSelf: fullWidth ? 'stretch' : 'flex-start' };
+function resolvePressableStyle(fullWidth: boolean, iconOnly: boolean): ViewStyle | undefined {
+  return iconOnly && !fullWidth ? undefined : { alignSelf: fullWidth ? 'stretch' : 'flex-start' };
 }
 
 /*** Resolves the themed Button content container style. */
 function resolveButtonContentStyle(
   controlSize: ReturnType<typeof resolveControlSize>,
   colors: ReturnType<typeof resolveButtonColors>,
-  fullWidth: boolean,
-  variant: NonNullable<ButtonProps['variant']>,
+  layout: ButtonLayout,
 ): ViewStyle {
   return {
     alignItems: 'center',
     backgroundColor: colors.backgroundColor,
     borderColor: colors.borderColor,
-    borderWidth: variant === 'solid' ? 0 : 1,
-    flexDirection: 'row',
+    borderWidth: layout.variant === 'solid' ? 0 : 1,
+    flexDirection: layout.orientation === 'vertical' ? 'column' : 'row',
     justifyContent: 'center',
     minHeight: controlSize.minHeight,
+    minWidth: layout.iconOnly ? controlSize.minHeight : undefined,
     opacity: colors.opacity,
-    width: fullWidth ? '100%' : undefined,
+    width: layout.fullWidth ? '100%' : undefined,
   };
 }
 
-/*** Resolves spacing around a leading or trailing Button icon. */
-function resolveAccessoryStyle(spacing: number, position: 'leading' | 'trailing'): ViewStyle {
+/*** Resolves spacing between a Button icon and its label for the active orientation. */
+function resolveAccessoryStyle(
+  spacing: number,
+  layout: ButtonLayout,
+  position: AccessoryPosition,
+): ViewStyle {
+  if (layout.iconOnly) return {};
+  if (layout.orientation === 'vertical') {
+    return position === 'leading' ? { marginBottom: spacing } : { marginTop: spacing };
+  }
   return position === 'leading' ? { marginRight: spacing } : { marginLeft: spacing };
 }
 
-interface ButtonPresentationProps extends ButtonProps {
+type AccessoryPosition = 'leading' | 'trailing';
+
+interface ButtonLayout {
+  orientation: NonNullable<ButtonBaseProps['orientation']>;
+  fullWidth: boolean;
+  iconOnly: boolean;
+  variant: NonNullable<ButtonBaseProps['variant']>;
+}
+
+interface ButtonPresentationProps extends ButtonBaseProps {
   Icon: React.ComponentType<IconProps>;
 }
-interface ButtonContentProps {
+
+interface ButtonContentProps extends ButtonBaseProps {
   Icon: React.ComponentType<IconProps>;
-  children: ButtonProps['children'];
-  color: NonNullable<ButtonProps['color']>;
-  controlSize: ReturnType<typeof resolveControlSize>;
-  fullWidth: boolean;
-  leadingIcon: ButtonProps['leadingIcon'];
-  labelWeight: NonNullable<ButtonProps['labelWeight']>;
-  loading: boolean;
-  size: NonNullable<ButtonProps['size']>;
+  iconOnly: boolean;
   state: InteractionState;
-  theme: SurfaceTheme;
-  trailingIcon: ButtonProps['trailingIcon'];
-  variant: NonNullable<ButtonProps['variant']>;
 }
