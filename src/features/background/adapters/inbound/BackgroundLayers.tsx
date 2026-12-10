@@ -5,8 +5,11 @@ import { resolvePointerEvents } from '../../../../internal/resolvePointerEvents.
 import type {
   BackgroundLayer,
   BackgroundLayersProps,
+  GradientBackgroundLayer,
   GradientRenderer,
+  GradientRendererProps,
 } from '../../../../types/background.js';
+import type { ColorValue } from '../../../../types/layout.js';
 import type { SurfaceTheme } from '../../../../types/theme.js';
 import { Image } from '../../../image/public.js';
 import { useTheme } from '../../../theme/runtime.js';
@@ -19,9 +22,9 @@ const styles = StyleSheet.create({
 });
 
 /*** Renders ordered, decorative color, image and gradient layers behind sibling content. */
-export function BackgroundLayers({ layers, radius }: BackgroundLayersProps) {
+export function BackgroundLayers({ layers, cornerRadii }: BackgroundLayersProps) {
   const { theme } = useTheme();
-  const renderGradient = React.use(GradientRendererContext);
+  const GradientRenderer = React.use(GradientRendererContext);
   const pointer = resolvePointerEvents('none');
 
   return (
@@ -30,9 +33,9 @@ export function BackgroundLayers({ layers, radius }: BackgroundLayersProps) {
       accessibilityElementsHidden
       aria-hidden
       importantForAccessibility="no-hide-descendants"
-      style={[styles.fill, { borderRadius: radius }, pointer.style]}
+      style={[styles.fill, cornerRadii, pointer.style]}
     >
-      {layers.map((layer, index) => renderLayer(layer, index, theme, renderGradient))}
+      {layers.map((layer, index) => renderLayer(layer, index, theme, GradientRenderer))}
     </ReactNativeView>
   );
 }
@@ -42,7 +45,7 @@ function renderLayer(
   layer: BackgroundLayer,
   index: number,
   theme: SurfaceTheme,
-  renderGradient: GradientRenderer | null,
+  GradientRenderer: GradientRenderer | null,
 ) {
   const key = resolveBackgroundLayerKey(layer, index);
   switch (layer.type) {
@@ -66,17 +69,24 @@ function renderLayer(
         />
       );
     case 'gradient':
-      if (renderGradient === null) return null;
+      if (GradientRenderer === null) return null;
       return (
-        <React.Fragment key={key}>
-          {renderGradient({
-            colors: layer.colors.map((color) => resolveToken(theme.colors, color)),
-            locations: layer.locations,
-            start: layer.start,
-            end: layer.end,
-            style: styles.fill,
-          })}
-        </React.Fragment>
+        <GradientRenderer key={key} {...resolveGradientProps(layer, theme)} style={styles.fill} />
       );
   }
+}
+
+/*** Resolves theme tokens while preserving the two-or-more color tuple. */
+function resolveGradientProps(
+  layer: GradientBackgroundLayer,
+  theme: SurfaceTheme,
+): Omit<GradientRendererProps, 'style'> {
+  const [first, second, ...rest] = layer.colors;
+  const resolve = (color: ColorValue) => resolveToken(theme.colors, color);
+  return {
+    colors: [resolve(first), resolve(second), ...rest.map(resolve)],
+    locations: layer.locations,
+    start: layer.start,
+    end: layer.end,
+  };
 }

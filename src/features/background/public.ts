@@ -1,4 +1,7 @@
 export type {
+  BackgroundCornerRadii,
+  BackgroundGradientColors,
+  BackgroundGradientLocations,
   BackgroundGradientPoint,
   BackgroundLayer,
   ColorBackgroundLayer,

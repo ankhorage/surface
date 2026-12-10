@@ -23,6 +23,9 @@ export {
 export type { AppBarProps } from './features/app-bar/public.js';
 export { AppBar } from './features/app-bar/public.js';
 export type {
+  BackgroundCornerRadii,
+  BackgroundGradientColors,
+  BackgroundGradientLocations,
   BackgroundGradientPoint,
   BackgroundLayer,
   ColorBackgroundLayer,
