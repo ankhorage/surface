@@ -52,3 +52,34 @@ test('IconButton renders icon-only through the shared Button with its accessible
   expect(html).toContain('aria-label="Open home"');
   expect(html).not.toContain('font-weight');
 });
+
+test('renders the icon glyph before the label inside a row container', () => {
+  const html = render(<Button leadingIcon={{ name: 'home' }}>Home</Button>);
+  const glyphIndex = html.indexOf('aria-hidden');
+  expect(glyphIndex).toBeGreaterThan(-1);
+  expect(glyphIndex).toBeLessThan(html.indexOf('>Home<'));
+  expect(html).toMatch(/flex-direction:row[^"]*"[^>]*>.*aria-hidden/);
+});
+
+test('renders the trailing icon glyph after the label', () => {
+  const html = render(<Button trailingIcon={{ name: 'home' }}>Home</Button>);
+  expect(html.indexOf('>Home<')).toBeGreaterThan(-1);
+  expect(html.lastIndexOf('aria-hidden')).toBeGreaterThan(html.indexOf('>Home<'));
+});
+
+test('renders a vertical Button with the glyph above the label', () => {
+  const html = render(
+    <Button orientation="vertical" leadingIcon={{ name: 'home' }}>
+      Home
+    </Button>,
+  );
+  expect(html).toMatch(/flex-direction:column[^"]*"[^>]*>.*aria-hidden.*>Home</);
+});
+
+test('renders a compact icon-only Button with glyph, accessible name and no label text', () => {
+  const html = render(<Button accessibilityLabel="Open home" leadingIcon={{ name: 'home' }} />);
+  expect(html).toContain('aria-label="Open home"');
+  expect(html).toContain('aria-hidden');
+  expect(html).not.toContain('font-weight');
+  expect(html).toContain('min-width:');
+});

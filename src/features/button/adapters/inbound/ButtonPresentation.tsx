@@ -11,7 +11,7 @@ import {
   resolveControlSize,
   resolveIconSize,
 } from '../../../../internal/resolvers/index.js';
-import type { ButtonProps } from '../../../../types/button.js';
+import type { ButtonBaseProps } from '../../../../types/button.js';
 import type { IconProps } from '../../../../types/icon.js';
 import type { InteractionState, PressableProps } from '../../../../types/pressable.js';
 import { View } from '../../../layout/public.js';
@@ -39,7 +39,7 @@ export function ButtonPresentation({ Icon, ...props }: ButtonPresentationProps) 
 }
 
 /*** Removes Button-only props so the remainder can be forwarded to Pressable. */
-function extractPressableProps(props: ButtonProps): PressableProps {
+function extractPressableProps(props: ButtonBaseProps): PressableProps {
   const {
     children: _children,
     orientation: _orientation,
@@ -66,7 +66,7 @@ function ButtonContent({ Icon, iconOnly, state, ...props }: ButtonContentProps) 
   const layout: ButtonLayout = { orientation, fullWidth, iconOnly, variant };
   const iconSize = resolveIconSize(theme, size);
   const renderIcon = (
-    icon: NonNullable<ButtonProps['leadingIcon']>,
+    icon: NonNullable<ButtonBaseProps['leadingIcon']>,
     position: AccessoryPosition,
   ) => (
     <ReactNativeView style={resolveAccessoryStyle(theme.spacing.s, layout, position)}>
@@ -109,9 +109,9 @@ function resolveLabelStyle(color: string): TextStyle {
 
 /*** Reports whether a Button has an icon and no label, which selects the compact icon-only mode. */
 function isIconOnly(
-  children: ButtonProps['children'],
-  leadingIcon: ButtonProps['leadingIcon'],
-  trailingIcon: ButtonProps['trailingIcon'],
+  children: ButtonBaseProps['children'],
+  leadingIcon: ButtonBaseProps['leadingIcon'],
+  trailingIcon: ButtonBaseProps['trailingIcon'],
 ): boolean {
   const hasLabel =
     children !== undefined && children !== null && children !== false && children !== '';
@@ -159,17 +159,17 @@ function resolveAccessoryStyle(
 type AccessoryPosition = 'leading' | 'trailing';
 
 interface ButtonLayout {
-  orientation: NonNullable<ButtonProps['orientation']>;
+  orientation: NonNullable<ButtonBaseProps['orientation']>;
   fullWidth: boolean;
   iconOnly: boolean;
-  variant: NonNullable<ButtonProps['variant']>;
+  variant: NonNullable<ButtonBaseProps['variant']>;
 }
 
-interface ButtonPresentationProps extends ButtonProps {
+interface ButtonPresentationProps extends ButtonBaseProps {
   Icon: React.ComponentType<IconProps>;
 }
 
-interface ButtonContentProps extends ButtonProps {
+interface ButtonContentProps extends ButtonBaseProps {
   Icon: React.ComponentType<IconProps>;
   iconOnly: boolean;
   state: InteractionState;

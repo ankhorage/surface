@@ -11,7 +11,8 @@ export type ButtonLabelWeight = Extract<TextWeight, 'semiBold' | 'bold'>;
 export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'soft';
 export type ButtonOrientation = 'horizontal' | 'vertical';
 
-export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
+/*** Shared Button props before the accessible-name contract is applied. */
+export interface ButtonBaseProps extends Omit<PressableProps, 'children' | 'style'> {
   children?: React.ReactNode;
   orientation?: ButtonOrientation;
   variant?: ButtonVariant;
@@ -23,6 +24,14 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   trailingIcon?: ButtonIconSpec;
   fullWidth?: boolean;
 }
+
+/*** Button with visible content, which provides its accessible name. */
+type ButtonLabelledProps = ButtonBaseProps & { children: React.ReactNode };
+
+/*** Icon-only Button, which must provide an explicit accessible name. */
+type ButtonIconOnlyProps = ButtonBaseProps & { children?: undefined; accessibilityLabel: string };
+
+export type ButtonProps = ButtonLabelledProps | ButtonIconOnlyProps;
 
 export interface IconButtonProps extends Omit<
   PressableProps,
