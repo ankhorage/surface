@@ -25,13 +25,19 @@ export interface ButtonBaseProps extends Omit<PressableProps, 'children' | 'styl
   fullWidth?: boolean;
 }
 
-/*** Button with visible content, which provides its accessible name. */
-type ButtonLabelledProps = ButtonBaseProps & { children: React.ReactNode };
+/*** Children that always render visible content, which provides the accessible name. */
+type ButtonVisibleChildren = Exclude<React.ReactNode, null | undefined | boolean>;
 
-/*** Icon-only Button, which must provide an explicit accessible name. */
-type ButtonIconOnlyProps = ButtonBaseProps & { children?: undefined; accessibilityLabel: string };
+/*** Button whose children always render visible content; `accessibilityLabel` stays optional. */
+type ButtonLabelledProps = ButtonBaseProps & { children: ButtonVisibleChildren };
 
-export type ButtonProps = ButtonLabelledProps | ButtonIconOnlyProps;
+/*** Button whose children may be empty (null, undefined or boolean); an explicit accessible name is required. */
+type ButtonExplicitlyLabelledProps = ButtonBaseProps & {
+  children?: React.ReactNode;
+  accessibilityLabel: string;
+};
+
+export type ButtonProps = ButtonLabelledProps | ButtonExplicitlyLabelledProps;
 
 export interface IconButtonProps extends Omit<
   PressableProps,
