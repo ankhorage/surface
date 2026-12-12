@@ -11,10 +11,15 @@ export interface InteractionState {
   disabled: boolean;
 }
 
+/** Controls the visual response while the existing Pressable is pressed. */
+export type PressableFeedback = 'auto' | 'opacity' | 'highlight' | 'ripple' | 'none';
+
 export interface PressableProps
   extends Omit<ViewProps, 'children' | 'pointerEvents'>, InteractionPolicyProps {
   children?: React.ReactNode | ((state: InteractionState) => React.ReactNode);
   disabled?: boolean;
+  /** Defaults to platform-native feedback: Android ripple and opacity elsewhere. */
+  feedback?: PressableFeedback;
   onPress?: ((event: GestureResponderEvent) => void) | undefined;
   onLongPress?: ((event: GestureResponderEvent) => void) | undefined;
   accessibilityLabel?: string;

@@ -124,7 +124,9 @@ describe('authoring controls facade contract', () => {
       expect(source).toContain("export { Field } from '../form/field/public.js';");
       expect(source).toContain("export { Popover } from '../popover/");
       expect(source).toContain("export { Switch } from '../form/switch/public.js';");
-      expect(source).toContain("export type { PressableProps } from '../pressable/public.js';");
+      expect(source).toContain(
+        "export type { PressableFeedback, PressableProps } from '../pressable/public.js';",
+      );
       expect(source).toContain("export { Pressable } from '../pressable/public.js';");
       expect(source).toContain(
         "export { SelectionDecoration } from './adapters/inbound/SelectionDecoration.js';",

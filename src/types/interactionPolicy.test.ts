@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'bun:test';
 
-import type { PressableProps } from '../features/pressable/public';
+import type { PressableFeedback, PressableProps } from '../features/pressable/public';
 import type { InteractionPolicy, InteractionPolicyProps } from './interactionPolicy';
 
 const indexSource = readFileSync(new URL('../index.ts', import.meta.url), 'utf8');
@@ -26,5 +26,17 @@ describe('InteractionPolicy ownership', () => {
     const pressableProps: PressableProps = policyProps;
 
     expect(pressableProps.interactionPolicy).toBe('passive');
+  });
+
+  it('keeps the public feedback vocabulary explicit', () => {
+    const feedback: readonly PressableFeedback[] = [
+      'auto',
+      'opacity',
+      'highlight',
+      'ripple',
+      'none',
+    ];
+
+    expect(feedback).toHaveLength(5);
   });
 });

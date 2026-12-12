@@ -18,7 +18,7 @@ export type {
   PopoverProps,
 } from '../popover/browser.js';
 export { Popover } from '../popover/browser.js';
-export type { PressableProps } from '../pressable/public.js';
+export type { PressableFeedback, PressableProps } from '../pressable/public.js';
 export { Pressable } from '../pressable/public.js';
 export type { SurfaceProps, SurfaceVariant } from '../surface/public.js';
 export { Surface } from '../surface/public.js';
