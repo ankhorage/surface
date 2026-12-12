@@ -115,6 +115,363 @@
       "import": "./dist/features/theme/public.js",
       "default": "./dist/features/theme/public.js"
     },
+    "./accordion": {
+      "react-native": "./dist/accordion.js",
+      "browser": "./dist/accordion.js",
+      "types": "./dist/accordion.d.ts",
+      "import": "./dist/accordion.js",
+      "default": "./dist/accordion.js"
+    },
+    "./accordion-content": {
+      "react-native": "./dist/accordion-content.js",
+      "browser": "./dist/accordion-content.js",
+      "types": "./dist/accordion-content.d.ts",
+      "import": "./dist/accordion-content.js",
+      "default": "./dist/accordion-content.js"
+    },
+    "./accordion-item": {
+      "react-native": "./dist/accordion-item.js",
+      "browser": "./dist/accordion-item.js",
+      "types": "./dist/accordion-item.d.ts",
+      "import": "./dist/accordion-item.js",
+      "default": "./dist/accordion-item.js"
+    },
+    "./accordion-trigger": {
+      "react-native": "./dist/accordion-trigger.js",
+      "browser": "./dist/accordion-trigger.js",
+      "types": "./dist/accordion-trigger.d.ts",
+      "import": "./dist/accordion-trigger.js",
+      "default": "./dist/accordion-trigger.js"
+    },
+    "./app-bar": {
+      "react-native": "./dist/app-bar.js",
+      "browser": "./dist/app-bar.js",
+      "types": "./dist/app-bar.d.ts",
+      "import": "./dist/app-bar.js",
+      "default": "./dist/app-bar.js"
+    },
+    "./badge": {
+      "react-native": "./dist/badge.js",
+      "browser": "./dist/badge.js",
+      "types": "./dist/badge.d.ts",
+      "import": "./dist/badge.js",
+      "default": "./dist/badge.js"
+    },
+    "./bottom-sheet-provider": {
+      "react-native": "./dist/bottom-sheet-provider.js",
+      "browser": "./dist/bottom-sheet-provider.browser.js",
+      "types": "./dist/bottom-sheet-provider.d.ts",
+      "import": "./dist/bottom-sheet-provider.js",
+      "default": "./dist/bottom-sheet-provider.js"
+    },
+    "./bottom-sheet-view": {
+      "react-native": "./dist/bottom-sheet-view.js",
+      "browser": "./dist/bottom-sheet-view.browser.js",
+      "types": "./dist/bottom-sheet-view.d.ts",
+      "import": "./dist/bottom-sheet-view.js",
+      "default": "./dist/bottom-sheet-view.js"
+    },
+    "./bottom-sheet-scroll-view": {
+      "react-native": "./dist/bottom-sheet-scroll-view.js",
+      "browser": "./dist/bottom-sheet-scroll-view.browser.js",
+      "types": "./dist/bottom-sheet-scroll-view.d.ts",
+      "import": "./dist/bottom-sheet-scroll-view.js",
+      "default": "./dist/bottom-sheet-scroll-view.js"
+    },
+    "./bottom-sheet-flat-list": {
+      "react-native": "./dist/bottom-sheet-flat-list.js",
+      "browser": "./dist/bottom-sheet-flat-list.browser.js",
+      "types": "./dist/bottom-sheet-flat-list.d.ts",
+      "import": "./dist/bottom-sheet-flat-list.js",
+      "default": "./dist/bottom-sheet-flat-list.js"
+    },
+    "./bottom-sheet-section-list": {
+      "react-native": "./dist/bottom-sheet-section-list.js",
+      "browser": "./dist/bottom-sheet-section-list.browser.js",
+      "types": "./dist/bottom-sheet-section-list.d.ts",
+      "import": "./dist/bottom-sheet-section-list.js",
+      "default": "./dist/bottom-sheet-section-list.js"
+    },
+    "./bottom-sheet-virtualized-list": {
+      "react-native": "./dist/bottom-sheet-virtualized-list.js",
+      "browser": "./dist/bottom-sheet-virtualized-list.browser.js",
+      "types": "./dist/bottom-sheet-virtualized-list.d.ts",
+      "import": "./dist/bottom-sheet-virtualized-list.js",
+      "default": "./dist/bottom-sheet-virtualized-list.js"
+    },
+    "./button": {
+      "react-native": "./dist/button.js",
+      "browser": "./dist/button.browser.js",
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.js",
+      "default": "./dist/button.js"
+    },
+    "./icon-button": {
+      "react-native": "./dist/icon-button.js",
+      "browser": "./dist/icon-button.browser.js",
+      "types": "./dist/icon-button.d.ts",
+      "import": "./dist/icon-button.js",
+      "default": "./dist/icon-button.js"
+    },
+    "./card": {
+      "react-native": "./dist/card.js",
+      "browser": "./dist/card.js",
+      "types": "./dist/card.d.ts",
+      "import": "./dist/card.js",
+      "default": "./dist/card.js"
+    },
+    "./checkbox": {
+      "react-native": "./dist/checkbox.js",
+      "browser": "./dist/checkbox.js",
+      "types": "./dist/checkbox.d.ts",
+      "import": "./dist/checkbox.js",
+      "default": "./dist/checkbox.js"
+    },
+    "./field": {
+      "react-native": "./dist/field.js",
+      "browser": "./dist/field.js",
+      "types": "./dist/field.d.ts",
+      "import": "./dist/field.js",
+      "default": "./dist/field.js"
+    },
+    "./radio": {
+      "react-native": "./dist/radio.js",
+      "browser": "./dist/radio.js",
+      "types": "./dist/radio.d.ts",
+      "import": "./dist/radio.js",
+      "default": "./dist/radio.js"
+    },
+    "./switch": {
+      "react-native": "./dist/switch.js",
+      "browser": "./dist/switch.js",
+      "types": "./dist/switch.d.ts",
+      "import": "./dist/switch.js",
+      "default": "./dist/switch.js"
+    },
+    "./text-input": {
+      "react-native": "./dist/text-input.js",
+      "browser": "./dist/text-input.js",
+      "types": "./dist/text-input.d.ts",
+      "import": "./dist/text-input.js",
+      "default": "./dist/text-input.js"
+    },
+    "./font-provider": {
+      "react-native": "./dist/font-provider.js",
+      "browser": "./dist/font-provider.js",
+      "types": "./dist/font-provider.d.ts",
+      "import": "./dist/font-provider.js",
+      "default": "./dist/font-provider.js"
+    },
+    "./gradient-renderer-provider": {
+      "react-native": "./dist/gradient-renderer-provider.js",
+      "browser": "./dist/gradient-renderer-provider.js",
+      "types": "./dist/gradient-renderer-provider.d.ts",
+      "import": "./dist/gradient-renderer-provider.js",
+      "default": "./dist/gradient-renderer-provider.js"
+    },
+    "./icon": {
+      "react-native": "./dist/icon.js",
+      "browser": "./dist/icon.browser.js",
+      "types": "./dist/icon.d.ts",
+      "import": "./dist/icon.js",
+      "default": "./dist/icon.js"
+    },
+    "./image": {
+      "react-native": "./dist/image.js",
+      "browser": "./dist/image.js",
+      "types": "./dist/image.d.ts",
+      "import": "./dist/image.js",
+      "default": "./dist/image.js"
+    },
+    "./keyboard-avoiding-view": {
+      "react-native": "./dist/keyboard-avoiding-view.js",
+      "browser": "./dist/keyboard-avoiding-view.js",
+      "types": "./dist/keyboard-avoiding-view.d.ts",
+      "import": "./dist/keyboard-avoiding-view.js",
+      "default": "./dist/keyboard-avoiding-view.js"
+    },
+    "./divider": {
+      "react-native": "./dist/divider.js",
+      "browser": "./dist/divider.js",
+      "types": "./dist/divider.d.ts",
+      "import": "./dist/divider.js",
+      "default": "./dist/divider.js"
+    },
+    "./grid": {
+      "react-native": "./dist/grid.js",
+      "browser": "./dist/grid.js",
+      "types": "./dist/grid.d.ts",
+      "import": "./dist/grid.js",
+      "default": "./dist/grid.js"
+    },
+    "./scroll-view": {
+      "react-native": "./dist/scroll-view.js",
+      "browser": "./dist/scroll-view.js",
+      "types": "./dist/scroll-view.d.ts",
+      "import": "./dist/scroll-view.js",
+      "default": "./dist/scroll-view.js"
+    },
+    "./view": {
+      "react-native": "./dist/view.js",
+      "browser": "./dist/view.js",
+      "types": "./dist/view.d.ts",
+      "import": "./dist/view.js",
+      "default": "./dist/view.js"
+    },
+    "./list": {
+      "react-native": "./dist/list.js",
+      "browser": "./dist/list.js",
+      "types": "./dist/list.d.ts",
+      "import": "./dist/list.js",
+      "default": "./dist/list.js"
+    },
+    "./list-item": {
+      "react-native": "./dist/list-item.js",
+      "browser": "./dist/list-item.js",
+      "types": "./dist/list-item.d.ts",
+      "import": "./dist/list-item.js",
+      "default": "./dist/list-item.js"
+    },
+    "./modal": {
+      "react-native": "./dist/modal.js",
+      "browser": "./dist/modal.js",
+      "types": "./dist/modal.d.ts",
+      "import": "./dist/modal.js",
+      "default": "./dist/modal.js"
+    },
+    "./popover": {
+      "react-native": "./dist/popover.js",
+      "browser": "./dist/popover.browser.js",
+      "types": "./dist/popover.d.ts",
+      "import": "./dist/popover.js",
+      "default": "./dist/popover.js"
+    },
+    "./popover-menu": {
+      "react-native": "./dist/popover-menu.js",
+      "browser": "./dist/popover-menu.js",
+      "types": "./dist/popover-menu.d.ts",
+      "import": "./dist/popover-menu.js",
+      "default": "./dist/popover-menu.js"
+    },
+    "./pressable": {
+      "react-native": "./dist/pressable.js",
+      "browser": "./dist/pressable.js",
+      "types": "./dist/pressable.d.ts",
+      "import": "./dist/pressable.js",
+      "default": "./dist/pressable.js"
+    },
+    "./responsive-provider": {
+      "react-native": "./dist/responsive-provider.js",
+      "browser": "./dist/responsive-provider.js",
+      "types": "./dist/responsive-provider.d.ts",
+      "import": "./dist/responsive-provider.js",
+      "default": "./dist/responsive-provider.js"
+    },
+    "./react-native-web-style-sheet": {
+      "react-native": "./dist/react-native-web-style-sheet.js",
+      "browser": "./dist/react-native-web-style-sheet.js",
+      "types": "./dist/react-native-web-style-sheet.d.ts",
+      "import": "./dist/react-native-web-style-sheet.js",
+      "default": "./dist/react-native-web-style-sheet.js"
+    },
+    "./selection-decoration": {
+      "react-native": "./dist/selection-decoration.js",
+      "browser": "./dist/selection-decoration.js",
+      "types": "./dist/selection-decoration.d.ts",
+      "import": "./dist/selection-decoration.js",
+      "default": "./dist/selection-decoration.js"
+    },
+    "./show": {
+      "react-native": "./dist/show.js",
+      "browser": "./dist/show.js",
+      "types": "./dist/show.d.ts",
+      "import": "./dist/show.js",
+      "default": "./dist/show.js"
+    },
+    "./surface": {
+      "react-native": "./dist/surface.js",
+      "browser": "./dist/surface.js",
+      "types": "./dist/surface.d.ts",
+      "import": "./dist/surface.js",
+      "default": "./dist/surface.js"
+    },
+    "./tab": {
+      "react-native": "./dist/tab.js",
+      "browser": "./dist/tab.js",
+      "types": "./dist/tab.d.ts",
+      "import": "./dist/tab.js",
+      "default": "./dist/tab.js"
+    },
+    "./tab-list": {
+      "react-native": "./dist/tab-list.js",
+      "browser": "./dist/tab-list.js",
+      "types": "./dist/tab-list.d.ts",
+      "import": "./dist/tab-list.js",
+      "default": "./dist/tab-list.js"
+    },
+    "./tab-panel": {
+      "react-native": "./dist/tab-panel.js",
+      "browser": "./dist/tab-panel.js",
+      "types": "./dist/tab-panel.d.ts",
+      "import": "./dist/tab-panel.js",
+      "default": "./dist/tab-panel.js"
+    },
+    "./tabs": {
+      "react-native": "./dist/tabs.js",
+      "browser": "./dist/tabs.js",
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js",
+      "default": "./dist/tabs.js"
+    },
+    "./text": {
+      "react-native": "./dist/text.js",
+      "browser": "./dist/text.js",
+      "types": "./dist/text.d.ts",
+      "import": "./dist/text.js",
+      "default": "./dist/text.js"
+    },
+    "./heading": {
+      "react-native": "./dist/heading.js",
+      "browser": "./dist/heading.js",
+      "types": "./dist/heading.d.ts",
+      "import": "./dist/heading.js",
+      "default": "./dist/heading.js"
+    },
+    "./theme-provider": {
+      "react-native": "./dist/theme-provider.js",
+      "browser": "./dist/theme-provider.js",
+      "types": "./dist/theme-provider.d.ts",
+      "import": "./dist/theme-provider.js",
+      "default": "./dist/theme-provider.js"
+    },
+    "./theme-scope": {
+      "react-native": "./dist/theme-scope.js",
+      "browser": "./dist/theme-scope.js",
+      "types": "./dist/theme-scope.d.ts",
+      "import": "./dist/theme-scope.js",
+      "default": "./dist/theme-scope.js"
+    },
+    "./toast": {
+      "react-native": "./dist/toast.js",
+      "browser": "./dist/toast.js",
+      "types": "./dist/toast.d.ts",
+      "import": "./dist/toast.js",
+      "default": "./dist/toast.js"
+    },
+    "./toast-provider": {
+      "react-native": "./dist/toast-provider.js",
+      "browser": "./dist/toast-provider.js",
+      "types": "./dist/toast-provider.d.ts",
+      "import": "./dist/toast-provider.js",
+      "default": "./dist/toast-provider.js"
+    },
+    "./tooltip": {
+      "react-native": "./dist/tooltip.js",
+      "browser": "./dist/tooltip.js",
+      "types": "./dist/tooltip.d.ts",
+      "import": "./dist/tooltip.js",
+      "default": "./dist/tooltip.js"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
