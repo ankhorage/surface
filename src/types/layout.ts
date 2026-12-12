@@ -18,6 +18,7 @@ type RadiusValue = number | RadiusToken;
 
 export type SpaceValue = number | SpaceToken;
 export type ColorValue = string | ColorToken;
+export type SafeAreaEdge = 'top' | 'right' | 'bottom' | 'left';
 
 export interface ViewStyleProps {
   p?: Responsive<SpaceValue>;
@@ -80,6 +81,8 @@ export interface ViewProps extends ViewStyleProps {
   children?: React.ReactNode;
   nativeID?: ReactNativeViewProps['nativeID'];
   pointerEvents?: ReactNativeViewProps['pointerEvents'];
+  /** Adds system safe-area insets; a nested View skips edges already consumed by an ancestor. */
+  safeArea?: boolean | readonly SafeAreaEdge[];
   /** Selection behavior and outline applied to this View without a wrapper. */
   selectionDecoration?: SelectionDecoration;
   testID?: string;

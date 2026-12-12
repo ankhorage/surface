@@ -80,6 +80,7 @@ export { KeyboardAvoidingView } from './features/keyboard-avoiding-view/public.j
 export type {
   DividerProps,
   GridProps,
+  SafeAreaEdge,
   ScrollViewProps,
   ViewProps,
 } from './features/layout/public.js';
