@@ -822,6 +822,7 @@ Source: `src/types/app-bar.ts:6:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -875,6 +876,43 @@ Source: `src/types/app-bar.ts:6:1`
 | width | property | `Responsive<string \| number> \| undefined` | no |  |
 | wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
 | zIndex | property | `Responsive<number> \| undefined` | no |  |
+
+## BackgroundCornerRadii
+
+Kind: `unknown`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:72:1`
+
+## BackgroundGradientColors
+
+Kind: `unknown`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:14:1`
+
+## BackgroundGradientLocations
+
+Kind: `unknown`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:17:1`
+
+## BackgroundGradientPoint
+
+Kind: `type`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:8:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| x | property | `number` | yes |  |
+| y | property | `number` | yes |  |
+
+## BackgroundLayer
+
+Kind: `unknown`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:45:1`
 
 ## Badge
 
@@ -978,80 +1016,17 @@ Kind: `unknown`
 Module: `src/types/button.ts`
 Source: `src/types/button.ts:10:1`
 
+## ButtonOrientation
+
+Kind: `unknown`
+Module: `src/types/button.ts`
+Source: `src/types/button.ts:12:1`
+
 ## ButtonProps
 
-Kind: `type`
+Kind: `unknown`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:13:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
-| accessibilityRole | property | `string \| undefined` | no |  |
-| accessibilityState | property | `AccessibilityState \| undefined` | no |  |
-| accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderWidth | property | `Responsive<number> \| undefined` | no |  |
-| bottom | property | `Responsive<number> \| undefined` | no |  |
-| children | property | `React.ReactNode` | no |  |
-| color | property | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "error" \| "success" \| "warning" \| "info" \| "neutral" \| "danger" \| undefined` | no |  |
-| columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
-| disabled | property | `boolean \| undefined` | no |  |
-| flex | property | `Responsive<number> \| undefined` | no |  |
-| flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
-| flexGrow | property | `Responsive<number> \| undefined` | no |  |
-| flexShrink | property | `Responsive<number> \| undefined` | no |  |
-| fullWidth | property | `boolean \| undefined` | no |  |
-| gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| height | property | `Responsive<string \| number> \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
-| labelWeight | property | `ButtonLabelWeight \| undefined` | no |  |
-| leadingIcon | property | `IconSource \| undefined` | no |  |
-| left | property | `Responsive<number> \| undefined` | no |  |
-| loading | property | `boolean \| undefined` | no |  |
-| m | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
-| maxWidth | property | `Responsive<string \| number> \| undefined` | no |  |
-| mb | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| minHeight | property | `Responsive<string \| number> \| undefined` | no |  |
-| minWidth | property | `Responsive<string \| number> \| undefined` | no |  |
-| ml | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| mr | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| mt | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| my | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| nativeID | property | `string \| undefined` | no |  |
-| onLongPress | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onPress | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
-| p | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| position | property | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no |  |
-| pr | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pt | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| px | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| py | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
-| right | property | `Responsive<number> \| undefined` | no |  |
-| rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
-| size | property | `ControlSize \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| top | property | `Responsive<number> \| undefined` | no |  |
-| trailingIcon | property | `IconSource \| undefined` | no |  |
-| variant | property | `ButtonVariant \| undefined` | no |  |
-| width | property | `Responsive<string \| number> \| undefined` | no |  |
-| wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
-| zIndex | property | `Responsive<number> \| undefined` | no |  |
+Source: `src/types/button.ts:40:1`
 
 ## Card
 
@@ -1100,6 +1075,7 @@ Source: `src/types/card.ts:5:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -1204,6 +1180,7 @@ Source: `src/types/checkbox.ts:7:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -1260,6 +1237,19 @@ Source: `src/types/checkbox.ts:7:1`
 | width | property | `Responsive<string \| number> \| undefined` | no |  |
 | wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
 | zIndex | property | `Responsive<number> \| undefined` | no |  |
+
+## ColorBackgroundLayer
+
+Kind: `type`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:20:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `ColorValue` | yes |  |
+| type | property | `"color"` | yes |  |
 
 ## ContentSemantics
 
@@ -1325,7 +1315,7 @@ Renders a horizontal or vertical separator using layout tokens.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:85:1`
+Source: `src/types/layout.ts:88:1`
 
 ### Members
 
@@ -1338,6 +1328,7 @@ Source: `src/types/layout.ts:85:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
@@ -1518,6 +1509,72 @@ Source: `src/core/responsive/getBreakpointFromWidth.ts:4:1`
   - width: `number`
   - returns: `"base" | "sm" | "md" | "lg" | "xl"`
 
+## GradientBackgroundLayer
+
+Kind: `type`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:34:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| colors | property | `BackgroundGradientColors<ColorValue>` | yes |  |
+| end | property | `BackgroundGradientPoint \| undefined` | no |  |
+| locations | property | `BackgroundGradientLocations \| undefined` | no |  |
+| start | property | `BackgroundGradientPoint \| undefined` | no |  |
+| type | property | `"gradient"` | yes |  |
+
+## GradientRenderer
+
+Kind: `unknown`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:58:1`
+
+## GradientRendererProps
+
+Kind: `type`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:48:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| children | property | `React.ReactNode` | no |  |
+| colors | property | `BackgroundGradientColors<string>` | yes |  |
+| end | property | `BackgroundGradientPoint \| undefined` | no |  |
+| locations | property | `BackgroundGradientLocations \| undefined` | no |  |
+| start | property | `BackgroundGradientPoint \| undefined` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
+
+## GradientRendererProvider
+
+Kind: `function`
+Module: `src/features/background/adapters/inbound/GradientRendererProvider.tsx`
+Source: `src/features/background/adapters/inbound/GradientRendererProvider.tsx:7:1`
+
+Supplies the host gradient renderer; Surface never renders gradients itself.
+
+### Signatures
+
+- `({ children, renderer }: GradientRendererProviderProps) => React.JSX.Element`
+  - { children, renderer }: `GradientRendererProviderProps`
+  - returns: `React.JSX.Element`
+
+## GradientRendererProviderProps
+
+Kind: `type`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:60:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| children | property | `React.ReactNode` | no |  |
+| renderer | property | `GradientRenderer` | yes |  |
+
 ## Grid
 
 Kind: `function`
@@ -1552,7 +1609,7 @@ Lays out children in a responsive wrapping grid.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:91:1`
+Source: `src/types/layout.ts:94:1`
 
 ### Members
 
@@ -1565,6 +1622,7 @@ Source: `src/types/layout.ts:91:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -1679,7 +1737,7 @@ Source: `src/types/typography.ts:12:1`
 
 Kind: `function`
 Module: `src/features/icon/adapters/inbound/Icon.tsx`
-Source: `src/features/icon/adapters/inbound/Icon.tsx:10:1`
+Source: `src/features/icon/adapters/inbound/Icon.tsx:6:1`
 
 Renders a theme-aware font or SVG icon through the portable icon adapter.
 
@@ -1693,41 +1751,21 @@ Renders a theme-aware font or SVG icon through the portable icon adapter.
 
 Kind: `function`
 Module: `src/features/button/adapters/inbound/IconButton.tsx`
-Source: `src/features/button/adapters/inbound/IconButton.tsx:16:1`
+Source: `src/features/button/adapters/inbound/IconButton.tsx:8:1`
 
-Renders a compact accessible icon-only action control.
+Renders a compact accessible icon-only action control through the canonical Button.
 
 ### Signatures
 
-- `({
-  icon,
-  accessibilityLabel,
-  variant = 'ghost',
-  color = 'primary',
-  size = 'm',
-  disabled = false,
-  onPress,
-  testID,
-  ...props
-}: IconButtonProps) => React.JSX.Element`
-  - {
-  icon,
-  accessibilityLabel,
-  variant = 'ghost',
-  color = 'primary',
-  size = 'm',
-  disabled = false,
-  onPress,
-  testID,
-  ...props
-}: `IconButtonProps`
+- `({ icon, variant = 'ghost', ...props }: IconButtonProps) => React.JSX.Element`
+  - { icon, variant = 'ghost', ...props }: `IconButtonProps`
   - returns: `React.JSX.Element`
 
 ## IconButtonProps
 
 Kind: `type`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:28:1`
+Source: `src/types/button.ts:42:1`
 
 ### Members
 
@@ -1740,6 +1778,7 @@ Source: `src/types/button.ts:28:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -1859,6 +1898,20 @@ Renders a token-aware accessible image with optional fallback source.
   onError,
 }: `ImageProps`
   - returns: `React.JSX.Element | null`
+
+## ImageBackgroundLayer
+
+Kind: `type`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:26:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| fit | property | `"center" \| "stretch" \| "cover" \| "contain" \| undefined` | no |  |
+| source | property | `SurfaceImageSource` | yes |  |
+| type | property | `"image"` | yes |  |
 
 ## ImageFit
 
@@ -2248,6 +2301,7 @@ Source: `src/types/pressable.ts:14:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -2355,6 +2409,7 @@ Source: `src/types/radio.ts:7:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -2514,7 +2569,7 @@ Renders the token-aware responsive Surface adapter for React Native ScrollView.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:100:1`
+Source: `src/types/layout.ts:103:1`
 
 ### Members
 
@@ -2593,7 +2648,7 @@ Source: `src/types/layout.ts:100:1`
 | horizontal | property | `boolean \| undefined` | no |  |
 | id | property | `string \| undefined` | no |  |
 | importantForAccessibility | property | `"auto" \| "yes" \| "no" \| "no-hide-descendants" \| undefined` | no |  |
-| indicatorStyle | property | `"black" \| "default" \| "white" \| undefined` | no |  |
+| indicatorStyle | property | `"default" \| "black" \| "white" \| undefined` | no |  |
 | innerViewRef | property | `React.Ref<import("../../../src/private/webapis/dom/nodes/ReactNativeElement").default> \| undefined` | no |  |
 | invertStickyHeaders | property | `boolean \| undefined` | no |  |
 | justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
@@ -2920,6 +2975,7 @@ Source: `src/types/surface.ts:5:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -3096,6 +3152,7 @@ Source: `src/types/switch.ts:7:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -3525,7 +3582,7 @@ Source: `src/types/text-input.ts:11:1`
 | inputMode | property | `InputModeOptions \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | invalid | property | `boolean \| undefined` | no |  |
-| keyboardAppearance | property | `"light" \| "default" \| "dark" \| undefined` | no |  |
+| keyboardAppearance | property | `"default" \| "light" \| "dark" \| undefined` | no |  |
 | keyboardType | property | `KeyboardTypeOptions \| undefined` | no |  |
 | leadingAccessory | property | `React.ReactNode` | no |  |
 | lineBreakModeIOS | property | `"wordWrapping" \| "char" \| "clip" \| "head" \| "middle" \| "tail" \| undefined` | no |  |
@@ -4008,7 +4065,7 @@ Returns the toast controller installed by ToastProvider.
 
 Kind: `function`
 Module: `src/features/layout/adapters/inbound/View.tsx`
-Source: `src/features/layout/adapters/inbound/View.tsx:11:1`
+Source: `src/features/layout/adapters/inbound/View.tsx:14:1`
 
 Renders the token-aware responsive Surface adapter for React Native View.
 
@@ -4020,6 +4077,7 @@ Renders the token-aware responsive Surface adapter for React Native View.
   accessibilityLabelledBy,
   accessibilityRole,
   accessibilityState,
+  backgroundLayers,
   children,
   nativeID,
   pointerEvents,
@@ -4034,6 +4092,7 @@ Renders the token-aware responsive Surface adapter for React Native View.
   accessibilityLabelledBy,
   accessibilityRole,
   accessibilityState,
+  backgroundLayers,
   children,
   nativeID,
   pointerEvents,
@@ -4048,7 +4107,7 @@ Renders the token-aware responsive Surface adapter for React Native View.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:71:1`
+Source: `src/types/layout.ts:72:1`
 
 ### Members
 
@@ -4061,6 +4120,7 @@ Source: `src/types/layout.ts:71:1`
 | accessible | property | `boolean \| undefined` | no |  |
 | align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |

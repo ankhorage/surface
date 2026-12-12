@@ -1,5 +1,21 @@
 # @ankhorage/surface
 
+## 10.0.0
+
+### Major Changes
+
+- 29e288c: Unify text, icon and icon-plus-text Button presentation in one implementation with `orientation` (`horizontal` or `vertical`) support; `IconButton` now delegates to the same Button implementation.
+
+  `Button` now requires an `accessibilityLabel` whenever `children` can be `null`, `undefined` or boolean, including icon-only buttons.
+
+### Minor Changes
+
+- 2098ffa: Add ordered color, image and gradient `backgroundLayers` to `View`, with a host-supplied `GradientRendererProvider` boundary for gradient painting.
+
+### Patch Changes
+
+- 815e2bf: Finalize the published `@ankhorage/surface/web` entrypoint by aligning the development and Expo 58 consumer baselines with React Native 0.88.2.
+
 ## 9.9.1
 
 ### Patch Changes

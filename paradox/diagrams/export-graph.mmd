@@ -31,6 +31,12 @@ graph LR
   module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx["src/features/authoring/adapters/inbound/SelectionDecoration.tsx"]
   module_src_features_authoring_browser_ts["src/features/authoring/browser.ts"]
   module_src_features_authoring_public_ts["src/features/authoring/public.ts"]
+  module_src_features_background_adapters_inbound_BackgroundLayers_test_tsx["src/features/background/adapters/inbound/BackgroundLayers.test.tsx"]
+  module_src_features_background_adapters_inbound_BackgroundLayers_tsx["src/features/background/adapters/inbound/BackgroundLayers.tsx"]
+  module_src_features_background_adapters_inbound_GradientRendererContext_ts["src/features/background/adapters/inbound/GradientRendererContext.ts"]
+  module_src_features_background_adapters_inbound_GradientRendererProvider_tsx["src/features/background/adapters/inbound/GradientRendererProvider.tsx"]
+  module_src_features_background_public_ts["src/features/background/public.ts"]
+  module_src_features_background_utils_resolveBackgroundLayerKey_ts["src/features/background/utils/resolveBackgroundLayerKey.ts"]
   module_src_features_badge_adapters_inbound_Badge_tsx["src/features/badge/adapters/inbound/Badge.tsx"]
   module_src_features_badge_public_ts["src/features/badge/public.ts"]
   module_src_features_bottom_sheet_BottomSheetContext_ts["src/features/bottom-sheet/BottomSheetContext.ts"]
@@ -57,6 +63,7 @@ graph LR
   module_src_features_button_adapters_inbound_Button_web_tsx["src/features/button/adapters/inbound/Button.web.tsx"]
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx["src/features/button/adapters/inbound/ButtonPresentation.tsx"]
   module_src_features_button_adapters_inbound_IconButton_tsx["src/features/button/adapters/inbound/IconButton.tsx"]
+  module_src_features_button_adapters_inbound_IconButton_web_tsx["src/features/button/adapters/inbound/IconButton.web.tsx"]
   module_src_features_button_public_ts["src/features/button/public.ts"]
   module_src_features_card_adapters_inbound_Card_tsx["src/features/card/adapters/inbound/Card.tsx"]
   module_src_features_card_public_ts["src/features/card/public.ts"]
@@ -86,6 +93,7 @@ graph LR
   module_src_features_icon_adapters_inbound_PortableIcon_web_tsx["src/features/icon/adapters/inbound/PortableIcon.web.tsx"]
   module_src_features_icon_constants_ts["src/features/icon/constants.ts"]
   module_src_features_icon_public_ts["src/features/icon/public.ts"]
+  module_src_features_icon_utils_useResolvedIconProps_ts["src/features/icon/utils/useResolvedIconProps.ts"]
   module_src_features_image_adapters_inbound_Image_tsx["src/features/image/adapters/inbound/Image.tsx"]
   module_src_features_image_public_ts["src/features/image/public.ts"]
   module_src_features_image_utils_getSourceKey_ts["src/features/image/utils/getSourceKey.ts"]
@@ -245,8 +253,10 @@ graph LR
   module_src_structureOwnership_test_ts["src/structureOwnership.test.ts"]
   module_src_types_accordion_ts["src/types/accordion.ts"]
   module_src_types_app_bar_ts["src/types/app-bar.ts"]
+  module_src_types_background_ts["src/types/background.ts"]
   module_src_types_badge_ts["src/types/badge.ts"]
   module_src_types_bottomSheet_ts["src/types/bottomSheet.ts"]
+  module_src_types_button_test_ts["src/types/button.test.ts"]
   module_src_types_button_ts["src/types/button.ts"]
   module_src_types_card_ts["src/types/card.ts"]
   module_src_types_checkbox_ts["src/types/checkbox.ts"]
@@ -320,7 +330,18 @@ graph LR
   export_AppBar -.-> export_AppBarProps
   export_AppBarProps["AppBarProps"]
   module_src_types_app_bar_ts --> export_AppBarProps
+  export_AppBarProps -.-> export_BackgroundLayer
   export_AppBarProps -.-> export_Responsive
+  export_BackgroundCornerRadii["BackgroundCornerRadii"]
+  module_src_types_background_ts --> export_BackgroundCornerRadii
+  export_BackgroundGradientColors["BackgroundGradientColors"]
+  module_src_types_background_ts --> export_BackgroundGradientColors
+  export_BackgroundGradientLocations["BackgroundGradientLocations"]
+  module_src_types_background_ts --> export_BackgroundGradientLocations
+  export_BackgroundGradientPoint["BackgroundGradientPoint"]
+  module_src_types_background_ts --> export_BackgroundGradientPoint
+  export_BackgroundLayer["BackgroundLayer"]
+  module_src_types_background_ts --> export_BackgroundLayer
   export_Badge["Badge"]
   module_src_features_badge_adapters_inbound_Badge_tsx --> export_Badge
   export_Badge -.-> export_BadgeProps
@@ -341,17 +362,16 @@ graph LR
   module_src_types_button_ts --> export_ButtonIconSpec
   export_ButtonLabelWeight["ButtonLabelWeight"]
   module_src_types_button_ts --> export_ButtonLabelWeight
+  export_ButtonOrientation["ButtonOrientation"]
+  module_src_types_button_ts --> export_ButtonOrientation
   export_ButtonProps["ButtonProps"]
   module_src_types_button_ts --> export_ButtonProps
-  export_ButtonProps -.-> export_ButtonLabelWeight
-  export_ButtonProps -.-> export_IconSource
-  export_ButtonProps -.-> export_InteractionPolicy
-  export_ButtonProps -.-> export_Responsive
   export_Card["Card"]
   module_src_features_card_adapters_inbound_Card_tsx --> export_Card
   export_Card -.-> export_CardProps
   export_CardProps["CardProps"]
   module_src_types_card_ts --> export_CardProps
+  export_CardProps -.-> export_BackgroundLayer
   export_CardProps -.-> export_Responsive
   export_CardProps -.-> export_SurfaceVariant
   export_Checkbox["Checkbox"]
@@ -359,8 +379,11 @@ graph LR
   export_Checkbox -.-> export_CheckboxProps
   export_CheckboxProps["CheckboxProps"]
   module_src_types_checkbox_ts --> export_CheckboxProps
+  export_CheckboxProps -.-> export_BackgroundLayer
   export_CheckboxProps -.-> export_InteractionPolicy
   export_CheckboxProps -.-> export_Responsive
+  export_ColorBackgroundLayer["ColorBackgroundLayer"]
+  module_src_types_background_ts --> export_ColorBackgroundLayer
   export_ContentSemantics["ContentSemantics"]
   module_src_types_theme_ts --> export_ContentSemantics
   export_createTheme["createTheme"]
@@ -371,6 +394,7 @@ graph LR
   export_Divider -.-> export_DividerProps
   export_DividerProps["DividerProps"]
   module_src_types_layout_ts --> export_DividerProps
+  export_DividerProps -.-> export_BackgroundLayer
   export_DividerProps -.-> export_Responsive
   export_Field["Field"]
   module_src_features_form_field_adapters_inbound_Field_tsx --> export_Field
@@ -390,11 +414,30 @@ graph LR
   module_src_types_theme_ts --> export_FontWeight
   export_getBreakpointFromWidth["getBreakpointFromWidth"]
   module_src_core_responsive_getBreakpointFromWidth_ts --> export_getBreakpointFromWidth
+  export_GradientBackgroundLayer["GradientBackgroundLayer"]
+  module_src_types_background_ts --> export_GradientBackgroundLayer
+  export_GradientBackgroundLayer -.-> export_BackgroundGradientColors
+  export_GradientBackgroundLayer -.-> export_BackgroundGradientLocations
+  export_GradientBackgroundLayer -.-> export_BackgroundGradientPoint
+  export_GradientRenderer["GradientRenderer"]
+  module_src_types_background_ts --> export_GradientRenderer
+  export_GradientRendererProps["GradientRendererProps"]
+  module_src_types_background_ts --> export_GradientRendererProps
+  export_GradientRendererProps -.-> export_BackgroundGradientColors
+  export_GradientRendererProps -.-> export_BackgroundGradientLocations
+  export_GradientRendererProps -.-> export_BackgroundGradientPoint
+  export_GradientRendererProvider["GradientRendererProvider"]
+  module_src_features_background_adapters_inbound_GradientRendererProvider_tsx --> export_GradientRendererProvider
+  export_GradientRendererProvider -.-> export_GradientRendererProviderProps
+  export_GradientRendererProviderProps["GradientRendererProviderProps"]
+  module_src_types_background_ts --> export_GradientRendererProviderProps
+  export_GradientRendererProviderProps -.-> export_GradientRenderer
   export_Grid["Grid"]
   module_src_features_layout_adapters_inbound_Grid_tsx --> export_Grid
   export_Grid -.-> export_GridProps
   export_GridProps["GridProps"]
   module_src_types_layout_ts --> export_GridProps
+  export_GridProps -.-> export_BackgroundLayer
   export_GridProps -.-> export_Responsive
   export_Heading["Heading"]
   module_src_features_typography_adapters_inbound_Heading_tsx --> export_Heading
@@ -412,6 +455,7 @@ graph LR
   export_IconButton -.-> export_IconButtonProps
   export_IconButtonProps["IconButtonProps"]
   module_src_types_button_ts --> export_IconButtonProps
+  export_IconButtonProps -.-> export_BackgroundLayer
   export_IconButtonProps -.-> export_IconSource
   export_IconButtonProps -.-> export_InteractionPolicy
   export_IconButtonProps -.-> export_Responsive
@@ -426,6 +470,9 @@ graph LR
   export_Image["Image"]
   module_src_features_image_adapters_inbound_Image_tsx --> export_Image
   export_Image -.-> export_ImageProps
+  export_ImageBackgroundLayer["ImageBackgroundLayer"]
+  module_src_types_background_ts --> export_ImageBackgroundLayer
+  export_ImageBackgroundLayer -.-> export_SurfaceImageSource
   export_ImageFit["ImageFit"]
   module_src_types_image_ts --> export_ImageFit
   export_ImageProps["ImageProps"]
@@ -492,6 +539,7 @@ graph LR
   export_Pressable -.-> export_PressableProps
   export_PressableProps["PressableProps"]
   module_src_types_pressable_ts --> export_PressableProps
+  export_PressableProps -.-> export_BackgroundLayer
   export_PressableProps -.-> export_InteractionPolicy
   export_PressableProps -.-> export_Responsive
   export_Radio["Radio"]
@@ -499,6 +547,7 @@ graph LR
   export_Radio -.-> export_RadioProps
   export_RadioProps["RadioProps"]
   module_src_types_radio_ts --> export_RadioProps
+  export_RadioProps -.-> export_BackgroundLayer
   export_RadioProps -.-> export_InteractionPolicy
   export_RadioProps -.-> export_Responsive
   export_ReactNativeWebStyleSheet["ReactNativeWebStyleSheet"]
@@ -559,6 +608,7 @@ graph LR
   module_src_types_surfaceColor_ts --> export_SurfacePaletteColor
   export_SurfaceProps["SurfaceProps"]
   module_src_types_surface_ts --> export_SurfaceProps
+  export_SurfaceProps -.-> export_BackgroundLayer
   export_SurfaceProps -.-> export_Responsive
   export_SurfaceProps -.-> export_SurfaceVariant
   export_SurfaceSemantics["SurfaceSemantics"]
@@ -583,6 +633,7 @@ graph LR
   export_Switch -.-> export_SwitchProps
   export_SwitchProps["SwitchProps"]
   module_src_types_switch_ts --> export_SwitchProps
+  export_SwitchProps -.-> export_BackgroundLayer
   export_SwitchProps -.-> export_InteractionPolicy
   export_SwitchProps -.-> export_Responsive
   export_Tab["Tab"]
@@ -697,4 +748,5 @@ graph LR
   export_View -.-> export_ViewProps
   export_ViewProps["ViewProps"]
   module_src_types_layout_ts --> export_ViewProps
+  export_ViewProps -.-> export_BackgroundLayer
   export_ViewProps -.-> export_Responsive

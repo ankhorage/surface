@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.9.1",
+      "value": "v10.0.0",
       "color": "cb3837"
     },
     {
@@ -500,6 +500,85 @@
       ]
     },
     {
+      "path": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+        "src/features/layout/public.ts",
+        "src/features/theme/runtime.ts",
+        "src/types/background.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/background/adapters/inbound/GradientRendererContext.ts",
+        "src/features/background/utils/resolveBackgroundLayerKey.ts",
+        "src/features/image/public.ts",
+        "src/features/theme/runtime.ts",
+        "src/features/theme/utils/resolveToken.ts",
+        "src/internal/resolvePointerEvents.ts",
+        "src/types/background.ts",
+        "src/types/layout.ts",
+        "src/types/theme.ts"
+      ],
+      "exports": [
+        "BackgroundLayers"
+      ]
+    },
+    {
+      "path": "src/features/background/adapters/inbound/GradientRendererContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/background.ts"
+      ],
+      "exports": [
+        "GradientRendererContext"
+      ]
+    },
+    {
+      "path": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/background/adapters/inbound/GradientRendererContext.ts",
+        "src/types/background.ts"
+      ],
+      "exports": [
+        "GradientRendererProvider"
+      ]
+    },
+    {
+      "path": "src/features/background/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "BackgroundCornerRadii",
+        "BackgroundGradientColors",
+        "BackgroundGradientLocations",
+        "BackgroundGradientPoint",
+        "BackgroundLayer",
+        "ColorBackgroundLayer",
+        "GradientBackgroundLayer",
+        "GradientRenderer",
+        "GradientRendererProps",
+        "GradientRendererProvider",
+        "GradientRendererProviderProps",
+        "ImageBackgroundLayer"
+      ]
+    },
+    {
+      "path": "src/features/background/utils/resolveBackgroundLayerKey.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/background.ts"
+      ],
+      "exports": [
+        "resolveBackgroundLayerKey"
+      ]
+    },
+    {
       "path": "src/features/badge/adapters/inbound/Badge.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -741,8 +820,7 @@
         "src/internal/resolvers/index.ts",
         "src/types/button.ts",
         "src/types/icon.ts",
-        "src/types/pressable.ts",
-        "src/types/theme.ts"
+        "src/types/pressable.ts"
       ],
       "exports": [
         "ButtonPresentation"
@@ -752,11 +830,20 @@
       "path": "src/features/button/adapters/inbound/IconButton.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/button/adapters/inbound/ButtonPresentation.tsx",
         "src/features/icon/public.ts",
-        "src/features/layout/public.ts",
-        "src/features/pressable/public.ts",
-        "src/features/theme/runtime.ts",
-        "src/internal/resolvers/index.ts",
+        "src/types/button.ts"
+      ],
+      "exports": [
+        "IconButton"
+      ]
+    },
+    {
+      "path": "src/features/button/adapters/inbound/IconButton.web.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "src/features/icon/adapters/inbound/Icon.web.tsx",
         "src/types/button.ts"
       ],
       "exports": [
@@ -771,6 +858,7 @@
         "Button",
         "ButtonIconSpec",
         "ButtonLabelWeight",
+        "ButtonOrientation",
         "ButtonProps",
         "IconButton",
         "IconButtonProps"
@@ -1004,13 +1092,9 @@
       "path": "src/features/icon/adapters/inbound/Icon.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/constants/surfaceColor.ts",
         "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "src/features/theme/runtime.ts",
-        "src/features/theme/utils/resolveToken.ts",
-        "src/internal/resolvers/resolveTextColor.ts",
-        "src/types/icon.ts",
-        "src/types/surfaceColor.ts"
+        "src/features/icon/utils/useResolvedIconProps.ts",
+        "src/types/icon.ts"
       ],
       "exports": [
         "Icon"
@@ -1020,13 +1104,9 @@
       "path": "src/features/icon/adapters/inbound/Icon.web.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/constants/surfaceColor.ts",
         "src/features/icon/adapters/inbound/PortableIcon.web.tsx",
-        "src/features/theme/runtime.ts",
-        "src/features/theme/utils/resolveToken.ts",
-        "src/internal/resolvers/resolveTextColor.ts",
-        "src/types/icon.ts",
-        "src/types/surfaceColor.ts"
+        "src/features/icon/utils/useResolvedIconProps.ts",
+        "src/types/icon.ts"
       ],
       "exports": [
         "Icon"
@@ -1093,6 +1173,21 @@
         "SUPPORTED_ICON_PROVIDERS",
         "SvgIconColorMode",
         "SvgIconSource"
+      ]
+    },
+    {
+      "path": "src/features/icon/utils/useResolvedIconProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/surfaceColor.ts",
+        "src/features/theme/runtime.ts",
+        "src/features/theme/utils/resolveToken.ts",
+        "src/internal/resolvers/resolveTextColor.ts",
+        "src/types/icon.ts",
+        "src/types/surfaceColor.ts"
+      ],
+      "exports": [
+        "useResolvedIconProps"
       ]
     },
     {
@@ -1284,8 +1379,10 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/core/responsive/index.ts",
+        "src/features/background/adapters/inbound/BackgroundLayers.tsx",
         "src/features/theme/runtime.ts",
         "src/internal/resolvePointerEvents.ts",
+        "src/types/background.ts",
         "src/types/layout.ts",
         "src/utils/resolveViewStyles.ts"
       ],
@@ -2291,6 +2388,11 @@
         "ActionSemantics",
         "AppBar",
         "AppBarProps",
+        "BackgroundCornerRadii",
+        "BackgroundGradientColors",
+        "BackgroundGradientLocations",
+        "BackgroundGradientPoint",
+        "BackgroundLayer",
         "Badge",
         "BadgeProps",
         "BorderSemantics",
@@ -2300,11 +2402,13 @@
         "Button",
         "ButtonIconSpec",
         "ButtonLabelWeight",
+        "ButtonOrientation",
         "ButtonProps",
         "Card",
         "CardProps",
         "Checkbox",
         "CheckboxProps",
+        "ColorBackgroundLayer",
         "ContentSemantics",
         "createTheme",
         "Divider",
@@ -2317,6 +2421,11 @@
         "FontRuntime",
         "FontWeight",
         "getBreakpointFromWidth",
+        "GradientBackgroundLayer",
+        "GradientRenderer",
+        "GradientRendererProps",
+        "GradientRendererProvider",
+        "GradientRendererProviderProps",
         "Grid",
         "GridProps",
         "Heading",
@@ -2330,6 +2439,7 @@
         "IconSource",
         "IconVariant",
         "Image",
+        "ImageBackgroundLayer",
         "ImageFit",
         "ImageProps",
         "InteractionPolicy",
@@ -2972,6 +3082,28 @@
       ]
     },
     {
+      "path": "src/types/background.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/image.ts",
+        "src/types/layout.ts"
+      ],
+      "exports": [
+        "BackgroundCornerRadii",
+        "BackgroundGradientColors",
+        "BackgroundGradientLocations",
+        "BackgroundGradientPoint",
+        "BackgroundLayer",
+        "BackgroundLayersProps",
+        "ColorBackgroundLayer",
+        "GradientBackgroundLayer",
+        "GradientRenderer",
+        "GradientRendererProps",
+        "GradientRendererProviderProps",
+        "ImageBackgroundLayer"
+      ]
+    },
+    {
       "path": "src/types/badge.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -2994,6 +3126,14 @@
       ]
     },
     {
+      "path": "src/types/button.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/button.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/types/button.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -3004,8 +3144,10 @@
         "src/types/typography.ts"
       ],
       "exports": [
+        "ButtonBaseProps",
         "ButtonIconSpec",
         "ButtonLabelWeight",
+        "ButtonOrientation",
         "ButtonProps",
         "ButtonVariant",
         "IconButtonProps"
@@ -3119,6 +3261,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/core/responsive/index.ts",
+        "src/types/background.ts",
         "src/types/selectionDecoration.ts",
         "src/types/theme.ts"
       ],
@@ -3414,6 +3557,11 @@
         "ActionSemantics",
         "AppBar",
         "AppBarProps",
+        "BackgroundCornerRadii",
+        "BackgroundGradientColors",
+        "BackgroundGradientLocations",
+        "BackgroundGradientPoint",
+        "BackgroundLayer",
         "Badge",
         "BadgeProps",
         "BorderSemantics",
@@ -3432,11 +3580,13 @@
         "Button",
         "ButtonIconSpec",
         "ButtonLabelWeight",
+        "ButtonOrientation",
         "ButtonProps",
         "Card",
         "CardProps",
         "Checkbox",
         "CheckboxProps",
+        "ColorBackgroundLayer",
         "ContentSemantics",
         "createTheme",
         "Divider",
@@ -3449,6 +3599,11 @@
         "FontRuntime",
         "FontWeight",
         "getBreakpointFromWidth",
+        "GradientBackgroundLayer",
+        "GradientRenderer",
+        "GradientRendererProps",
+        "GradientRendererProvider",
+        "GradientRendererProviderProps",
         "Grid",
         "GridProps",
         "Heading",
@@ -3462,6 +3617,7 @@
         "IconSource",
         "IconVariant",
         "Image",
+        "ImageBackgroundLayer",
         "ImageFit",
         "ImageProps",
         "InteractionPolicy",
@@ -8203,6 +8359,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "Responsive"
       ],
       "signatures": [],
@@ -8253,6 +8410,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -8631,6 +8795,131 @@
       "structuredRows": []
     },
     {
+      "name": "BackgroundCornerRadii",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 72,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "BackgroundGradientColors",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "BackgroundGradientLocations",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 17,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "BackgroundGradientPoint",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "x",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "y",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BackgroundLayer",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 45,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "Badge",
       "title": null,
       "description": "Renders compact semantic status or metadata content.",
@@ -8933,479 +9222,47 @@
       "structuredRows": []
     },
     {
+      "name": "ButtonOrientation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/button.ts",
+      "sourceLocation": {
+        "filePath": "src/types/button.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "ButtonProps",
       "title": null,
       "description": null,
       "isReadme": false,
       "see": [],
       "security": [],
-      "kind": "type",
+      "kind": "unknown",
       "modulePath": "src/types/button.ts",
       "sourceLocation": {
         "filePath": "src/types/button.ts",
-        "line": 13,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [
-        "ButtonLabelWeight",
-        "IconSource",
-        "InteractionPolicy",
-        "Responsive"
-      ],
+      "relatedSymbols": [],
       "signatures": [],
-      "members": [
-        {
-          "name": "accessibilityLabelledBy",
-          "kind": "property",
-          "type": "string | string[] | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "accessibilityRole",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "accessibilityState",
-          "kind": "property",
-          "type": "AccessibilityState | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "accessible",
-          "kind": "property",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "align",
-          "kind": "property",
-          "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "alignSelf",
-          "kind": "property",
-          "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "bg",
-          "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "borderColor",
-          "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "borderWidth",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "bottom",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "children",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "color",
-          "kind": "property",
-          "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"error\" | \"success\" | \"warning\" | \"info\" | \"neutral\" | \"danger\" | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "columnGap",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "direction",
-          "kind": "property",
-          "type": "Responsive<\"row\" | \"column\"> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "disabled",
-          "kind": "property",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "flex",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "flexBasis",
-          "kind": "property",
-          "type": "Responsive<string | number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "flexGrow",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "flexShrink",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "fullWidth",
-          "kind": "property",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "gap",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "height",
-          "kind": "property",
-          "type": "Responsive<string | number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "interactionPolicy",
-          "kind": "property",
-          "type": "InteractionPolicy | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "justify",
-          "kind": "property",
-          "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "labelWeight",
-          "kind": "property",
-          "type": "ButtonLabelWeight | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "leadingIcon",
-          "kind": "property",
-          "type": "IconSource | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "left",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "loading",
-          "kind": "property",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "m",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "maxHeight",
-          "kind": "property",
-          "type": "Responsive<string | number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "maxWidth",
-          "kind": "property",
-          "type": "Responsive<string | number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "mb",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "minHeight",
-          "kind": "property",
-          "type": "Responsive<string | number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "minWidth",
-          "kind": "property",
-          "type": "Responsive<string | number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "ml",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "mr",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "mt",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "mx",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "my",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "nativeID",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onLongPress",
-          "kind": "property",
-          "type": "((event: GestureResponderEvent) => void) | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onPress",
-          "kind": "property",
-          "type": "((event: GestureResponderEvent) => void) | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "opacity",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "overflow",
-          "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "p",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "pb",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "pl",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "position",
-          "kind": "property",
-          "type": "Responsive<\"absolute\" | \"relative\" | \"static\" | undefined>",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "pr",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "pt",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "px",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "py",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "radius",
-          "kind": "property",
-          "type": "Responsive<RadiusValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "right",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "rowGap",
-          "kind": "property",
-          "type": "Responsive<SpaceValue> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "selectionDecoration",
-          "kind": "property",
-          "type": "SelectionDecoration | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "size",
-          "kind": "property",
-          "type": "ControlSize | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "testID",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "top",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "trailingIcon",
-          "kind": "property",
-          "type": "IconSource | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "variant",
-          "kind": "property",
-          "type": "ButtonVariant | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "width",
-          "kind": "property",
-          "type": "Responsive<string | number> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "wrap",
-          "kind": "property",
-          "type": "Responsive<\"wrap\" | \"nowrap\"> | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "zIndex",
-          "kind": "property",
-          "type": "Responsive<number> | undefined",
-          "required": false,
-          "description": null
-        }
-      ],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -9464,6 +9321,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "Responsive",
         "SurfaceVariant"
       ],
@@ -9515,6 +9373,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -9913,6 +9778,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "InteractionPolicy",
         "Responsive"
       ],
@@ -9950,6 +9816,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -10349,6 +10222,43 @@
       "structuredRows": []
     },
     {
+      "name": "ColorBackgroundLayer",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "color",
+          "kind": "property",
+          "type": "ColorValue",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "\"color\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ContentSemantics",
       "title": null,
       "description": null,
@@ -10532,13 +10442,14 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 85,
+        "line": 88,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "Responsive"
       ],
       "signatures": [],
@@ -10589,6 +10500,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -11269,6 +11187,236 @@
       "structuredRows": []
     },
     {
+      "name": "GradientBackgroundLayer",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 34,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BackgroundGradientColors",
+        "BackgroundGradientLocations",
+        "BackgroundGradientPoint"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "colors",
+          "kind": "property",
+          "type": "BackgroundGradientColors<ColorValue>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "end",
+          "kind": "property",
+          "type": "BackgroundGradientPoint | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "locations",
+          "kind": "property",
+          "type": "BackgroundGradientLocations | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "start",
+          "kind": "property",
+          "type": "BackgroundGradientPoint | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "\"gradient\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GradientRenderer",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 58,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "GradientRendererProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 48,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BackgroundGradientColors",
+        "BackgroundGradientLocations",
+        "BackgroundGradientPoint"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "children",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "colors",
+          "kind": "property",
+          "type": "BackgroundGradientColors<string>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "end",
+          "kind": "property",
+          "type": "BackgroundGradientPoint | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "locations",
+          "kind": "property",
+          "type": "BackgroundGradientLocations | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "start",
+          "kind": "property",
+          "type": "BackgroundGradientPoint | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "style",
+          "kind": "property",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GradientRendererProvider",
+      "title": null,
+      "description": "Supplies the host gradient renderer; Surface never renders gradients itself.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "GradientRendererProviderProps"
+      ],
+      "signatures": [
+        {
+          "label": "({ children, renderer }: GradientRendererProviderProps) => React.JSX.Element",
+          "parameters": [
+            {
+              "name": "{ children, renderer }",
+              "type": "GradientRendererProviderProps",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "React.JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "GradientRendererProviderProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 60,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "GradientRenderer"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "children",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "renderer",
+          "kind": "property",
+          "type": "GradientRenderer",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "Grid",
       "title": null,
       "description": "Lays out children in a responsive wrapping grid.",
@@ -11317,13 +11465,14 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 91,
+        "line": 94,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "Responsive"
       ],
       "signatures": [],
@@ -11374,6 +11523,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -11896,7 +12052,7 @@
       "modulePath": "src/features/icon/adapters/inbound/Icon.tsx",
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/Icon.tsx",
-        "line": 10,
+        "line": 6,
         "column": 1
       },
       "exportPaths": [
@@ -11926,7 +12082,7 @@
     {
       "name": "IconButton",
       "title": null,
-      "description": "Renders a compact accessible icon-only action control.",
+      "description": "Renders a compact accessible icon-only action control through the canonical Button.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -11934,7 +12090,7 @@
       "modulePath": "src/features/button/adapters/inbound/IconButton.tsx",
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/IconButton.tsx",
-        "line": 16,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -11945,10 +12101,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  icon,\n  accessibilityLabel,\n  variant = 'ghost',\n  color = 'primary',\n  size = 'm',\n  disabled = false,\n  onPress,\n  testID,\n  ...props\n}: IconButtonProps) => React.JSX.Element",
+          "label": "({ icon, variant = 'ghost', ...props }: IconButtonProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  icon,\n  accessibilityLabel,\n  variant = 'ghost',\n  color = 'primary',\n  size = 'm',\n  disabled = false,\n  onPress,\n  testID,\n  ...props\n}",
+              "name": "{ icon, variant = 'ghost', ...props }",
               "type": "IconButtonProps",
               "required": true,
               "description": null
@@ -11972,13 +12128,14 @@
       "modulePath": "src/types/button.ts",
       "sourceLocation": {
         "filePath": "src/types/button.ts",
-        "line": 28,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "IconSource",
         "InteractionPolicy",
         "Responsive"
@@ -12031,6 +12188,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -12532,6 +12696,52 @@
         }
       ],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ImageBackgroundLayer",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 26,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SurfaceImageSource"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "fit",
+          "kind": "property",
+          "type": "\"center\" | \"stretch\" | \"cover\" | \"contain\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "source",
+          "kind": "property",
+          "type": "SurfaceImageSource",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "\"image\"",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -13723,6 +13933,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "InteractionPolicy",
         "Responsive"
       ],
@@ -13774,6 +13985,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -14193,6 +14411,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "InteractionPolicy",
         "Responsive"
       ],
@@ -14230,6 +14449,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -14980,7 +15206,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 100,
+        "line": 103,
         "column": 1
       },
       "exportPaths": [
@@ -15505,7 +15731,7 @@
         {
           "name": "indicatorStyle",
           "kind": "property",
-          "type": "\"black\" | \"default\" | \"white\" | undefined",
+          "type": "\"default\" | \"black\" | \"white\" | undefined",
           "required": false,
           "description": null
         },
@@ -17121,6 +17347,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "Responsive",
         "SurfaceVariant"
       ],
@@ -17172,6 +17399,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -17859,6 +18093,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "InteractionPolicy",
         "Responsive"
       ],
@@ -17896,6 +18131,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -19886,7 +20128,7 @@
         {
           "name": "keyboardAppearance",
           "kind": "property",
-          "type": "\"light\" | \"default\" | \"dark\" | undefined",
+          "type": "\"default\" | \"light\" | \"dark\" | undefined",
           "required": false,
           "description": null
         },
@@ -21858,7 +22100,7 @@
       "modulePath": "src/features/layout/adapters/inbound/View.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 11,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -21869,10 +22111,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}: ViewProps) => React.JSX.Element",
+          "label": "({\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  backgroundLayers,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}: ViewProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}",
+              "name": "{\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  backgroundLayers,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}",
               "type": "ViewProps",
               "required": true,
               "description": null
@@ -21896,13 +22138,14 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 71,
+        "line": 72,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundLayer",
         "Responsive"
       ],
       "signatures": [],
@@ -21953,6 +22196,13 @@
           "name": "alignSelf",
           "kind": "property",
           "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "kind": "property",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -25317,6 +25567,12 @@
           "description": null
         },
         {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "bg",
           "type": "Responsive<ColorValue> | undefined",
           "required": false,
@@ -25706,6 +25962,12 @@
       ],
       "props": [
         {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "accessibilityLabelledBy",
           "type": "ReactNativeViewProps['accessibilityLabelledBy'] | undefined",
           "required": false,
@@ -25738,6 +26000,12 @@
         {
           "name": "alignSelf",
           "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -25964,6 +26232,12 @@
           "description": null
         },
         {
+          "name": "orientation",
+          "type": "ButtonOrientation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "overflow",
           "type": "Responsive<ViewStyle['overflow']> | undefined",
           "required": false,
@@ -26146,6 +26420,12 @@
         {
           "name": "alignSelf",
           "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -26484,6 +26764,12 @@
         {
           "name": "alignSelf",
           "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -26886,6 +27172,12 @@
         {
           "name": "alignSelf",
           "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -27301,6 +27593,36 @@
       ]
     },
     {
+      "name": "GradientRendererProvider",
+      "description": "Supplies the host gradient renderer; Surface never renders gradients itself.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "renderer",
+          "type": "GradientRenderer",
+          "required": true,
+          "description": null
+        }
+      ]
+    },
+    {
       "name": "Grid",
       "description": "Lays out children in a responsive wrapping grid.",
       "isReadme": false,
@@ -27355,6 +27677,12 @@
         {
           "name": "alignSelf",
           "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -27750,7 +28078,7 @@
       "modulePath": "src/features/icon/adapters/inbound/Icon.tsx",
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/Icon.tsx",
-        "line": 10,
+        "line": 6,
         "column": 1
       },
       "exportPaths": [
@@ -27803,14 +28131,14 @@
     },
     {
       "name": "IconButton",
-      "description": "Renders a compact accessible icon-only action control.",
+      "description": "Renders a compact accessible icon-only action control through the canonical Button.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/button/adapters/inbound/IconButton.tsx",
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/IconButton.tsx",
-        "line": 16,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -27860,6 +28188,12 @@
           "description": null
         },
         {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "bg",
           "type": "Responsive<ColorValue> | undefined",
           "required": false,
@@ -27887,7 +28221,6 @@
           "name": "color",
           "type": "SurfaceColor | undefined",
           "required": false,
-          "defaultValue": "'primary'",
           "description": null
         },
         {
@@ -27906,7 +28239,6 @@
           "name": "disabled",
           "type": "boolean | undefined",
           "required": false,
-          "defaultValue": "false",
           "description": null
         },
         {
@@ -28141,7 +28473,6 @@
           "name": "size",
           "type": "ControlSize | undefined",
           "required": false,
-          "defaultValue": "'m'",
           "description": null
         },
         {
@@ -29375,6 +29706,12 @@
           "description": null
         },
         {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "bg",
           "type": "Responsive<ColorValue> | undefined",
           "required": false,
@@ -29727,6 +30064,12 @@
         {
           "name": "alignSelf",
           "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -31573,6 +31916,12 @@
           "description": null
         },
         {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "bottom",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -31895,6 +32244,12 @@
         {
           "name": "alignSelf",
           "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -34418,7 +34773,7 @@
       "modulePath": "src/features/layout/adapters/inbound/View.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 11,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -34464,6 +34819,12 @@
         {
           "name": "alignSelf",
           "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
           "required": false,
           "description": null
         },
@@ -34997,7 +35358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
-        "line": 23,
+        "line": 29,
         "column": 1
       }
     },
@@ -35008,7 +35369,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
-        "line": 40,
+        "line": 46,
         "column": 9
       }
     },
@@ -35020,6 +35381,105 @@
       "sourceLocation": {
         "filePath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx",
         "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "MarkerGradient",
+      "description": "Hook-using function component, which must be rendered as an element rather than called.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "render",
+      "description": "Renders a View with layers under the production theme and a marker gradient renderer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "containerStyle",
+      "description": "Returns the style attribute of the decorative layer container.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "BackgroundLayers",
+      "description": "Renders ordered, decorative color, image and gradient layers behind sibling content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderLayer",
+      "description": "Renders one layer into the shared filled box, or null when the host cannot paint it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGradientProps",
+      "description": "Resolves theme tokens while preserving the two-or-more color tuple.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolve",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "line": 85,
+        "column": 9
+      }
+    },
+    {
+      "name": "GradientRendererProvider",
+      "description": "Supplies the host gradient renderer; Surface never renders gradients itself.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBackgroundLayerKey",
+      "description": "Builds a stable key for a layer; position is part of identity because order is meaningful.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/utils/resolveBackgroundLayerKey.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -35189,6 +35649,17 @@
       }
     },
     {
+      "name": "render",
+      "description": "Renders arbitrary Button markup inside the theme provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/Button.web.test.tsx",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
       "name": "Button",
       "description": "Renders Button through the browser-safe Icon platform adapter.",
       "see": [],
@@ -35206,7 +35677,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 19,
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "extractPressableProps",
+      "description": "Removes Button-only props so the remainder can be forwarded to Pressable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "line": 42,
         "column": 1
       }
     },
@@ -35217,7 +35699,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 69,
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderIcon",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "line": 68,
+        "column": 9
+      }
+    },
+    {
+      "name": "resolveLabelStyle",
+      "description": "Resolves the centered label style for the resolved content color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "isIconOnly",
+      "description": "Reports whether a Button has an icon and no label, which selects the compact icon-only mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "line": 111,
         "column": 1
       }
     },
@@ -35245,7 +35760,7 @@
     },
     {
       "name": "resolveAccessoryStyle",
-      "description": "Resolves spacing around a leading or trailing Button icon.",
+      "description": "Resolves spacing between a Button icon and its label for the active orientation.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -35256,23 +35771,23 @@
     },
     {
       "name": "IconButton",
-      "description": "Renders a compact accessible icon-only action control.",
+      "description": "Renders a compact accessible icon-only action control through the canonical Button.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/IconButton.tsx",
-        "line": 16,
+        "line": 8,
         "column": 1
       }
     },
     {
-      "name": "resolveIconButtonStyle",
-      "description": "Resolves the visual container style for an IconButton interaction state.",
+      "name": "IconButton",
+      "description": "Renders IconButton through the browser-safe Icon platform adapter.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/button/adapters/inbound/IconButton.tsx",
-        "line": 54,
+        "filePath": "src/features/button/adapters/inbound/IconButton.web.tsx",
+        "line": 8,
         "column": 1
       }
     },
@@ -35624,18 +36139,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/Icon.tsx",
-        "line": 10,
-        "column": 1
-      }
-    },
-    {
-      "name": "isSurfaceColor",
-      "description": "Distinguish semantic color roles from raw icon colors and other tokens.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/icon/adapters/inbound/Icon.tsx",
-        "line": 23,
+        "line": 6,
         "column": 1
       }
     },
@@ -35646,18 +36150,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/Icon.web.tsx",
-        "line": 10,
-        "column": 1
-      }
-    },
-    {
-      "name": "isSurfaceColor",
-      "description": "Distinguish semantic color roles from raw icon colors and other tokens.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/icon/adapters/inbound/Icon.web.tsx",
-        "line": 23,
+        "line": 6,
         "column": 1
       }
     },
@@ -35889,6 +36382,28 @@
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.web.tsx",
         "line": 231,
+        "column": 1
+      }
+    },
+    {
+      "name": "useResolvedIconProps",
+      "description": "Resolve icon size and semantic color consistently across platform adapters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/icon/utils/useResolvedIconProps.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSurfaceColor",
+      "description": "Distinguish semantic color roles from raw icon colors and other tokens.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/icon/utils/useResolvedIconProps.ts",
+        "line": 22,
         "column": 1
       }
     },
@@ -36185,7 +36700,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 11,
+        "line": 14,
         "column": 1
       }
     },
@@ -36196,7 +36711,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 57,
+        "line": 61,
         "column": 1
       }
     },
@@ -36207,7 +36722,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 69,
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCornerRadii",
+      "description": "Picks the effective corner radii from the final View style so layers clip like the View.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/adapters/inbound/View.tsx",
+        "line": 82,
         "column": 1
       }
     },
@@ -37994,6 +38520,28 @@
       }
     },
     {
+      "name": "accept",
+      "description": "Accepts only props that satisfy the Button accessible-name contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/types/button.test.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "maybe",
+      "description": "Returns a value whose type may be nullish, to model conditional children.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/types/button.test.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveSpacing",
       "description": "Resolves a numeric spacing value or a Surface spacing token.",
       "see": [],
@@ -38274,6 +38822,14 @@
     },
     {
       "kind": "export",
+      "name": "GradientRendererProvider",
+      "sourcePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+      "symbolName": "GradientRendererProvider",
+      "description": "Supplies the host gradient renderer; Surface never renders gradients itself.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "Grid",
       "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx",
       "symbolName": "Grid",
@@ -38301,7 +38857,7 @@
       "name": "IconButton",
       "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx",
       "symbolName": "IconButton",
-      "description": "Renders a compact accessible icon-only action control.",
+      "description": "Renders a compact accessible icon-only action control through the canonical Button.",
       "isReadme": false
     },
     {
@@ -38590,6 +39146,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/background/public.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/badge/public.ts",
         "sourcePath": "src/index.ts"
       },
@@ -38794,6 +39355,16 @@
         "sourcePath": "src/types/app-bar.ts"
       },
       {
+        "fromPath": "src/types/background.ts",
+        "toPath": "src/types/image.ts",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromPath": "src/types/background.ts",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
         "fromPath": "src/types/badge.ts",
         "toPath": "src/types/button.ts",
         "sourcePath": "src/types/badge.ts"
@@ -38807,6 +39378,11 @@
         "fromPath": "src/types/badge.ts",
         "toPath": "src/types/surfaceColor.ts",
         "sourcePath": "src/types/badge.ts"
+      },
+      {
+        "fromPath": "src/types/button.test.ts",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/types/button.test.ts"
       },
       {
         "fromPath": "src/types/button.ts",
@@ -38881,6 +39457,11 @@
       {
         "fromPath": "src/types/layout.ts",
         "toPath": "src/core/responsive/index.ts",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromPath": "src/types/layout.ts",
+        "toPath": "src/types/background.ts",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -39367,6 +39948,16 @@
         "fromPath": "src/features/authoring/public.ts",
         "toPath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx",
         "sourcePath": "src/features/authoring/public.ts"
+      },
+      {
+        "fromPath": "src/features/background/public.ts",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/public.ts"
+      },
+      {
+        "fromPath": "src/features/background/public.ts",
+        "toPath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+        "sourcePath": "src/features/background/public.ts"
       },
       {
         "fromPath": "src/features/badge/public.ts",
@@ -40254,6 +40845,11 @@
         "sourcePath": "src/features/accordion/utils/resolveAccordionToggle.ts"
       },
       {
+        "fromPath": "src/features/background/utils/resolveBackgroundLayerKey.ts",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/utils/resolveBackgroundLayerKey.ts"
+      },
+      {
         "fromPath": "src/features/form/checkbox/public.ts",
         "toPath": "src/types/checkbox.ts",
         "sourcePath": "src/features/form/checkbox/public.ts"
@@ -40302,6 +40898,36 @@
         "fromPath": "src/features/form/text-input/public.ts",
         "toPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
         "sourcePath": "src/features/form/text-input/public.ts"
+      },
+      {
+        "fromPath": "src/features/icon/utils/useResolvedIconProps.ts",
+        "toPath": "src/constants/surfaceColor.ts",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromPath": "src/features/icon/utils/useResolvedIconProps.ts",
+        "toPath": "src/internal/resolvers/resolveTextColor.ts",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromPath": "src/features/icon/utils/useResolvedIconProps.ts",
+        "toPath": "src/types/icon.ts",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromPath": "src/features/icon/utils/useResolvedIconProps.ts",
+        "toPath": "src/types/surfaceColor.ts",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromPath": "src/features/icon/utils/useResolvedIconProps.ts",
+        "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromPath": "src/features/icon/utils/useResolvedIconProps.ts",
+        "toPath": "src/features/theme/utils/resolveToken.ts",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
       },
       {
         "fromPath": "src/features/image/utils/getSourceKey.ts",
@@ -40734,6 +41360,86 @@
         "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.tsx"
       },
       {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "toPath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/internal/resolvePointerEvents.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/types/theme.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/features/image/public.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/features/theme/utils/resolveToken.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/features/background/utils/resolveBackgroundLayerKey.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/features/background/adapters/inbound/GradientRendererContext.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/GradientRendererContext.ts",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/adapters/inbound/GradientRendererContext.ts"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
+        "toPath": "src/features/background/adapters/inbound/GradientRendererContext.ts",
+        "sourcePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx"
+      },
+      {
         "fromPath": "src/features/badge/adapters/inbound/Badge.tsx",
         "toPath": "src/internal/resolvers/index.ts",
         "sourcePath": "src/features/badge/adapters/inbound/Badge.tsx"
@@ -40810,11 +41516,6 @@
       },
       {
         "fromPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "toPath": "src/types/theme.ts",
-        "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
-      },
-      {
-        "fromPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
@@ -40835,11 +41536,6 @@
       },
       {
         "fromPath": "src/features/button/adapters/inbound/IconButton.tsx",
-        "toPath": "src/internal/resolvers/index.ts",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
-      },
-      {
-        "fromPath": "src/features/button/adapters/inbound/IconButton.tsx",
         "toPath": "src/types/button.ts",
         "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
       },
@@ -40850,18 +41546,23 @@
       },
       {
         "fromPath": "src/features/button/adapters/inbound/IconButton.tsx",
-        "toPath": "src/features/layout/public.ts",
+        "toPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
         "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
       },
       {
-        "fromPath": "src/features/button/adapters/inbound/IconButton.tsx",
-        "toPath": "src/features/pressable/public.ts",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
+        "fromPath": "src/features/button/adapters/inbound/IconButton.web.tsx",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/features/button/adapters/inbound/IconButton.web.tsx"
       },
       {
-        "fromPath": "src/features/button/adapters/inbound/IconButton.tsx",
-        "toPath": "src/features/theme/runtime.ts",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
+        "fromPath": "src/features/button/adapters/inbound/IconButton.web.tsx",
+        "toPath": "src/features/icon/adapters/inbound/Icon.web.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/IconButton.web.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/IconButton.web.tsx",
+        "toPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/IconButton.web.tsx"
       },
       {
         "fromPath": "src/features/card/adapters/inbound/Card.tsx",
@@ -40930,32 +41631,12 @@
       },
       {
         "fromPath": "src/features/icon/adapters/inbound/Icon.tsx",
-        "toPath": "src/constants/surfaceColor.ts",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
-      },
-      {
-        "fromPath": "src/features/icon/adapters/inbound/Icon.tsx",
-        "toPath": "src/internal/resolvers/resolveTextColor.ts",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
-      },
-      {
-        "fromPath": "src/features/icon/adapters/inbound/Icon.tsx",
         "toPath": "src/types/icon.ts",
         "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
       },
       {
         "fromPath": "src/features/icon/adapters/inbound/Icon.tsx",
-        "toPath": "src/types/surfaceColor.ts",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
-      },
-      {
-        "fromPath": "src/features/icon/adapters/inbound/Icon.tsx",
-        "toPath": "src/features/theme/runtime.ts",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
-      },
-      {
-        "fromPath": "src/features/icon/adapters/inbound/Icon.tsx",
-        "toPath": "src/features/theme/utils/resolveToken.ts",
+        "toPath": "src/features/icon/utils/useResolvedIconProps.ts",
         "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
       },
       {
@@ -40965,32 +41646,12 @@
       },
       {
         "fromPath": "src/features/icon/adapters/inbound/Icon.web.tsx",
-        "toPath": "src/constants/surfaceColor.ts",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
-      },
-      {
-        "fromPath": "src/features/icon/adapters/inbound/Icon.web.tsx",
-        "toPath": "src/internal/resolvers/resolveTextColor.ts",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
-      },
-      {
-        "fromPath": "src/features/icon/adapters/inbound/Icon.web.tsx",
         "toPath": "src/types/icon.ts",
         "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
       },
       {
         "fromPath": "src/features/icon/adapters/inbound/Icon.web.tsx",
-        "toPath": "src/types/surfaceColor.ts",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
-      },
-      {
-        "fromPath": "src/features/icon/adapters/inbound/Icon.web.tsx",
-        "toPath": "src/features/theme/runtime.ts",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
-      },
-      {
-        "fromPath": "src/features/icon/adapters/inbound/Icon.web.tsx",
-        "toPath": "src/features/theme/utils/resolveToken.ts",
+        "toPath": "src/features/icon/utils/useResolvedIconProps.ts",
         "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
       },
       {
@@ -41140,12 +41801,22 @@
       },
       {
         "fromPath": "src/features/layout/adapters/inbound/View.tsx",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromPath": "src/features/layout/adapters/inbound/View.tsx",
         "toPath": "src/types/layout.ts",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       },
       {
         "fromPath": "src/features/layout/adapters/inbound/View.tsx",
         "toPath": "src/utils/resolveViewStyles.ts",
+        "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromPath": "src/features/layout/adapters/inbound/View.tsx",
+        "toPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       },
       {
@@ -42266,6 +42937,30 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/metadata/repository.test.ts"
+      },
+      {
+        "fromSymbol": "src/types/button.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/types/button.test.ts"
+      },
+      {
+        "fromSymbol": "src/types/button.test.ts",
+        "toSymbol": "accept",
+        "callExpression": "accept",
+        "sourcePath": "src/types/button.test.ts"
+      },
+      {
+        "fromSymbol": "src/types/button.test.ts",
+        "toSymbol": "maybe",
+        "callExpression": "maybe",
+        "sourcePath": "src/types/button.test.ts"
+      },
+      {
+        "fromSymbol": "src/types/button.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/types/button.test.ts"
       },
       {
         "fromSymbol": "src/types/interactionPolicy.test.ts",
@@ -43540,6 +44235,30 @@
         "sourcePath": "src/features/accordion/utils/resolveAccordionToggle.test.ts"
       },
       {
+        "fromSymbol": "useResolvedIconProps",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromSymbol": "useResolvedIconProps",
+        "toSymbol": "resolveToken",
+        "callExpression": "resolveToken",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromSymbol": "useResolvedIconProps",
+        "toSymbol": "isSurfaceColor",
+        "callExpression": "isSurfaceColor",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromSymbol": "useResolvedIconProps",
+        "toSymbol": "resolveTextColor",
+        "callExpression": "resolveTextColor",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
         "fromSymbol": "getSourceKey",
         "toSymbol": "isImageUriSourceList",
         "callExpression": "isImageUriSourceList",
@@ -44512,6 +45231,18 @@
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
       },
       {
+        "fromSymbol": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
+        "toSymbol": "beforeEach",
+        "callExpression": "beforeEach",
+        "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"
+      },
+      {
         "fromSymbol": "renderSelectionDecoration",
         "toSymbol": "renderToString",
         "callExpression": "renderToString",
@@ -44534,6 +45265,90 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx",
+        "toSymbol": "containerStyle",
+        "callExpression": "containerStyle",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.test.tsx"
+      },
+      {
+        "fromSymbol": "BackgroundLayers",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromSymbol": "BackgroundLayers",
+        "toSymbol": "resolvePointerEvents",
+        "callExpression": "resolvePointerEvents",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toSymbol": "renderLayer",
+        "callExpression": "renderLayer",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromSymbol": "renderLayer",
+        "toSymbol": "resolveBackgroundLayerKey",
+        "callExpression": "resolveBackgroundLayerKey",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromSymbol": "renderLayer",
+        "toSymbol": "resolveToken",
+        "callExpression": "resolveToken",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromSymbol": "renderLayer",
+        "toSymbol": "resolveGradientProps",
+        "callExpression": "resolveGradientProps",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "resolveToken",
+        "callExpression": "resolveToken",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromSymbol": "resolveGradientProps",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/GradientRendererContext.ts",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/features/background/adapters/inbound/GradientRendererContext.ts"
       },
       {
         "fromSymbol": "Badge",
@@ -44584,15 +45399,27 @@
         "sourcePath": "src/features/button/adapters/inbound/Button.web.test.tsx"
       },
       {
+        "fromSymbol": "render",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/button/adapters/inbound/Button.web.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/Button.web.test.tsx",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/features/button/adapters/inbound/Button.web.test.tsx"
+      },
+      {
         "fromSymbol": "ButtonPresentation",
-        "toSymbol": "useTheme",
-        "callExpression": "useTheme",
+        "toSymbol": "isIconOnly",
+        "callExpression": "isIconOnly",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
       {
         "fromSymbol": "ButtonPresentation",
-        "toSymbol": "resolveControlSize",
-        "callExpression": "resolveControlSize",
+        "toSymbol": "extractPressableProps",
+        "callExpression": "extractPressableProps",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
       {
@@ -44603,6 +45430,18 @@
       },
       {
         "fromSymbol": "ButtonContent",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
+      },
+      {
+        "fromSymbol": "ButtonContent",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
+      },
+      {
+        "fromSymbol": "ButtonContent",
         "toSymbol": "resolveButtonColors",
         "callExpression": "resolveButtonColors",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
@@ -44611,6 +45450,12 @@
         "fromSymbol": "ButtonContent",
         "toSymbol": "resolveIconSize",
         "callExpression": "resolveIconSize",
+        "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
+      },
+      {
+        "fromSymbol": "renderIcon",
+        "toSymbol": "resolveAccessoryStyle",
+        "callExpression": "resolveAccessoryStyle",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
       {
@@ -44621,39 +45466,15 @@
       },
       {
         "fromSymbol": "ButtonContent",
-        "toSymbol": "resolveAccessoryStyle",
-        "callExpression": "resolveAccessoryStyle",
+        "toSymbol": "renderIcon",
+        "callExpression": "renderIcon",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
       {
-        "fromSymbol": "IconButton",
-        "toSymbol": "useTheme",
-        "callExpression": "useTheme",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
-      },
-      {
-        "fromSymbol": "IconButton",
-        "toSymbol": "resolveControlSize",
-        "callExpression": "resolveControlSize",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
-      },
-      {
-        "fromSymbol": "src/features/button/adapters/inbound/IconButton.tsx",
-        "toSymbol": "resolveButtonColors",
-        "callExpression": "resolveButtonColors",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
-      },
-      {
-        "fromSymbol": "src/features/button/adapters/inbound/IconButton.tsx",
-        "toSymbol": "resolveIconButtonStyle",
-        "callExpression": "resolveIconButtonStyle",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
-      },
-      {
-        "fromSymbol": "src/features/button/adapters/inbound/IconButton.tsx",
-        "toSymbol": "resolveIconSize",
-        "callExpression": "resolveIconSize",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
+        "fromSymbol": "ButtonContent",
+        "toSymbol": "resolveLabelStyle",
+        "callExpression": "resolveLabelStyle",
+        "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
       {
         "fromSymbol": "Card",
@@ -44741,50 +45562,14 @@
       },
       {
         "fromSymbol": "Icon",
-        "toSymbol": "useTheme",
-        "callExpression": "useTheme",
+        "toSymbol": "useResolvedIconProps",
+        "callExpression": "useResolvedIconProps",
         "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
       },
       {
         "fromSymbol": "Icon",
-        "toSymbol": "resolveToken",
-        "callExpression": "resolveToken",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
-      },
-      {
-        "fromSymbol": "Icon",
-        "toSymbol": "isSurfaceColor",
-        "callExpression": "isSurfaceColor",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
-      },
-      {
-        "fromSymbol": "Icon",
-        "toSymbol": "resolveTextColor",
-        "callExpression": "resolveTextColor",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
-      },
-      {
-        "fromSymbol": "Icon",
-        "toSymbol": "useTheme",
-        "callExpression": "useTheme",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
-      },
-      {
-        "fromSymbol": "Icon",
-        "toSymbol": "resolveToken",
-        "callExpression": "resolveToken",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
-      },
-      {
-        "fromSymbol": "Icon",
-        "toSymbol": "isSurfaceColor",
-        "callExpression": "isSurfaceColor",
-        "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
-      },
-      {
-        "fromSymbol": "Icon",
-        "toSymbol": "resolveTextColor",
-        "callExpression": "resolveTextColor",
+        "toSymbol": "useResolvedIconProps",
+        "callExpression": "useResolvedIconProps",
         "sourcePath": "src/features/icon/adapters/inbound/Icon.web.tsx"
       },
       {
@@ -45161,14 +45946,20 @@
       },
       {
         "fromSymbol": "View",
+        "toSymbol": "resolveSelectionOutline",
+        "callExpression": "resolveSelectionOutline",
+        "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromSymbol": "View",
         "toSymbol": "resolveSelectionResponder",
         "callExpression": "resolveSelectionResponder",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       },
       {
         "fromSymbol": "View",
-        "toSymbol": "resolveSelectionOutline",
-        "callExpression": "resolveSelectionOutline",
+        "toSymbol": "resolveCornerRadii",
+        "callExpression": "resolveCornerRadii",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       },
       {
@@ -47017,6 +47808,11 @@
       },
       {
         "fromSymbol": "AppBarProps",
+        "toType": "BackgroundLayer",
+        "sourcePath": "src/types/app-bar.ts"
+      },
+      {
+        "fromSymbol": "AppBarProps",
         "toType": "ColorValue",
         "sourcePath": "src/types/app-bar.ts"
       },
@@ -47071,6 +47867,96 @@
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
       },
       {
+        "fromSymbol": "ColorBackgroundLayer",
+        "toType": "ColorValue",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientBackgroundLayer",
+        "toType": "BackgroundGradientColors",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientBackgroundLayer",
+        "toType": "BackgroundGradientLocations",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientBackgroundLayer",
+        "toType": "BackgroundGradientPoint",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientBackgroundLayer",
+        "toType": "ColorValue",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "BackgroundGradientColors",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "BackgroundGradientLocations",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "BackgroundGradientPoint",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "React",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "ReactNode",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "StyleProp",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "ViewStyle",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProviderProps",
+        "toType": "GradientRenderer",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProviderProps",
+        "toType": "React",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProviderProps",
+        "toType": "ReactNode",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "ImageBackgroundLayer",
+        "toType": "SurfaceImageSource",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProvider",
+        "toType": "GradientRendererProviderProps",
+        "sourcePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx"
+      },
+      {
+        "fromSymbol": "GradientRendererProvider",
+        "toType": "React",
+        "sourcePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx"
+      },
+      {
         "fromSymbol": "BadgeProps",
         "toType": "ControlSize",
         "sourcePath": "src/types/badge.ts"
@@ -47096,78 +47982,13 @@
         "sourcePath": "src/features/badge/adapters/inbound/Badge.tsx"
       },
       {
-        "fromSymbol": "ButtonProps",
+        "fromSymbol": "IconButtonProps",
         "toType": "AccessibilityState",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "ButtonLabelWeight",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "ButtonVariant",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "ColorValue",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "ControlSize",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "GestureResponderEvent",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "IconSource",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "InteractionPolicy",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "RadiusValue",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "React",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "ReactNode",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "Responsive",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "SelectionDecoration",
-        "sourcePath": "src/types/button.ts"
-      },
-      {
-        "fromSymbol": "ButtonProps",
-        "toType": "SpaceValue",
         "sourcePath": "src/types/button.ts"
       },
       {
         "fromSymbol": "IconButtonProps",
-        "toType": "AccessibilityState",
+        "toType": "BackgroundLayer",
         "sourcePath": "src/types/button.ts"
       },
       {
@@ -47242,6 +48063,11 @@
       },
       {
         "fromSymbol": "CardProps",
+        "toType": "BackgroundLayer",
+        "sourcePath": "src/types/card.ts"
+      },
+      {
+        "fromSymbol": "CardProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/card.ts"
       },
@@ -47304,6 +48130,11 @@
         "fromSymbol": "FontProvider",
         "toType": "FontProviderProps",
         "sourcePath": "src/features/font/adapters/inbound/FontProvider.tsx"
+      },
+      {
+        "fromSymbol": "CheckboxProps",
+        "toType": "BackgroundLayer",
+        "sourcePath": "src/types/checkbox.ts"
       },
       {
         "fromSymbol": "CheckboxProps",
@@ -47387,6 +48218,11 @@
       },
       {
         "fromSymbol": "RadioProps",
+        "toType": "BackgroundLayer",
+        "sourcePath": "src/types/radio.ts"
+      },
+      {
+        "fromSymbol": "RadioProps",
         "toType": "ColorValue",
         "sourcePath": "src/types/radio.ts"
       },
@@ -47444,6 +48280,11 @@
         "fromSymbol": "Radio",
         "toType": "React",
         "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+      },
+      {
+        "fromSymbol": "SwitchProps",
+        "toType": "BackgroundLayer",
+        "sourcePath": "src/types/switch.ts"
       },
       {
         "fromSymbol": "SwitchProps",
@@ -47792,6 +48633,11 @@
       },
       {
         "fromSymbol": "DividerProps",
+        "toType": "BackgroundLayer",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "DividerProps",
         "toType": "ColorValue",
         "sourcePath": "src/types/layout.ts"
       },
@@ -47838,6 +48684,11 @@
       {
         "fromSymbol": "GridProps",
         "toType": "AccessibilityState",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "GridProps",
+        "toType": "BackgroundLayer",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -48053,6 +48904,11 @@
       {
         "fromSymbol": "ViewProps",
         "toType": "AccessibilityState",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "ViewProps",
+        "toType": "BackgroundLayer",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -48307,6 +49163,11 @@
       },
       {
         "fromSymbol": "PressableProps",
+        "toType": "BackgroundLayer",
+        "sourcePath": "src/types/pressable.ts"
+      },
+      {
+        "fromSymbol": "PressableProps",
         "toType": "ColorValue",
         "sourcePath": "src/types/pressable.ts"
       },
@@ -48378,6 +49239,11 @@
       {
         "fromSymbol": "SurfaceProps",
         "toType": "AccessibilityState",
+        "sourcePath": "src/types/surface.ts"
+      },
+      {
+        "fromSymbol": "SurfaceProps",
+        "toType": "BackgroundLayer",
         "sourcePath": "src/types/surface.ts"
       },
       {
@@ -49168,6 +50034,12 @@
         "sourcePath": "src/features/font/adapters/inbound/FontProvider.tsx"
       },
       {
+        "fromComponent": "GradientRendererProvider",
+        "toComponent": "GradientRendererContext",
+        "jsxElement": "<GradientRendererContext value={renderer}>",
+        "sourcePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx"
+      },
+      {
         "fromComponent": "Grid",
         "toComponent": "View",
         "jsxElement": "<View {...props} style={[resolveGridStyle(rowSpacing, colSpacing), props.style]}>",
@@ -49188,25 +50060,13 @@
       {
         "fromComponent": "Icon",
         "toComponent": "PortableIcon",
-        "jsxElement": "<PortableIcon {...props} color={resolvedColor} size={resolvedSize} />",
+        "jsxElement": "<PortableIcon {...useResolvedIconProps(props)} />",
         "sourcePath": "src/features/icon/adapters/inbound/Icon.tsx"
       },
       {
         "fromComponent": "IconButton",
-        "toComponent": "Pressable",
-        "jsxElement": "<Pressable\n      {...props}\n      accessibilityLabel={accessibilityLabel}\n      disabled={disabled}\n      onPress={onPress}\n      testID={testID}\n    >",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
-      },
-      {
-        "fromComponent": "IconButton",
-        "toComponent": "View",
-        "jsxElement": "<View\n            radius={controlSize.borderRadius}\n            style={resolveIconButtonStyle(controlSize, colors, variant)}\n          >",
-        "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
-      },
-      {
-        "fromComponent": "IconButton",
-        "toComponent": "Icon",
-        "jsxElement": "<Icon {...icon} color={colors.contentColor} size={resolveIconSize(theme, size)} />",
+        "toComponent": "ButtonPresentation",
+        "jsxElement": "<ButtonPresentation {...props} Icon={Icon} leadingIcon={icon} variant={variant} />",
         "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
       },
       {
@@ -49506,7 +50366,13 @@
       {
         "fromComponent": "View",
         "toComponent": "ReactNativeView",
-        "jsxElement": "<ReactNativeView\n      {...resolvedPointerEvents?.props}\n      accessible={accessible}\n      accessibilityLabel={accessibilityLabel}\n      accessibilityLabelledBy={accessibilityLabelledBy}\n      accessibilityRole={accessibilityRole}\n      accessibilityState={accessibilityState}\n      nativeID={nativeID}\n      onResponderRelease={selectionResponder.onResponderRelease}\n      onResponderTerminationRequest={selectionResponder.onResponderTerminationRequest}\n      onStartShouldSetResponder={selectionResponder.onStartShouldSetResponder}\n      testID={testID}\n      style={[\n        resolved,\n        resolvedPointerEvents?.style,\n        style,\n        resolveSelectionOutline(selectionDecoration, theme.semantics.highlight.outline),\n      ]}\n    >",
+        "jsxElement": "<ReactNativeView\n      {...resolvedPointerEvents?.props}\n      accessible={accessible}\n      accessibilityLabel={accessibilityLabel}\n      accessibilityLabelledBy={accessibilityLabelledBy}\n      accessibilityRole={accessibilityRole}\n      accessibilityState={accessibilityState}\n      nativeID={nativeID}\n      onResponderRelease={selectionResponder.onResponderRelease}\n      onResponderTerminationRequest={selectionResponder.onResponderTerminationRequest}\n      onStartShouldSetResponder={selectionResponder.onStartShouldSetResponder}\n      testID={testID}\n      style={viewStyle}\n    >",
+        "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromComponent": "View",
+        "toComponent": "BackgroundLayers",
+        "jsxElement": "<BackgroundLayers layers={backgroundLayers} cornerRadii={resolveCornerRadii(viewStyle)} />",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       }
     ]

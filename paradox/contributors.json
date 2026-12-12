@@ -23,6 +23,10 @@
     {
       "login": "Copilot",
       "id": 198982749
+    },
+    {
+      "login": "claude",
+      "id": 81847
     }
   ]
 }

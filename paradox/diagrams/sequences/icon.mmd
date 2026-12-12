@@ -5,24 +5,21 @@ sequenceDiagram
   participant participant_resolveTextColor as resolveTextColor
   participant participant_resolveToken as resolveToken
   participant participant_use as use
+  participant participant_useResolvedIconProps as useResolvedIconProps
   participant participant_useTheme as useTheme
-  participant_Icon->>participant_useTheme: useTheme()
+  participant_Icon->>participant_useResolvedIconProps: useResolvedIconProps()
+  participant_useResolvedIconProps->>participant_useTheme: useTheme()
   participant_useTheme->>participant_use: use()
   participant_use-->>participant_useTheme: return
-  participant_useTheme-->>participant_Icon: return
-  participant_Icon->>participant_resolveToken: resolveToken()
-  participant_resolveToken-->>participant_Icon: return
-  participant_Icon->>participant_isSurfaceColor: isSurfaceColor()
-  participant_isSurfaceColor-->>participant_Icon: return
-  participant_Icon->>participant_resolveTextColor: resolveTextColor()
+  participant_useTheme-->>participant_useResolvedIconProps: return
+  participant_useResolvedIconProps->>participant_resolveToken: resolveToken()
+  participant_resolveToken-->>participant_useResolvedIconProps: return
+  participant_useResolvedIconProps->>participant_isSurfaceColor: isSurfaceColor()
+  participant_isSurfaceColor-->>participant_useResolvedIconProps: return
+  participant_useResolvedIconProps->>participant_resolveTextColor: resolveTextColor()
   participant_resolveTextColor->>participant_resolveSurfaceColor: resolveSurfaceColor()
   participant_resolveSurfaceColor-->>participant_resolveTextColor: return
-  participant_resolveTextColor-->>participant_Icon: return
-  participant_Icon->>participant_useTheme: useTheme()
-  participant_useTheme-->>participant_Icon: return
-  participant_Icon->>participant_resolveToken: resolveToken()
-  participant_resolveToken-->>participant_Icon: return
-  participant_Icon->>participant_isSurfaceColor: isSurfaceColor()
-  participant_isSurfaceColor-->>participant_Icon: return
-  participant_Icon->>participant_resolveTextColor: resolveTextColor()
-  participant_resolveTextColor-->>participant_Icon: return
+  participant_resolveTextColor-->>participant_useResolvedIconProps: return
+  participant_useResolvedIconProps-->>participant_Icon: return
+  participant_Icon->>participant_useResolvedIconProps: useResolvedIconProps()
+  participant_useResolvedIconProps-->>participant_Icon: return
