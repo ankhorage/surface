@@ -252,7 +252,7 @@ describe('native peer compatibility contract', () => {
       '@react-native-vector-icons/material-design-icons': '^13.1.3 || 14.0.0',
     });
     expect(packageJson.devDependencies.react).toBe('19.3.1');
-    expect(packageJson.devDependencies['react-native']).toBe('0.88.1');
+    expect(packageJson.devDependencies['react-native']).toBe('0.88.2');
     expect(packageJson.devDependencies['react-native-safe-area-context']).toBe('~5.11.1');
     expect(packageJson.devDependencies['react-native-svg']).toMatch(/^15\.16\.\d+$/);
   });
