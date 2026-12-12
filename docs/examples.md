@@ -54,7 +54,7 @@ import { Button, Modal, Stack, Text } from '@ankhorage/surface';
 
 export function ConfirmModal() {
   return (
-    <Modal visible={open} onDismiss={() => setOpen(false)}>
+    <Modal visible={open} onRequestClose={() => setOpen(false)}>
       <Stack gap="m">
         <Text variant="body">Delete this item?</Text>
         <Button color="danger">Delete</Button>

@@ -80,7 +80,7 @@ export function OverlayExample() {
     <ThemeProvider initialConfig={docsThemeConfig}>
       <View gap="m" p="l">
         <Button onPress={() => setModalVisible(true)}>Open modal</Button>
-        <Modal onDismiss={() => setModalVisible(false)} visible={modalVisible}>
+        <Modal onRequestClose={() => setModalVisible(false)} visible={modalVisible}>
           <Card>
             <View gap="s">
               <Text variant="label" weight="semiBold">
