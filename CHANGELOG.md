@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 10.0.1
+
+### Patch Changes
+
+- 470d803: Update dependencies: `@ankhorage/contracts`.
+
 ## 10.0.0
 
 ### Major Changes
