@@ -12,6 +12,8 @@ graph TD
   package__ankhorage_surface -.-> module_src_accordion_ts
   module_src_app_bar_ts["src/app-bar.ts"]
   package__ankhorage_surface -.-> module_src_app_bar_ts
+  module_src_authoring_controls_browser_ts["src/authoring-controls.browser.ts"]
+  package__ankhorage_surface -.-> module_src_authoring_controls_browser_ts
   module_src_badge_ts["src/badge.ts"]
   package__ankhorage_surface -.-> module_src_badge_ts
   module_src_bottom_sheet_flat_list_browser_ts["src/bottom-sheet-flat-list.browser.ts"]
@@ -139,13 +141,19 @@ graph TD
   module_src_features_accordion_utils_resolveAccordionToggle_ts --> module_src_types_accordion_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx["src/features/app-bar/adapters/inbound/AppBar.tsx"]
   package__ankhorage_surface -.-> module_src_features_app_bar_adapters_inbound_AppBar_tsx
+  module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_app_bar_utils_resolveAppBarSafeArea_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_layout_public_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_theme_runtime_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_types_app_bar_ts
-  module_src_features_app_bar_adapters_inbound_SafeAreaInsetsContext_web_ts["src/features/app-bar/adapters/inbound/SafeAreaInsetsContext.web.ts"]
-  package__ankhorage_surface -.-> module_src_features_app_bar_adapters_inbound_SafeAreaInsetsContext_web_ts
   module_src_features_app_bar_public_ts["src/features/app-bar/public.ts"]
   package__ankhorage_surface -.-> module_src_features_app_bar_public_ts
+  module_src_features_app_bar_utils_resolveAppBarSafeArea_test_ts["src/features/app-bar/utils/resolveAppBarSafeArea.test.ts"]
+  package__ankhorage_surface -.-> module_src_features_app_bar_utils_resolveAppBarSafeArea_test_ts
+  module_src_features_app_bar_utils_resolveAppBarSafeArea_test_ts --> module_src_features_app_bar_utils_resolveAppBarSafeArea_ts
+  module_src_features_app_bar_utils_resolveAppBarSafeArea_test_ts --> module_src_features_layout_utils_resolveSafeAreaInsets_ts
+  module_src_features_app_bar_utils_resolveAppBarSafeArea_ts["src/features/app-bar/utils/resolveAppBarSafeArea.ts"]
+  package__ankhorage_surface -.-> module_src_features_app_bar_utils_resolveAppBarSafeArea_ts
+  module_src_features_app_bar_utils_resolveAppBarSafeArea_ts --> module_src_types_layout_ts
   module_src_features_authoring_adapters_inbound_SelectionDecoration_test_tsx["src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"]
   package__ankhorage_surface -.-> module_src_features_authoring_adapters_inbound_SelectionDecoration_test_tsx
   module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx["src/features/authoring/adapters/inbound/SelectionDecoration.tsx"]
@@ -461,6 +469,11 @@ graph TD
   module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_utils_resolveSpacing_ts
   module_src_features_layout_adapters_inbound_ReactNativeWebStyleSheet_tsx["src/features/layout/adapters/inbound/ReactNativeWebStyleSheet.tsx"]
   package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_ReactNativeWebStyleSheet_tsx
+  module_src_features_layout_adapters_inbound_SafeAreaEdgesContext_ts["src/features/layout/adapters/inbound/SafeAreaEdgesContext.ts"]
+  package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_SafeAreaEdgesContext_ts
+  module_src_features_layout_adapters_inbound_SafeAreaEdgesContext_ts --> module_src_types_layout_ts
+  module_src_features_layout_adapters_inbound_SafeAreaInsetsContext_ts["src/features/layout/adapters/inbound/SafeAreaInsetsContext.ts"]
+  package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_SafeAreaInsetsContext_ts
   module_src_features_layout_adapters_inbound_ScrollView_test_tsx["src/features/layout/adapters/inbound/ScrollView.test.tsx"]
   package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_ScrollView_test_tsx
   module_src_features_layout_adapters_inbound_ScrollView_tsx["src/features/layout/adapters/inbound/ScrollView.tsx"]
@@ -469,10 +482,23 @@ graph TD
   module_src_features_layout_adapters_inbound_ScrollView_tsx --> module_src_features_theme_runtime_ts
   module_src_features_layout_adapters_inbound_ScrollView_tsx --> module_src_types_layout_ts
   module_src_features_layout_adapters_inbound_ScrollView_tsx --> module_src_utils_resolveViewStyles_ts
+  module_src_features_layout_adapters_inbound_useSafeAreaPadding_ts["src/features/layout/adapters/inbound/useSafeAreaPadding.ts"]
+  package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_useSafeAreaPadding_ts
+  module_src_features_layout_adapters_inbound_useSafeAreaPadding_ts --> module_src_features_layout_adapters_inbound_SafeAreaInsetsContext_ts
+  module_src_features_layout_adapters_inbound_useSafeAreaPadding_ts --> module_src_features_layout_utils_resolveSafeAreaInsets_ts
+  module_src_features_layout_adapters_inbound_useSafeAreaPadding_ts --> module_src_types_layout_ts
+  module_src_features_layout_adapters_inbound_useSafeAreaPadding_web_ts["src/features/layout/adapters/inbound/useSafeAreaPadding.web.ts"]
+  package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_useSafeAreaPadding_web_ts
+  module_src_features_layout_adapters_inbound_useSafeAreaPadding_web_ts --> module_src_features_layout_utils_resolveSafeAreaInsets_web_ts
+  module_src_features_layout_adapters_inbound_useSafeAreaPadding_web_ts --> module_src_types_layout_ts
+  module_src_features_layout_adapters_inbound_View_safeArea_test_tsx["src/features/layout/adapters/inbound/View.safeArea.test.tsx"]
+  package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_View_safeArea_test_tsx
   module_src_features_layout_adapters_inbound_View_tsx["src/features/layout/adapters/inbound/View.tsx"]
   package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_View_tsx
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_core_responsive_index_ts
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_features_background_adapters_inbound_BackgroundLayers_tsx
+  module_src_features_layout_adapters_inbound_View_tsx --> module_src_features_layout_adapters_inbound_SafeAreaEdgesContext_ts
+  module_src_features_layout_adapters_inbound_View_tsx --> module_src_features_layout_adapters_inbound_useSafeAreaPadding_ts
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_features_theme_runtime_ts
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_internal_resolvePointerEvents_ts
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_types_background_ts
@@ -480,6 +506,23 @@ graph TD
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_utils_resolveViewStyles_ts
   module_src_features_layout_public_ts["src/features/layout/public.ts"]
   package__ankhorage_surface -.-> module_src_features_layout_public_ts
+  module_src_features_layout_utils_resolveSafeAreaEdges_ts["src/features/layout/utils/resolveSafeAreaEdges.ts"]
+  package__ankhorage_surface -.-> module_src_features_layout_utils_resolveSafeAreaEdges_ts
+  module_src_features_layout_utils_resolveSafeAreaEdges_ts --> module_src_types_layout_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_test_ts["src/features/layout/utils/resolveSafeAreaInsets.test.ts"]
+  package__ankhorage_surface -.-> module_src_features_layout_utils_resolveSafeAreaInsets_test_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_test_ts --> module_src_features_layout_utils_resolveSafeAreaInsets_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_ts["src/features/layout/utils/resolveSafeAreaInsets.ts"]
+  package__ankhorage_surface -.-> module_src_features_layout_utils_resolveSafeAreaInsets_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_ts --> module_src_features_layout_utils_resolveSafeAreaEdges_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_ts --> module_src_types_layout_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_web_test_ts["src/features/layout/utils/resolveSafeAreaInsets.web.test.ts"]
+  package__ankhorage_surface -.-> module_src_features_layout_utils_resolveSafeAreaInsets_web_test_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_web_test_ts --> module_src_features_layout_utils_resolveSafeAreaInsets_web_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_web_ts["src/features/layout/utils/resolveSafeAreaInsets.web.ts"]
+  package__ankhorage_surface -.-> module_src_features_layout_utils_resolveSafeAreaInsets_web_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_web_ts --> module_src_features_layout_utils_resolveSafeAreaEdges_ts
+  module_src_features_layout_utils_resolveSafeAreaInsets_web_ts --> module_src_types_layout_ts
   module_src_features_list_adapters_inbound_List_tsx["src/features/list/adapters/inbound/List.tsx"]
   package__ankhorage_surface -.-> module_src_features_list_adapters_inbound_List_tsx
   module_src_features_list_adapters_inbound_List_tsx --> module_src_features_layout_public_ts

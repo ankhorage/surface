@@ -4,6 +4,7 @@ graph LR
   module_src_accordion_trigger_ts["src/accordion-trigger.ts"]
   module_src_accordion_ts["src/accordion.ts"]
   module_src_app_bar_ts["src/app-bar.ts"]
+  module_src_authoring_controls_browser_ts["src/authoring-controls.browser.ts"]
   module_src_badge_ts["src/badge.ts"]
   module_src_bottom_sheet_flat_list_browser_ts["src/bottom-sheet-flat-list.browser.ts"]
   module_src_bottom_sheet_flat_list_ts["src/bottom-sheet-flat-list.ts"]
@@ -50,8 +51,9 @@ graph LR
   module_src_features_accordion_utils_resolveAccordionToggle_test_ts["src/features/accordion/utils/resolveAccordionToggle.test.ts"]
   module_src_features_accordion_utils_resolveAccordionToggle_ts["src/features/accordion/utils/resolveAccordionToggle.ts"]
   module_src_features_app_bar_adapters_inbound_AppBar_tsx["src/features/app-bar/adapters/inbound/AppBar.tsx"]
-  module_src_features_app_bar_adapters_inbound_SafeAreaInsetsContext_web_ts["src/features/app-bar/adapters/inbound/SafeAreaInsetsContext.web.ts"]
   module_src_features_app_bar_public_ts["src/features/app-bar/public.ts"]
+  module_src_features_app_bar_utils_resolveAppBarSafeArea_test_ts["src/features/app-bar/utils/resolveAppBarSafeArea.test.ts"]
+  module_src_features_app_bar_utils_resolveAppBarSafeArea_ts["src/features/app-bar/utils/resolveAppBarSafeArea.ts"]
   module_src_features_authoring_adapters_inbound_SelectionDecoration_test_tsx["src/features/authoring/adapters/inbound/SelectionDecoration.test.tsx"]
   module_src_features_authoring_adapters_inbound_SelectionDecoration_tsx["src/features/authoring/adapters/inbound/SelectionDecoration.tsx"]
   module_src_features_authoring_browser_ts["src/features/authoring/browser.ts"]
@@ -134,10 +136,20 @@ graph LR
   module_src_features_layout_adapters_inbound_Divider_tsx["src/features/layout/adapters/inbound/Divider.tsx"]
   module_src_features_layout_adapters_inbound_Grid_tsx["src/features/layout/adapters/inbound/Grid.tsx"]
   module_src_features_layout_adapters_inbound_ReactNativeWebStyleSheet_tsx["src/features/layout/adapters/inbound/ReactNativeWebStyleSheet.tsx"]
+  module_src_features_layout_adapters_inbound_SafeAreaEdgesContext_ts["src/features/layout/adapters/inbound/SafeAreaEdgesContext.ts"]
+  module_src_features_layout_adapters_inbound_SafeAreaInsetsContext_ts["src/features/layout/adapters/inbound/SafeAreaInsetsContext.ts"]
   module_src_features_layout_adapters_inbound_ScrollView_test_tsx["src/features/layout/adapters/inbound/ScrollView.test.tsx"]
   module_src_features_layout_adapters_inbound_ScrollView_tsx["src/features/layout/adapters/inbound/ScrollView.tsx"]
+  module_src_features_layout_adapters_inbound_useSafeAreaPadding_ts["src/features/layout/adapters/inbound/useSafeAreaPadding.ts"]
+  module_src_features_layout_adapters_inbound_useSafeAreaPadding_web_ts["src/features/layout/adapters/inbound/useSafeAreaPadding.web.ts"]
+  module_src_features_layout_adapters_inbound_View_safeArea_test_tsx["src/features/layout/adapters/inbound/View.safeArea.test.tsx"]
   module_src_features_layout_adapters_inbound_View_tsx["src/features/layout/adapters/inbound/View.tsx"]
   module_src_features_layout_public_ts["src/features/layout/public.ts"]
+  module_src_features_layout_utils_resolveSafeAreaEdges_ts["src/features/layout/utils/resolveSafeAreaEdges.ts"]
+  module_src_features_layout_utils_resolveSafeAreaInsets_test_ts["src/features/layout/utils/resolveSafeAreaInsets.test.ts"]
+  module_src_features_layout_utils_resolveSafeAreaInsets_ts["src/features/layout/utils/resolveSafeAreaInsets.ts"]
+  module_src_features_layout_utils_resolveSafeAreaInsets_web_test_ts["src/features/layout/utils/resolveSafeAreaInsets.web.test.ts"]
+  module_src_features_layout_utils_resolveSafeAreaInsets_web_ts["src/features/layout/utils/resolveSafeAreaInsets.web.ts"]
   module_src_features_list_adapters_inbound_List_tsx["src/features/list/adapters/inbound/List.tsx"]
   module_src_features_list_adapters_inbound_ListItem_tsx["src/features/list/adapters/inbound/ListItem.tsx"]
   module_src_features_list_public_test_ts["src/features/list/public.test.ts"]
@@ -399,6 +411,7 @@ graph LR
   module_src_types_app_bar_ts --> export_AppBarProps
   export_AppBarProps -.-> export_BackgroundLayer
   export_AppBarProps -.-> export_Responsive
+  export_AppBarProps -.-> export_SafeAreaEdge
   export_BackgroundCornerRadii["BackgroundCornerRadii"]
   module_src_types_background_ts --> export_BackgroundCornerRadii
   export_BackgroundGradientColors["BackgroundGradientColors"]
@@ -440,6 +453,7 @@ graph LR
   module_src_types_card_ts --> export_CardProps
   export_CardProps -.-> export_BackgroundLayer
   export_CardProps -.-> export_Responsive
+  export_CardProps -.-> export_SafeAreaEdge
   export_CardProps -.-> export_SurfaceVariant
   export_Checkbox["Checkbox"]
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> export_Checkbox
@@ -450,6 +464,7 @@ graph LR
   export_CheckboxProps -.-> export_InteractionPolicy
   export_CheckboxProps -.-> export_PressableFeedback
   export_CheckboxProps -.-> export_Responsive
+  export_CheckboxProps -.-> export_SafeAreaEdge
   export_ColorBackgroundLayer["ColorBackgroundLayer"]
   module_src_types_background_ts --> export_ColorBackgroundLayer
   export_ContentSemantics["ContentSemantics"]
@@ -464,6 +479,7 @@ graph LR
   module_src_types_layout_ts --> export_DividerProps
   export_DividerProps -.-> export_BackgroundLayer
   export_DividerProps -.-> export_Responsive
+  export_DividerProps -.-> export_SafeAreaEdge
   export_Field["Field"]
   module_src_features_form_field_adapters_inbound_Field_tsx --> export_Field
   export_Field -.-> export_FieldProps
@@ -507,6 +523,7 @@ graph LR
   module_src_types_layout_ts --> export_GridProps
   export_GridProps -.-> export_BackgroundLayer
   export_GridProps -.-> export_Responsive
+  export_GridProps -.-> export_SafeAreaEdge
   export_Heading["Heading"]
   module_src_features_typography_adapters_inbound_Heading_tsx --> export_Heading
   export_Heading -.-> export_HeadingProps
@@ -528,6 +545,7 @@ graph LR
   export_IconButtonProps -.-> export_InteractionPolicy
   export_IconButtonProps -.-> export_PressableFeedback
   export_IconButtonProps -.-> export_Responsive
+  export_IconButtonProps -.-> export_SafeAreaEdge
   export_IconProps["IconProps"]
   module_src_types_icon_ts --> export_IconProps
   export_IconProvider["IconProvider"]
@@ -612,6 +630,7 @@ graph LR
   export_PressableProps -.-> export_InteractionPolicy
   export_PressableProps -.-> export_PressableFeedback
   export_PressableProps -.-> export_Responsive
+  export_PressableProps -.-> export_SafeAreaEdge
   export_Radio["Radio"]
   module_src_features_form_radio_adapters_inbound_Radio_tsx --> export_Radio
   export_Radio -.-> export_RadioProps
@@ -621,6 +640,7 @@ graph LR
   export_RadioProps -.-> export_InteractionPolicy
   export_RadioProps -.-> export_PressableFeedback
   export_RadioProps -.-> export_Responsive
+  export_RadioProps -.-> export_SafeAreaEdge
   export_ReactNativeWebStyleSheet["ReactNativeWebStyleSheet"]
   module_src_features_layout_adapters_inbound_ReactNativeWebStyleSheet_tsx --> export_ReactNativeWebStyleSheet
   export_resolveResponsive["resolveResponsive"]
@@ -634,6 +654,8 @@ graph LR
   module_src_core_responsive_types_ts --> export_ResponsiveRuntime
   export_RoleSemantics["RoleSemantics"]
   module_src_types_theme_ts --> export_RoleSemantics
+  export_SafeAreaEdge["SafeAreaEdge"]
+  module_src_types_layout_ts --> export_SafeAreaEdge
   export_ScrollView["ScrollView"]
   module_src_features_layout_adapters_inbound_ScrollView_tsx --> export_ScrollView
   export_ScrollView -.-> export_ScrollViewProps
@@ -681,6 +703,7 @@ graph LR
   module_src_types_surface_ts --> export_SurfaceProps
   export_SurfaceProps -.-> export_BackgroundLayer
   export_SurfaceProps -.-> export_Responsive
+  export_SurfaceProps -.-> export_SafeAreaEdge
   export_SurfaceProps -.-> export_SurfaceVariant
   export_SurfaceSemantics["SurfaceSemantics"]
   module_src_types_theme_ts --> export_SurfaceSemantics
@@ -708,6 +731,7 @@ graph LR
   export_SwitchProps -.-> export_InteractionPolicy
   export_SwitchProps -.-> export_PressableFeedback
   export_SwitchProps -.-> export_Responsive
+  export_SwitchProps -.-> export_SafeAreaEdge
   export_Tab["Tab"]
   module_src_features_tabs_adapters_inbound_Tab_tsx --> export_Tab
   export_Tab -.-> export_TabProps
@@ -822,3 +846,4 @@ graph LR
   module_src_types_layout_ts --> export_ViewProps
   export_ViewProps -.-> export_BackgroundLayer
   export_ViewProps -.-> export_Responsive
+  export_ViewProps -.-> export_SafeAreaEdge

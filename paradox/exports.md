@@ -789,6 +789,7 @@ Renders application chrome with optional safe-area padding and leading/trailing 
   divider = false,
   contentStyle,
   bg,
+  safeArea,
   style,
   ...props
 }: AppBarProps) => React.JSX.Element`
@@ -800,6 +801,7 @@ Renders application chrome with optional safe-area padding and leading/trailing 
   divider = false,
   contentStyle,
   bg,
+  safeArea,
   style,
   ...props
 }: `AppBarProps`
@@ -867,6 +869,7 @@ Source: `src/types/app-bar.ts:6:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | safeAreaTop | property | `boolean \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
@@ -1116,6 +1119,7 @@ Source: `src/types/card.ts:5:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1231,6 +1235,7 @@ Source: `src/types/checkbox.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1316,7 +1321,7 @@ Renders a horizontal or vertical separator using layout tokens.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:88:1`
+Source: `src/types/layout.ts:91:1`
 
 ### Members
 
@@ -1371,6 +1376,7 @@ Source: `src/types/layout.ts:88:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1610,7 +1616,7 @@ Lays out children in a responsive wrapping grid.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:94:1`
+Source: `src/types/layout.ts:97:1`
 
 ### Members
 
@@ -1668,6 +1674,7 @@ Source: `src/types/layout.ts:94:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1826,6 +1833,7 @@ Source: `src/types/button.ts:42:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -2326,6 +2334,7 @@ Source: `src/types/pressable.ts:17:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -2440,6 +2449,7 @@ Source: `src/types/radio.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -2532,6 +2542,12 @@ Source: `src/types/theme.ts:30:1`
 | softHover | property | `string` | yes |  |
 | strong | property | `string` | yes |  |
 
+## SafeAreaEdge
+
+Kind: `unknown`
+Module: `src/types/layout.ts`
+Source: `src/types/layout.ts:21:1`
+
 ## ScrollView
 
 Kind: `function`
@@ -2550,7 +2566,7 @@ Renders the token-aware responsive Surface adapter for React Native ScrollView.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:103:1`
+Source: `src/types/layout.ts:106:1`
 
 ### Members
 
@@ -2995,6 +3011,7 @@ Source: `src/types/surface.ts:5:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -3184,6 +3201,7 @@ Source: `src/types/switch.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -4047,49 +4065,21 @@ Returns the toast controller installed by ToastProvider.
 
 Kind: `function`
 Module: `src/features/layout/adapters/inbound/View.tsx`
-Source: `src/features/layout/adapters/inbound/View.tsx:14:1`
+Source: `src/features/layout/adapters/inbound/View.tsx:16:1`
 
 Renders the token-aware responsive Surface adapter for React Native View.
 
 ### Signatures
 
-- `({
-  accessible,
-  accessibilityLabel,
-  accessibilityLabelledBy,
-  accessibilityRole,
-  accessibilityState,
-  backgroundLayers,
-  children,
-  nativeID,
-  pointerEvents,
-  selectionDecoration,
-  style,
-  testID,
-  ...props
-}: ViewProps) => React.JSX.Element`
-  - {
-  accessible,
-  accessibilityLabel,
-  accessibilityLabelledBy,
-  accessibilityRole,
-  accessibilityState,
-  backgroundLayers,
-  children,
-  nativeID,
-  pointerEvents,
-  selectionDecoration,
-  style,
-  testID,
-  ...props
-}: `ViewProps`
+- `(props: ViewProps) => React.JSX.Element`
+  - props: `ViewProps`
   - returns: `React.JSX.Element`
 
 ## ViewProps
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:72:1`
+Source: `src/types/layout.ts:73:1`
 
 ### Members
 
@@ -4144,6 +4134,7 @@ Source: `src/types/layout.ts:72:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |

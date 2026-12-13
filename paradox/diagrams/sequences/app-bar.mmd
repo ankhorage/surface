@@ -1,6 +1,7 @@
 sequenceDiagram
   participant participant_AppBar as AppBar
   participant participant_resolveAccessoryMargin as resolveAccessoryMargin
+  participant participant_resolveAppBarSafeArea as resolveAppBarSafeArea
   participant participant_resolveHorizontalPadding as resolveHorizontalPadding
   participant participant_use as use
   participant participant_useTheme as useTheme
@@ -8,6 +9,8 @@ sequenceDiagram
   participant_useTheme->>participant_use: use()
   participant_use-->>participant_useTheme: return
   participant_useTheme-->>participant_AppBar: return
+  participant_AppBar->>participant_resolveAppBarSafeArea: resolveAppBarSafeArea()
+  participant_resolveAppBarSafeArea-->>participant_AppBar: return
   participant_AppBar->>participant_resolveHorizontalPadding: resolveHorizontalPadding()
   participant_resolveHorizontalPadding-->>participant_AppBar: return
   participant_AppBar->>participant_resolveAccessoryMargin: resolveAccessoryMargin()

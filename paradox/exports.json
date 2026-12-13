@@ -4600,10 +4600,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  leading,\n  trailing,\n  children,\n  safeAreaTop = true,\n  divider = false,\n  contentStyle,\n  bg,\n  style,\n  ...props\n}: AppBarProps) => React.JSX.Element",
+        "label": "({\n  leading,\n  trailing,\n  children,\n  safeAreaTop = true,\n  divider = false,\n  contentStyle,\n  bg,\n  safeArea,\n  style,\n  ...props\n}: AppBarProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  leading,\n  trailing,\n  children,\n  safeAreaTop = true,\n  divider = false,\n  contentStyle,\n  bg,\n  style,\n  ...props\n}",
+            "name": "{\n  leading,\n  trailing,\n  children,\n  safeAreaTop = true,\n  divider = false,\n  contentStyle,\n  bg,\n  safeArea,\n  style,\n  ...props\n}",
             "type": "AppBarProps",
             "required": true,
             "description": null
@@ -4635,7 +4635,8 @@
     ],
     "relatedSymbols": [
       "BackgroundLayer",
-      "Responsive"
+      "Responsive",
+      "SafeAreaEdge"
     ],
     "signatures": [],
     "members": [
@@ -5000,6 +5001,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -5598,6 +5606,7 @@
     "relatedSymbols": [
       "BackgroundLayer",
       "Responsive",
+      "SafeAreaEdge",
       "SurfaceVariant"
     ],
     "signatures": [],
@@ -5939,6 +5948,13 @@
         "description": null
       },
       {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "selectionDecoration",
         "kind": "property",
         "type": "SelectionDecoration | undefined",
@@ -6056,7 +6072,8 @@
       "BackgroundLayer",
       "InteractionPolicy",
       "PressableFeedback",
-      "Responsive"
+      "Responsive",
+      "SafeAreaEdge"
     ],
     "signatures": [],
     "members": [
@@ -6453,6 +6470,13 @@
         "description": null
       },
       {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "selectionDecoration",
         "kind": "property",
         "type": "SelectionDecoration | undefined",
@@ -6725,7 +6749,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 88,
+      "line": 91,
       "column": 1
     },
     "exportPaths": [
@@ -6733,7 +6757,8 @@
     ],
     "relatedSymbols": [
       "BackgroundLayer",
-      "Responsive"
+      "Responsive",
+      "SafeAreaEdge"
     ],
     "signatures": [],
     "members": [
@@ -7077,6 +7102,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -7748,7 +7780,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 94,
+      "line": 97,
       "column": 1
     },
     "exportPaths": [
@@ -7756,7 +7788,8 @@
     ],
     "relatedSymbols": [
       "BackgroundLayer",
-      "Responsive"
+      "Responsive",
+      "SafeAreaEdge"
     ],
     "signatures": [],
     "members": [
@@ -8125,6 +8158,13 @@
         "description": null
       },
       {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "selectionDecoration",
         "kind": "property",
         "type": "SelectionDecoration | undefined",
@@ -8422,7 +8462,8 @@
       "IconSource",
       "InteractionPolicy",
       "PressableFeedback",
-      "Responsive"
+      "Responsive",
+      "SafeAreaEdge"
     ],
     "signatures": [],
     "members": [
@@ -8801,6 +8842,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -10188,7 +10236,8 @@
       "BackgroundLayer",
       "InteractionPolicy",
       "PressableFeedback",
-      "Responsive"
+      "Responsive",
+      "SafeAreaEdge"
     ],
     "signatures": [],
     "members": [
@@ -10564,6 +10613,13 @@
         "description": null
       },
       {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "selectionDecoration",
         "kind": "property",
         "type": "SelectionDecoration | undefined",
@@ -10674,7 +10730,8 @@
       "BackgroundLayer",
       "InteractionPolicy",
       "PressableFeedback",
-      "Responsive"
+      "Responsive",
+      "SafeAreaEdge"
     ],
     "signatures": [],
     "members": [
@@ -11071,6 +11128,13 @@
         "description": null
       },
       {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "selectionDecoration",
         "kind": "property",
         "type": "SelectionDecoration | undefined",
@@ -11426,6 +11490,28 @@
     "structuredRows": []
   },
   {
+    "name": "SafeAreaEdge",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/layout.ts",
+    "sourceLocation": {
+      "filePath": "src/types/layout.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "ScrollView",
     "title": null,
     "description": "Renders the token-aware responsive Surface adapter for React Native ScrollView.",
@@ -11474,7 +11560,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 103,
+      "line": 106,
       "column": 1
     },
     "exportPaths": [
@@ -13617,6 +13703,7 @@
     "relatedSymbols": [
       "BackgroundLayer",
       "Responsive",
+      "SafeAreaEdge",
       "SurfaceVariant"
     ],
     "signatures": [],
@@ -13940,6 +14027,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -14364,7 +14458,8 @@
       "BackgroundLayer",
       "InteractionPolicy",
       "PressableFeedback",
-      "Responsive"
+      "Responsive",
+      "SafeAreaEdge"
     ],
     "signatures": [],
     "members": [
@@ -14757,6 +14852,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -18376,7 +18478,7 @@
     "modulePath": "src/features/layout/adapters/inbound/View.tsx",
     "sourceLocation": {
       "filePath": "src/features/layout/adapters/inbound/View.tsx",
-      "line": 14,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -18387,10 +18489,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  backgroundLayers,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}: ViewProps) => React.JSX.Element",
+        "label": "(props: ViewProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  accessible,\n  accessibilityLabel,\n  accessibilityLabelledBy,\n  accessibilityRole,\n  accessibilityState,\n  backgroundLayers,\n  children,\n  nativeID,\n  pointerEvents,\n  selectionDecoration,\n  style,\n  testID,\n  ...props\n}",
+            "name": "props",
             "type": "ViewProps",
             "required": true,
             "description": null
@@ -18414,7 +18516,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 72,
+      "line": 73,
       "column": 1
     },
     "exportPaths": [
@@ -18422,7 +18524,8 @@
     ],
     "relatedSymbols": [
       "BackgroundLayer",
-      "Responsive"
+      "Responsive",
+      "SafeAreaEdge"
     ],
     "signatures": [],
     "members": [
@@ -18766,6 +18869,13 @@
         "name": "rowGap",
         "kind": "property",
         "type": "Responsive<SpaceValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "safeArea",
+        "kind": "property",
+        "type": "boolean | readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },

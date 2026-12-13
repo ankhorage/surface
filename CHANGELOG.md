@@ -1,5 +1,16 @@
 # @ankhorage/surface
 
+## 11.1.0
+
+### Minor Changes
+
+- cb8a5ef: Add configurable, nesting-safe system inset padding to View.
+
+### Patch Changes
+
+- a580916: Fix individual component entrypoints to resolve SSR-safe web artifacts for browser and ordinary ESM consumers.
+- ff2eafc: Use browser safe-area environment variables without resolving the native safe-area peer.
+
 ## 11.0.0
 
 ### Major Changes
