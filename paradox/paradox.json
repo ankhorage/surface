@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.1.0",
+      "value": "v12.0.0",
       "color": "cb3837"
     },
     {
@@ -9491,7 +9491,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -10434,7 +10434,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -10956,7 +10956,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -11592,7 +11592,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -12644,7 +12644,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -13332,7 +13332,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -15099,7 +15099,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -15614,7 +15614,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -18517,7 +18517,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -19342,7 +19342,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -23359,7 +23359,7 @@
         {
           "name": "safeArea",
           "kind": "property",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -26709,7 +26709,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -27193,7 +27193,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -27560,7 +27560,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -27974,7 +27974,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -28337,7 +28337,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -28865,7 +28865,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -29389,7 +29389,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -31657,7 +31657,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -32064,7 +32064,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -33848,7 +33848,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -34262,7 +34262,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -36790,7 +36790,7 @@
         },
         {
           "name": "safeArea",
-          "type": "boolean | readonly SafeAreaEdge[] | undefined",
+          "type": "readonly SafeAreaEdge[] | undefined",
           "required": false,
           "description": null
         },
@@ -38574,29 +38574,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/utils/resolveSafeAreaEdges.ts",
-        "line": 11,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveRequestedEdges",
-      "description": "Normalizes the public safe-area selection into a complete edge list.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/layout/utils/resolveSafeAreaEdges.ts",
-        "line": 23,
-        "column": 1
-      }
-    },
-    {
-      "name": "isSafeAreaEdge",
-      "description": "Narrows dynamic edge selections to the public safe-area edge vocabulary.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/layout/utils/resolveSafeAreaEdges.ts",
-        "line": 31,
+        "line": 9,
         "column": 1
       }
     },
@@ -47121,12 +47099,6 @@
         "toSymbol": "resolveToken",
         "callExpression": "resolveToken",
         "sourcePath": "src/features/image/utils/resolveImageStyle.ts"
-      },
-      {
-        "fromSymbol": "resolveSafeAreaEdges",
-        "toSymbol": "resolveRequestedEdges",
-        "callExpression": "resolveRequestedEdges",
-        "sourcePath": "src/features/layout/utils/resolveSafeAreaEdges.ts"
       },
       {
         "fromSymbol": "src/features/layout/utils/resolveSafeAreaInsets.test.ts",

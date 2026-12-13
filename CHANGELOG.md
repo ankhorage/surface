@@ -1,5 +1,16 @@
 # @ankhorage/surface
 
+## 12.0.0
+
+### Major Changes
+
+- 5a904de: Make `View.safeArea` accept explicit safe-area edge arrays only.
+
+### Patch Changes
+
+- 191f37a: Update dependencies: `@ankhorage/utility`.
+- f016307: Update dependencies: `@ankhorage/contracts`.
+
 ## 11.1.0
 
 ### Minor Changes

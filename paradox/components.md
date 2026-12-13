@@ -589,7 +589,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | safeAreaTop | `boolean \| undefined` | no | `true` |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
@@ -687,7 +687,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
@@ -758,7 +758,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
@@ -836,7 +836,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | `false` |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | `'m'` |  |
 | testID | `string \| undefined` | no | — |  |
@@ -906,7 +906,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
@@ -1027,7 +1027,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
@@ -1140,7 +1140,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
@@ -1583,7 +1583,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
@@ -1660,7 +1660,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | `false` |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | `'m'` |  |
 | testID | `string \| undefined` | no | — |  |
@@ -2002,7 +2002,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | `'m'` |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
@@ -2080,7 +2080,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | `false` |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | `'m'` |  |
 | testID | `string \| undefined` | no | — |  |
@@ -2604,7 +2604,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| safeArea | `boolean \| readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
 | selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |

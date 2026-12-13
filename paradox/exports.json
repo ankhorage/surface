@@ -5007,7 +5007,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -5950,7 +5950,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -6472,7 +6472,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -7108,7 +7108,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -8160,7 +8160,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -8848,7 +8848,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -10615,7 +10615,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -11130,7 +11130,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -14033,7 +14033,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -14858,7 +14858,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },
@@ -18875,7 +18875,7 @@
       {
         "name": "safeArea",
         "kind": "property",
-        "type": "boolean | readonly SafeAreaEdge[] | undefined",
+        "type": "readonly SafeAreaEdge[] | undefined",
         "required": false,
         "description": null
       },

@@ -869,7 +869,7 @@ Source: `src/types/app-bar.ts:6:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | safeAreaTop | property | `boolean \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
@@ -1119,7 +1119,7 @@ Source: `src/types/card.ts:5:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1235,7 +1235,7 @@ Source: `src/types/checkbox.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1376,7 +1376,7 @@ Source: `src/types/layout.ts:91:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1674,7 +1674,7 @@ Source: `src/types/layout.ts:97:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1833,7 +1833,7 @@ Source: `src/types/button.ts:42:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -2334,7 +2334,7 @@ Source: `src/types/pressable.ts:17:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -2449,7 +2449,7 @@ Source: `src/types/radio.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -3011,7 +3011,7 @@ Source: `src/types/surface.ts:5:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -3201,7 +3201,7 @@ Source: `src/types/switch.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -4134,7 +4134,7 @@ Source: `src/types/layout.ts:73:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| safeArea | property | `boolean \| readonly SafeAreaEdge[] \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
