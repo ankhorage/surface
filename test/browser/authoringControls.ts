@@ -98,8 +98,9 @@ export default defineConfig({
   resolve: {
     alias: { 'react-native': fileURLToPath(new URL('./node_modules/react-native-web', import.meta.url)) },
     conditions: ['browser'],
+    extensions: ['.web.mjs', '.web.js', '.web.mts', '.web.ts', '.web.jsx', '.web.tsx', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
   },
-  ssr: { noExternal: ['@ankhorage/surface', 'inline-style-prefixer', 'react-native-web'] },
+  ssr: { noExternal: true },
 });
 `,
   );
