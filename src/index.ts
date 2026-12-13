@@ -106,7 +106,7 @@ export type {
   PopoverMenuProps,
 } from './features/popover-menu/public.js';
 export { PopoverMenu } from './features/popover-menu/public.js';
-export type { PressableProps } from './features/pressable/public.js';
+export type { PressableFeedback, PressableProps } from './features/pressable/public.js';
 export { Pressable } from './features/pressable/public.js';
 export type { SurfaceProps, SurfaceVariant } from './features/surface/public.js';
 export { Surface } from './features/surface/public.js';
