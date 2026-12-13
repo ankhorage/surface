@@ -7,8 +7,8 @@ const sharedContextModules = new Map([
     '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
   ],
   [
-    resolve(import.meta.dir, '../src/core/responsive/ResponsiveProvider.js'),
-    '../dist/core/responsive/ResponsiveProvider.js',
+    resolve(import.meta.dir, '../src/core/responsive/ResponsiveContext.js'),
+    '../dist/core/responsive/ResponsiveContext.js',
   ],
   [
     resolve(import.meta.dir, '../src/features/font/adapters/inbound/FontRuntimeContext.js'),

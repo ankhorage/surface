@@ -1,10 +1,9 @@
-import React, { createContext, use, useMemo } from 'react';
+import React, { use, useMemo } from 'react';
 
 import { getBreakpointFromWidth } from './getBreakpointFromWidth.js';
+import { ResponsiveContext } from './ResponsiveContext.js';
 import type { ResponsiveRuntime } from './types.js';
 import { useResponsiveWidth } from './useResponsiveWidth.js';
-
-const ResponsiveContext = createContext<ResponsiveRuntime | null>(null);
 
 export function ResponsiveProvider({ children }: { children: React.ReactNode }) {
   const width = useResponsiveWidth();
