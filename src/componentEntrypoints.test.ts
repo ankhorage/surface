@@ -69,8 +69,18 @@ test('exposes each public UI component through one direct canonical facade', () 
 
     expect(exportDefinition.types).toBe(`./dist/${entrypoint}.d.ts`);
     expect(exportDefinition['react-native']).toBe(`./dist/${entrypoint}.js`);
-    expect(exportDefinition.import).toBe(`./dist/${entrypoint}.js`);
-    expect(exportDefinition.default).toBe(`./dist/${entrypoint}.js`);
+    expect(exportDefinition.browser).toBe(`./web-dist/${entrypoint}.js`);
+    expect(exportDefinition.import).toBe(`./web-dist/${entrypoint}.js`);
+    expect(exportDefinition.default).toBe(`./web-dist/${entrypoint}.js`);
     expect(exportDefinition.import).not.toContain('index.js');
+  }
+});
+
+test('emits direct SSR-safe web artifacts without the aggregate facade', async () => {
+  for (const entrypoint of individualComponentEntrypoints) {
+    const artifact = await Bun.file(`web-dist/${entrypoint}.js`).text();
+
+    expect(artifact).not.toContain('../dist/index.js');
+    expect(artifact).not.toContain('./web.js');
   }
 });

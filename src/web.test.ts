@@ -20,6 +20,11 @@ test('shares every context owner with individual compiled entrypoints', () => {
     new URL('../web-dist/bottom-sheet.js', import.meta.url),
     'utf8',
   );
+  const buttonEntrypoint = readFileSync(new URL('../web-dist/button.js', import.meta.url), 'utf8');
+  const themeProviderEntrypoint = readFileSync(
+    new URL('../web-dist/theme-provider.js', import.meta.url),
+    'utf8',
+  );
   const contextOwners = [
     '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
     '../dist/core/responsive/ResponsiveContext.js',
@@ -34,6 +39,12 @@ test('shares every context owner with individual compiled entrypoints', () => {
     expect(webFacade).toContain(`from "${contextOwner}"`);
   }
   expect(bottomSheetFacade).toContain('from "../dist/features/bottom-sheet/BottomSheetContext.js"');
+  expect(buttonEntrypoint).toContain(
+    'from "../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js"',
+  );
+  expect(themeProviderEntrypoint).toContain(
+    'from "../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js"',
+  );
 });
 
 test('keeps ResponsiveProvider in the browser bundle while sharing its context owner', () => {
