@@ -76,12 +76,11 @@ test('exports the canonical SSR-safe bottom-sheet boundary through the web facad
   expect(useBottomSheet).toBeDefined();
 });
 
-test('server-renders ResponsiveProvider through the browser facade', async () => {
+test('server-renders the deterministic ResponsiveProvider fallback through the browser facade', async () => {
   const webApi = (await import('../web-dist/web.js')) as typeof WebApi;
-  const individualApi = await import('../dist/responsive-provider.js');
   const markup = renderToString(
     React.createElement(
-      individualApi.ResponsiveProvider,
+      webApi.ResponsiveProvider,
       undefined,
       React.createElement(webApi.Show, {
         children: 'visible',
@@ -91,5 +90,5 @@ test('server-renders ResponsiveProvider through the browser facade', async () =>
     ),
   );
 
-  expect(markup).toContain('server fallback');
+  expect(markup).toBe('server fallback');
 });
