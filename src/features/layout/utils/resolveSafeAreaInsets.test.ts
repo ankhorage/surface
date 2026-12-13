@@ -28,7 +28,7 @@ test('resolveSafeAreaInsets only applies the selected edges', () => {
     }),
   ).toEqual({
     consumedEdges: ['top', 'bottom'],
-    style: { paddingTop: 30, paddingRight: undefined, paddingBottom: 22, paddingLeft: undefined },
+    style: { paddingTop: 30, paddingBottom: 22 },
   });
 });
 
@@ -42,12 +42,7 @@ test('resolveSafeAreaInsets preserves the parent boundary and skips already cons
     }),
   ).toEqual({
     consumedEdges: ['top', 'bottom'],
-    style: {
-      paddingTop: undefined,
-      paddingRight: undefined,
-      paddingBottom: 24,
-      paddingLeft: undefined,
-    },
+    style: { paddingBottom: 24 },
   });
 });
 

@@ -56,13 +56,13 @@ function resolveInsetPadding(
   insets: SafeAreaInsets,
   edges: readonly SafeAreaEdge[],
 ): ViewStyle | undefined {
-  const paddingTop = resolveEdgePadding(style, 'top', insets.top, edges);
-  const paddingRight = resolveEdgePadding(style, 'right', insets.right, edges);
-  const paddingBottom = resolveEdgePadding(style, 'bottom', insets.bottom, edges);
-  const paddingLeft = resolveEdgePadding(style, 'left', insets.left, edges);
-  const resolved = { paddingTop, paddingRight, paddingBottom, paddingLeft };
-
-  return Object.values(resolved).some((value) => value !== undefined) ? resolved : undefined;
+  const resolved = {
+    ...resolveEdgePadding(style, 'top', insets.top, edges),
+    ...resolveEdgePadding(style, 'right', insets.right, edges),
+    ...resolveEdgePadding(style, 'bottom', insets.bottom, edges),
+    ...resolveEdgePadding(style, 'left', insets.left, edges),
+  };
+  return Object.keys(resolved).length === 0 ? undefined : resolved;
 }
 
 /*** Adds an inset to the most specific numeric padding value for one edge. */
@@ -71,9 +71,23 @@ function resolveEdgePadding(
   edge: SafeAreaEdge,
   inset: number,
   edges: readonly SafeAreaEdge[],
-): number | undefined {
-  if (!edges.includes(edge) || inset === 0) return undefined;
-  return resolvePadding(style, edge) + inset;
+): ViewStyle {
+  if (!edges.includes(edge) || inset === 0) return {};
+  return resolveEdgeStyle(edge, resolvePadding(style, edge) + inset);
+}
+
+/*** Assigns padding only to the edge changed by safe-area resolution. */
+function resolveEdgeStyle(edge: SafeAreaEdge, padding: number): ViewStyle {
+  switch (edge) {
+    case 'top':
+      return { paddingTop: padding };
+    case 'right':
+      return { paddingRight: padding };
+    case 'bottom':
+      return { paddingBottom: padding };
+    case 'left':
+      return { paddingLeft: padding };
+  }
 }
 
 /*** Reads the numeric padding value React Native applies to one edge. */

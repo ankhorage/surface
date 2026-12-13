@@ -45,9 +45,9 @@ const webExport = {
 const authoringControlsExport = {
   './authoring-controls': {
     'react-native': './dist/features/authoring/public.js',
-    browser: './dist/features/authoring/browser.js',
-    default: './dist/features/authoring/public.js',
-    import: './dist/features/authoring/public.js',
+    browser: './web-dist/authoring-controls.js',
+    default: './web-dist/authoring-controls.js',
+    import: './web-dist/authoring-controls.js',
     types: './dist/features/authoring/public.d.ts',
   },
 };

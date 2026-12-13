@@ -54,9 +54,7 @@ export function View(props: ViewProps) {
     testID: props.testID,
     viewStyle,
   });
-  return safeAreaInsets.consumedEdges === inheritedSafeAreaEdges ? (
-    content
-  ) : (
+  return (
     <SafeAreaEdgesContext value={safeAreaInsets.consumedEdges}>{content}</SafeAreaEdgesContext>
   );
 }

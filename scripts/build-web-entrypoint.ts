@@ -66,9 +66,10 @@ const sharedOptions = {
           external: true,
         }));
         build.onResolve({ filter: /^react-native-safe-area-context$/u }, (arguments_) =>
-          arguments_.importer.endsWith('/features/app-bar/adapters/inbound/AppBar.tsx')
+          arguments_.importer.endsWith('/features/app-bar/adapters/inbound/AppBar.tsx') ||
+          arguments_.importer.endsWith('/features/layout/adapters/inbound/View.tsx')
             ? {
-                path: resolve(dirname(arguments_.importer), './SafeAreaInsetsContext.web.ts'),
+                path: resolve('src/features/app-bar/adapters/inbound/SafeAreaInsetsContext.web.ts'),
               }
             : undefined,
         );
@@ -116,6 +117,12 @@ function createEmbeddedFontPlugin() {
 
 const results = [
   await Bun.build({ ...sharedOptions, entrypoints: ['src/web.ts'], outdir: 'web-dist' }),
+  await Bun.build({
+    ...sharedOptions,
+    entrypoints: ['src/features/authoring/browser.ts'],
+    naming: 'authoring-controls.js',
+    outdir: 'web-dist',
+  }),
   await Bun.build({
     ...sharedOptions,
     entrypoints: ['src/features/bottom-sheet/browser.ts'],
