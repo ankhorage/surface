@@ -27,6 +27,10 @@ const componentEntrypoints = await Promise.all(
 
 const sharedContextModules = new Map([
   [
+    resolve(import.meta.dir, '../src/features/layout/adapters/inbound/SafeAreaEdgesContext.js'),
+    './SafeAreaEdgesContext.js',
+  ],
+  [
     resolve(import.meta.dir, '../src/features/theme/adapters/inbound/ThemeRuntimeContext.js'),
     '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
   ],
@@ -102,6 +106,11 @@ const sharedOptions = {
           path: 'react-native-web',
           external: true,
         }));
+        build.onResolve({ filter: /^\.\/useSafeAreaPadding\.js$/u }, (arguments_) =>
+          arguments_.importer.endsWith('/features/layout/adapters/inbound/View.tsx')
+            ? { path: resolve(dirname(arguments_.importer), './useSafeAreaPadding.web.ts') }
+            : undefined,
+        );
         build.onResolve({ filter: /^\.\/adapters\/inbound\/Icon\.js$/u }, (arguments_) =>
           arguments_.importer.endsWith('/features/icon/public.ts')
             ? { path: resolve(dirname(arguments_.importer), './adapters/inbound/Icon.web.tsx') }
@@ -145,6 +154,12 @@ function createEmbeddedFontPlugin() {
 }
 
 const results = [
+  await Bun.build({
+    ...sharedOptions,
+    entrypoints: ['src/features/layout/adapters/inbound/SafeAreaEdgesContext.ts'],
+    naming: 'SafeAreaEdgesContext.js',
+    outdir: 'web-dist',
+  }),
   await Bun.build({ ...sharedOptions, entrypoints: ['src/web.ts'], outdir: 'web-dist' }),
   await Bun.build({
     ...sharedOptions,

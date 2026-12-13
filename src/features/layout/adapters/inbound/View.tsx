@@ -5,13 +5,12 @@ import { StyleSheet, View as ReactNativeView } from 'react-native';
 import { useResponsiveRuntime } from '../../../../core/responsive/index.js';
 import { resolvePointerEvents } from '../../../../internal/resolvePointerEvents.js';
 import type { BackgroundCornerRadii } from '../../../../types/background.js';
-import type { SafeAreaEdge, ViewProps } from '../../../../types/layout.js';
+import type { ViewProps } from '../../../../types/layout.js';
 import { resolveViewStyles } from '../../../../utils/resolveViewStyles.js';
 import { BackgroundLayers } from '../../../background/adapters/inbound/BackgroundLayers.js';
 import { useTheme } from '../../../theme/runtime.js';
-import { resolveSafeAreaInsets } from '../../utils/resolveSafeAreaInsets.js';
 import { SafeAreaEdgesContext } from './SafeAreaEdgesContext.js';
-import { SafeAreaInsetsContext } from './SafeAreaInsetsContext.js';
+import { useSafeAreaPadding } from './useSafeAreaPadding.js';
 
 /*** Renders the token-aware responsive Surface adapter for React Native View. */
 export function View(props: ViewProps) {
@@ -28,10 +27,8 @@ export function View(props: ViewProps) {
   const inheritedSafeAreaEdges = React.use(SafeAreaEdgesContext);
   const safeAreaInsets = useSafeAreaPadding({
     inheritedEdges: inheritedSafeAreaEdges,
-    resolved,
-    pointerEventsStyle: StyleSheet.flatten(resolvedPointerEvents?.style) ?? undefined,
     safeArea: props.safeArea ?? false,
-    style: props.style,
+    style: StyleSheet.flatten([resolved, resolvedPointerEvents?.style, props.style]) ?? {},
   });
   const viewStyle = [
     resolved,
@@ -118,29 +115,6 @@ function renderBackgroundLayers(
 ) {
   if (!backgroundLayers || backgroundLayers.length === 0) return null;
   return <BackgroundLayers layers={backgroundLayers} cornerRadii={resolveCornerRadii(viewStyle)} />;
-}
-
-const zeroInsets = { bottom: 0, left: 0, right: 0, top: 0 };
-
-/*** Resolves View safe-area padding while carrying consumed edges to descendant Views. */
-function useSafeAreaPadding({
-  inheritedEdges,
-  pointerEventsStyle,
-  resolved,
-  safeArea,
-  style,
-}: Pick<ViewProps, 'safeArea' | 'style'> & {
-  inheritedEdges: readonly SafeAreaEdge[];
-  pointerEventsStyle: ViewStyle | undefined;
-  resolved: ViewStyle;
-}) {
-  const insets = React.use(SafeAreaInsetsContext);
-  return resolveSafeAreaInsets({
-    inheritedEdges,
-    insets: insets ?? zeroInsets,
-    safeArea,
-    style: StyleSheet.flatten([resolved, pointerEventsStyle, style]) ?? {},
-  });
 }
 
 /*** Resolves direct target responder behavior while allowing scroll views to take an active gesture. */

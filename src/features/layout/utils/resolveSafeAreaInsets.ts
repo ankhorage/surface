@@ -1,6 +1,7 @@
 import type { ViewStyle } from 'react-native';
 
 import type { SafeAreaEdge } from '../../../types/layout.js';
+import { resolveSafeAreaEdges } from './resolveSafeAreaEdges.js';
 
 type SafeAreaInsets = Readonly<Record<SafeAreaEdge, number>>;
 
@@ -16,8 +17,6 @@ interface ResolvedSafeAreaInsets {
   style: ViewStyle | undefined;
 }
 
-const allEdges: readonly SafeAreaEdge[] = ['top', 'right', 'bottom', 'left'];
-
 /*** Adds unconsumed system insets to the effective padding for selected View edges. */
 export function resolveSafeAreaInsets({
   inheritedEdges,
@@ -25,29 +24,12 @@ export function resolveSafeAreaInsets({
   safeArea,
   style,
 }: ResolveSafeAreaInsetsInput): ResolvedSafeAreaInsets {
-  const requestedEdges = resolveRequestedEdges(safeArea);
-  const appliedEdges = requestedEdges.filter((edge) => !inheritedEdges.includes(edge));
+  const { appliedEdges, consumedEdges } = resolveSafeAreaEdges({ inheritedEdges, safeArea });
 
   return {
-    consumedEdges:
-      requestedEdges.length === 0
-        ? inheritedEdges
-        : [...new Set([...inheritedEdges, ...requestedEdges])],
+    consumedEdges,
     style: resolveInsetPadding(style, insets, appliedEdges),
   };
-}
-
-/*** Normalizes the public safe-area selection into a complete edge list. */
-function resolveRequestedEdges(
-  safeArea: boolean | readonly SafeAreaEdge[] | undefined,
-): readonly SafeAreaEdge[] {
-  if (safeArea === true) return allEdges;
-  return Array.isArray(safeArea) ? safeArea.filter(isSafeAreaEdge) : [];
-}
-
-/*** Narrows dynamic edge selections to the public safe-area edge vocabulary. */
-function isSafeAreaEdge(edge: unknown): edge is SafeAreaEdge {
-  return edge === 'top' || edge === 'right' || edge === 'bottom' || edge === 'left';
 }
 
 /*** Resolves only newly consumed inset edges so nested Views do not double-pad. */

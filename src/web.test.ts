@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 import { expect, test } from 'bun:test';
 import React from 'react';
@@ -25,6 +25,10 @@ test('shares every context owner with the aggregate compiled entrypoint', () => 
     new URL('../web-dist/theme-provider.js', import.meta.url),
     'utf8',
   );
+  const safeAreaEdgesContext = readFileSync(
+    new URL('../web-dist/SafeAreaEdgesContext.js', import.meta.url),
+    'utf8',
+  );
   const contextOwners = [
     '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
     '../dist/core/responsive/ResponsiveContext.js',
@@ -48,6 +52,19 @@ test('shares every context owner with the aggregate compiled entrypoint', () => 
   expect(themeProviderEntrypoint).toContain(
     'from "../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js"',
   );
+  const browserArtifacts = readdirSync(new URL('../web-dist/', import.meta.url))
+    .filter((file) => file.endsWith('.js') && file !== 'SafeAreaEdgesContext.js')
+    .map((file) => readFileSync(new URL(`../web-dist/${file}`, import.meta.url), 'utf8'));
+
+  for (const artifact of browserArtifacts.filter((artifact) =>
+    artifact.includes('SafeAreaEdgesContext'),
+  )) {
+    expect(artifact).toContain('from "./SafeAreaEdgesContext.js"');
+  }
+  for (const artifact of browserArtifacts) {
+    expect(artifact).not.toContain('react-native-safe-area-context');
+  }
+  expect(safeAreaEdgesContext).toContain('createContext');
 });
 
 test('shares compound-component contexts with their individual compiled entrypoints', () => {

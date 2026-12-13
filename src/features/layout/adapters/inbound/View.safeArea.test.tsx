@@ -19,11 +19,12 @@ const SafeAreaInsetsContext = React.createContext<{
   right: number;
   top: number;
 } | null>(null);
-
 await mock.module('react-native', () => ReactNativeWeb);
 await mock.module('react-native-safe-area-context', () => ({ SafeAreaInsetsContext }));
 
 const { createRoot } = await import('react-dom/client');
+const { SafeAreaInsetsContext: SurfaceSafeAreaInsetsContext } =
+  await import('./SafeAreaInsetsContext');
 const { View } = await import('./View');
 const { ThemeProvider } = await import('../../../theme/runtime');
 
@@ -37,11 +38,11 @@ function SafeAreaTree({
 }) {
   return (
     <ThemeProvider>
-      <SafeAreaInsetsContext value={{ bottom: 16, left: 4, right: 4, top: 24 }}>
+      <SurfaceSafeAreaInsetsContext value={{ bottom: 16, left: 4, right: 4, top: 24 }}>
         <View safeArea={safeArea}>
           <UnmountProbe onUnmount={onUnmount} />
         </View>
-      </SafeAreaInsetsContext>
+      </SurfaceSafeAreaInsetsContext>
     </ThemeProvider>
   );
 }
@@ -63,7 +64,7 @@ function SafeAreaPaddingTree({
       {hostInsets === undefined ? (
         content
       ) : (
-        <SafeAreaInsetsContext value={hostInsets}>{content}</SafeAreaInsetsContext>
+        <SurfaceSafeAreaInsetsContext value={hostInsets}>{content}</SurfaceSafeAreaInsetsContext>
       )}
     </ThemeProvider>
   );
@@ -94,6 +95,10 @@ test('preserves descendants when safe-area selection changes', () => {
   }
 
   expect(unmounts).toBe(1);
+});
+
+test('uses the SafeAreaProvider context rather than a private Surface context', () => {
+  expect(SurfaceSafeAreaInsetsContext).toBe(SafeAreaInsetsContext);
 });
 
 test('applies host insets through View once per edge and falls back to zero without a host', () => {
