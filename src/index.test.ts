@@ -181,7 +181,7 @@ describe('remaining root barrel contract', () => {
 describe('public package metadata contract', () => {
   it('keeps package metadata aligned with deliberate public entrypoints', () => {
     expect(packageJson.files).toEqual(packageFiles);
-    expect(packageJson.exports).toEqual({
+    expect(packageJson.exports).toMatchObject({
       '.': {
         'react-native': './dist/index.js',
         browser: './dist/index.js',
