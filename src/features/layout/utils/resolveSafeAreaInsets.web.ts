@@ -5,7 +5,7 @@ import { resolveSafeAreaEdges } from './resolveSafeAreaEdges.js';
 
 interface ResolveSafeAreaInsetsInput {
   inheritedEdges: readonly SafeAreaEdge[];
-  safeArea: boolean | readonly SafeAreaEdge[] | undefined;
+  safeArea: readonly SafeAreaEdge[];
   style: ViewStyle;
 }
 

@@ -16,3 +16,11 @@ test('delegates AppBar top safe-area padding to View without reapplying an ances
     }),
   ).toEqual({ consumedEdges: ['top'], style: undefined });
 });
+
+test('delegates an empty edge array when AppBar top safe-area padding is disabled', () => {
+  expect(resolveAppBarSafeArea(undefined, false)).toEqual([]);
+});
+
+test('adds AppBar top safe-area padding to explicitly selected edges', () => {
+  expect(resolveAppBarSafeArea(['bottom'], true)).toEqual(['top', 'bottom']);
+});

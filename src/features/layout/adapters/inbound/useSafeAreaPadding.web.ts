@@ -10,7 +10,7 @@ export function useSafeAreaPadding({
   style,
 }: {
   inheritedEdges: readonly SafeAreaEdge[];
-  safeArea: boolean | readonly SafeAreaEdge[];
+  safeArea: readonly SafeAreaEdge[];
   style: ViewStyle;
 }): { consumedEdges: readonly SafeAreaEdge[]; style: ViewStyle | undefined } {
   return resolveSafeAreaInsets({

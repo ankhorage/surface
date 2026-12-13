@@ -8,7 +8,7 @@ type SafeAreaInsets = Readonly<Record<SafeAreaEdge, number>>;
 interface ResolveSafeAreaInsetsInput {
   inheritedEdges: readonly SafeAreaEdge[];
   insets: SafeAreaInsets;
-  safeArea: boolean | readonly SafeAreaEdge[] | undefined;
+  safeArea: readonly SafeAreaEdge[];
   style: ViewStyle;
 }
 

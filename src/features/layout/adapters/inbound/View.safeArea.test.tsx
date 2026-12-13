@@ -85,7 +85,7 @@ test('preserves descendants when safe-area selection changes', () => {
   };
 
   try {
-    act(() => root.render(<SafeAreaTree onUnmount={onUnmount} safeArea={false} />));
+    act(() => root.render(<SafeAreaTree onUnmount={onUnmount} safeArea={[]} />));
     act(() => root.render(<SafeAreaTree onUnmount={onUnmount} safeArea={['top']} />));
 
     expect(container.textContent).toBe('content');

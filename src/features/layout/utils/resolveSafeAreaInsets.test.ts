@@ -4,12 +4,12 @@ import { resolveSafeAreaInsets } from './resolveSafeAreaInsets';
 
 const insets = { top: 24, right: 4, bottom: 16, left: 4 };
 
-test('resolveSafeAreaInsets adds every system edge to responsive padding when enabled', () => {
+test('resolveSafeAreaInsets adds selected system edges to responsive padding', () => {
   expect(
     resolveSafeAreaInsets({
       inheritedEdges: [],
       insets,
-      safeArea: true,
+      safeArea: ['top', 'right', 'bottom', 'left'],
       style: { padding: 8, paddingTop: 12 },
     }),
   ).toEqual({
@@ -46,12 +46,12 @@ test('resolveSafeAreaInsets preserves the parent boundary and skips already cons
   });
 });
 
-test('resolveSafeAreaInsets leaves View layout unchanged when safe area is disabled', () => {
+test('resolveSafeAreaInsets leaves View layout unchanged with no selected safe-area edges', () => {
   expect(
     resolveSafeAreaInsets({
       inheritedEdges: ['top'],
       insets,
-      safeArea: false,
+      safeArea: [],
       style: { padding: 8 },
     }),
   ).toEqual({ consumedEdges: ['top'], style: undefined });
