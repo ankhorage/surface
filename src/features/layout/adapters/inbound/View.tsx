@@ -1,7 +1,6 @@
 import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet, View as ReactNativeView } from 'react-native';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { useResponsiveRuntime } from '../../../../core/responsive/index.js';
 import { resolvePointerEvents } from '../../../../internal/resolvePointerEvents.js';
@@ -12,6 +11,7 @@ import { BackgroundLayers } from '../../../background/adapters/inbound/Backgroun
 import { useTheme } from '../../../theme/runtime.js';
 import { resolveSafeAreaInsets } from '../../utils/resolveSafeAreaInsets.js';
 import { SafeAreaEdgesContext } from './SafeAreaEdgesContext.js';
+import { SafeAreaInsetsContext } from './SafeAreaInsetsContext.js';
 
 /*** Renders the token-aware responsive Surface adapter for React Native View. */
 export function View(props: ViewProps) {

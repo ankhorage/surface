@@ -34,6 +34,10 @@ const sharedContextModules = new Map([
     '../dist/features/layout/adapters/inbound/SafeAreaEdgesContext.js',
   ],
   [
+    resolve(import.meta.dir, '../src/features/layout/adapters/inbound/SafeAreaInsetsContext.js'),
+    '../dist/features/layout/adapters/inbound/SafeAreaInsetsContext.web.js',
+  ],
+  [
     resolve(import.meta.dir, '../src/internal/overlay/useOverlayStack.js'),
     '../dist/internal/overlay/useOverlayStack.js',
   ],
@@ -69,14 +73,6 @@ const sharedOptions = {
           path: 'react-native-web',
           external: true,
         }));
-        build.onResolve({ filter: /^react-native-safe-area-context$/u }, (arguments_) =>
-          arguments_.importer.endsWith('/features/app-bar/adapters/inbound/AppBar.tsx') ||
-          arguments_.importer.endsWith('/features/layout/adapters/inbound/View.tsx')
-            ? {
-                path: resolve('src/features/app-bar/adapters/inbound/SafeAreaInsetsContext.web.ts'),
-              }
-            : undefined,
-        );
         build.onResolve({ filter: /^\.\/adapters\/inbound\/Icon\.js$/u }, (arguments_) =>
           arguments_.importer.endsWith('/features/icon/public.ts')
             ? { path: resolve(dirname(arguments_.importer), './adapters/inbound/Icon.web.tsx') }
@@ -121,6 +117,7 @@ function createEmbeddedFontPlugin() {
 
 const results = [
   await Bun.build({ ...sharedOptions, entrypoints: ['src/web.ts'], outdir: 'web-dist' }),
+  await Bun.build({ ...sharedOptions, entrypoints: ['src/view.ts'], outdir: 'web-dist' }),
   await Bun.build({
     ...sharedOptions,
     entrypoints: ['src/features/authoring/browser.ts'],

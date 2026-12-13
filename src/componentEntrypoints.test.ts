@@ -35,7 +35,6 @@ const individualComponentEntrypoints = [
   'divider',
   'grid',
   'scroll-view',
-  'view',
   'list',
   'list-item',
   'modal',
@@ -73,4 +72,14 @@ test('exposes each public UI component through one direct canonical facade', () 
     expect(exportDefinition.default).toBe(`./dist/${entrypoint}.js`);
     expect(exportDefinition.import).not.toContain('index.js');
   }
+});
+
+test('routes the View browser entrypoint through the SSR-safe compiled boundary', () => {
+  expect(packageJson.exports['./view']).toEqual({
+    'react-native': './dist/view.js',
+    browser: './web-dist/view.js',
+    default: './web-dist/view.js',
+    import: './web-dist/view.js',
+    types: './dist/view.d.ts',
+  });
 });

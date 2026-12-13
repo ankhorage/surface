@@ -52,6 +52,16 @@ const authoringControlsExport = {
   },
 };
 
+const viewExport = {
+  './view': {
+    'react-native': './dist/view.js',
+    browser: './web-dist/view.js',
+    default: './web-dist/view.js',
+    import: './web-dist/view.js',
+    types: './dist/view.d.ts',
+  },
+};
+
 const expectedFeatureRootExports = [
   "export { AppBar } from './features/app-bar/public.js';",
   "export { Badge } from './features/badge/public.js';",
@@ -203,6 +213,7 @@ describe('public package metadata contract', () => {
         types: './dist/features/popover/browser.d.ts',
       },
       ...authoringControlsExport,
+      ...viewExport,
       './color': {
         bun: './dist/constants/surfaceColor.js',
         'react-native': './dist/constants/surfaceColor.js',

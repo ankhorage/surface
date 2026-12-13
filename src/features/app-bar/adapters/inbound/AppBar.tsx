@@ -1,8 +1,8 @@
 import React from 'react';
 import { StyleSheet, View as ReactNativeView, type ViewStyle } from 'react-native';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import type { AppBarProps } from '../../../../types/app-bar.js';
+import { SafeAreaInsetsContext } from '../../../layout/adapters/inbound/SafeAreaInsetsContext.js';
 import { Divider, View } from '../../../layout/public.js';
 import { useTheme } from '../../../theme/runtime.js';
 

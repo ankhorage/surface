@@ -1,6 +1,6 @@
 import React from 'react';
 
-/*** Browser-safe fallback for optional safe-area insets. */
+/*** Provides zero safe-area insets when a browser render has no native host provider. */
 export const SafeAreaInsetsContext = React.createContext<{
   bottom: number;
   left: number;

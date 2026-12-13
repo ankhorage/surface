@@ -313,10 +313,10 @@
     },
     "./view": {
       "react-native": "./dist/view.js",
-      "browser": "./dist/view.js",
+      "browser": "./web-dist/view.js",
       "types": "./dist/view.d.ts",
-      "import": "./dist/view.js",
-      "default": "./dist/view.js"
+      "import": "./web-dist/view.js",
+      "default": "./web-dist/view.js"
     },
     "./list": {
       "react-native": "./dist/list.js",
