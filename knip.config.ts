@@ -81,8 +81,6 @@ export default createKnipConfig({
     'examples/docs/DocsExamples.tsx',
     'paradox.config.ts',
     'prettier.local.config.js',
-    'src/features/layout/adapters/inbound/SafeAreaInsetsContext.native.ts',
     'src/features/layout/adapters/inbound/SafeAreaInsetsContext.web.ts',
   ],
-  ignoreDependencies: ['react-native-safe-area-context'],
 });
