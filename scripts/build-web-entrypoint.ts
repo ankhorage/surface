@@ -51,6 +51,7 @@ const sharedOptions = {
     'react/jsx-dev-runtime',
     'react/jsx-runtime',
     'react-native-web',
+    'react-native-safe-area-context',
   ],
   format: 'esm',
   jsx: {

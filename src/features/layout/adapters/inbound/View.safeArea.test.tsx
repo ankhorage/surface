@@ -13,7 +13,12 @@ Object.assign(globalThis, {
 });
 
 const ReactNativeWeb = await import('react-native-web');
-const SafeAreaInsetsContext = React.createContext({ bottom: 16, left: 4, right: 4, top: 24 });
+const SafeAreaInsetsContext = React.createContext<{
+  bottom: number;
+  left: number;
+  right: number;
+  top: number;
+} | null>(null);
 
 await mock.module('react-native', () => ReactNativeWeb);
 await mock.module('react-native-safe-area-context', () => ({ SafeAreaInsetsContext }));
@@ -37,6 +42,29 @@ function SafeAreaTree({
           <UnmountProbe onUnmount={onUnmount} />
         </View>
       </SafeAreaInsetsContext>
+    </ThemeProvider>
+  );
+}
+
+/*** Renders nested safe-area Views with an optional host-provided inset context. */
+function SafeAreaPaddingTree({
+  hostInsets,
+}: {
+  hostInsets?: { bottom: number; left: number; right: number; top: number };
+}) {
+  const content = (
+    <View safeArea={['top']} testID="safe-area-parent">
+      <View safeArea={['top']} testID="safe-area-child" />
+    </View>
+  );
+
+  return (
+    <ThemeProvider>
+      {hostInsets === undefined ? (
+        content
+      ) : (
+        <SafeAreaInsetsContext value={hostInsets}>{content}</SafeAreaInsetsContext>
+      )}
     </ThemeProvider>
   );
 }
@@ -67,3 +95,35 @@ test('preserves descendants when safe-area selection changes', () => {
 
   expect(unmounts).toBe(1);
 });
+
+test('applies host insets through View once per edge and falls back to zero without a host', () => {
+  const container = browserWindow.document.createElement('div');
+  const root = createRoot(container as unknown as Element);
+
+  try {
+    act(() => root.render(<SafeAreaPaddingTree />));
+
+    expect(resolvePadding(container, 'safe-area-parent')).toBe('');
+    expect(resolvePadding(container, 'safe-area-child')).toBe('');
+
+    act(() =>
+      root.render(<SafeAreaPaddingTree hostInsets={{ bottom: 16, left: 4, right: 4, top: 24 }} />),
+    );
+
+    expect(resolvePadding(container, 'safe-area-parent')).toBe('24px');
+    expect(resolvePadding(container, 'safe-area-child')).toBe('');
+  } finally {
+    act(() => root.unmount());
+  }
+});
+
+/*** Reads the browser-visible top padding emitted by the actual React Native Web View. */
+function resolvePadding(container: unknown, testID: string) {
+  const element = (container as { querySelector: (selector: string) => unknown }).querySelector(
+    `[data-testid="${testID}"]`,
+  );
+  if (element === null || typeof element !== 'object' || !('style' in element)) {
+    throw new Error(`Missing ${testID}.`);
+  }
+  return (element.style as { paddingTop: string }).paddingTop;
+}
