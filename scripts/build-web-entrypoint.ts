@@ -1,6 +1,30 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
+const packageJson = (await Bun.file('package.json').json()) as {
+  exports: Record<string, { 'react-native'?: string }>;
+};
+
+const componentEntrypoints = await Promise.all(
+  Object.entries(packageJson.exports).flatMap(([subpath, exportDefinition]) => {
+    const entrypoint = subpath.slice(2);
+
+    return exportDefinition['react-native'] === undefined
+      ? []
+      : [
+          (async () => {
+            const browserEntrypoint = `src/${entrypoint}.browser.ts`;
+            const universalEntrypoint = `src/${entrypoint}.ts`;
+            const source = (await Bun.file(browserEntrypoint).exists())
+              ? browserEntrypoint
+              : universalEntrypoint;
+
+            return (await Bun.file(source).exists()) ? { entrypoint, source } : undefined;
+          })(),
+        ];
+  }),
+);
+
 const sharedContextModules = new Map([
   [
     resolve(import.meta.dir, '../src/features/theme/adapters/inbound/ThemeRuntimeContext.js'),
@@ -28,6 +52,18 @@ const sharedContextModules = new Map([
   [
     resolve(import.meta.dir, '../src/features/bottom-sheet/BottomSheetContext.js'),
     '../dist/features/bottom-sheet/BottomSheetContext.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/features/accordion/adapters/inbound/AccordionContext.js'),
+    '../dist/features/accordion/adapters/inbound/AccordionContext.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/features/accordion/adapters/inbound/AccordionItemContext.js'),
+    '../dist/features/accordion/adapters/inbound/AccordionItemContext.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/features/tabs/composition/TabsContext.js'),
+    '../dist/features/tabs/composition/TabsContext.js',
   ],
   [
     resolve(import.meta.dir, '../src/internal/overlay/useOverlayStack.js'),
@@ -116,6 +152,20 @@ const results = [
     naming: 'bottom-sheet.js',
     outdir: 'web-dist',
   }),
+  ...(await Promise.all(
+    componentEntrypoints.flatMap((componentEntrypoint) =>
+      componentEntrypoint === undefined
+        ? []
+        : [
+            Bun.build({
+              ...sharedOptions,
+              entrypoints: [componentEntrypoint.source],
+              naming: `${componentEntrypoint.entrypoint}.js`,
+              outdir: 'web-dist',
+            }),
+          ],
+    ),
+  )),
 ];
 
 if (results.some((result) => !result.success)) process.exit(1);
