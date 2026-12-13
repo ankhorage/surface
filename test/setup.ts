@@ -1,5 +1,6 @@
 import { mock } from 'bun:test';
 import { Window } from 'happy-dom';
+import React from 'react';
 
 const browserWindow = new Window({ url: 'https://surface.test/' });
 
@@ -14,5 +15,12 @@ Object.assign(globalThis, {
 });
 
 const ReactNativeWeb = await import('react-native-web');
+const SafeAreaInsetsContext = React.createContext<{
+  bottom: number;
+  left: number;
+  right: number;
+  top: number;
+} | null>(null);
 
 await mock.module('react-native', () => ReactNativeWeb);
+await mock.module('react-native-safe-area-context', () => ({ SafeAreaInsetsContext }));
