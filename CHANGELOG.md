@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 10.0.2
+
+### Patch Changes
+
+- 970b5e5: Update dependencies: `@ankhorage/contracts`.
+
 ## 10.0.1
 
 ### Patch Changes
