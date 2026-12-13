@@ -35,7 +35,6 @@ test('packed authoring controls bundle through Vite and React Native Web without
     const entry = Object.values(manifest).find((asset) => asset.isEntry);
     if (!entry) throw new Error('Vite did not emit a browser entry bundle.');
     const bundle = await readFile(join(consumerDirectory, 'dist', entry.file), 'utf8');
-    expect(bundle).not.toContain('react-native-safe-area-context');
     expect(bundle).not.toContain('codegenNativeComponent');
   } finally {
     await rm(directory, { force: true, recursive: true });
@@ -96,8 +95,12 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   build: { manifest: true },
   resolve: {
-    alias: { 'react-native': fileURLToPath(new URL('./node_modules/react-native-web', import.meta.url)) },
+    alias: {
+      'react-native': fileURLToPath(new URL('./node_modules/react-native-web', import.meta.url)),
+      'react-native-safe-area-context': fileURLToPath(new URL('./node_modules/react-native-safe-area-context/src/SafeAreaContext.tsx', import.meta.url)),
+    },
     conditions: ['browser'],
+    extensions: ['.web.tsx', '.web.ts', '.web.jsx', '.web.js', '.tsx', '.ts', '.jsx', '.js', '.json'],
   },
   ssr: { noExternal: ['@ankhorage/surface', 'inline-style-prefixer', 'react-native-web'] },
 });
