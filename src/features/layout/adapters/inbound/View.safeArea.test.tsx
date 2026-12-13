@@ -13,17 +13,10 @@ Object.assign(globalThis, {
 });
 
 const ReactNativeWeb = await import('react-native-web');
-const SafeAreaInsetsContext = React.createContext<{
-  bottom: number;
-  left: number;
-  right: number;
-  top: number;
-} | null>(null);
-
 await mock.module('react-native', () => ReactNativeWeb);
-await mock.module('react-native-safe-area-context', () => ({ SafeAreaInsetsContext }));
 
 const { createRoot } = await import('react-dom/client');
+const { SafeAreaInsetsContext } = await import('./SafeAreaInsetsContext');
 const { View } = await import('./View');
 const { ThemeProvider } = await import('../../../theme/runtime');
 

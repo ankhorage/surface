@@ -27,6 +27,10 @@ const componentEntrypoints = await Promise.all(
 
 const sharedContextModules = new Map([
   [
+    resolve(import.meta.dir, '../src/features/layout/adapters/inbound/SafeAreaInsetsContext.js'),
+    './SafeAreaInsetsContext.js',
+  ],
+  [
     resolve(import.meta.dir, '../src/features/theme/adapters/inbound/ThemeRuntimeContext.js'),
     '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
   ],
@@ -79,7 +83,6 @@ const sharedOptions = {
     'react/jsx-dev-runtime',
     'react/jsx-runtime',
     'react-native-web',
-    'react-native-safe-area-context',
   ],
   format: 'esm',
   jsx: {
@@ -145,6 +148,12 @@ function createEmbeddedFontPlugin() {
 }
 
 const results = [
+  await Bun.build({
+    ...sharedOptions,
+    entrypoints: ['src/features/layout/adapters/inbound/SafeAreaInsetsContext.web.ts'],
+    naming: 'SafeAreaInsetsContext.js',
+    outdir: 'web-dist',
+  }),
   await Bun.build({ ...sharedOptions, entrypoints: ['src/web.ts'], outdir: 'web-dist' }),
   await Bun.build({
     ...sharedOptions,

@@ -25,6 +25,10 @@ test('shares every context owner with the aggregate compiled entrypoint', () => 
     new URL('../web-dist/theme-provider.js', import.meta.url),
     'utf8',
   );
+  const safeAreaContext = readFileSync(
+    new URL('../web-dist/SafeAreaInsetsContext.js', import.meta.url),
+    'utf8',
+  );
   const contextOwners = [
     '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
     '../dist/core/responsive/ResponsiveContext.js',
@@ -48,6 +52,10 @@ test('shares every context owner with the aggregate compiled entrypoint', () => 
   expect(themeProviderEntrypoint).toContain(
     'from "../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js"',
   );
+  expect(webFacade).toContain('from "./SafeAreaInsetsContext.js"');
+  expect(buttonEntrypoint).toContain('from "./SafeAreaInsetsContext.js"');
+  expect(safeAreaContext).not.toContain('codegenNativeComponent');
+  expect(safeAreaContext).not.toContain('react-native/Libraries');
 });
 
 test('shares compound-component contexts with their individual compiled entrypoints', () => {
