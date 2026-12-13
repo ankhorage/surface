@@ -54,6 +54,18 @@ const sharedContextModules = new Map([
     '../dist/features/bottom-sheet/BottomSheetContext.js',
   ],
   [
+    resolve(import.meta.dir, '../src/features/accordion/adapters/inbound/AccordionContext.js'),
+    '../dist/features/accordion/adapters/inbound/AccordionContext.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/features/accordion/adapters/inbound/AccordionItemContext.js'),
+    '../dist/features/accordion/adapters/inbound/AccordionItemContext.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/features/tabs/composition/TabsContext.js'),
+    '../dist/features/tabs/composition/TabsContext.js',
+  ],
+  [
     resolve(import.meta.dir, '../src/internal/overlay/useOverlayStack.js'),
     '../dist/internal/overlay/useOverlayStack.js',
   ],

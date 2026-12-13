@@ -14,7 +14,7 @@ test('routes the dedicated web facade through the public Surface API', () => {
   expect(webFacade).toContain("export { Popover } from './features/popover/browser.js';");
 });
 
-test('shares every context owner with individual compiled entrypoints', () => {
+test('shares every context owner with the aggregate compiled entrypoint', () => {
   const webFacade = readFileSync(new URL('../web-dist/web.js', import.meta.url), 'utf8');
   const bottomSheetFacade = readFileSync(
     new URL('../web-dist/bottom-sheet.js', import.meta.url),
@@ -32,6 +32,9 @@ test('shares every context owner with individual compiled entrypoints', () => {
     '../dist/features/background/adapters/inbound/GradientRendererContext.js',
     '../dist/features/toast/composition/ToastContext.js',
     '../dist/features/bottom-sheet/BottomSheetContext.js',
+    '../dist/features/accordion/adapters/inbound/AccordionContext.js',
+    '../dist/features/accordion/adapters/inbound/AccordionItemContext.js',
+    '../dist/features/tabs/composition/TabsContext.js',
     '../dist/internal/overlay/useOverlayStack.js',
   ];
 
@@ -45,6 +48,26 @@ test('shares every context owner with individual compiled entrypoints', () => {
   expect(themeProviderEntrypoint).toContain(
     'from "../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js"',
   );
+});
+
+test('shares compound-component contexts with their individual compiled entrypoints', () => {
+  const artifactContextOwners = [
+    ['accordion', 'features/accordion/adapters/inbound/AccordionContext'],
+    ['accordion-item', 'features/accordion/adapters/inbound/AccordionContext'],
+    ['accordion-item', 'features/accordion/adapters/inbound/AccordionItemContext'],
+    ['accordion-content', 'features/accordion/adapters/inbound/AccordionItemContext'],
+    ['accordion-trigger', 'features/accordion/adapters/inbound/AccordionItemContext'],
+    ['tabs', 'features/tabs/composition/TabsContext'],
+    ['tab', 'features/tabs/composition/TabsContext'],
+    ['tab-list', 'features/tabs/composition/TabsContext'],
+    ['tab-panel', 'features/tabs/composition/TabsContext'],
+  ] as const;
+
+  for (const [entrypoint, contextOwner] of artifactContextOwners) {
+    const artifact = readFileSync(new URL(`../web-dist/${entrypoint}.js`, import.meta.url), 'utf8');
+
+    expect(artifact).toContain(`from "../dist/${contextOwner}.js"`);
+  }
 });
 
 test('keeps ResponsiveProvider in the browser bundle while sharing its context owner', () => {
