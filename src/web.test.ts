@@ -28,7 +28,7 @@ test('shares every context owner with individual compiled entrypoints', () => {
 
   const contextOwners = [
     '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
-    '../dist/core/responsive/ResponsiveProvider.js',
+    '../dist/core/responsive/ResponsiveContext.js',
     '../dist/features/font/adapters/inbound/FontRuntimeContext.js',
     '../dist/features/background/adapters/inbound/GradientRendererContext.js',
     '../dist/features/toast/composition/ToastContext.js',
@@ -47,6 +47,14 @@ test('shares every context owner with individual compiled entrypoints', () => {
   for (const facade of [webFacade, authoringControlsFacade, viewEntrypoint]) {
     expect(facade).toContain(`from "${safeAreaInsetsContext}"`);
   }
+});
+
+test('keeps ResponsiveProvider in the browser bundle while sharing its context owner', () => {
+  const webFacade = readFileSync(new URL('../web-dist/web.js', import.meta.url), 'utf8');
+
+  expect(webFacade).toContain('from "../dist/core/responsive/ResponsiveContext.js"');
+  expect(webFacade).not.toContain('from "../dist/core/responsive/ResponsiveProvider.js"');
+  expect(webFacade).toContain('useSyncExternalStore');
 });
 
 test('exports the canonical SSR-safe bottom-sheet boundary through the web facade', async () => {
@@ -78,4 +86,21 @@ test('exports the canonical SSR-safe bottom-sheet boundary through the web facad
   expect(BottomSheetSectionList).toBeDefined();
   expect(BottomSheetVirtualizedList).toBeDefined();
   expect(useBottomSheet).toBeDefined();
+});
+
+test('server-renders the deterministic ResponsiveProvider fallback through the browser facade', async () => {
+  const webApi = (await import('../web-dist/web.js')) as typeof WebApi;
+  const markup = renderToString(
+    React.createElement(
+      webApi.ResponsiveProvider,
+      undefined,
+      React.createElement(webApi.Show, {
+        children: 'visible',
+        fallback: 'server fallback',
+        when: { sm: true },
+      }),
+    ),
+  );
+
+  expect(markup).toBe('server fallback');
 });
