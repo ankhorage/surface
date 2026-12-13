@@ -2515,7 +2515,7 @@ Source: `src/core/responsive/types.ts:5:1`
 
 Kind: `function`
 Module: `src/core/responsive/ResponsiveProvider.tsx`
-Source: `src/core/responsive/ResponsiveProvider.tsx:9:1`
+Source: `src/core/responsive/ResponsiveProvider.tsx:8:1`
 
 ### Signatures
 
@@ -4041,7 +4041,7 @@ Returns the hydration-stable responsive breakpoint without requiring a provider.
 
 Kind: `function`
 Module: `src/core/responsive/ResponsiveProvider.tsx`
-Source: `src/core/responsive/ResponsiveProvider.tsx:23:1`
+Source: `src/core/responsive/ResponsiveProvider.tsx:22:1`
 
 ### Signatures
 

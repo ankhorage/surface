@@ -1,5 +1,15 @@
 # @ankhorage/surface
 
+## 10.2.0
+
+### Minor Changes
+
+- 56c1699: Expose each public Surface UI component through a canonical individual package entrypoint.
+
+### Patch Changes
+
+- 1fc80b3: Fix browser SSR when using `ResponsiveProvider` from the aggregate Surface entrypoint.
+
 ## 10.1.0
 
 ### Minor Changes

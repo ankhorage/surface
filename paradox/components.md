@@ -1546,7 +1546,7 @@ Export paths: `src/index.ts`
 
 ## ResponsiveProvider
 
-Source: `src/core/responsive/ResponsiveProvider.tsx:9:1`
+Source: `src/core/responsive/ResponsiveProvider.tsx:8:1`
 
 Export paths: `src/index.ts`
 
