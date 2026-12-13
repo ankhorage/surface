@@ -20,6 +20,20 @@ const sharedOptions = {
     {
       name: 'surface-web-platform',
       setup(build) {
+        build.onResolve({ filter: /ThemeRuntimeContext\.js$/u }, (arguments_) =>
+          arguments_.importer.includes('/features/theme/')
+            ? {
+                path: '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
+                external: true,
+              }
+            : undefined,
+        );
+        build.onResolve({ filter: /ResponsiveProvider\.js$/u }, (arguments_) =>
+          arguments_.importer.includes('/core/responsive/') ||
+          arguments_.importer.endsWith('/features/theme/adapters/inbound/ThemeProvider.tsx')
+            ? { path: '../dist/core/responsive/ResponsiveProvider.js', external: true }
+            : undefined,
+        );
         build.onResolve({ filter: /^react-native$/u }, () => ({
           path: 'react-native-web',
           external: true,
