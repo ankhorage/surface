@@ -30,6 +30,10 @@ const sharedContextModules = new Map([
     '../dist/features/bottom-sheet/BottomSheetContext.js',
   ],
   [
+    resolve(import.meta.dir, '../src/features/layout/adapters/inbound/SafeAreaEdgesContext.js'),
+    '../dist/features/layout/adapters/inbound/SafeAreaEdgesContext.js',
+  ],
+  [
     resolve(import.meta.dir, '../src/internal/overlay/useOverlayStack.js'),
     '../dist/internal/overlay/useOverlayStack.js',
   ],

@@ -28,6 +28,7 @@ test('shares every context owner with individual compiled entrypoints', () => {
     '../dist/features/background/adapters/inbound/GradientRendererContext.js',
     '../dist/features/toast/composition/ToastContext.js',
     '../dist/features/bottom-sheet/BottomSheetContext.js',
+    '../dist/features/layout/adapters/inbound/SafeAreaEdgesContext.js',
     '../dist/internal/overlay/useOverlayStack.js',
   ];
 

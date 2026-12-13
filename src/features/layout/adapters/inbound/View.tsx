@@ -11,6 +11,7 @@ import { resolveViewStyles } from '../../../../utils/resolveViewStyles.js';
 import { BackgroundLayers } from '../../../background/adapters/inbound/BackgroundLayers.js';
 import { useTheme } from '../../../theme/runtime.js';
 import { resolveSafeAreaInsets } from '../../utils/resolveSafeAreaInsets.js';
+import { SafeAreaEdgesContext } from './SafeAreaEdgesContext.js';
 
 /*** Renders the token-aware responsive Surface adapter for React Native View. */
 export function View(props: ViewProps) {
@@ -118,8 +119,6 @@ function renderBackgroundLayers(
   if (!backgroundLayers || backgroundLayers.length === 0) return null;
   return <BackgroundLayers layers={backgroundLayers} cornerRadii={resolveCornerRadii(viewStyle)} />;
 }
-
-const SafeAreaEdgesContext = React.createContext<readonly SafeAreaEdge[]>([]);
 
 const zeroInsets = { bottom: 0, left: 0, right: 0, top: 0 };
 
