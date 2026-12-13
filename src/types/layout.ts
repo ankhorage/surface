@@ -81,8 +81,8 @@ export interface ViewProps extends ViewStyleProps {
   children?: React.ReactNode;
   nativeID?: ReactNativeViewProps['nativeID'];
   pointerEvents?: ReactNativeViewProps['pointerEvents'];
-  /** Adds system safe-area insets; a nested View skips edges already consumed by an ancestor. */
-  safeArea?: boolean | readonly SafeAreaEdge[];
+  /** Adds system safe-area insets for selected edges; a nested View skips edges already consumed by an ancestor. */
+  safeArea?: readonly SafeAreaEdge[];
   /** Selection behavior and outline applied to this View without a wrapper. */
   selectionDecoration?: SelectionDecoration;
   testID?: string;

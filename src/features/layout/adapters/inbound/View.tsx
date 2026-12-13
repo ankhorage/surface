@@ -27,7 +27,7 @@ export function View(props: ViewProps) {
   const inheritedSafeAreaEdges = React.use(SafeAreaEdgesContext);
   const safeAreaInsets = useSafeAreaPadding({
     inheritedEdges: inheritedSafeAreaEdges,
-    safeArea: props.safeArea ?? false,
+    safeArea: props.safeArea ?? [],
     style: StyleSheet.flatten([resolved, resolvedPointerEvents?.style, props.style]) ?? {},
   });
   const viewStyle = [
