@@ -6055,6 +6055,7 @@
     "relatedSymbols": [
       "BackgroundLayer",
       "InteractionPolicy",
+      "PressableFeedback",
       "Responsive"
     ],
     "signatures": [],
@@ -6175,6 +6176,13 @@
         "name": "disabled",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "feedback",
+        "kind": "property",
+        "type": "PressableFeedback | undefined",
         "required": false,
         "description": null
       },
@@ -8413,6 +8421,7 @@
       "BackgroundLayer",
       "IconSource",
       "InteractionPolicy",
+      "PressableFeedback",
       "Responsive"
     ],
     "signatures": [],
@@ -8526,6 +8535,13 @@
         "name": "disabled",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "feedback",
+        "kind": "property",
+        "type": "PressableFeedback | undefined",
         "required": false,
         "description": null
       },
@@ -10163,7 +10179,7 @@
     "modulePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
     "sourceLocation": {
       "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-      "line": 18,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -10174,10 +10190,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  children,\n  disabled = false,\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}: PressableProps) => React.JSX.Element",
+        "label": "({\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}: PressableProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  children,\n  disabled = false,\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}",
+            "name": "{\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}",
             "type": "PressableProps",
             "required": true,
             "description": null
@@ -10187,6 +10203,28 @@
         "returnDescription": null
       }
     ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PressableFeedback",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/pressable.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pressable.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
     "members": [],
     "structuredRows": []
   },
@@ -10201,7 +10239,7 @@
     "modulePath": "src/types/pressable.ts",
     "sourceLocation": {
       "filePath": "src/types/pressable.ts",
-      "line": 14,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -10210,6 +10248,7 @@
     "relatedSymbols": [
       "BackgroundLayer",
       "InteractionPolicy",
+      "PressableFeedback",
       "Responsive"
     ],
     "signatures": [],
@@ -10323,6 +10362,13 @@
         "name": "disabled",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "feedback",
+        "kind": "property",
+        "type": "PressableFeedback | undefined",
         "required": false,
         "description": null
       },
@@ -10688,6 +10734,7 @@
     "relatedSymbols": [
       "BackgroundLayer",
       "InteractionPolicy",
+      "PressableFeedback",
       "Responsive"
     ],
     "signatures": [],
@@ -10808,6 +10855,13 @@
         "name": "disabled",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "feedback",
+        "kind": "property",
+        "type": "PressableFeedback | undefined",
         "required": false,
         "description": null
       },
@@ -14370,6 +14424,7 @@
     "relatedSymbols": [
       "BackgroundLayer",
       "InteractionPolicy",
+      "PressableFeedback",
       "Responsive"
     ],
     "signatures": [],
@@ -14490,6 +14545,13 @@
         "name": "disabled",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "feedback",
+        "kind": "property",
+        "type": "PressableFeedback | undefined",
         "required": false,
         "description": null
       },

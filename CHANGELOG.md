@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 10.1.0
+
+### Minor Changes
+
+- 8b2aef7: Add configurable cross-platform Pressable feedback modes.
+
 ## 10.0.2
 
 ### Patch Changes

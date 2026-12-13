@@ -134,7 +134,10 @@ graph LR
   module_src_features_popover_public_ts["src/features/popover/public.ts"]
   module_src_features_popover_utils_resolvePopoverPosition_test_ts["src/features/popover/utils/resolvePopoverPosition.test.ts"]
   module_src_features_popover_utils_resolvePopoverPosition_ts["src/features/popover/utils/resolvePopoverPosition.ts"]
+  module_src_features_pressable_adapters_inbound_Pressable_test_tsx["src/features/pressable/adapters/inbound/Pressable.test.tsx"]
   module_src_features_pressable_adapters_inbound_Pressable_tsx["src/features/pressable/adapters/inbound/Pressable.tsx"]
+  module_src_features_pressable_domain_resolvePressableFeedback_test_ts["src/features/pressable/domain/resolvePressableFeedback.test.ts"]
+  module_src_features_pressable_domain_resolvePressableFeedback_ts["src/features/pressable/domain/resolvePressableFeedback.ts"]
   module_src_features_pressable_public_ts["src/features/pressable/public.ts"]
   module_src_features_surface_adapters_inbound_Surface_tsx["src/features/surface/adapters/inbound/Surface.tsx"]
   module_src_features_surface_public_ts["src/features/surface/public.ts"]
@@ -381,6 +384,7 @@ graph LR
   module_src_types_checkbox_ts --> export_CheckboxProps
   export_CheckboxProps -.-> export_BackgroundLayer
   export_CheckboxProps -.-> export_InteractionPolicy
+  export_CheckboxProps -.-> export_PressableFeedback
   export_CheckboxProps -.-> export_Responsive
   export_ColorBackgroundLayer["ColorBackgroundLayer"]
   module_src_types_background_ts --> export_ColorBackgroundLayer
@@ -458,6 +462,7 @@ graph LR
   export_IconButtonProps -.-> export_BackgroundLayer
   export_IconButtonProps -.-> export_IconSource
   export_IconButtonProps -.-> export_InteractionPolicy
+  export_IconButtonProps -.-> export_PressableFeedback
   export_IconButtonProps -.-> export_Responsive
   export_IconProps["IconProps"]
   module_src_types_icon_ts --> export_IconProps
@@ -537,10 +542,13 @@ graph LR
   export_Pressable["Pressable"]
   module_src_features_pressable_adapters_inbound_Pressable_tsx --> export_Pressable
   export_Pressable -.-> export_PressableProps
+  export_PressableFeedback["PressableFeedback"]
+  module_src_types_pressable_ts --> export_PressableFeedback
   export_PressableProps["PressableProps"]
   module_src_types_pressable_ts --> export_PressableProps
   export_PressableProps -.-> export_BackgroundLayer
   export_PressableProps -.-> export_InteractionPolicy
+  export_PressableProps -.-> export_PressableFeedback
   export_PressableProps -.-> export_Responsive
   export_Radio["Radio"]
   module_src_features_form_radio_adapters_inbound_Radio_tsx --> export_Radio
@@ -549,6 +557,7 @@ graph LR
   module_src_types_radio_ts --> export_RadioProps
   export_RadioProps -.-> export_BackgroundLayer
   export_RadioProps -.-> export_InteractionPolicy
+  export_RadioProps -.-> export_PressableFeedback
   export_RadioProps -.-> export_Responsive
   export_ReactNativeWebStyleSheet["ReactNativeWebStyleSheet"]
   module_src_features_layout_adapters_inbound_ReactNativeWebStyleSheet_tsx --> export_ReactNativeWebStyleSheet
@@ -635,6 +644,7 @@ graph LR
   module_src_types_switch_ts --> export_SwitchProps
   export_SwitchProps -.-> export_BackgroundLayer
   export_SwitchProps -.-> export_InteractionPolicy
+  export_SwitchProps -.-> export_PressableFeedback
   export_SwitchProps -.-> export_Responsive
   export_Tab["Tab"]
   module_src_features_tabs_adapters_inbound_Tab_tsx --> export_Tab

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.0.2",
+      "value": "v10.1.0",
       "color": "cb3837"
     },
     {
@@ -437,6 +437,7 @@
         "PopoverPlacement",
         "PopoverProps",
         "Pressable",
+        "PressableFeedback",
         "PressableProps",
         "ResponsiveProvider",
         "SelectionDecoration",
@@ -476,6 +477,7 @@
         "PopoverPlacement",
         "PopoverProps",
         "Pressable",
+        "PressableFeedback",
         "PressableProps",
         "ResponsiveProvider",
         "SelectionDecoration",
@@ -1635,10 +1637,17 @@
       ]
     },
     {
+      "path": "src/features/pressable/adapters/inbound/Pressable.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
       "path": "src/features/pressable/adapters/inbound/Pressable.tsx",
       "isEntrypoint": false,
       "dependencies": [
         "src/core/responsive/index.ts",
+        "src/features/pressable/domain/resolvePressableFeedback.ts",
         "src/features/theme/runtime.ts",
         "src/internal/resolvers/index.ts",
         "src/types/pressable.ts",
@@ -1649,11 +1658,30 @@
       ]
     },
     {
+      "path": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/pressable/domain/resolvePressableFeedback.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/pressable/domain/resolvePressableFeedback.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/pressable.ts"
+      ],
+      "exports": [
+        "resolvePressableFeedback"
+      ]
+    },
+    {
       "path": "src/features/pressable/public.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
         "Pressable",
+        "PressableFeedback",
         "PressableProps"
       ]
     },
@@ -2463,6 +2491,7 @@
         "PopoverPlacement",
         "PopoverProps",
         "Pressable",
+        "PressableFeedback",
         "PressableProps",
         "Radio",
         "RadioProps",
@@ -3330,6 +3359,7 @@
       ],
       "exports": [
         "InteractionState",
+        "PressableFeedback",
         "PressableProps"
       ]
     },
@@ -3641,6 +3671,7 @@
         "PopoverPlacement",
         "PopoverProps",
         "Pressable",
+        "PressableFeedback",
         "PressableProps",
         "Radio",
         "RadioProps",
@@ -9780,6 +9811,7 @@
       "relatedSymbols": [
         "BackgroundLayer",
         "InteractionPolicy",
+        "PressableFeedback",
         "Responsive"
       ],
       "signatures": [],
@@ -9900,6 +9932,13 @@
           "name": "disabled",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "kind": "property",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -12138,6 +12177,7 @@
         "BackgroundLayer",
         "IconSource",
         "InteractionPolicy",
+        "PressableFeedback",
         "Responsive"
       ],
       "signatures": [],
@@ -12251,6 +12291,13 @@
           "name": "disabled",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "kind": "property",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -13888,7 +13935,7 @@
       "modulePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 18,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -13899,10 +13946,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  children,\n  disabled = false,\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}: PressableProps) => React.JSX.Element",
+          "label": "({\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}: PressableProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  children,\n  disabled = false,\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}",
+              "name": "{\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}",
               "type": "PressableProps",
               "required": true,
               "description": null
@@ -13912,6 +13959,28 @@
           "returnDescription": null
         }
       ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PressableFeedback",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/pressable.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pressable.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
       "members": [],
       "structuredRows": []
     },
@@ -13926,7 +13995,7 @@
       "modulePath": "src/types/pressable.ts",
       "sourceLocation": {
         "filePath": "src/types/pressable.ts",
-        "line": 14,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -13935,6 +14004,7 @@
       "relatedSymbols": [
         "BackgroundLayer",
         "InteractionPolicy",
+        "PressableFeedback",
         "Responsive"
       ],
       "signatures": [],
@@ -14048,6 +14118,13 @@
           "name": "disabled",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "kind": "property",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -14413,6 +14490,7 @@
       "relatedSymbols": [
         "BackgroundLayer",
         "InteractionPolicy",
+        "PressableFeedback",
         "Responsive"
       ],
       "signatures": [],
@@ -14533,6 +14611,13 @@
           "name": "disabled",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "kind": "property",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -18095,6 +18180,7 @@
       "relatedSymbols": [
         "BackgroundLayer",
         "InteractionPolicy",
+        "PressableFeedback",
         "Responsive"
       ],
       "signatures": [],
@@ -18215,6 +18301,13 @@
           "name": "disabled",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "kind": "property",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -26064,6 +26157,12 @@
           "description": null
         },
         {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "flex",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -26840,6 +26939,12 @@
           "type": "boolean | undefined",
           "required": false,
           "defaultValue": "false",
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -28238,6 +28343,12 @@
         {
           "name": "disabled",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -29655,7 +29766,7 @@
       "modulePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 18,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -29758,6 +29869,12 @@
           "type": "boolean | undefined",
           "required": false,
           "defaultValue": "false",
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -30140,6 +30257,12 @@
           "type": "boolean | undefined",
           "required": false,
           "defaultValue": "false",
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -32320,6 +32443,12 @@
           "type": "boolean | undefined",
           "required": false,
           "defaultValue": "false",
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -37145,13 +37274,57 @@
       }
     },
     {
+      "name": "renderPressable",
+      "description": "Renders Pressable and captures the props forwarded to the native boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/adapters/inbound/Pressable.test.tsx",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStyles",
+      "description": "Resolves the native style callback for one pressed state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/adapters/inbound/Pressable.test.tsx",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
       "name": "Pressable",
       "description": "Renders the token-aware Surface adapter for React Native Pressable.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 18,
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNativePressableProps",
+      "description": "Collects native Pressable props without changing Surface interaction semantics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAndroidRipple",
+      "description": "Resolves the native ripple configuration independently from transient pressed state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
+        "line": 102,
         "column": 1
       }
     },
@@ -37162,7 +37335,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 69,
+        "line": 117,
         "column": 1
       }
     },
@@ -37173,7 +37346,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 80,
+        "line": 128,
         "column": 1
       }
     },
@@ -37184,7 +37357,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 87,
+        "line": 135,
         "column": 9
       }
     },
@@ -37195,7 +37368,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 96,
+        "line": 144,
         "column": 1
       }
     },
@@ -37206,7 +37379,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 109,
+        "line": 157,
         "column": 1
       }
     },
@@ -37217,7 +37390,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 119,
+        "line": 167,
         "column": 1
       }
     },
@@ -37228,7 +37401,73 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 135,
+        "line": 197,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDisabledOpacity",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNoneFeedback",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDisabledRipple",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePressableFeedback",
+      "description": "Resolves the platform-specific visual feedback for one Pressable state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/domain/resolvePressableFeedback.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveFeedbackForPlatform",
+      "description": "Selects the Android-native ripple and the portable fallback for each feedback mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/domain/resolvePressableFeedback.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveFeedbackStyle",
+      "description": "Returns the pressed-only style for feedback modes that are not native Android ripples.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pressable/domain/resolvePressableFeedback.ts",
+        "line": 30,
         "column": 1
       }
     },
@@ -41020,6 +41259,16 @@
         "sourcePath": "src/features/popover-menu/utils/resolveNextMenuIndex.test.ts"
       },
       {
+        "fromPath": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "toPath": "src/features/pressable/domain/resolvePressableFeedback.ts",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromPath": "src/features/pressable/domain/resolvePressableFeedback.ts",
+        "toPath": "src/types/pressable.ts",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.ts"
+      },
+      {
         "fromPath": "src/features/tabs/composition/TabsContext.tsx",
         "toPath": "src/types/tabs.ts",
         "sourcePath": "src/features/tabs/composition/TabsContext.tsx"
@@ -42017,6 +42266,11 @@
       {
         "fromPath": "src/features/pressable/adapters/inbound/Pressable.tsx",
         "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
+      },
+      {
+        "fromPath": "src/features/pressable/adapters/inbound/Pressable.tsx",
+        "toPath": "src/features/pressable/domain/resolvePressableFeedback.ts",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
@@ -44445,6 +44699,78 @@
         "sourcePath": "src/features/popover-menu/utils/resolveNextMenuIndex.test.ts"
       },
       {
+        "fromSymbol": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "toSymbol": "resolvePressableFeedback",
+        "callExpression": "resolvePressableFeedback",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "toSymbol": "resolveDisabledOpacity",
+        "callExpression": "resolveDisabledOpacity",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "toSymbol": "resolveDisabledRipple",
+        "callExpression": "resolveDisabledRipple",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pressable/domain/resolvePressableFeedback.test.ts",
+        "toSymbol": "resolveNoneFeedback",
+        "callExpression": "resolveNoneFeedback",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "resolveDisabledOpacity",
+        "toSymbol": "resolvePressableFeedback",
+        "callExpression": "resolvePressableFeedback",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "resolveNoneFeedback",
+        "toSymbol": "resolvePressableFeedback",
+        "callExpression": "resolvePressableFeedback",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "resolveDisabledRipple",
+        "toSymbol": "resolvePressableFeedback",
+        "callExpression": "resolvePressableFeedback",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.test.ts"
+      },
+      {
+        "fromSymbol": "resolvePressableFeedback",
+        "toSymbol": "resolveFeedbackForPlatform",
+        "callExpression": "resolveFeedbackForPlatform",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.ts"
+      },
+      {
+        "fromSymbol": "resolvePressableFeedback",
+        "toSymbol": "resolveFeedbackStyle",
+        "callExpression": "resolveFeedbackStyle",
+        "sourcePath": "src/features/pressable/domain/resolvePressableFeedback.ts"
+      },
+      {
         "fromSymbol": "useTabRegistration",
         "toSymbol": "useTabsContext",
         "callExpression": "useTabsContext",
@@ -46131,6 +46457,48 @@
         "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
       },
       {
+        "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.test.tsx",
+        "toSymbol": "afterAll",
+        "callExpression": "afterAll",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.test.tsx"
+      },
+      {
+        "fromSymbol": "renderPressable",
+        "toSymbol": "renderToString",
+        "callExpression": "renderToString",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.test.tsx"
+      },
+      {
+        "fromSymbol": "resolveStyles",
+        "toSymbol": "style",
+        "callExpression": "style",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.test.tsx",
+        "toSymbol": "renderPressable",
+        "callExpression": "renderPressable",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.test.tsx",
+        "toSymbol": "resolveStyles",
+        "callExpression": "resolveStyles",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.test.tsx"
+      },
+      {
         "fromSymbol": "Pressable",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -46161,13 +46529,31 @@
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
-        "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.tsx",
+        "fromSymbol": "Pressable",
+        "toSymbol": "resolveNativePressableProps",
+        "callExpression": "resolveNativePressableProps",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
+      },
+      {
+        "fromSymbol": "Pressable",
+        "toSymbol": "resolveAndroidRipple",
+        "callExpression": "resolveAndroidRipple",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
+      },
+      {
+        "fromSymbol": "Pressable",
+        "toSymbol": "resolvePressableChildren",
+        "callExpression": "resolvePressableChildren",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
+      },
+      {
+        "fromSymbol": "onBlur",
         "toSymbol": "setFocused",
         "callExpression": "setFocused",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
-        "fromSymbol": "Pressable",
+        "fromSymbol": "resolveNativePressableProps",
         "toSymbol": "resolveFocusHandler",
         "callExpression": "resolveFocusHandler",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
@@ -46179,15 +46565,15 @@
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
-        "fromSymbol": "Pressable",
+        "fromSymbol": "resolveNativePressableProps",
         "toSymbol": "resolveCheckboxSpaceKeyHandler",
         "callExpression": "resolveCheckboxSpaceKeyHandler",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
-        "fromSymbol": "Pressable",
-        "toSymbol": "resolvePressableChildren",
-        "callExpression": "resolvePressableChildren",
+        "fromSymbol": "resolveAndroidRipple",
+        "toSymbol": "resolvePressableFeedback",
+        "callExpression": "resolvePressableFeedback",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
@@ -46200,6 +46586,18 @@
         "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.tsx",
         "toSymbol": "children",
         "callExpression": "children",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
+      },
+      {
+        "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.tsx",
+        "toSymbol": "setFocused",
+        "callExpression": "setFocused",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
+      },
+      {
+        "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.tsx",
+        "toSymbol": "resolvePressableFeedback",
+        "callExpression": "resolvePressableFeedback",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
@@ -48023,6 +48421,11 @@
       },
       {
         "fromSymbol": "IconButtonProps",
+        "toType": "PressableFeedback",
+        "sourcePath": "src/types/button.ts"
+      },
+      {
+        "fromSymbol": "IconButtonProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/button.ts"
       },
@@ -48158,6 +48561,11 @@
       },
       {
         "fromSymbol": "CheckboxProps",
+        "toType": "PressableFeedback",
+        "sourcePath": "src/types/checkbox.ts"
+      },
+      {
+        "fromSymbol": "CheckboxProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/checkbox.ts"
       },
@@ -48243,6 +48651,11 @@
       },
       {
         "fromSymbol": "RadioProps",
+        "toType": "PressableFeedback",
+        "sourcePath": "src/types/radio.ts"
+      },
+      {
+        "fromSymbol": "RadioProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/radio.ts"
       },
@@ -48304,6 +48717,11 @@
       {
         "fromSymbol": "SwitchProps",
         "toType": "InteractionPolicy",
+        "sourcePath": "src/types/switch.ts"
+      },
+      {
+        "fromSymbol": "SwitchProps",
+        "toType": "PressableFeedback",
         "sourcePath": "src/types/switch.ts"
       },
       {
@@ -49184,6 +49602,11 @@
       {
         "fromSymbol": "PressableProps",
         "toType": "InteractionState",
+        "sourcePath": "src/types/pressable.ts"
+      },
+      {
+        "fromSymbol": "PressableProps",
+        "toType": "PressableFeedback",
         "sourcePath": "src/types/pressable.ts"
       },
       {
@@ -50156,7 +50579,7 @@
       {
         "fromComponent": "Pressable",
         "toComponent": "ReactNativePressable",
-        "jsxElement": "<ReactNativePressable\n      {...pressHandlers}\n      accessibilityLabel={accessibilityLabel}\n      accessibilityRole={accessibilityRole}\n      accessibilityState={{ ...accessibilityState, disabled }}\n      aria-checked={accessibilityState?.checked}\n      disabled={disabled}\n      onBlur={() => setFocused(false)}\n      onFocus={resolveFocusHandler(isWeb, setFocused)}\n      onHoverIn={isWeb ? () => setHovered(true) : undefined}\n      onHoverOut={isWeb ? () => setHovered(false) : undefined}\n      onKeyDown={resolveCheckboxSpaceKeyHandler(accessibilityRole, isWeb, pressHandlers.onPress)}\n      style={pressableStyle}\n      testID={testID}\n    >",
+        "jsxElement": "<ReactNativePressable {...nativeProps}>",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {

@@ -642,6 +642,7 @@ Export paths: `src/index.ts`
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -791,6 +792,7 @@ Export paths: `src/index.ts`
 | defaultChecked | `boolean \| undefined` | no | `false` |  |
 | direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | `false` |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -1092,6 +1094,7 @@ Export paths: `src/index.ts`
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -1386,7 +1389,7 @@ Export paths: `src/index.ts`
 
 ## Pressable
 
-Source: `src/features/pressable/adapters/inbound/Pressable.tsx:18:1`
+Source: `src/features/pressable/adapters/inbound/Pressable.tsx:19:1`
 
 Renders the token-aware Surface adapter for React Native Pressable.
 
@@ -1410,6 +1413,7 @@ Export paths: `src/index.ts`
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | `false` |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -1483,6 +1487,7 @@ Export paths: `src/index.ts`
 | defaultChecked | `boolean \| undefined` | no | `false` |  |
 | direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | `false` |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -1900,6 +1905,7 @@ Export paths: `src/index.ts`
 | defaultChecked | `boolean \| undefined` | no | `false` |  |
 | direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | `false` |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |

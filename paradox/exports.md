@@ -1192,6 +1192,7 @@ Source: `src/types/checkbox.ts:7:1`
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
@@ -1787,6 +1788,7 @@ Source: `src/types/button.ts:42:1`
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
@@ -2250,7 +2252,7 @@ Source: `src/types/popover.ts:14:1`
 
 Kind: `function`
 Module: `src/features/pressable/adapters/inbound/Pressable.tsx`
-Source: `src/features/pressable/adapters/inbound/Pressable.tsx:18:1`
+Source: `src/features/pressable/adapters/inbound/Pressable.tsx:19:1`
 
 Renders the token-aware Surface adapter for React Native Pressable.
 
@@ -2259,6 +2261,7 @@ Renders the token-aware Surface adapter for React Native Pressable.
 - `({
   children,
   disabled = false,
+  feedback: configuredFeedback = 'auto',
   interactionPolicy = 'enabled',
   onPress,
   onLongPress,
@@ -2272,6 +2275,7 @@ Renders the token-aware Surface adapter for React Native Pressable.
   - {
   children,
   disabled = false,
+  feedback: configuredFeedback = 'auto',
   interactionPolicy = 'enabled',
   onPress,
   onLongPress,
@@ -2284,11 +2288,17 @@ Renders the token-aware Surface adapter for React Native Pressable.
 }: `PressableProps`
   - returns: `React.JSX.Element`
 
+## PressableFeedback
+
+Kind: `unknown`
+Module: `src/types/pressable.ts`
+Source: `src/types/pressable.ts:15:1`
+
 ## PressableProps
 
 Kind: `type`
 Module: `src/types/pressable.ts`
-Source: `src/types/pressable.ts:14:1`
+Source: `src/types/pressable.ts:17:1`
 
 ### Members
 
@@ -2310,6 +2320,7 @@ Source: `src/types/pressable.ts:14:1`
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
@@ -2421,6 +2432,7 @@ Source: `src/types/radio.ts:7:1`
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
@@ -3164,6 +3176,7 @@ Source: `src/types/switch.ts:7:1`
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
