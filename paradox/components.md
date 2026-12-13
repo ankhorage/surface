@@ -1334,20 +1334,144 @@ Export paths: `src/index.ts`
 
 ## Modal
 
-Source: `src/features/modal/adapters/inbound/Modal.tsx:16:1`
+Source: `src/features/modal/adapters/inbound/Modal.tsx:4:14`
 
-Renders the generic Surface modal overlay and focus boundary.
+Exposes the native React Native Modal without Surface-owned presentation behavior.
 
 Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| children | `React.ReactNode \| undefined` | no | — |  |
-| closeOnBackdrop | `boolean \| undefined` | no | `true` |  |
-| interactionPolicy | `InteractionPolicy \| undefined` | no | `'enabled'` |  |
+| accessibilityActions | `readonly Readonly<{ name: AccessibilityActionName \| string; label?: string \| undefined; }>[] \| undefined` | no | — |  |
+| accessibilityElementsHidden | `boolean \| undefined` | no | — |  |
+| accessibilityHint | `string \| undefined` | no | — |  |
+| accessibilityIgnoresInvertColors | `boolean \| undefined` | no | — |  |
+| accessibilityLabel | `string \| undefined` | no | — |  |
+| accessibilityLabelledBy | `string \| string[] \| undefined` | no | — |  |
+| accessibilityLanguage | `string \| undefined` | no | — |  |
+| accessibilityLargeContentTitle | `string \| undefined` | no | — |  |
+| accessibilityLiveRegion | `"none" \| "polite" \| "assertive" \| undefined` | no | — |  |
+| accessibilityRespondsToUserInteraction | `boolean \| undefined` | no | — |  |
+| accessibilityRole | `string \| undefined` | no | — |  |
+| accessibilityShowsLargeContentViewer | `boolean \| undefined` | no | — |  |
+| accessibilityState | `AccessibilityState \| undefined` | no | — |  |
+| accessibilityValue | `Readonly<{ min?: number \| undefined; max?: number \| undefined; now?: number \| undefined; text?: string \| undefined; }> \| undefined` | no | — |  |
+| accessibilityViewIsModal | `boolean \| undefined` | no | — |  |
+| accessible | `boolean \| undefined` | no | — |  |
+| allowSwipeDismissal | `boolean \| undefined` | no | — |  |
+| animationType | `"none" \| "slide" \| "fade" \| undefined` | no | — |  |
+| aria-busy | `boolean \| undefined` | no | — |  |
+| aria-checked | `boolean \| "mixed" \| undefined` | no | — |  |
+| aria-disabled | `boolean \| undefined` | no | — |  |
+| aria-expanded | `boolean \| undefined` | no | — |  |
+| aria-hidden | `boolean \| undefined` | no | — |  |
+| aria-label | `string \| undefined` | no | — |  |
+| aria-labelledby | `string \| undefined` | no | — |  |
+| aria-live | `"polite" \| "assertive" \| "off" \| undefined` | no | — |  |
+| aria-modal | `boolean \| undefined` | no | — |  |
+| aria-selected | `boolean \| undefined` | no | — |  |
+| aria-valuemax | `number \| undefined` | no | — |  |
+| aria-valuemin | `number \| undefined` | no | — |  |
+| aria-valuenow | `number \| undefined` | no | — |  |
+| aria-valuetext | `string \| undefined` | no | — |  |
+| backdropColor | `import("../StyleSheet/StyleSheetTypes").____ColorValue_Internal \| undefined` | no | — |  |
+| children | `React.ReactNode` | no | — |  |
+| collapsable | `boolean \| undefined` | no | — |  |
+| collapsableChildren | `boolean \| undefined` | no | — |  |
+| experimental_accessibilityOrder | `string[] \| undefined` | no | — |  |
+| focusable | `boolean \| undefined` | no | — |  |
+| hardwareAccelerated | `boolean \| undefined` | no | — |  |
+| hasTVPreferredFocus | `boolean \| undefined` | no | — |  |
+| hitSlop | `import("../../StyleSheet/Rect").RectOrSize \| undefined` | no | — |  |
+| id | `string \| undefined` | no | — |  |
+| importantForAccessibility | `"auto" \| "yes" \| "no" \| "no-hide-descendants" \| undefined` | no | — |  |
+| modalRef | `React.Ref<import("../../src/private/webapis/dom/nodes/ReactNativeElement").default> \| undefined` | no | — |  |
+| nativeBackgroundAndroid | `AndroidDrawable \| undefined` | no | — |  |
+| nativeForegroundAndroid | `AndroidDrawable \| undefined` | no | — |  |
+| nativeID | `string \| undefined` | no | — |  |
+| navigationBarTranslucent | `boolean \| undefined` | no | — |  |
+| needsOffscreenAlphaCompositing | `boolean \| undefined` | no | — |  |
+| nextFocusDown | `number \| undefined` | no | — |  |
+| nextFocusForward | `number \| undefined` | no | — |  |
+| nextFocusLeft | `number \| undefined` | no | — |  |
+| nextFocusRight | `number \| undefined` | no | — |  |
+| nextFocusUp | `number \| undefined` | no | — |  |
+| onAccessibilityAction | `((event: AccessibilityActionEvent) => unknown) \| undefined` | no | — |  |
+| onAccessibilityEscape | `(() => unknown) \| undefined` | no | — |  |
+| onAccessibilityTap | `(() => unknown) \| undefined` | no | — |  |
+| onBlur | `((event: BlurEvent) => void) \| undefined` | no | — |  |
+| onBlurCapture | `((event: BlurEvent) => void) \| undefined` | no | — |  |
+| onClick | `((event: GestureResponderEvent) => unknown) \| undefined` | no | — |  |
+| onClickCapture | `((event: PointerEvent) => void) \| undefined` | no | — |  |
 | onDismiss | `(() => void) \| undefined` | no | — |  |
+| onFocus | `((event: FocusEvent) => void) \| undefined` | no | — |  |
+| onFocusCapture | `((event: FocusEvent) => void) \| undefined` | no | — |  |
+| onGotPointerCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onGotPointerCaptureCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onKeyDown | `((event: KeyDownEvent) => void) \| undefined` | no | — |  |
+| onKeyDownCapture | `((event: KeyDownEvent) => void) \| undefined` | no | — |  |
+| onKeyUp | `((event: KeyUpEvent) => void) \| undefined` | no | — |  |
+| onKeyUpCapture | `((event: KeyUpEvent) => void) \| undefined` | no | — |  |
+| onLayout | `((event: LayoutChangeEvent) => unknown) \| undefined` | no | — |  |
+| onLostPointerCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onLostPointerCaptureCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onMagicTap | `(() => unknown) \| undefined` | no | — |  |
+| onMouseEnter | `((event: MouseEvent) => void) \| undefined` | no | — |  |
+| onMouseLeave | `((event: MouseEvent) => void) \| undefined` | no | — |  |
+| onMoveShouldSetResponder | `((e: GestureResponderEvent) => boolean) \| undefined` | no | — |  |
+| onMoveShouldSetResponderCapture | `((e: GestureResponderEvent) => boolean) \| undefined` | no | — |  |
+| onOrientationChange | `DirectEventHandler<Readonly<{ orientation: "portrait" \| "landscape"; }>> \| undefined` | no | — |  |
+| onPointerCancel | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerCancelCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerDown | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerDownCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerEnter | `((event: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerEnterCapture | `((event: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerLeave | `((event: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerLeaveCapture | `((event: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerMove | `((event: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerMoveCapture | `((event: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerOut | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerOutCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerOver | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerOverCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerUp | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onPointerUpCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
+| onRequestClose | `DirectEventHandler<null> \| undefined` | no | — |  |
+| onResponderEnd | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onResponderGrant | `((e: GestureResponderEvent) => void \| boolean) \| undefined` | no | — |  |
+| onResponderMove | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onResponderReject | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onResponderRelease | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onResponderStart | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onResponderTerminate | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onResponderTerminationRequest | `((e: GestureResponderEvent) => boolean) \| undefined` | no | — |  |
+| onShow | `DirectEventHandler<null> \| undefined` | no | — |  |
+| onStartShouldSetResponder | `((e: GestureResponderEvent) => boolean) \| undefined` | no | — |  |
+| onStartShouldSetResponderCapture | `((e: GestureResponderEvent) => boolean) \| undefined` | no | — |  |
+| onTouchCancel | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onTouchCancelCapture | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onTouchEnd | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onTouchEndCapture | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onTouchMove | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onTouchMoveCapture | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onTouchStart | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onTouchStartCapture | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| pointerEvents | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no | — |  |
+| presentationStyle | `"fullScreen" \| "pageSheet" \| "formSheet" \| "overFullScreen" \| undefined` | no | — |  |
+| ref | `React.Ref<import("../../src/private/webapis/dom/nodes/ReactNativeElement").default> \| undefined` | no | — |  |
+| removeClippedSubviews | `boolean \| undefined` | no | — |  |
+| renderToHardwareTextureAndroid | `boolean \| undefined` | no | — |  |
+| role | `Role \| undefined` | no | — |  |
+| screenReaderFocusable | `boolean \| undefined` | no | — |  |
+| shouldRasterizeIOS | `boolean \| undefined` | no | — |  |
+| statusBarTranslucent | `boolean \| undefined` | no | — |  |
+| style | `import("../../StyleSheet/StyleSheetTypes").____ViewStyleProp_Internal \| undefined` | no | — |  |
+| supportedOrientations | `readonly ("portrait" \| "portrait-upside-down" \| "landscape" \| "landscape-left" \| "landscape-right")[] \| undefined` | no | — |  |
+| tabIndex | `0 \| -1 \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
-| visible | `boolean` | yes | — |  |
+| transparent | `boolean \| undefined` | no | — |  |
+| visible | `boolean \| undefined` | no | — |  |
 
 ## Popover
 

@@ -9534,38 +9534,22 @@
   {
     "name": "Modal",
     "title": null,
-    "description": "Renders the generic Surface modal overlay and focus boundary.",
+    "description": "Exposes the native React Native Modal without Surface-owned presentation behavior.",
     "isReadme": false,
     "see": [],
     "security": [],
-    "kind": "function",
+    "kind": "value",
     "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
     "sourceLocation": {
       "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-      "line": 16,
-      "column": 1
+      "line": 4,
+      "column": 14
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [
-      "ModalProps"
-    ],
-    "signatures": [
-      {
-        "label": "({\n  visible,\n  onDismiss,\n  children,\n  closeOnBackdrop = true,\n  interactionPolicy = 'enabled',\n  testID,\n}: ModalProps) => React.JSX.Element | null",
-        "parameters": [
-          {
-            "name": "{\n  visible,\n  onDismiss,\n  children,\n  closeOnBackdrop = true,\n  interactionPolicy = 'enabled',\n  testID,\n}",
-            "type": "ModalProps",
-            "required": true,
-            "description": null
-          }
-        ],
-        "returnType": "React.JSX.Element | null",
-        "returnDescription": null
-      }
-    ],
+    "relatedSymbols": [],
+    "signatures": [],
     "members": [],
     "structuredRows": []
   },
@@ -9576,64 +9560,19 @@
     "isReadme": false,
     "see": [],
     "security": [],
-    "kind": "type",
-    "modulePath": "src/types/modal.ts",
+    "kind": "unknown",
+    "modulePath": "node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts",
     "sourceLocation": {
-      "filePath": "src/types/modal.ts",
-      "line": 5,
+      "filePath": "node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts",
+      "line": 134,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [
-      "InteractionPolicy"
-    ],
+    "relatedSymbols": [],
     "signatures": [],
-    "members": [
-      {
-        "name": "children",
-        "kind": "property",
-        "type": "React.ReactNode",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "closeOnBackdrop",
-        "kind": "property",
-        "type": "boolean | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "interactionPolicy",
-        "kind": "property",
-        "type": "InteractionPolicy | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "onDismiss",
-        "kind": "property",
-        "type": "(() => void) | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "testID",
-        "kind": "property",
-        "type": "string | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "visible",
-        "kind": "property",
-        "type": "boolean",
-        "required": true,
-        "description": null
-      }
-    ],
+    "members": [],
     "structuredRows": []
   },
   {

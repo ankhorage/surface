@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.2.0",
+      "value": "v11.0.0",
       "color": "cb3837"
     },
     {
@@ -1668,18 +1668,18 @@
       ]
     },
     {
-      "path": "src/features/modal/adapters/inbound/Modal.tsx",
+      "path": "src/features/modal/adapters/inbound/Modal.test.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/layout/public.ts",
-        "src/features/surface/public.ts",
-        "src/features/theme/runtime.ts",
-        "src/internal/focus/FocusScope.tsx",
-        "src/internal/overlay/Portal.tsx",
-        "src/internal/resolvePointerEvents.ts",
-        "src/internal/resolvers/index.ts",
+        "src/features/modal/adapters/inbound/Modal.tsx",
         "src/types/modal.ts"
       ],
+      "exports": []
+    },
+    {
+      "path": "src/features/modal/adapters/inbound/Modal.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
       "exports": [
         "Modal"
       ]
@@ -3885,9 +3885,7 @@
     {
       "path": "src/types/modal.ts",
       "isEntrypoint": false,
-      "dependencies": [
-        "src/types/interactionPolicy.ts"
-      ],
+      "dependencies": [],
       "exports": [
         "ModalProps"
       ]
@@ -13866,38 +13864,22 @@
     {
       "name": "Modal",
       "title": null,
-      "description": "Renders the generic Surface modal overlay and focus boundary.",
+      "description": "Exposes the native React Native Modal without Surface-owned presentation behavior.",
       "isReadme": false,
       "see": [],
       "security": [],
-      "kind": "function",
+      "kind": "value",
       "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 16,
-        "column": 1
+        "line": 4,
+        "column": 14
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [
-        "ModalProps"
-      ],
-      "signatures": [
-        {
-          "label": "({\n  visible,\n  onDismiss,\n  children,\n  closeOnBackdrop = true,\n  interactionPolicy = 'enabled',\n  testID,\n}: ModalProps) => React.JSX.Element | null",
-          "parameters": [
-            {
-              "name": "{\n  visible,\n  onDismiss,\n  children,\n  closeOnBackdrop = true,\n  interactionPolicy = 'enabled',\n  testID,\n}",
-              "type": "ModalProps",
-              "required": true,
-              "description": null
-            }
-          ],
-          "returnType": "React.JSX.Element | null",
-          "returnDescription": null
-        }
-      ],
+      "relatedSymbols": [],
+      "signatures": [],
       "members": [],
       "structuredRows": []
     },
@@ -13908,64 +13890,19 @@
       "isReadme": false,
       "see": [],
       "security": [],
-      "kind": "type",
-      "modulePath": "src/types/modal.ts",
+      "kind": "unknown",
+      "modulePath": "node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts",
       "sourceLocation": {
-        "filePath": "src/types/modal.ts",
-        "line": 5,
+        "filePath": "node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts",
+        "line": 134,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [
-        "InteractionPolicy"
-      ],
+      "relatedSymbols": [],
       "signatures": [],
-      "members": [
-        {
-          "name": "children",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "closeOnBackdrop",
-          "kind": "property",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "interactionPolicy",
-          "kind": "property",
-          "type": "InteractionPolicy | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onDismiss",
-          "kind": "property",
-          "type": "(() => void) | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "testID",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "visible",
-          "kind": "property",
-          "type": "boolean",
-          "required": true,
-          "description": null
-        }
-      ],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -30145,43 +30082,779 @@
     },
     {
       "name": "Modal",
-      "description": "Renders the generic Surface modal overlay and focus boundary.",
+      "description": "Exposes the native React Native Modal without Surface-owned presentation behavior.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 16,
-        "column": 1
+        "line": 4,
+        "column": 14
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "props": [
         {
-          "name": "children",
-          "type": "React.ReactNode | undefined",
+          "name": "accessibilityActions",
+          "type": "readonly Readonly<{ name: AccessibilityActionName | string; label?: string | undefined; }>[] | undefined",
           "required": false,
           "description": null
         },
         {
-          "name": "closeOnBackdrop",
+          "name": "accessibilityElementsHidden",
           "type": "boolean | undefined",
           "required": false,
-          "defaultValue": "true",
           "description": null
         },
         {
-          "name": "interactionPolicy",
-          "type": "InteractionPolicy | undefined",
+          "name": "accessibilityHint",
+          "type": "string | undefined",
           "required": false,
-          "defaultValue": "'enabled'",
+          "description": null
+        },
+        {
+          "name": "accessibilityIgnoresInvertColors",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLabelledBy",
+          "type": "string | string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLanguage",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLargeContentTitle",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLiveRegion",
+          "type": "\"none\" | \"polite\" | \"assertive\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityRespondsToUserInteraction",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityShowsLargeContentViewer",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityState",
+          "type": "AccessibilityState | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityValue",
+          "type": "Readonly<{ min?: number | undefined; max?: number | undefined; now?: number | undefined; text?: string | undefined; }> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityViewIsModal",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessible",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "allowSwipeDismissal",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "animationType",
+          "type": "\"none\" | \"slide\" | \"fade\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-busy",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-checked",
+          "type": "boolean | \"mixed\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-expanded",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-hidden",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-live",
+          "type": "\"polite\" | \"assertive\" | \"off\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-modal",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-selected",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-valuemax",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-valuemin",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-valuenow",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "aria-valuetext",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backdropColor",
+          "type": "import(\"../StyleSheet/StyleSheetTypes\").____ColorValue_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "collapsable",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "collapsableChildren",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "experimental_accessibilityOrder",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "focusable",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "hardwareAccelerated",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "hasTVPreferredFocus",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "hitSlop",
+          "type": "import(\"../../StyleSheet/Rect\").RectOrSize | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "importantForAccessibility",
+          "type": "\"auto\" | \"yes\" | \"no\" | \"no-hide-descendants\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "modalRef",
+          "type": "React.Ref<import(\"../../src/private/webapis/dom/nodes/ReactNativeElement\").default> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nativeBackgroundAndroid",
+          "type": "AndroidDrawable | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nativeForegroundAndroid",
+          "type": "AndroidDrawable | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nativeID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "navigationBarTranslucent",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "needsOffscreenAlphaCompositing",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nextFocusDown",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nextFocusForward",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nextFocusLeft",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nextFocusRight",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nextFocusUp",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onAccessibilityAction",
+          "type": "((event: AccessibilityActionEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onAccessibilityEscape",
+          "type": "(() => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onAccessibilityTap",
+          "type": "(() => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onBlur",
+          "type": "((event: BlurEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onBlurCapture",
+          "type": "((event: BlurEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onClick",
+          "type": "((event: GestureResponderEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onClickCapture",
+          "type": "((event: PointerEvent) => void) | undefined",
+          "required": false,
           "description": null
         },
         {
           "name": "onDismiss",
           "type": "(() => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onFocus",
+          "type": "((event: FocusEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onFocusCapture",
+          "type": "((event: FocusEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onGotPointerCapture",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onGotPointerCaptureCapture",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onKeyDown",
+          "type": "((event: KeyDownEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onKeyDownCapture",
+          "type": "((event: KeyDownEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onKeyUp",
+          "type": "((event: KeyUpEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onKeyUpCapture",
+          "type": "((event: KeyUpEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "type": "((event: LayoutChangeEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLostPointerCapture",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLostPointerCaptureCapture",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onMagicTap",
+          "type": "(() => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onMouseEnter",
+          "type": "((event: MouseEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onMouseLeave",
+          "type": "((event: MouseEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onMoveShouldSetResponder",
+          "type": "((e: GestureResponderEvent) => boolean) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onMoveShouldSetResponderCapture",
+          "type": "((e: GestureResponderEvent) => boolean) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onOrientationChange",
+          "type": "DirectEventHandler<Readonly<{ orientation: \"portrait\" | \"landscape\"; }>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerCancel",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerCancelCapture",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerDown",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerDownCapture",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerEnter",
+          "type": "((event: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerEnterCapture",
+          "type": "((event: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerLeave",
+          "type": "((event: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerLeaveCapture",
+          "type": "((event: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerMove",
+          "type": "((event: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerMoveCapture",
+          "type": "((event: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerOut",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerOutCapture",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerOver",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerOverCapture",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerUp",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPointerUpCapture",
+          "type": "((e: PointerEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onRequestClose",
+          "type": "DirectEventHandler<null> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onResponderEnd",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onResponderGrant",
+          "type": "((e: GestureResponderEvent) => void | boolean) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onResponderMove",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onResponderReject",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onResponderRelease",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onResponderStart",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onResponderTerminate",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onResponderTerminationRequest",
+          "type": "((e: GestureResponderEvent) => boolean) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onShow",
+          "type": "DirectEventHandler<null> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onStartShouldSetResponder",
+          "type": "((e: GestureResponderEvent) => boolean) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onStartShouldSetResponderCapture",
+          "type": "((e: GestureResponderEvent) => boolean) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onTouchCancel",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onTouchCancelCapture",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onTouchEnd",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onTouchEndCapture",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onTouchMove",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onTouchMoveCapture",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onTouchStart",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onTouchStartCapture",
+          "type": "((e: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pointerEvents",
+          "type": "\"none\" | \"auto\" | \"box-none\" | \"box-only\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "presentationStyle",
+          "type": "\"fullScreen\" | \"pageSheet\" | \"formSheet\" | \"overFullScreen\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<import(\"../../src/private/webapis/dom/nodes/ReactNativeElement\").default> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "removeClippedSubviews",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "renderToHardwareTextureAndroid",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "role",
+          "type": "Role | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "screenReaderFocusable",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "shouldRasterizeIOS",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "statusBarTranslucent",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "style",
+          "type": "import(\"../../StyleSheet/StyleSheetTypes\").____ViewStyleProp_Internal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "supportedOrientations",
+          "type": "readonly (\"portrait\" | \"portrait-upside-down\" | \"landscape\" | \"landscape-left\" | \"landscape-right\")[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "tabIndex",
+          "type": "0 | -1 | undefined",
           "required": false,
           "description": null
         },
@@ -30192,9 +30865,15 @@
           "description": null
         },
         {
+          "name": "transparent",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "visible",
-          "type": "boolean",
-          "required": true,
+          "type": "boolean | undefined",
+          "required": false,
           "description": null
         }
       ]
@@ -37520,28 +38199,6 @@
       }
     },
     {
-      "name": "Modal",
-      "description": "Renders the generic Surface modal overlay and focus boundary.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 16,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveBackdropStyle",
-      "description": "Resolves the runtime backdrop color and opacity without inline JSX styles.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 64,
-        "column": 1
-      }
-    },
-    {
       "name": "PopoverMenu",
       "description": "Presents an anchored action menu using the shared Popover capability.",
       "see": [],
@@ -39709,14 +40366,6 @@
     },
     {
       "kind": "export",
-      "name": "Modal",
-      "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx",
-      "symbolName": "Modal",
-      "description": "Renders the generic Surface modal overlay and focus boundary.",
-      "isReadme": false
-    },
-    {
-      "kind": "export",
       "name": "Popover",
       "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx",
       "symbolName": "Popover",
@@ -40838,11 +41487,6 @@
         "fromPath": "src/types/list.ts",
         "toPath": "src/types/interactionPolicy.ts",
         "sourcePath": "src/types/list.ts"
-      },
-      {
-        "fromPath": "src/types/modal.ts",
-        "toPath": "src/types/interactionPolicy.ts",
-        "sourcePath": "src/types/modal.ts"
       },
       {
         "fromPath": "src/types/popover.ts",
@@ -43245,44 +43889,14 @@
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
       },
       {
-        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "toPath": "src/internal/focus/FocusScope.tsx",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "toPath": "src/internal/overlay/Portal.tsx",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "toPath": "src/internal/resolvePointerEvents.ts",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "toPath": "src/internal/resolvers/index.ts",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "fromPath": "src/features/modal/adapters/inbound/Modal.test.tsx",
         "toPath": "src/types/modal.ts",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
       },
       {
-        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "toPath": "src/features/layout/public.ts",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "toPath": "src/features/surface/public.ts",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "toPath": "src/features/theme/runtime.ts",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+        "fromPath": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "toPath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
       },
       {
         "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
@@ -47468,28 +48082,16 @@
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
       },
       {
-        "fromSymbol": "src/features/modal/adapters/inbound/Modal.tsx",
-        "toSymbol": "resolvePointerEvents",
-        "callExpression": "resolvePointerEvents",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+        "fromSymbol": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
       },
       {
-        "fromSymbol": "Modal",
-        "toSymbol": "useTheme",
-        "callExpression": "useTheme",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromSymbol": "Modal",
-        "toSymbol": "resolveOverlayAnimation",
-        "callExpression": "resolveOverlayAnimation",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromSymbol": "Modal",
-        "toSymbol": "resolveBackdropStyle",
-        "callExpression": "resolveBackdropStyle",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+        "fromSymbol": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
       },
       {
         "fromSymbol": "Popover",
@@ -50614,31 +51216,6 @@
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
       },
       {
-        "fromSymbol": "ModalProps",
-        "toType": "InteractionPolicy",
-        "sourcePath": "src/types/modal.ts"
-      },
-      {
-        "fromSymbol": "ModalProps",
-        "toType": "React",
-        "sourcePath": "src/types/modal.ts"
-      },
-      {
-        "fromSymbol": "ModalProps",
-        "toType": "ReactNode",
-        "sourcePath": "src/types/modal.ts"
-      },
-      {
-        "fromSymbol": "Modal",
-        "toType": "ModalProps",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromSymbol": "Modal",
-        "toType": "React",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
         "fromSymbol": "PopoverProps",
         "toType": "InteractionPolicy",
         "sourcePath": "src/types/popover.ts"
@@ -51658,48 +52235,6 @@
         "toComponent": "View",
         "jsxElement": "<View testID={testID}>",
         "sourcePath": "src/features/list/adapters/inbound/List.tsx"
-      },
-      {
-        "fromComponent": "Modal",
-        "toComponent": "Portal",
-        "jsxElement": "<Portal layer=\"modal\" onDismiss={passive ? undefined : onDismiss} visible={visible}>",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromComponent": "Modal",
-        "toComponent": "ReactNativeView",
-        "jsxElement": "<ReactNativeView\n        {...boxNonePointerEvents.props}\n        style={[boxNonePointerEvents.style, styles.fill]}\n      >",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromComponent": "Modal",
-        "toComponent": "Pressable",
-        "jsxElement": "<Pressable\n          onPress={backdropPress}\n          style={[\n            styles.fill,\n            resolveBackdropStyle(theme.semantics.neutral.text, animation.backdropOpacity),\n          ]}\n          testID={testID ? `${testID}-backdrop` : undefined}\n        />",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromComponent": "Modal",
-        "toComponent": "FocusScope",
-        "jsxElement": "<FocusScope\n          active={visible}\n          onEscape={passive ? undefined : onDismiss}\n          testID={testID ? `${testID}-focus` : undefined}\n        >",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromComponent": "Modal",
-        "toComponent": "View",
-        "jsxElement": "<View align=\"center\" justify=\"center\" p=\"l\" style={styles.center}>",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromComponent": "Modal",
-        "toComponent": "ReactNativeView",
-        "jsxElement": "<ReactNativeView accessible accessibilityViewIsModal style={styles.content}>",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
-      },
-      {
-        "fromComponent": "Modal",
-        "toComponent": "Surface",
-        "jsxElement": "<Surface p=\"l\" style={styles.surface} testID={testID} variant=\"raised\">",
-        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
       },
       {
         "fromComponent": "Popover",

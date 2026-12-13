@@ -448,11 +448,6 @@
       <small>6 functions</small>
     </button>
   </li><li>
-    <button class="nav-button" type="button" data-target="src/features/modal/adapters/inbound/Modal.tsx">
-      src/features/modal/adapters/inbound/Modal.tsx
-      <small>2 functions</small>
-    </button>
-  </li><li>
     <button class="nav-button" type="button" data-target="src/features/popover-menu/adapters/inbound/PopoverMenu.tsx">
       src/features/popover-menu/adapters/inbound/PopoverMenu.tsx
       <small>5 functions</small>
@@ -889,7 +884,7 @@
       <div class="summary">
         <div><strong>162</strong><span class="muted">public exports</span></div>
         <div><strong>44</strong><span class="muted">components</span></div>
-        <div><strong>359</strong><span class="muted">modules</span></div>
+        <div><strong>360</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1636,10 +1631,15 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>List</code>, <code>ListItem</code>, <code>ListItemProps</code>, <code>ListProps</code></p>
-  </article><article class="item" data-search="src/features/modal/adapters/inbound/Modal.tsx src/features/layout/public.ts src/features/surface/public.ts src/features/theme/runtime.ts src/internal/focus/FocusScope.tsx src/internal/overlay/Portal.tsx src/internal/resolvePointerEvents.ts src/internal/resolvers/index.ts src/types/modal.ts Modal">
+  </article><article class="item" data-search="src/features/modal/adapters/inbound/Modal.test.tsx src/features/modal/adapters/inbound/Modal.tsx src/types/modal.ts">
+    <h3>src/features/modal/adapters/inbound/Modal.test.tsx</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/modal/adapters/inbound/Modal.tsx</code>, <code>src/types/modal.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/modal/adapters/inbound/Modal.tsx Modal">
     <h3>src/features/modal/adapters/inbound/Modal.tsx</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/layout/public.ts</code>, <code>src/features/surface/public.ts</code>, <code>src/features/theme/runtime.ts</code>, <code>src/internal/focus/FocusScope.tsx</code>, <code>src/internal/overlay/Portal.tsx</code>, <code>src/internal/resolvePointerEvents.ts</code>, <code>src/internal/resolvers/index.ts</code>, <code>src/types/modal.ts</code></p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>Modal</code></p>
   </article><article class="item" data-search="src/features/modal/public.ts Modal ModalProps">
     <h3>src/features/modal/public.ts</h3>
@@ -2601,10 +2601,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/interactionPolicy.ts</code></p>
     <p><strong>Exports:</strong> <code>ListItemProps</code>, <code>ListProps</code></p>
-  </article><article class="item" data-search="src/types/modal.ts src/types/interactionPolicy.ts ModalProps">
+  </article><article class="item" data-search="src/types/modal.ts ModalProps">
     <h3>src/types/modal.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types/interactionPolicy.ts</code></p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>ModalProps</code></p>
   </article><article class="item" data-search="src/types/popover.ts src/types/interactionPolicy.ts PopoverAnchorRenderProps PopoverPlacement PopoverProps">
     <h3>src/types/popover.ts</h3>
@@ -2721,6 +2721,20 @@
     <section class="panel">
       <h2>Public API</h2>
       
+            <section>
+              <h3>node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts</h3>
+              <article class="item" id="symbol-modalprops" data-search="ModalProps  unknown node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts ">
+    <h4>ModalProps</h4>
+    
+    <p class="muted">unknown • <code>node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts:134:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article>
+            </section>
             <section>
               <h3>src/constants/surfaceColor.ts</h3>
               <article class="item" id="symbol-surface-colors" data-search="SURFACE_COLORS  value src/constants/surfaceColor.ts ">
@@ -4058,44 +4072,15 @@
             </section>
             <section>
               <h3>src/features/modal/adapters/inbound/Modal.tsx</h3>
-              <article class="item" id="symbol-modal" data-search="Modal  function src/features/modal/adapters/inbound/Modal.tsx Renders the generic Surface modal overlay and focus boundary. ModalProps ({&#10;  visible,&#10;  onDismiss,&#10;  children,&#10;  closeOnBackdrop = true,&#10;  interactionPolicy = &#39;enabled&#39;,&#10;  testID,&#10;}: ModalProps) =&gt; React.JSX.Element | null">
+              <article class="item" id="symbol-modal" data-search="Modal  value src/features/modal/adapters/inbound/Modal.tsx Exposes the native React Native Modal without Surface-owned presentation behavior.">
     <h4>Modal</h4>
     
-    <p class="muted">function • <code>src/features/modal/adapters/inbound/Modal.tsx:16:1</code></p>
-    <p>Renders the generic Surface modal overlay and focus boundary.</p>
+    <p class="muted">value • <code>src/features/modal/adapters/inbound/Modal.tsx:4:14</code></p>
+    <p>Exposes the native React Native Modal without Surface-owned presentation behavior.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ModalProps</li></ul></div>
-    <div>
-        <h5>Signature</h5>
-        <pre>({
-  visible,
-  onDismiss,
-  children,
-  closeOnBackdrop = true,
-  interactionPolicy = &#39;enabled&#39;,
-  testID,
-}: ModalProps) =&gt; React.JSX.Element | null</pre>
-        <table>
-                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-                <tbody>
-                  <tr>
-                        <td><code>{
-  visible,
-  onDismiss,
-  children,
-  closeOnBackdrop = true,
-  interactionPolicy = &#39;enabled&#39;,
-  testID,
-}</code></td>
-                        <td><code>ModalProps</code></td>
-                        <td>yes</td>
-                        <td></td>
-                      </tr>
-                </tbody>
-              </table>
-        <p><strong>Returns:</strong> <code>React.JSX.Element | null</code></p>
-      </div>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
     
   </article>
             </section>
@@ -13336,61 +13321,6 @@
             <td>property</td>
             <td><code>string | undefined</code></td>
             <td>no</td>
-            <td></td>
-          </tr>
-    </tbody>
-  </table>
-  </article>
-            </section>
-            <section>
-              <h3>src/types/modal.ts</h3>
-              <article class="item" id="symbol-modalprops" data-search="ModalProps  type src/types/modal.ts  InteractionPolicy">
-    <h4>ModalProps</h4>
-    
-    <p class="muted">type • <code>src/types/modal.ts:5:1</code></p>
-    
-    
-    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">InteractionPolicy</li></ul></div>
-    
-    <table>
-    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-    <tbody>
-      <tr>
-            <td><code>children</code></td>
-            <td>property</td>
-            <td><code>React.ReactNode</code></td>
-            <td>no</td>
-            <td></td>
-          </tr><tr>
-            <td><code>closeOnBackdrop</code></td>
-            <td>property</td>
-            <td><code>boolean | undefined</code></td>
-            <td>no</td>
-            <td></td>
-          </tr><tr>
-            <td><code>interactionPolicy</code></td>
-            <td>property</td>
-            <td><code>InteractionPolicy | undefined</code></td>
-            <td>no</td>
-            <td></td>
-          </tr><tr>
-            <td><code>onDismiss</code></td>
-            <td>property</td>
-            <td><code>(() =&gt; void) | undefined</code></td>
-            <td>no</td>
-            <td></td>
-          </tr><tr>
-            <td><code>testID</code></td>
-            <td>property</td>
-            <td><code>string | undefined</code></td>
-            <td>no</td>
-            <td></td>
-          </tr><tr>
-            <td><code>visible</code></td>
-            <td>property</td>
-            <td><code>boolean</code></td>
-            <td>yes</td>
             <td></td>
           </tr>
     </tbody>
@@ -24149,28 +24079,318 @@
             </tr>
       </tbody>
     </table>
-  </article><article class="item" id="component-modal" data-search="Modal src/features/modal/adapters/inbound/Modal.tsx Renders the generic Surface modal overlay and focus boundary. children React.ReactNode | undefined closeOnBackdrop boolean | undefined interactionPolicy InteractionPolicy | undefined onDismiss (() =&gt; void) | undefined testID string | undefined visible boolean">
+  </article><article class="item" id="component-modal" data-search="Modal src/features/modal/adapters/inbound/Modal.tsx Exposes the native React Native Modal without Surface-owned presentation behavior. accessibilityActions readonly Readonly&lt;{ name: AccessibilityActionName | string; label?: string | undefined; }&gt;[] | undefined accessibilityElementsHidden boolean | undefined accessibilityHint string | undefined accessibilityIgnoresInvertColors boolean | undefined accessibilityLabel string | undefined accessibilityLabelledBy string | string[] | undefined accessibilityLanguage string | undefined accessibilityLargeContentTitle string | undefined accessibilityLiveRegion &quot;none&quot; | &quot;polite&quot; | &quot;assertive&quot; | undefined accessibilityRespondsToUserInteraction boolean | undefined accessibilityRole string | undefined accessibilityShowsLargeContentViewer boolean | undefined accessibilityState AccessibilityState | undefined accessibilityValue Readonly&lt;{ min?: number | undefined; max?: number | undefined; now?: number | undefined; text?: string | undefined; }&gt; | undefined accessibilityViewIsModal boolean | undefined accessible boolean | undefined allowSwipeDismissal boolean | undefined animationType &quot;none&quot; | &quot;slide&quot; | &quot;fade&quot; | undefined aria-busy boolean | undefined aria-checked boolean | &quot;mixed&quot; | undefined aria-disabled boolean | undefined aria-expanded boolean | undefined aria-hidden boolean | undefined aria-label string | undefined aria-labelledby string | undefined aria-live &quot;polite&quot; | &quot;assertive&quot; | &quot;off&quot; | undefined aria-modal boolean | undefined aria-selected boolean | undefined aria-valuemax number | undefined aria-valuemin number | undefined aria-valuenow number | undefined aria-valuetext string | undefined backdropColor import(&quot;../StyleSheet/StyleSheetTypes&quot;).____ColorValue_Internal | undefined children React.ReactNode collapsable boolean | undefined collapsableChildren boolean | undefined experimental_accessibilityOrder string[] | undefined focusable boolean | undefined hardwareAccelerated boolean | undefined hasTVPreferredFocus boolean | undefined hitSlop import(&quot;../../StyleSheet/Rect&quot;).RectOrSize | undefined id string | undefined importantForAccessibility &quot;auto&quot; | &quot;yes&quot; | &quot;no&quot; | &quot;no-hide-descendants&quot; | undefined modalRef React.Ref&lt;import(&quot;../../src/private/webapis/dom/nodes/ReactNativeElement&quot;).default&gt; | undefined nativeBackgroundAndroid AndroidDrawable | undefined nativeForegroundAndroid AndroidDrawable | undefined nativeID string | undefined navigationBarTranslucent boolean | undefined needsOffscreenAlphaCompositing boolean | undefined nextFocusDown number | undefined nextFocusForward number | undefined nextFocusLeft number | undefined nextFocusRight number | undefined nextFocusUp number | undefined onAccessibilityAction ((event: AccessibilityActionEvent) =&gt; unknown) | undefined onAccessibilityEscape (() =&gt; unknown) | undefined onAccessibilityTap (() =&gt; unknown) | undefined onBlur ((event: BlurEvent) =&gt; void) | undefined onBlurCapture ((event: BlurEvent) =&gt; void) | undefined onClick ((event: GestureResponderEvent) =&gt; unknown) | undefined onClickCapture ((event: PointerEvent) =&gt; void) | undefined onDismiss (() =&gt; void) | undefined onFocus ((event: FocusEvent) =&gt; void) | undefined onFocusCapture ((event: FocusEvent) =&gt; void) | undefined onGotPointerCapture ((e: PointerEvent) =&gt; void) | undefined onGotPointerCaptureCapture ((e: PointerEvent) =&gt; void) | undefined onKeyDown ((event: KeyDownEvent) =&gt; void) | undefined onKeyDownCapture ((event: KeyDownEvent) =&gt; void) | undefined onKeyUp ((event: KeyUpEvent) =&gt; void) | undefined onKeyUpCapture ((event: KeyUpEvent) =&gt; void) | undefined onLayout ((event: LayoutChangeEvent) =&gt; unknown) | undefined onLostPointerCapture ((e: PointerEvent) =&gt; void) | undefined onLostPointerCaptureCapture ((e: PointerEvent) =&gt; void) | undefined onMagicTap (() =&gt; unknown) | undefined onMouseEnter ((event: MouseEvent) =&gt; void) | undefined onMouseLeave ((event: MouseEvent) =&gt; void) | undefined onMoveShouldSetResponder ((e: GestureResponderEvent) =&gt; boolean) | undefined onMoveShouldSetResponderCapture ((e: GestureResponderEvent) =&gt; boolean) | undefined onOrientationChange DirectEventHandler&lt;Readonly&lt;{ orientation: &quot;portrait&quot; | &quot;landscape&quot;; }&gt;&gt; | undefined onPointerCancel ((e: PointerEvent) =&gt; void) | undefined onPointerCancelCapture ((e: PointerEvent) =&gt; void) | undefined onPointerDown ((e: PointerEvent) =&gt; void) | undefined onPointerDownCapture ((e: PointerEvent) =&gt; void) | undefined onPointerEnter ((event: PointerEvent) =&gt; void) | undefined onPointerEnterCapture ((event: PointerEvent) =&gt; void) | undefined onPointerLeave ((event: PointerEvent) =&gt; void) | undefined onPointerLeaveCapture ((event: PointerEvent) =&gt; void) | undefined onPointerMove ((event: PointerEvent) =&gt; void) | undefined onPointerMoveCapture ((event: PointerEvent) =&gt; void) | undefined onPointerOut ((e: PointerEvent) =&gt; void) | undefined onPointerOutCapture ((e: PointerEvent) =&gt; void) | undefined onPointerOver ((e: PointerEvent) =&gt; void) | undefined onPointerOverCapture ((e: PointerEvent) =&gt; void) | undefined onPointerUp ((e: PointerEvent) =&gt; void) | undefined onPointerUpCapture ((e: PointerEvent) =&gt; void) | undefined onRequestClose DirectEventHandler&lt;null&gt; | undefined onResponderEnd ((e: GestureResponderEvent) =&gt; void) | undefined onResponderGrant ((e: GestureResponderEvent) =&gt; void | boolean) | undefined onResponderMove ((e: GestureResponderEvent) =&gt; void) | undefined onResponderReject ((e: GestureResponderEvent) =&gt; void) | undefined onResponderRelease ((e: GestureResponderEvent) =&gt; void) | undefined onResponderStart ((e: GestureResponderEvent) =&gt; void) | undefined onResponderTerminate ((e: GestureResponderEvent) =&gt; void) | undefined onResponderTerminationRequest ((e: GestureResponderEvent) =&gt; boolean) | undefined onShow DirectEventHandler&lt;null&gt; | undefined onStartShouldSetResponder ((e: GestureResponderEvent) =&gt; boolean) | undefined onStartShouldSetResponderCapture ((e: GestureResponderEvent) =&gt; boolean) | undefined onTouchCancel ((e: GestureResponderEvent) =&gt; void) | undefined onTouchCancelCapture ((e: GestureResponderEvent) =&gt; void) | undefined onTouchEnd ((e: GestureResponderEvent) =&gt; void) | undefined onTouchEndCapture ((e: GestureResponderEvent) =&gt; void) | undefined onTouchMove ((e: GestureResponderEvent) =&gt; void) | undefined onTouchMoveCapture ((e: GestureResponderEvent) =&gt; void) | undefined onTouchStart ((e: GestureResponderEvent) =&gt; void) | undefined onTouchStartCapture ((e: GestureResponderEvent) =&gt; void) | undefined pointerEvents &quot;none&quot; | &quot;auto&quot; | &quot;box-none&quot; | &quot;box-only&quot; | undefined presentationStyle &quot;fullScreen&quot; | &quot;pageSheet&quot; | &quot;formSheet&quot; | &quot;overFullScreen&quot; | undefined ref React.Ref&lt;import(&quot;../../src/private/webapis/dom/nodes/ReactNativeElement&quot;).default&gt; | undefined removeClippedSubviews boolean | undefined renderToHardwareTextureAndroid boolean | undefined role Role | undefined screenReaderFocusable boolean | undefined shouldRasterizeIOS boolean | undefined statusBarTranslucent boolean | undefined style import(&quot;../../StyleSheet/StyleSheetTypes&quot;).____ViewStyleProp_Internal | undefined supportedOrientations readonly (&quot;portrait&quot; | &quot;portrait-upside-down&quot; | &quot;landscape&quot; | &quot;landscape-left&quot; | &quot;landscape-right&quot;)[] | undefined tabIndex 0 | -1 | undefined testID string | undefined transparent boolean | undefined visible boolean | undefined">
     <h3>Modal</h3>
-    <p class="muted"><code>src/features/modal/adapters/inbound/Modal.tsx:16:1</code></p>
-    <p>Renders the generic Surface modal overlay and focus boundary.</p>
+    <p class="muted"><code>src/features/modal/adapters/inbound/Modal.tsx:4:14</code></p>
+    <p>Exposes the native React Native Modal without Surface-owned presentation behavior.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <table>
       <thead><tr><th>Prop</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
       <tbody>
         <tr>
-              <td><code>children</code></td>
-              <td><code>React.ReactNode | undefined</code></td>
+              <td><code>accessibilityActions</code></td>
+              <td><code>readonly Readonly&lt;{ name: AccessibilityActionName | string; label?: string | undefined; }&gt;[] | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
-              <td><code>closeOnBackdrop</code></td>
+              <td><code>accessibilityElementsHidden</code></td>
               <td><code>boolean | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
-              <td><code>interactionPolicy</code></td>
-              <td><code>InteractionPolicy | undefined</code></td>
+              <td><code>accessibilityHint</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityIgnoresInvertColors</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityLabel</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityLabelledBy</code></td>
+              <td><code>string | string[] | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityLanguage</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityLargeContentTitle</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityLiveRegion</code></td>
+              <td><code>&quot;none&quot; | &quot;polite&quot; | &quot;assertive&quot; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityRespondsToUserInteraction</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityRole</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityShowsLargeContentViewer</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityState</code></td>
+              <td><code>AccessibilityState | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityValue</code></td>
+              <td><code>Readonly&lt;{ min?: number | undefined; max?: number | undefined; now?: number | undefined; text?: string | undefined; }&gt; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessibilityViewIsModal</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>accessible</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>allowSwipeDismissal</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>animationType</code></td>
+              <td><code>&quot;none&quot; | &quot;slide&quot; | &quot;fade&quot; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-busy</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-checked</code></td>
+              <td><code>boolean | &quot;mixed&quot; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-disabled</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-expanded</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-hidden</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-label</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-labelledby</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-live</code></td>
+              <td><code>&quot;polite&quot; | &quot;assertive&quot; | &quot;off&quot; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-modal</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-selected</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-valuemax</code></td>
+              <td><code>number | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-valuemin</code></td>
+              <td><code>number | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-valuenow</code></td>
+              <td><code>number | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>aria-valuetext</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>backdropColor</code></td>
+              <td><code>import(&quot;../StyleSheet/StyleSheetTypes&quot;).____ColorValue_Internal | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>children</code></td>
+              <td><code>React.ReactNode</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>collapsable</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>collapsableChildren</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>experimental_accessibilityOrder</code></td>
+              <td><code>string[] | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>focusable</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>hardwareAccelerated</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>hasTVPreferredFocus</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>hitSlop</code></td>
+              <td><code>import(&quot;../../StyleSheet/Rect&quot;).RectOrSize | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>id</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>importantForAccessibility</code></td>
+              <td><code>&quot;auto&quot; | &quot;yes&quot; | &quot;no&quot; | &quot;no-hide-descendants&quot; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>modalRef</code></td>
+              <td><code>React.Ref&lt;import(&quot;../../src/private/webapis/dom/nodes/ReactNativeElement&quot;).default&gt; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>nativeBackgroundAndroid</code></td>
+              <td><code>AndroidDrawable | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>nativeForegroundAndroid</code></td>
+              <td><code>AndroidDrawable | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>nativeID</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>navigationBarTranslucent</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>needsOffscreenAlphaCompositing</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>nextFocusDown</code></td>
+              <td><code>number | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>nextFocusForward</code></td>
+              <td><code>number | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>nextFocusLeft</code></td>
+              <td><code>number | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>nextFocusRight</code></td>
+              <td><code>number | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>nextFocusUp</code></td>
+              <td><code>number | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onAccessibilityAction</code></td>
+              <td><code>((event: AccessibilityActionEvent) =&gt; unknown) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onAccessibilityEscape</code></td>
+              <td><code>(() =&gt; unknown) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onAccessibilityTap</code></td>
+              <td><code>(() =&gt; unknown) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onBlur</code></td>
+              <td><code>((event: BlurEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onBlurCapture</code></td>
+              <td><code>((event: BlurEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onClick</code></td>
+              <td><code>((event: GestureResponderEvent) =&gt; unknown) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onClickCapture</code></td>
+              <td><code>((event: PointerEvent) =&gt; void) | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
@@ -24179,14 +24399,344 @@
               <td>no</td>
               <td></td>
             </tr><tr>
+              <td><code>onFocus</code></td>
+              <td><code>((event: FocusEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onFocusCapture</code></td>
+              <td><code>((event: FocusEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onGotPointerCapture</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onGotPointerCaptureCapture</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onKeyDown</code></td>
+              <td><code>((event: KeyDownEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onKeyDownCapture</code></td>
+              <td><code>((event: KeyDownEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onKeyUp</code></td>
+              <td><code>((event: KeyUpEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onKeyUpCapture</code></td>
+              <td><code>((event: KeyUpEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onLayout</code></td>
+              <td><code>((event: LayoutChangeEvent) =&gt; unknown) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onLostPointerCapture</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onLostPointerCaptureCapture</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onMagicTap</code></td>
+              <td><code>(() =&gt; unknown) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onMouseEnter</code></td>
+              <td><code>((event: MouseEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onMouseLeave</code></td>
+              <td><code>((event: MouseEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onMoveShouldSetResponder</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; boolean) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onMoveShouldSetResponderCapture</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; boolean) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onOrientationChange</code></td>
+              <td><code>DirectEventHandler&lt;Readonly&lt;{ orientation: &quot;portrait&quot; | &quot;landscape&quot;; }&gt;&gt; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerCancel</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerCancelCapture</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerDown</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerDownCapture</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerEnter</code></td>
+              <td><code>((event: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerEnterCapture</code></td>
+              <td><code>((event: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerLeave</code></td>
+              <td><code>((event: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerLeaveCapture</code></td>
+              <td><code>((event: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerMove</code></td>
+              <td><code>((event: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerMoveCapture</code></td>
+              <td><code>((event: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerOut</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerOutCapture</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerOver</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerOverCapture</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerUp</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onPointerUpCapture</code></td>
+              <td><code>((e: PointerEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onRequestClose</code></td>
+              <td><code>DirectEventHandler&lt;null&gt; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onResponderEnd</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onResponderGrant</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void | boolean) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onResponderMove</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onResponderReject</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onResponderRelease</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onResponderStart</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onResponderTerminate</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onResponderTerminationRequest</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; boolean) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onShow</code></td>
+              <td><code>DirectEventHandler&lt;null&gt; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onStartShouldSetResponder</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; boolean) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onStartShouldSetResponderCapture</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; boolean) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onTouchCancel</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onTouchCancelCapture</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onTouchEnd</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onTouchEndCapture</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onTouchMove</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onTouchMoveCapture</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onTouchStart</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onTouchStartCapture</code></td>
+              <td><code>((e: GestureResponderEvent) =&gt; void) | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>pointerEvents</code></td>
+              <td><code>&quot;none&quot; | &quot;auto&quot; | &quot;box-none&quot; | &quot;box-only&quot; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>presentationStyle</code></td>
+              <td><code>&quot;fullScreen&quot; | &quot;pageSheet&quot; | &quot;formSheet&quot; | &quot;overFullScreen&quot; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>ref</code></td>
+              <td><code>React.Ref&lt;import(&quot;../../src/private/webapis/dom/nodes/ReactNativeElement&quot;).default&gt; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>removeClippedSubviews</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>renderToHardwareTextureAndroid</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>role</code></td>
+              <td><code>Role | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>screenReaderFocusable</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>shouldRasterizeIOS</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>statusBarTranslucent</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>style</code></td>
+              <td><code>import(&quot;../../StyleSheet/StyleSheetTypes&quot;).____ViewStyleProp_Internal | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>supportedOrientations</code></td>
+              <td><code>readonly (&quot;portrait&quot; | &quot;portrait-upside-down&quot; | &quot;landscape&quot; | &quot;landscape-left&quot; | &quot;landscape-right&quot;)[] | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>tabIndex</code></td>
+              <td><code>0 | -1 | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
               <td><code>testID</code></td>
               <td><code>string | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
+              <td><code>transparent</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
               <td><code>visible</code></td>
-              <td><code>boolean</code></td>
-              <td>yes</td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
               <td></td>
             </tr>
       </tbody>
@@ -29315,16 +29865,12 @@
   package__ankhorage_surface -.-&gt; module_src_features_list_public_test_ts
   module_src_features_list_public_ts[&quot;src/features/list/public.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_features_list_public_ts
+  module_src_features_modal_adapters_inbound_Modal_test_tsx[&quot;src/features/modal/adapters/inbound/Modal.test.tsx&quot;]
+  package__ankhorage_surface -.-&gt; module_src_features_modal_adapters_inbound_Modal_test_tsx
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --&gt; module_src_features_modal_adapters_inbound_Modal_tsx
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --&gt; module_src_types_modal_ts
   module_src_features_modal_adapters_inbound_Modal_tsx[&quot;src/features/modal/adapters/inbound/Modal.tsx&quot;]
   package__ankhorage_surface -.-&gt; module_src_features_modal_adapters_inbound_Modal_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_layout_public_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_surface_public_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_theme_runtime_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_focus_FocusScope_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_overlay_Portal_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_resolvePointerEvents_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_resolvers_index_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_types_modal_ts
   module_src_features_modal_public_ts[&quot;src/features/modal/public.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_features_modal_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx[&quot;src/features/popover-menu/adapters/inbound/PopoverMenu.tsx&quot;]
@@ -29985,7 +30531,6 @@
   module_src_types_list_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_modal_ts[&quot;src/types/modal.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_types_modal_ts
-  module_src_types_modal_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_popover_ts[&quot;src/types/popover.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_types_popover_ts
   module_src_types_popover_ts --&gt; module_src_types_interactionPolicy_ts
@@ -30568,16 +31113,12 @@
   package__ankhorage_surface -.-&gt; module_src_features_list_public_test_ts
   module_src_features_list_public_ts[&quot;src/features/list/public.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_features_list_public_ts
+  module_src_features_modal_adapters_inbound_Modal_test_tsx[&quot;src/features/modal/adapters/inbound/Modal.test.tsx&quot;]
+  package__ankhorage_surface -.-&gt; module_src_features_modal_adapters_inbound_Modal_test_tsx
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --&gt; module_src_features_modal_adapters_inbound_Modal_tsx
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --&gt; module_src_types_modal_ts
   module_src_features_modal_adapters_inbound_Modal_tsx[&quot;src/features/modal/adapters/inbound/Modal.tsx&quot;]
   package__ankhorage_surface -.-&gt; module_src_features_modal_adapters_inbound_Modal_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_layout_public_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_surface_public_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_theme_runtime_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_focus_FocusScope_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_overlay_Portal_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_resolvePointerEvents_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_resolvers_index_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_types_modal_ts
   module_src_features_modal_public_ts[&quot;src/features/modal/public.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_features_modal_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx[&quot;src/features/popover-menu/adapters/inbound/PopoverMenu.tsx&quot;]
@@ -31238,7 +31779,6 @@
   module_src_types_list_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_modal_ts[&quot;src/types/modal.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_types_modal_ts
-  module_src_types_modal_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_popover_ts[&quot;src/types/popover.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_types_popover_ts
   module_src_types_popover_ts --&gt; module_src_types_interactionPolicy_ts
@@ -31469,6 +32009,7 @@
   module_src_features_list_adapters_inbound_ListItem_tsx[&quot;src/features/list/adapters/inbound/ListItem.tsx&quot;]
   module_src_features_list_public_test_ts[&quot;src/features/list/public.test.ts&quot;]
   module_src_features_list_public_ts[&quot;src/features/list/public.ts&quot;]
+  module_src_features_modal_adapters_inbound_Modal_test_tsx[&quot;src/features/modal/adapters/inbound/Modal.test.tsx&quot;]
   module_src_features_modal_adapters_inbound_Modal_tsx[&quot;src/features/modal/adapters/inbound/Modal.tsx&quot;]
   module_src_features_modal_public_ts[&quot;src/features/modal/public.ts&quot;]
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx[&quot;src/features/popover-menu/adapters/inbound/PopoverMenu.tsx&quot;]
@@ -31893,14 +32434,8 @@
   module_src_features_list_adapters_inbound_ListItem_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --&gt; module_src_types_list_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --&gt; module_src_types_theme_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_layout_public_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_surface_public_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_theme_runtime_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_focus_FocusScope_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_overlay_Portal_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_resolvePointerEvents_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_resolvers_index_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_types_modal_ts
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --&gt; module_src_features_modal_adapters_inbound_Modal_tsx
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --&gt; module_src_types_modal_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --&gt; module_src_features_popover_menu_composition_usePopoverMenuController_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --&gt; module_src_features_popover_menu_utils_resolveNextMenuIndex_ts
@@ -32176,7 +32711,6 @@
   module_src_types_layout_ts --&gt; module_src_types_selectionDecoration_ts
   module_src_types_layout_ts --&gt; module_src_types_theme_ts
   module_src_types_list_ts --&gt; module_src_types_interactionPolicy_ts
-  module_src_types_modal_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_popover_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_popoverMenu_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_popoverMenu_ts --&gt; module_src_types_popover_ts
@@ -32361,6 +32895,7 @@
   module_src_features_list_adapters_inbound_ListItem_tsx[&quot;src/features/list/adapters/inbound/ListItem.tsx&quot;]
   module_src_features_list_public_test_ts[&quot;src/features/list/public.test.ts&quot;]
   module_src_features_list_public_ts[&quot;src/features/list/public.ts&quot;]
+  module_src_features_modal_adapters_inbound_Modal_test_tsx[&quot;src/features/modal/adapters/inbound/Modal.test.tsx&quot;]
   module_src_features_modal_adapters_inbound_Modal_tsx[&quot;src/features/modal/adapters/inbound/Modal.tsx&quot;]
   module_src_features_modal_public_ts[&quot;src/features/modal/public.ts&quot;]
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx[&quot;src/features/popover-menu/adapters/inbound/PopoverMenu.tsx&quot;]
@@ -32785,14 +33320,8 @@
   module_src_features_list_adapters_inbound_ListItem_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --&gt; module_src_types_list_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --&gt; module_src_types_theme_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_layout_public_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_surface_public_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_features_theme_runtime_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_focus_FocusScope_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_overlay_Portal_tsx
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_resolvePointerEvents_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_internal_resolvers_index_ts
-  module_src_features_modal_adapters_inbound_Modal_tsx --&gt; module_src_types_modal_ts
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --&gt; module_src_features_modal_adapters_inbound_Modal_tsx
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --&gt; module_src_types_modal_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --&gt; module_src_features_popover_menu_composition_usePopoverMenuController_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --&gt; module_src_features_popover_menu_utils_resolveNextMenuIndex_ts
@@ -33068,7 +33597,6 @@
   module_src_types_layout_ts --&gt; module_src_types_selectionDecoration_ts
   module_src_types_layout_ts --&gt; module_src_types_theme_ts
   module_src_types_list_ts --&gt; module_src_types_interactionPolicy_ts
-  module_src_types_modal_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_popover_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_popoverMenu_ts --&gt; module_src_types_interactionPolicy_ts
   module_src_types_popoverMenu_ts --&gt; module_src_types_popover_ts
@@ -33255,6 +33783,7 @@
   module_src_features_list_adapters_inbound_ListItem_tsx[&quot;src/features/list/adapters/inbound/ListItem.tsx&quot;]
   module_src_features_list_public_test_ts[&quot;src/features/list/public.test.ts&quot;]
   module_src_features_list_public_ts[&quot;src/features/list/public.ts&quot;]
+  module_src_features_modal_adapters_inbound_Modal_test_tsx[&quot;src/features/modal/adapters/inbound/Modal.test.tsx&quot;]
   module_src_features_modal_adapters_inbound_Modal_tsx[&quot;src/features/modal/adapters/inbound/Modal.tsx&quot;]
   module_src_features_modal_public_ts[&quot;src/features/modal/public.ts&quot;]
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx[&quot;src/features/popover-menu/adapters/inbound/PopoverMenu.tsx&quot;]
@@ -33684,10 +34213,8 @@
   module_src_types_list_ts --&gt; export_ListProps
   export_Modal[&quot;Modal&quot;]
   module_src_features_modal_adapters_inbound_Modal_tsx --&gt; export_Modal
-  export_Modal -.-&gt; export_ModalProps
   export_ModalProps[&quot;ModalProps&quot;]
-  module_src_types_modal_ts --&gt; export_ModalProps
-  export_ModalProps -.-&gt; export_InteractionPolicy
+  module_node_modules_react_native_types_generated_Libraries_Modal_Modal_d_ts --&gt; export_ModalProps
   export_NeutralSemantics[&quot;NeutralSemantics&quot;]
   module_src_types_theme_ts --&gt; export_NeutralSemantics
   export_Popover[&quot;Popover&quot;]
@@ -34083,6 +34610,7 @@
   module_src_features_list_adapters_inbound_ListItem_tsx[&quot;src/features/list/adapters/inbound/ListItem.tsx&quot;]
   module_src_features_list_public_test_ts[&quot;src/features/list/public.test.ts&quot;]
   module_src_features_list_public_ts[&quot;src/features/list/public.ts&quot;]
+  module_src_features_modal_adapters_inbound_Modal_test_tsx[&quot;src/features/modal/adapters/inbound/Modal.test.tsx&quot;]
   module_src_features_modal_adapters_inbound_Modal_tsx[&quot;src/features/modal/adapters/inbound/Modal.tsx&quot;]
   module_src_features_modal_public_ts[&quot;src/features/modal/public.ts&quot;]
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx[&quot;src/features/popover-menu/adapters/inbound/PopoverMenu.tsx&quot;]
@@ -34512,10 +35040,8 @@
   module_src_types_list_ts --&gt; export_ListProps
   export_Modal[&quot;Modal&quot;]
   module_src_features_modal_adapters_inbound_Modal_tsx --&gt; export_Modal
-  export_Modal -.-&gt; export_ModalProps
   export_ModalProps[&quot;ModalProps&quot;]
-  module_src_types_modal_ts --&gt; export_ModalProps
-  export_ModalProps -.-&gt; export_InteractionPolicy
+  module_node_modules_react_native_types_generated_Libraries_Modal_Modal_d_ts --&gt; export_ModalProps
   export_NeutralSemantics[&quot;NeutralSemantics&quot;]
   module_src_types_theme_ts --&gt; export_NeutralSemantics
   export_Popover[&quot;Popover&quot;]
@@ -35080,42 +35606,6 @@
   participant_renderStaticListItem--&gt;&gt;participant_ListItem: return
   participant_ListItem-&gt;&gt;participant_renderInteractiveListItem: renderInteractiveListItem()
   participant_renderInteractiveListItem--&gt;&gt;participant_ListItem: return
-</pre>
-    </details>
-  </article><article class="item" data-search="Modal sequence diagrams/sequences/modal.mmd">
-    <h3>Modal sequence</h3>
-    <p class="muted"><code>diagrams/sequences/modal.mmd</code></p>
-    <div class="mermaid">sequenceDiagram
-  participant participant_Modal as Modal
-  participant participant_resolveBackdropStyle as resolveBackdropStyle
-  participant participant_resolveOverlayAnimation as resolveOverlayAnimation
-  participant participant_use as use
-  participant participant_useTheme as useTheme
-  participant_Modal-&gt;&gt;participant_useTheme: useTheme()
-  participant_useTheme-&gt;&gt;participant_use: use()
-  participant_use--&gt;&gt;participant_useTheme: return
-  participant_useTheme--&gt;&gt;participant_Modal: return
-  participant_Modal-&gt;&gt;participant_resolveOverlayAnimation: resolveOverlayAnimation()
-  participant_resolveOverlayAnimation--&gt;&gt;participant_Modal: return
-  participant_Modal-&gt;&gt;participant_resolveBackdropStyle: resolveBackdropStyle()
-  participant_resolveBackdropStyle--&gt;&gt;participant_Modal: return
-</div>
-    <details>
-      <summary>View Mermaid source</summary>
-      <pre>sequenceDiagram
-  participant participant_Modal as Modal
-  participant participant_resolveBackdropStyle as resolveBackdropStyle
-  participant participant_resolveOverlayAnimation as resolveOverlayAnimation
-  participant participant_use as use
-  participant participant_useTheme as useTheme
-  participant_Modal-&gt;&gt;participant_useTheme: useTheme()
-  participant_useTheme-&gt;&gt;participant_use: use()
-  participant_use--&gt;&gt;participant_useTheme: return
-  participant_useTheme--&gt;&gt;participant_Modal: return
-  participant_Modal-&gt;&gt;participant_resolveOverlayAnimation: resolveOverlayAnimation()
-  participant_resolveOverlayAnimation--&gt;&gt;participant_Modal: return
-  participant_Modal-&gt;&gt;participant_resolveBackdropStyle: resolveBackdropStyle()
-  participant_resolveBackdropStyle--&gt;&gt;participant_Modal: return
 </pre>
     </details>
   </article><article class="item" data-search="Popover sequence diagrams/sequences/popover.mmd">
@@ -36728,19 +37218,6 @@
     <h3>renderDefaultContent</h3>
     <p class="muted"><code>src/features/list/adapters/inbound/ListItem.tsx:112:1</code></p>
     <p>Renders the default title and description content when custom children are absent.</p>
-</article>
-    </section>
-  </section><section id="view-src-features-modal-adapters-inbound-modal-tsx" class="view" data-view="src/features/modal/adapters/inbound/Modal.tsx" hidden>
-    <section class="panel">
-      <h2>src/features/modal/adapters/inbound/Modal.tsx</h2>
-      <article class="item" data-search="Modal src/features/modal/adapters/inbound/Modal.tsx Renders the generic Surface modal overlay and focus boundary.">
-    <h3>Modal</h3>
-    <p class="muted"><code>src/features/modal/adapters/inbound/Modal.tsx:16:1</code></p>
-    <p>Renders the generic Surface modal overlay and focus boundary.</p>
-</article><article class="item" data-search="resolveBackdropStyle src/features/modal/adapters/inbound/Modal.tsx Resolves the runtime backdrop color and opacity without inline JSX styles.">
-    <h3>resolveBackdropStyle</h3>
-    <p class="muted"><code>src/features/modal/adapters/inbound/Modal.tsx:64:1</code></p>
-    <p>Resolves the runtime backdrop color and opacity without inline JSX styles.</p>
 </article>
     </section>
   </section><section id="view-src-features-popover-menu-adapters-inbound-popovermenu-tsx" class="view" data-view="src/features/popover-menu/adapters/inbound/PopoverMenu.tsx" hidden>

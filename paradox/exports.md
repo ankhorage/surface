@@ -2055,48 +2055,17 @@ Source: `src/types/list.ts:5:1`
 
 ## Modal
 
-Kind: `function`
+Kind: `value`
 Module: `src/features/modal/adapters/inbound/Modal.tsx`
-Source: `src/features/modal/adapters/inbound/Modal.tsx:16:1`
+Source: `src/features/modal/adapters/inbound/Modal.tsx:4:14`
 
-Renders the generic Surface modal overlay and focus boundary.
-
-### Signatures
-
-- `({
-  visible,
-  onDismiss,
-  children,
-  closeOnBackdrop = true,
-  interactionPolicy = 'enabled',
-  testID,
-}: ModalProps) => React.JSX.Element | null`
-  - {
-  visible,
-  onDismiss,
-  children,
-  closeOnBackdrop = true,
-  interactionPolicy = 'enabled',
-  testID,
-}: `ModalProps`
-  - returns: `React.JSX.Element | null`
+Exposes the native React Native Modal without Surface-owned presentation behavior.
 
 ## ModalProps
 
-Kind: `type`
-Module: `src/types/modal.ts`
-Source: `src/types/modal.ts:5:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| children | property | `React.ReactNode` | no |  |
-| closeOnBackdrop | property | `boolean \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| onDismiss | property | `(() => void) \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| visible | property | `boolean` | yes |  |
+Kind: `unknown`
+Module: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts`
+Source: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts:134:1`
 
 ## NeutralSemantics
 

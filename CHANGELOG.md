@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 11.0.0
+
+### Major Changes
+
+- 1f9660e: Replace the opinionated Surface `Modal` overlay with the React Native `Modal` adapter. Surface no longer provides automatic backdrop, centering, focus scope, raised content surface, or `onDismiss`, `closeOnBackdrop`, and `interactionPolicy` behavior; use React Native `Modal` props and compose presentation content explicitly.
+
 ## 10.2.0
 
 ### Minor Changes
