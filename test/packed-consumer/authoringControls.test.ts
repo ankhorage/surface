@@ -211,6 +211,7 @@ await Bun.write('dist/metafile.json', JSON.stringify(result.metafile));
 const result = await Bun.build({
   entrypoints: ['runtime.ts'],
   format: 'esm',
+  conditions: ['browser'],
   outdir: 'dist/runtime',
   plugins: [{
     name: 'react-native-web',

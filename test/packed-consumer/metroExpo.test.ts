@@ -252,11 +252,11 @@ async function assertPackedExportMap(directory: string): Promise<void> {
   };
 
   expect(packageJson.exports['.']).toMatchObject({
-    browser: './dist/index.js',
+    browser: './web-dist/web.js',
     'react-native': './dist/index.js',
   });
   expect(packageJson.exports['./authoring-controls']).toMatchObject({
-    browser: './dist/features/authoring/browser.js',
+    browser: './web-dist/authoring-controls.js',
     'react-native': './dist/features/authoring/public.js',
   });
   expect(packageJson.exports['./bottom-sheet']).toMatchObject({

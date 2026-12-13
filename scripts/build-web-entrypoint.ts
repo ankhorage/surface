@@ -106,6 +106,11 @@ const sharedOptions = {
           path: 'react-native-web',
           external: true,
         }));
+        build.onResolve({ filter: /^\.\/useSafeAreaPadding\.js$/u }, (arguments_) =>
+          arguments_.importer.endsWith('/features/layout/adapters/inbound/View.tsx')
+            ? { path: resolve(dirname(arguments_.importer), './useSafeAreaPadding.web.ts') }
+            : undefined,
+        );
         build.onResolve({ filter: /^\.\/adapters\/inbound\/Icon\.js$/u }, (arguments_) =>
           arguments_.importer.endsWith('/features/icon/public.ts')
             ? { path: resolve(dirname(arguments_.importer), './adapters/inbound/Icon.web.tsx') }

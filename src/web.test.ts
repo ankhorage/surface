@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 import { expect, test } from 'bun:test';
 import React from 'react';
@@ -52,8 +52,18 @@ test('shares every context owner with the aggregate compiled entrypoint', () => 
   expect(themeProviderEntrypoint).toContain(
     'from "../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js"',
   );
-  expect(webFacade).toContain('from "./SafeAreaEdgesContext.js"');
-  expect(buttonEntrypoint).toContain('from "./SafeAreaEdgesContext.js"');
+  const browserArtifacts = readdirSync(new URL('../web-dist/', import.meta.url))
+    .filter((file) => file.endsWith('.js') && file !== 'SafeAreaEdgesContext.js')
+    .map((file) => readFileSync(new URL(`../web-dist/${file}`, import.meta.url), 'utf8'));
+
+  for (const artifact of browserArtifacts.filter((artifact) =>
+    artifact.includes('SafeAreaEdgesContext'),
+  )) {
+    expect(artifact).toContain('from "./SafeAreaEdgesContext.js"');
+  }
+  for (const artifact of browserArtifacts) {
+    expect(artifact).not.toContain('react-native-safe-area-context');
+  }
   expect(safeAreaEdgesContext).toContain('createContext');
 });
 

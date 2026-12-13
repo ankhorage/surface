@@ -65,7 +65,7 @@
   "exports": {
     ".": {
       "react-native": "./dist/index.js",
-      "browser": "./dist/index.js",
+      "browser": "./web-dist/web.js",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
@@ -89,7 +89,7 @@
     },
     "./authoring-controls": {
       "react-native": "./dist/features/authoring/public.js",
-      "browser": "./dist/features/authoring/browser.js",
+      "browser": "./web-dist/authoring-controls.js",
       "types": "./dist/features/authoring/public.d.ts",
       "import": "./dist/features/authoring/public.js",
       "default": "./dist/features/authoring/public.js"

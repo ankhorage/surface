@@ -45,7 +45,7 @@ const webExport = {
 const authoringControlsExport = {
   './authoring-controls': {
     'react-native': './dist/features/authoring/public.js',
-    browser: './dist/features/authoring/browser.js',
+    browser: './web-dist/authoring-controls.js',
     default: './dist/features/authoring/public.js',
     import: './dist/features/authoring/public.js',
     types: './dist/features/authoring/public.d.ts',
@@ -184,7 +184,7 @@ describe('public package metadata contract', () => {
     expect(packageJson.exports).toMatchObject({
       '.': {
         'react-native': './dist/index.js',
-        browser: './dist/index.js',
+        browser: './web-dist/web.js',
         default: './dist/index.js',
         import: './dist/index.js',
         types: './dist/index.d.ts',

@@ -331,11 +331,11 @@ async function writeConsumer(directory: string, tarballPath: string) {
   );
   await writeFile(
     join(directory, 'ssr.build.ts'),
-    "import { join } from 'node:path';\nconst result = await Bun.build({ entrypoints: ['ssr.tsx'], format: 'esm', outdir: 'dist', plugins: [{ name: 'react-native-web', setup(builder) { builder.onResolve({ filter: /^react-native$/u }, () => ({ path: join(process.cwd(), 'node_modules/react-native-web/dist/cjs/index.js') })); } }], target: 'bun' });\nif (!result.success) throw new Error(result.logs.map((log) => log.message).join('\\n'));\n",
+    "import { join } from 'node:path';\nconst result = await Bun.build({ conditions: ['browser'], entrypoints: ['ssr.tsx'], format: 'esm', outdir: 'dist', plugins: [{ name: 'react-native-web', setup(builder) { builder.onResolve({ filter: /^react-native$/u }, () => ({ path: join(process.cwd(), 'node_modules/react-native-web/dist/cjs/index.js') })); } }], target: 'bun' });\nif (!result.success) throw new Error(result.logs.map((log) => log.message).join('\\n'));\n",
   );
   await writeFile(
     join(directory, 'build.ts'),
-    "import { join } from 'node:path';\nconst result = await Bun.build({ entrypoints: ['client.tsx'], outdir: 'dist', plugins: [{ name: 'react-native-web', setup(builder) { builder.onResolve({ filter: /^react-native$/u }, () => ({ path: join(process.cwd(), 'node_modules/react-native-web/dist/cjs/index.js') })); } }], target: 'browser' });\nif (!result.success) throw new Error(result.logs.map((log) => log.message).join('\\n'));\n",
+    "import { join } from 'node:path';\nconst result = await Bun.build({ conditions: ['browser'], entrypoints: ['client.tsx'], outdir: 'dist', plugins: [{ name: 'react-native-web', setup(builder) { builder.onResolve({ filter: /^react-native$/u }, () => ({ path: join(process.cwd(), 'node_modules/react-native-web/dist/cjs/index.js') })); } }], target: 'browser' });\nif (!result.success) throw new Error(result.logs.map((log) => log.message).join('\\n'));\n",
   );
 }
 

@@ -2,4 +2,4 @@
 '@ankhorage/surface': patch
 ---
 
-Keep browser and SSR entrypoints from resolving native safe-area source files.
+Use browser safe-area environment variables without resolving the native safe-area peer.
