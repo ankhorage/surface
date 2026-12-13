@@ -2,9 +2,9 @@ import React from 'react';
 import { StyleSheet, View as ReactNativeView, type ViewStyle } from 'react-native';
 
 import type { AppBarProps } from '../../../../types/app-bar.js';
-import { SafeAreaInsetsContext } from '../../../layout/adapters/inbound/SafeAreaInsetsContext.js';
 import { Divider, View } from '../../../layout/public.js';
 import { useTheme } from '../../../theme/runtime.js';
+import { resolveAppBarSafeArea } from '../../utils/resolveAppBarSafeArea.js';
 
 /*** Renders application chrome with optional safe-area padding and leading/trailing slots. */
 export function AppBar({
@@ -15,18 +15,21 @@ export function AppBar({
   divider = false,
   contentStyle,
   bg,
+  safeArea,
   style,
   ...props
 }: AppBarProps) {
   const { theme } = useTheme();
-  const insets = React.use(SafeAreaInsetsContext);
-  const topInset = safeAreaTop ? (insets?.top ?? 0) : 0;
-  const safeAreaStyle: ViewStyle | undefined =
-    topInset === 0 ? undefined : { paddingTop: topInset };
+  const appBarSafeArea = resolveAppBarSafeArea(safeArea, safeAreaTop);
 
   return (
-    <View {...props} bg={bg ?? theme.semantics.surface.default} style={style}>
-      <ReactNativeView style={safeAreaStyle}>
+    <View
+      {...props}
+      bg={bg ?? theme.semantics.surface.default}
+      safeArea={appBarSafeArea}
+      style={style}
+    >
+      <ReactNativeView>
         <ReactNativeView
           style={[styles.content, resolveHorizontalPadding(theme.spacing.m), contentStyle]}
         >
