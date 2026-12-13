@@ -20,7 +20,6 @@ test('shares every context owner with individual compiled entrypoints', () => {
     new URL('../web-dist/bottom-sheet.js', import.meta.url),
     'utf8',
   );
-
   const contextOwners = [
     '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
     '../dist/core/responsive/ResponsiveContext.js',

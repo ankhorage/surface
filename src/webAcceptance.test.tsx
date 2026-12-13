@@ -18,8 +18,10 @@ Object.assign(globalThis, {
 });
 
 const ReactNativeWeb = await import('react-native-web');
+const SafeAreaInsetsContext = React.createContext({ bottom: 0, left: 0, right: 0, top: 0 });
 
 await mock.module('react-native', () => ReactNativeWeb);
+await mock.module('react-native-safe-area-context', () => ({ SafeAreaInsetsContext }));
 
 const scrollContentStyle = { padding: 4 };
 const clippedRootStyle = { height: 12, overflow: 'hidden' as const };

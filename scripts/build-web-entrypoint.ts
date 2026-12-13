@@ -43,6 +43,7 @@ const sharedOptions = {
     'react/jsx-dev-runtime',
     'react/jsx-runtime',
     'react-native-web',
+    'react-native-safe-area-context',
   ],
   format: 'esm',
   jsx: {
@@ -65,13 +66,6 @@ const sharedOptions = {
           path: 'react-native-web',
           external: true,
         }));
-        build.onResolve({ filter: /^react-native-safe-area-context$/u }, (arguments_) =>
-          arguments_.importer.endsWith('/features/app-bar/adapters/inbound/AppBar.tsx')
-            ? {
-                path: resolve(dirname(arguments_.importer), './SafeAreaInsetsContext.web.ts'),
-              }
-            : undefined,
-        );
         build.onResolve({ filter: /^\.\/adapters\/inbound\/Icon\.js$/u }, (arguments_) =>
           arguments_.importer.endsWith('/features/icon/public.ts')
             ? { path: resolve(dirname(arguments_.importer), './adapters/inbound/Icon.web.tsx') }

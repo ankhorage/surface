@@ -81,6 +81,6 @@ export default createKnipConfig({
     'examples/docs/DocsExamples.tsx',
     'paradox.config.ts',
     'prettier.local.config.js',
-    'src/features/app-bar/adapters/inbound/SafeAreaInsetsContext.web.ts',
+    'src/features/layout/adapters/inbound/SafeAreaInsetsContext.web.ts',
   ],
 });
