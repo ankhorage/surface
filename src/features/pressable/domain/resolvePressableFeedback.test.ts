@@ -45,8 +45,9 @@ describe('resolvePressableFeedback', () => {
     ).toEqual({ androidRipple: undefined, style: { backgroundColor: highlightColor } });
   });
 
-  it('does not apply feedback to disabled or none input', () => {
+  it('suppresses every feedback mechanism for disabled input', () => {
     expect(resolveDisabledOpacity()).toEqual({ androidRipple: undefined, style: undefined });
+    expect(resolveDisabledRipple()).toEqual({ androidRipple: undefined, style: undefined });
     expect(resolveNoneFeedback()).toEqual({ androidRipple: undefined, style: undefined });
   });
 });
@@ -67,6 +68,16 @@ function resolveNoneFeedback() {
     feedback: 'none',
     highlightColor,
     platform: 'ios',
+    pressed: true,
+  });
+}
+
+function resolveDisabledRipple() {
+  return resolvePressableFeedback({
+    disabled: true,
+    feedback: 'ripple',
+    highlightColor,
+    platform: 'android',
     pressed: true,
   });
 }

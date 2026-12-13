@@ -13,7 +13,8 @@ export function resolvePressableFeedback({
   const resolvedFeedback = resolveFeedbackForPlatform(feedback, platform);
 
   return {
-    androidRipple: resolvedFeedback === 'ripple' ? { color: highlightColor } : undefined,
+    androidRipple:
+      !disabled && resolvedFeedback === 'ripple' ? { color: highlightColor } : undefined,
     style: resolveFeedbackStyle(resolvedFeedback, highlightColor, pressed, disabled),
   };
 }

@@ -19,7 +19,7 @@ import { resolvePressableFeedback } from '../../domain/resolvePressableFeedback.
 export function Pressable({
   children,
   disabled = false,
-  feedback = 'auto',
+  feedback: configuredFeedback = 'auto',
   interactionPolicy = 'enabled',
   onPress,
   onLongPress,
@@ -35,6 +35,7 @@ export function Pressable({
   const [hovered, setHovered] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
   const isWeb = Platform.OS === 'web';
+  const feedback = interactionPolicy === 'passive' ? 'none' : configuredFeedback;
   const resolvedViewStyles = resolveViewStyles(theme, breakpoint, props);
   const pressHandlers = resolvePressHandlers(interactionPolicy, onPress, onLongPress);
   const pressableStyle = resolvePressableStyle({
@@ -185,9 +186,9 @@ function resolvePressableStyle({
     }).style;
     return [
       resolvedViewStyles,
+      style,
       feedbackStyle,
       resolveFocusRingStyles(focusColor, state.focused, isWeb),
-      style,
     ];
   };
 }
