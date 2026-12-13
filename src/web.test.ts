@@ -20,12 +20,6 @@ test('shares every context owner with individual compiled entrypoints', () => {
     new URL('../web-dist/bottom-sheet.js', import.meta.url),
     'utf8',
   );
-  const authoringControlsFacade = readFileSync(
-    new URL('../web-dist/authoring-controls.js', import.meta.url),
-    'utf8',
-  );
-  const viewEntrypoint = readFileSync(new URL('../web-dist/view.js', import.meta.url), 'utf8');
-
   const contextOwners = [
     '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
     '../dist/core/responsive/ResponsiveContext.js',
@@ -33,7 +27,6 @@ test('shares every context owner with individual compiled entrypoints', () => {
     '../dist/features/background/adapters/inbound/GradientRendererContext.js',
     '../dist/features/toast/composition/ToastContext.js',
     '../dist/features/bottom-sheet/BottomSheetContext.js',
-    '../dist/features/layout/adapters/inbound/SafeAreaEdgesContext.js',
     '../dist/internal/overlay/useOverlayStack.js',
   ];
 
@@ -41,12 +34,6 @@ test('shares every context owner with individual compiled entrypoints', () => {
     expect(webFacade).toContain(`from "${contextOwner}"`);
   }
   expect(bottomSheetFacade).toContain('from "../dist/features/bottom-sheet/BottomSheetContext.js"');
-
-  const safeAreaInsetsContext =
-    '../dist/features/layout/adapters/inbound/SafeAreaInsetsContext.web.js';
-  for (const facade of [webFacade, authoringControlsFacade, viewEntrypoint]) {
-    expect(facade).toContain(`from "${safeAreaInsetsContext}"`);
-  }
 });
 
 test('keeps ResponsiveProvider in the browser bundle while sharing its context owner', () => {

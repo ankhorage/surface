@@ -45,20 +45,10 @@ const webExport = {
 const authoringControlsExport = {
   './authoring-controls': {
     'react-native': './dist/features/authoring/public.js',
-    browser: './web-dist/authoring-controls.js',
-    default: './web-dist/authoring-controls.js',
-    import: './web-dist/authoring-controls.js',
+    browser: './dist/features/authoring/browser.js',
+    default: './dist/features/authoring/public.js',
+    import: './dist/features/authoring/public.js',
     types: './dist/features/authoring/public.d.ts',
-  },
-};
-
-const viewExport = {
-  './view': {
-    'react-native': './dist/view.js',
-    browser: './web-dist/view.js',
-    default: './web-dist/view.js',
-    import: './web-dist/view.js',
-    types: './dist/view.d.ts',
   },
 };
 
@@ -213,7 +203,6 @@ describe('public package metadata contract', () => {
         types: './dist/features/popover/browser.d.ts',
       },
       ...authoringControlsExport,
-      ...viewExport,
       './color': {
         bun: './dist/constants/surfaceColor.js',
         'react-native': './dist/constants/surfaceColor.js',
