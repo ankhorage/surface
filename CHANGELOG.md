@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 12.1.0
+
+### Minor Changes
+
+- 3d1e4c5: Expose canonical individual entrypoints for the existing theme, responsive, and toast runtime APIs.
+
 ## 12.0.0
 
 ### Major Changes
