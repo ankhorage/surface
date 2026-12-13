@@ -14,13 +14,27 @@ test('routes the dedicated web facade through the public Surface API', () => {
   expect(webFacade).toContain("export { Popover } from './features/popover/browser.js';");
 });
 
-test('shares theme and responsive context owners with individual compiled entrypoints', () => {
+test('shares every context owner with individual compiled entrypoints', () => {
   const webFacade = readFileSync(new URL('../web-dist/web.js', import.meta.url), 'utf8');
-
-  expect(webFacade).toMatch(
-    /from\s+['"]\.\.\/dist\/features\/theme\/adapters\/inbound\/ThemeRuntimeContext\.js['"]/u,
+  const bottomSheetFacade = readFileSync(
+    new URL('../web-dist/bottom-sheet.js', import.meta.url),
+    'utf8',
   );
-  expect(webFacade).toMatch(/from\s+['"]\.\.\/dist\/core\/responsive\/ResponsiveProvider\.js['"]/u);
+
+  const contextOwners = [
+    '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
+    '../dist/core/responsive/ResponsiveProvider.js',
+    '../dist/features/font/adapters/inbound/FontRuntimeContext.js',
+    '../dist/features/background/adapters/inbound/GradientRendererContext.js',
+    '../dist/features/toast/composition/ToastContext.js',
+    '../dist/features/bottom-sheet/BottomSheetContext.js',
+    '../dist/internal/overlay/useOverlayStack.js',
+  ];
+
+  for (const contextOwner of contextOwners) {
+    expect(webFacade).toContain(`from "${contextOwner}"`);
+  }
+  expect(bottomSheetFacade).toContain('from "../dist/features/bottom-sheet/BottomSheetContext.js"');
 });
 
 test('exports the canonical SSR-safe bottom-sheet boundary through the web facade', async () => {

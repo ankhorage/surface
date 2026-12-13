@@ -1,6 +1,40 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
+const sharedContextModules = new Map([
+  [
+    resolve(import.meta.dir, '../src/features/theme/adapters/inbound/ThemeRuntimeContext.js'),
+    '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/core/responsive/ResponsiveProvider.js'),
+    '../dist/core/responsive/ResponsiveProvider.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/features/font/adapters/inbound/FontRuntimeContext.js'),
+    '../dist/features/font/adapters/inbound/FontRuntimeContext.js',
+  ],
+  [
+    resolve(
+      import.meta.dir,
+      '../src/features/background/adapters/inbound/GradientRendererContext.js',
+    ),
+    '../dist/features/background/adapters/inbound/GradientRendererContext.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/features/toast/composition/ToastContext.js'),
+    '../dist/features/toast/composition/ToastContext.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/features/bottom-sheet/BottomSheetContext.js'),
+    '../dist/features/bottom-sheet/BottomSheetContext.js',
+  ],
+  [
+    resolve(import.meta.dir, '../src/internal/overlay/useOverlayStack.js'),
+    '../dist/internal/overlay/useOverlayStack.js',
+  ],
+]);
+
 const sharedOptions = {
   external: [
     'react',
@@ -20,20 +54,13 @@ const sharedOptions = {
     {
       name: 'surface-web-platform',
       setup(build) {
-        build.onResolve({ filter: /ThemeRuntimeContext\.js$/u }, (arguments_) =>
-          arguments_.importer.includes('/features/theme/')
-            ? {
-                path: '../dist/features/theme/adapters/inbound/ThemeRuntimeContext.js',
-                external: true,
-              }
-            : undefined,
-        );
-        build.onResolve({ filter: /ResponsiveProvider\.js$/u }, (arguments_) =>
-          arguments_.importer.includes('/core/responsive/') ||
-          arguments_.importer.endsWith('/features/theme/adapters/inbound/ThemeProvider.tsx')
-            ? { path: '../dist/core/responsive/ResponsiveProvider.js', external: true }
-            : undefined,
-        );
+        build.onResolve({ filter: /\.js$/u }, (arguments_) => {
+          const path = sharedContextModules.get(
+            resolve(dirname(arguments_.importer), arguments_.path),
+          );
+
+          return path === undefined ? undefined : { path, external: true };
+        });
         build.onResolve({ filter: /^react-native$/u }, () => ({
           path: 'react-native-web',
           external: true,
