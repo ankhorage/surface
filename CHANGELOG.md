@@ -1,5 +1,12 @@
 # @ankhorage/surface
 
+## 12.1.1
+
+### Patch Changes
+
+- 21fb315: Update dependencies: `@ankhorage/utility`.
+- 7f8ae06: Update dependencies: `@ankhorage/utility`.
+
 ## 12.1.0
 
 ### Minor Changes
