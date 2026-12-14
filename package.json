@@ -1,7 +1,7 @@
 {
   "name": "@ankhorage/surface",
   "type": "module",
-  "version": "12.0.0",
+  "version": "12.1.1",
   "description": "Stable UI foundation for React Native and React Native Web.",
   "homepage": "https://github.com/ankhorage/surface#readme",
   "bugs": {
@@ -51,7 +51,7 @@
   "dependencies": {
     "@ankhorage/color-theory": "^0.4.0",
     "@ankhorage/contracts": "^28.7.1",
-    "@ankhorage/utility": "^1.12.0",
+    "@ankhorage/utility": "^1.14.0",
     "@gorhom/bottom-sheet": "^5.2.14"
   },
   "files": [
@@ -367,6 +367,27 @@
       "import": "./web-dist/responsive-provider.js",
       "default": "./web-dist/responsive-provider.js"
     },
+    "./use-breakpoint": {
+      "react-native": "./dist/use-breakpoint.js",
+      "browser": "./web-dist/use-breakpoint.js",
+      "types": "./dist/use-breakpoint.d.ts",
+      "import": "./web-dist/use-breakpoint.js",
+      "default": "./web-dist/use-breakpoint.js"
+    },
+    "./use-responsive-runtime": {
+      "react-native": "./dist/use-responsive-runtime.js",
+      "browser": "./web-dist/use-responsive-runtime.js",
+      "types": "./dist/use-responsive-runtime.d.ts",
+      "import": "./web-dist/use-responsive-runtime.js",
+      "default": "./web-dist/use-responsive-runtime.js"
+    },
+    "./resolve-responsive": {
+      "react-native": "./dist/resolve-responsive.js",
+      "browser": "./web-dist/resolve-responsive.js",
+      "types": "./dist/resolve-responsive.d.ts",
+      "import": "./web-dist/resolve-responsive.js",
+      "default": "./web-dist/resolve-responsive.js"
+    },
     "./react-native-web-style-sheet": {
       "react-native": "./dist/react-native-web-style-sheet.js",
       "browser": "./web-dist/react-native-web-style-sheet.js",
@@ -451,6 +472,13 @@
       "import": "./web-dist/theme-scope.js",
       "default": "./web-dist/theme-scope.js"
     },
+    "./use-theme": {
+      "react-native": "./dist/use-theme.js",
+      "browser": "./web-dist/use-theme.js",
+      "types": "./dist/use-theme.d.ts",
+      "import": "./web-dist/use-theme.js",
+      "default": "./web-dist/use-theme.js"
+    },
     "./toast": {
       "react-native": "./dist/toast.js",
       "browser": "./web-dist/toast.js",
@@ -464,6 +492,13 @@
       "types": "./dist/toast-provider.d.ts",
       "import": "./web-dist/toast-provider.js",
       "default": "./web-dist/toast-provider.js"
+    },
+    "./use-toast": {
+      "react-native": "./dist/use-toast.js",
+      "browser": "./web-dist/use-toast.js",
+      "types": "./dist/use-toast.d.ts",
+      "import": "./web-dist/use-toast.js",
+      "default": "./web-dist/use-toast.js"
     },
     "./tooltip": {
       "react-native": "./dist/tooltip.js",
@@ -496,7 +531,7 @@
   },
   "devDependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/devtools": "^2.18.6",
+    "@ankhorage/devtools": "^2.18.8",
     "@ankhorage/paradox": "^0.7.7",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
     "@react-native-vector-icons/fontawesome5": "^14.0.0",

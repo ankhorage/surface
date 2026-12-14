@@ -44,6 +44,9 @@ const individualComponentEntrypoints = [
   'pressable',
   'react-native-web-style-sheet',
   'responsive-provider',
+  'use-breakpoint',
+  'use-responsive-runtime',
+  'resolve-responsive',
   'selection-decoration',
   'show',
   'surface',
@@ -55,8 +58,10 @@ const individualComponentEntrypoints = [
   'heading',
   'theme-provider',
   'theme-scope',
+  'use-theme',
   'toast',
   'toast-provider',
+  'use-toast',
   'tooltip',
 ] as const;
 

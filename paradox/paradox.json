@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v12.0.0",
+      "value": "v12.1.1",
       "color": "cb3837"
     },
     {
@@ -3636,6 +3636,15 @@
       ]
     },
     {
+      "path": "src/resolve-responsive.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveResponsive",
+        "Responsive"
+      ]
+    },
+    {
       "path": "src/responsive-provider.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -4239,6 +4248,40 @@
         "TextProps",
         "TextVariant",
         "TextWeight"
+      ]
+    },
+    {
+      "path": "src/use-breakpoint.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "useBreakpoint"
+      ]
+    },
+    {
+      "path": "src/use-responsive-runtime.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ResponsiveRuntime",
+        "useResponsiveRuntime"
+      ]
+    },
+    {
+      "path": "src/use-theme.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "useTheme"
+      ]
+    },
+    {
+      "path": "src/use-toast.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ToastController",
+        "useToast"
       ]
     },
     {
@@ -41755,6 +41798,16 @@
         "sourcePath": "src/react-native-web-style-sheet.ts"
       },
       {
+        "fromPath": "src/resolve-responsive.ts",
+        "toPath": "src/core/responsive/resolve.ts",
+        "sourcePath": "src/resolve-responsive.ts"
+      },
+      {
+        "fromPath": "src/resolve-responsive.ts",
+        "toPath": "src/core/responsive/types.ts",
+        "sourcePath": "src/resolve-responsive.ts"
+      },
+      {
         "fromPath": "src/responsive-provider.ts",
         "toPath": "src/core/responsive/ResponsiveProvider.tsx",
         "sourcePath": "src/responsive-provider.ts"
@@ -41913,6 +41966,36 @@
         "fromPath": "src/tooltip.ts",
         "toPath": "src/types/tooltip.ts",
         "sourcePath": "src/tooltip.ts"
+      },
+      {
+        "fromPath": "src/use-breakpoint.ts",
+        "toPath": "src/core/responsive/useBreakpoint.ts",
+        "sourcePath": "src/use-breakpoint.ts"
+      },
+      {
+        "fromPath": "src/use-responsive-runtime.ts",
+        "toPath": "src/core/responsive/ResponsiveProvider.tsx",
+        "sourcePath": "src/use-responsive-runtime.ts"
+      },
+      {
+        "fromPath": "src/use-responsive-runtime.ts",
+        "toPath": "src/core/responsive/types.ts",
+        "sourcePath": "src/use-responsive-runtime.ts"
+      },
+      {
+        "fromPath": "src/use-theme.ts",
+        "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/use-theme.ts"
+      },
+      {
+        "fromPath": "src/use-toast.ts",
+        "toPath": "src/features/toast/adapters/inbound/useToast.ts",
+        "sourcePath": "src/use-toast.ts"
+      },
+      {
+        "fromPath": "src/use-toast.ts",
+        "toPath": "src/types/toast.ts",
+        "sourcePath": "src/use-toast.ts"
       },
       {
         "fromPath": "src/view.ts",
