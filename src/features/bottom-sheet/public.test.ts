@@ -35,5 +35,5 @@ test('bottom-sheet boundary owns native and browser package facades with portabl
   expect(providerSource).toContain("from '@gorhom/bottom-sheet'");
   expect(webProviderSource).not.toContain('@gorhom/bottom-sheet');
   expect(webProviderSource).toContain("activeRequest.contentMode === 'direct'");
-  expect(typeSource).toContain("export type BottomSheetContentMode = 'view' | 'direct';");
+  expect(typeSource).toContain("export type BottomSheetContentMode = 'direct' | 'view';");
 });
