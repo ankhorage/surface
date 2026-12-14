@@ -19,7 +19,7 @@ export function ReactNativeWebStyleSheet() {
 }
 
 /*** Reads the browser-only public stylesheet without changing native rendering. */
-function getReactNativeWebStyleSheet(): ReactNativeWebStyleSheet | null {
+function getReactNativeWebStyleSheet(): null | ReactNativeWebStyleSheet {
   if (Platform.OS !== 'web' || !('getSheet' in StyleSheet)) return null;
 
   const getSheet = StyleSheet.getSheet as () => ReactNativeWebStyleSheet;

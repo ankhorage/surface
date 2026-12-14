@@ -5,6 +5,7 @@ import type { Breakpoint } from '../core/responsive/types.js';
 import { resolveToken } from '../features/theme/utils/resolveToken.js';
 import type { ColorValue, ViewStyleProps } from '../types/layout.js';
 import type { SurfaceTheme } from '../types/theme.js';
+
 import { resolveSpacing } from './resolveSpacing.js';
 
 /*** Resolves responsive Surface View style props into one React Native view style. */
@@ -110,7 +111,7 @@ function resolveLayoutStyles(
 /*** Resolves a Surface radius token or raw number. */
 function resolveRadius(
   theme: SurfaceTheme,
-  value: number | keyof SurfaceTheme['radii'] | undefined,
+  value: keyof SurfaceTheme['radii'] | number | undefined,
 ): number | undefined {
   return resolveToken(theme.radii, value);
 }
@@ -120,7 +121,7 @@ function resolveColor(theme: SurfaceTheme, value: ColorValue | undefined): strin
   return resolveToken(theme.colors, value);
 }
 
-type PortableDimensionValue = number | 'auto' | `${number}%`;
+type PortableDimensionValue = 'auto' | `${number}%` | number;
 
 /*** Resolves spacing-token dimensions into values portable across supported React Native lines. */
 function resolveDimension(

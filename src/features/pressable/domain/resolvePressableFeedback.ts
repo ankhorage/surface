@@ -32,7 +32,7 @@ function resolveFeedbackStyle(
   highlightColor: string,
   pressed: boolean,
   disabled: boolean,
-): ViewStyle | undefined {
+): undefined | ViewStyle {
   if (!pressed || disabled) return undefined;
   if (feedback === 'opacity') return { opacity: 0.64 };
   if (feedback === 'highlight') return { backgroundColor: highlightColor };

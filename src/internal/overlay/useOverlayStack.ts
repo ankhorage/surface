@@ -23,8 +23,8 @@ export interface OverlayStackActions {
   dismissTopmost: () => void;
   isDescendantOf: (id: string, ancestorId: string) => boolean;
   isTopmost: (id: string) => boolean;
-  setOverlay: (id: string, overlay: OverlayDescriptor) => void;
   removeOverlay: (id: string) => void;
+  setOverlay: (id: string, overlay: OverlayDescriptor) => void;
 }
 
 export interface OverlayStackRuntime extends OverlayStackActions {
@@ -50,18 +50,18 @@ export function sortOverlayEntries(entries: OverlayEntry[]): OverlayEntry[] {
   );
 }
 
-export const OverlayStackContext = React.createContext<OverlayStackRuntime | null>(null);
+export const OverlayStackContext = React.createContext<null | OverlayStackRuntime>(null);
 
-export const OverlayStackActionsContext = React.createContext<OverlayStackActions | null>(null);
+export const OverlayStackActionsContext = React.createContext<null | OverlayStackActions>(null);
 
-export const OverlayEntryContext = React.createContext<OverlayEntry | null>(null);
+export const OverlayEntryContext = React.createContext<null | OverlayEntry>(null);
 
-export function useOverlayStackActions(): OverlayStackActions | null {
+export function useOverlayStackActions(): null | OverlayStackActions {
   return React.use(OverlayStackActionsContext);
 }
 
 /*** Gets the current shared stack entry while rendering its portal content. */
-export function useOverlayEntry(): OverlayEntry | null {
+export function useOverlayEntry(): null | OverlayEntry {
   return React.use(OverlayEntryContext);
 }
 

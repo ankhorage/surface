@@ -15,7 +15,7 @@ const { ThemeProvider } = await import('../../../../theme/runtime');
 
 interface CheckboxElement {
   dispatchEvent: (event: Event) => boolean;
-  getAttribute: (name: string) => string | null;
+  getAttribute: (name: string) => null | string;
 }
 
 /*** Exercises the public checkbox boundary through RN Web's SSR and hydrated DOM adapters. */
@@ -27,8 +27,8 @@ function ControlledCheckbox() {
       <Checkbox
         accessibilityLabel="Packed checkbox"
         checked={checked}
-        onCheckedChange={setChecked}
         testID="checkbox"
+        onCheckedChange={setChecked}
       >
         Packed checkbox
       </Checkbox>

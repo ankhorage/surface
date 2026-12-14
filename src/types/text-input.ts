@@ -1,7 +1,7 @@
 import type React from 'react';
 import type {
-  StyleProp,
   TextInputProps as ReactNativeTextInputProps,
+  StyleProp,
   TextStyle,
 } from 'react-native';
 
@@ -18,17 +18,17 @@ export interface TextInputProps extends Omit<
   | 'testID'
   | 'value'
 > {
-  value?: string;
   defaultValue?: string;
-  onChangeText?: ((text: string) => void) | undefined;
-  placeholder?: string;
-  size?: ControlSize;
   disabled?: boolean;
-  readOnly?: boolean;
+  interactionPolicy?: InteractionPolicy;
   invalid?: boolean;
   leadingAccessory?: React.ReactNode;
-  trailingAccessory?: React.ReactNode;
-  interactionPolicy?: InteractionPolicy;
+  onChangeText?: ((text: string) => void) | undefined;
+  placeholder?: string;
+  readOnly?: boolean;
+  size?: ControlSize;
   style?: StyleProp<TextStyle>;
   testID?: string;
+  trailingAccessory?: React.ReactNode;
+  value?: string;
 }

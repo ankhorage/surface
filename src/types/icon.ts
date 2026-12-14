@@ -1,4 +1,3 @@
-import type { FontAwesomeIconName } from '@react-native-vector-icons/fontawesome/static';
 import type {
   FontAwesome5BrandIconName,
   FontAwesome5RegularIconName,
@@ -9,6 +8,7 @@ import type {
   FontAwesome6RegularIconName,
   FontAwesome6SolidIconName,
 } from '@react-native-vector-icons/fontawesome6/static';
+import type { FontAwesomeIconName } from '@react-native-vector-icons/fontawesome/static';
 import type { IoniconsIconName } from '@react-native-vector-icons/ionicons/static';
 import type { MaterialDesignIconsIconName } from '@react-native-vector-icons/material-design-icons/static';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
@@ -17,21 +17,21 @@ import type { SurfaceImageSource } from './image.js';
 import type { SurfaceTheme } from './theme.js';
 
 export type IconProvider =
-  'Ionicons' | 'FontAwesome' | 'FontAwesome5' | 'FontAwesome6' | 'MaterialDesignIcons';
+  'FontAwesome5' | 'FontAwesome6' | 'FontAwesome' | 'Ionicons' | 'MaterialDesignIcons';
 
-export type IconVariant = 'regular' | 'solid' | 'brand';
+export type IconVariant = 'brand' | 'regular' | 'solid';
 
-export type SvgIconColorMode = 'tint' | 'intrinsic';
+export type SvgIconColorMode = 'intrinsic' | 'tint';
 
 export type FontIconSource =
-  | { name: IoniconsIconName; provider?: 'Ionicons'; variant?: never }
-  | { name: FontAwesomeIconName; provider: 'FontAwesome'; variant?: never }
+  | { name: FontAwesome5BrandIconName; provider: 'FontAwesome5'; variant: 'brand' }
   | { name: FontAwesome5RegularIconName; provider: 'FontAwesome5'; variant: 'regular' }
   | { name: FontAwesome5SolidIconName; provider: 'FontAwesome5'; variant: 'solid' }
-  | { name: FontAwesome5BrandIconName; provider: 'FontAwesome5'; variant: 'brand' }
+  | { name: FontAwesome6BrandIconName; provider: 'FontAwesome6'; variant: 'brand' }
   | { name: FontAwesome6RegularIconName; provider: 'FontAwesome6'; variant: 'regular' }
   | { name: FontAwesome6SolidIconName; provider: 'FontAwesome6'; variant: 'solid' }
-  | { name: FontAwesome6BrandIconName; provider: 'FontAwesome6'; variant: 'brand' }
+  | { name: FontAwesomeIconName; provider: 'FontAwesome'; variant?: never }
+  | { name: IoniconsIconName; provider?: 'Ionicons'; variant?: never }
   | { name: MaterialDesignIconsIconName; provider: 'MaterialDesignIcons'; variant?: never };
 
 export interface SvgIconSource {
@@ -45,8 +45,8 @@ export interface SvgIconSource {
 export type IconSource = FontIconSource | SvgIconSource;
 
 interface IconPresentationProps {
-  size?: keyof SurfaceTheme['spacing'] | number;
   color?: keyof SurfaceTheme['colors'] | string;
+  size?: keyof SurfaceTheme['spacing'] | number;
   testID?: string;
 }
 

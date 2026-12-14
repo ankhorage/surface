@@ -36,8 +36,8 @@ function renderInteractiveListItem(
       accessibilityState={{ disabled: props.disabled ?? false, selected: props.selected ?? false }}
       disabled={props.disabled ?? false}
       interactionPolicy={props.interactionPolicy}
-      onPress={props.onPress}
       testID={props.testID}
+      onPress={props.onPress}
     >
       {(state) => (
         <ListItemContent

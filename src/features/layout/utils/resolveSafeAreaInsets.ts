@@ -1,6 +1,7 @@
 import type { ViewStyle } from 'react-native';
 
 import type { SafeAreaEdge } from '../../../types/layout.js';
+
 import { resolveSafeAreaEdges } from './resolveSafeAreaEdges.js';
 
 type SafeAreaInsets = Readonly<Record<SafeAreaEdge, number>>;
@@ -14,7 +15,7 @@ interface ResolveSafeAreaInsetsInput {
 
 interface ResolvedSafeAreaInsets {
   consumedEdges: readonly SafeAreaEdge[];
-  style: ViewStyle | undefined;
+  style: undefined | ViewStyle;
 }
 
 /*** Adds unconsumed system insets to the effective padding for selected View edges. */
@@ -37,7 +38,7 @@ function resolveInsetPadding(
   style: ViewStyle,
   insets: SafeAreaInsets,
   edges: readonly SafeAreaEdge[],
-): ViewStyle | undefined {
+): undefined | ViewStyle {
   const resolved = {
     ...resolveEdgePadding(style, 'top', insets.top, edges),
     ...resolveEdgePadding(style, 'right', insets.right, edges),

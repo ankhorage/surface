@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   Platform,
-  Pressable as ReactNativePressable,
   type PressableStateCallbackType,
+  Pressable as ReactNativePressable,
 } from 'react-native';
 
 import { useResponsiveRuntime } from '../../../../core/responsive/index.js';
@@ -227,8 +227,8 @@ interface PressableNativePropsInput {
   androidRipple: React.ComponentProps<typeof ReactNativePressable>['android_ripple'];
   disabled: boolean;
   isWeb: boolean;
-  pressHandlers: ReturnType<typeof resolvePressHandlers>;
   pressableStyle: ReturnType<typeof resolvePressableStyle>;
+  pressHandlers: ReturnType<typeof resolvePressHandlers>;
   setFocused: React.Dispatch<React.SetStateAction<boolean>>;
   setHovered: React.Dispatch<React.SetStateAction<boolean>>;
   testID: PressableProps['testID'];

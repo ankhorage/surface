@@ -1,6 +1,6 @@
 /*** Creates a stable tab or tab-panel id from a Tabs test id and tab value. */
 export function resolveTabElementId(
-  kind: 'tab' | 'panel',
+  kind: 'panel' | 'tab',
   testID: string | undefined,
   value: string,
 ): string {

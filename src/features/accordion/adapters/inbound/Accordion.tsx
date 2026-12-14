@@ -8,6 +8,7 @@ import type {
   AccordionSingleProps,
 } from '../../../../types/accordion.js';
 import { resolveAccordionToggle } from '../../utils/resolveAccordionToggle.js';
+
 import { AccordionContext } from './AccordionContext.js';
 
 /*** Coordinates controlled or uncontrolled accordion expansion state. */
@@ -61,7 +62,7 @@ export function Accordion(props: AccordionProps) {
 /*** Normalizes the public single/multiple value shapes for internal state. */
 function normalizeAccordionValues(
   mode: AccordionMode,
-  value: string | readonly string[] | undefined,
+  value: readonly string[] | string | undefined,
 ): readonly string[] {
   if (mode === 'multiple') {
     return typeof value === 'string' || value === undefined ? [] : value;

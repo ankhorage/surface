@@ -42,8 +42,8 @@ export function Toast({
           <Pressable
             accessibilityLabel="Dismiss notification"
             accessibilityRole="button"
-            onPress={passive ? undefined : onDismiss}
             testID={testID ? `${testID}-dismiss` : undefined}
+            onPress={passive ? undefined : onDismiss}
           >
             <Text color={statusTextColor}>×</Text>
           </Pressable>

@@ -4,10 +4,10 @@ import { getFocusableElements } from './useFocusManager';
 
 interface MockFocusableTarget {
   disabled?: boolean;
-  focus: () => void;
-  getAttribute?: (name: string) => string | null;
   hidden?: boolean;
   tabIndex?: number;
+  focus: () => void;
+  getAttribute?: (name: string) => null | string;
 }
 
 describe('getFocusableElements', () => {

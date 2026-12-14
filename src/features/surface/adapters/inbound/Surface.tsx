@@ -42,7 +42,7 @@ function resolveSurfaceVariantStyles(
         elevation: 2,
         shadowColor: '#000000',
         shadowOpacity: 0.08,
-        shadowOffset: { width: 0, height: 2 },
+        shadowOffset: { height: 2, width: 0 },
         shadowRadius: 8,
       };
     case 'outline':

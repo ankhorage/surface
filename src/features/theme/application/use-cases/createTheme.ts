@@ -8,15 +8,15 @@ import { resolveGlobalTokens } from '../../utils/resolveGlobalTokens.js';
 const DEFAULT_CONFIG: ThemeConfig = {
   id: 'default',
   name: 'Default',
-  light: { primaryColor: '#3B82F6', harmony: 'monochromatic' },
-  dark: { primaryColor: '#3B82F6', harmony: 'monochromatic' },
+  light: { harmony: 'monochromatic', primaryColor: '#3B82F6' },
+  dark: { harmony: 'monochromatic', primaryColor: '#3B82F6' },
 };
 
 /*** Resolve canonical theme source into a normal or inverted Surface runtime theme. */
 export function createTheme(
   config: ThemeConfig = DEFAULT_CONFIG,
-  mode: 'light' | 'dark' = 'light',
-  activeFontId?: string | null,
+  mode: 'dark' | 'light' = 'light',
+  activeFontId?: null | string,
   inverted = false,
 ): SurfaceTheme {
   const { colors, swatches, semantics, colorDiagnostics } = generatePalette(config, mode);
@@ -51,7 +51,7 @@ function withActiveFont(theme: SurfaceTheme, activeFontId: string): SurfaceTheme
 function createFontMap(
   fallback: Record<FontWeight, string | undefined>,
   familyName: string,
-  style: 'Regular' | 'Italic',
+  style: 'Italic' | 'Regular',
 ): Record<FontWeight, string | undefined> {
   return {
     ...fallback,

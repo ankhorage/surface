@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View as ReactNativeView, type ViewStyle } from 'react-native';
+import { View as ReactNativeView, StyleSheet, type ViewStyle } from 'react-native';
 
 import type { AppBarProps } from '../../../../types/app-bar.js';
 import { Divider, View } from '../../../layout/public.js';

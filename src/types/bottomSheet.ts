@@ -1,23 +1,23 @@
 import type React from 'react';
 
-export type BottomSheetContentMode = 'view' | 'direct';
+export type BottomSheetContentMode = 'direct' | 'view';
 
 export interface BottomSheetPresentOptions {
   content: React.ReactNode;
   contentMode?: BottomSheetContentMode;
-  snapPoints?: readonly (number | string)[];
-  initialIndex?: number;
-  enableDynamicSizing?: boolean;
-  maxDynamicContentSize?: number;
-  enablePanDownToClose?: boolean;
   dismissOnBackdropPress?: boolean;
+  enableDynamicSizing?: boolean;
+  enablePanDownToClose?: boolean;
+  initialIndex?: number;
   keyboardBehavior?: 'extend' | 'fillParent' | 'interactive';
   keyboardBlurBehavior?: 'none' | 'restore';
-  onIndexChange?: (index: number) => void;
+  maxDynamicContentSize?: number;
+  snapPoints?: readonly (number | string)[];
   onDismiss?: () => void;
+  onIndexChange?: (index: number) => void;
 }
 
 export interface BottomSheetController {
-  present: (options: BottomSheetPresentOptions) => void;
   dismiss: () => void;
+  present: (options: BottomSheetPresentOptions) => void;
 }

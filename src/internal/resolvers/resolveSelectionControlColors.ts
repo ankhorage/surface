@@ -1,5 +1,6 @@
 import type { SurfaceColor } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
+
 import type { FieldState } from './resolveFieldState.js';
 import { resolveSurfaceColor } from './resolveSurfaceColor.js';
 
@@ -8,8 +9,8 @@ export interface ResolvedSelectionControlColors {
   borderColor: string;
   indicatorColor: string;
   labelColor: string;
-  trackColor: string;
   thumbColor: string;
+  trackColor: string;
   opacity?: number;
 }
 
@@ -22,9 +23,9 @@ export function resolveSelectionControlColors(
     hovered = false,
     pressed = false,
   }: {
-    color?: SurfaceColor;
-    fieldState: FieldState;
     checked: boolean;
+    fieldState: FieldState;
+    color?: SurfaceColor;
     hovered?: boolean;
     pressed?: boolean;
   },

@@ -5,25 +5,25 @@ import type { InteractionPolicyProps } from './interactionPolicy.js';
 import type { ViewProps } from './layout.js';
 
 export interface InteractionState {
-  pressed: boolean;
-  hovered: boolean;
-  focused: boolean;
   disabled: boolean;
+  focused: boolean;
+  hovered: boolean;
+  pressed: boolean;
 }
 
 /** Controls the visual response while the existing Pressable is pressed. */
-export type PressableFeedback = 'auto' | 'opacity' | 'highlight' | 'ripple' | 'none';
+export type PressableFeedback = 'auto' | 'highlight' | 'none' | 'opacity' | 'ripple';
 
 export interface PressableProps
   extends Omit<ViewProps, 'children' | 'pointerEvents'>, InteractionPolicyProps {
-  children?: React.ReactNode | ((state: InteractionState) => React.ReactNode);
-  disabled?: boolean;
-  /** Defaults to platform-native feedback: Android ripple and opacity elsewhere. */
-  feedback?: PressableFeedback;
-  onPress?: ((event: GestureResponderEvent) => void) | undefined;
-  onLongPress?: ((event: GestureResponderEvent) => void) | undefined;
   accessibilityLabel?: string;
   accessibilityRole?: AccessibilityRole;
   accessibilityState?: AccessibilityState;
+  children?: ((state: InteractionState) => React.ReactNode) | React.ReactNode;
+  disabled?: boolean;
+  /** Defaults to platform-native feedback: Android ripple and opacity elsewhere. */
+  feedback?: PressableFeedback;
+  onLongPress?: ((event: GestureResponderEvent) => void) | undefined;
+  onPress?: ((event: GestureResponderEvent) => void) | undefined;
   testID?: string;
 }

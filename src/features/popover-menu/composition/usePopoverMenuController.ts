@@ -5,8 +5,8 @@ import type { PopoverMenuAction } from '../../../types/popoverMenu.js';
 interface PopoverMenuControllerOptions {
   actions: readonly PopoverMenuAction[];
   closeOnSelect: boolean;
-  dismiss?: () => void;
   passive: boolean;
+  dismiss?: () => void;
 }
 
 /*** Owns PopoverMenu visibility, active action state, and selection behavior. */

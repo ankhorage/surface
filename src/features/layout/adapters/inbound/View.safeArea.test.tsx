@@ -13,12 +13,12 @@ Object.assign(globalThis, {
 });
 
 const ReactNativeWeb = await import('react-native-web');
-const SafeAreaInsetsContext = React.createContext<{
+const SafeAreaInsetsContext = React.createContext<null | {
   bottom: number;
   left: number;
   right: number;
   top: number;
-} | null>(null);
+}>(null);
 await mock.module('react-native', () => ReactNativeWeb);
 await mock.module('react-native-safe-area-context', () => ({ SafeAreaInsetsContext }));
 
@@ -33,8 +33,8 @@ function SafeAreaTree({
   onUnmount,
   safeArea,
 }: {
-  onUnmount: () => void;
   safeArea: React.ComponentProps<typeof View>['safeArea'];
+  onUnmount: () => void;
 }) {
   return (
     <ThemeProvider>
@@ -85,8 +85,8 @@ test('preserves descendants when safe-area selection changes', () => {
   };
 
   try {
-    act(() => root.render(<SafeAreaTree onUnmount={onUnmount} safeArea={[]} />));
-    act(() => root.render(<SafeAreaTree onUnmount={onUnmount} safeArea={['top']} />));
+    act(() => root.render(<SafeAreaTree safeArea={[]} onUnmount={onUnmount} />));
+    act(() => root.render(<SafeAreaTree safeArea={['top']} onUnmount={onUnmount} />));
 
     expect(container.textContent).toBe('content');
     expect(unmounts).toBe(0);

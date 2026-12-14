@@ -6,12 +6,12 @@ import type { SurfaceStatusColor } from './surfaceColor.js';
 export type ToastStatus = 'default' | SurfaceStatusColor;
 
 export interface ToastProps {
-  title?: React.ReactNode;
   description?: React.ReactNode;
-  status?: ToastStatus;
-  onDismiss?: (() => void) | undefined;
   interactionPolicy?: InteractionPolicy;
+  onDismiss?: (() => void) | undefined;
+  status?: ToastStatus;
   testID?: string;
+  title?: React.ReactNode;
 }
 
 export interface ToastOptions extends Omit<ToastProps, 'onDismiss'> {

@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { SurfaceTheme } from '../types/theme';
+
 import { resolveViewStyles } from './resolveViewStyles';
 
 const mockTheme = {
-  spacing: { s: 4, m: 8, l: 16 },
+  spacing: { l: 16, m: 8, s: 4 },
   radii: { m: 8 },
   colors: { primary: '#007AFF', surface: '#FFFFFF' },
 } as unknown as SurfaceTheme;

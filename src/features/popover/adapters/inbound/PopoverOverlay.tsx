@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { Portal } from '../../../../internal/overlay/Portal.js';
 import type { PopoverPlacement } from '../../../../types/popover.js';
+
 import { usePopoverLayout } from './usePopoverLayout.js';
 
 /*** Renders and positions one mounted popover overlay for an open anchor. */
@@ -24,20 +25,20 @@ export function PopoverOverlay({
   });
 
   return (
-    <Portal layer="popover" onDismiss={passive ? undefined : onClose} visible={ready}>
+    <Portal layer="popover" visible={ready} onDismiss={passive ? undefined : onClose}>
       <View pointerEvents="box-none" style={styles.overlay}>
         {closeOnOutsidePress ? (
           <Pressable
             accessibilityLabel="Close popover"
-            onPress={passive ? undefined : onClose}
             style={styles.backdrop}
             testID={testID ? `${testID}-backdrop` : undefined}
+            onPress={passive ? undefined : onClose}
           />
         ) : null}
         <View
-          onLayout={onContentLayout}
           style={[styles.content, position]}
           testID={testID ? `${testID}-content` : undefined}
+          onLayout={onContentLayout}
         >
           {children}
         </View>
@@ -47,14 +48,14 @@ export function PopoverOverlay({
 }
 
 interface PopoverOverlayProps {
-  anchorRef: React.RefObject<React.ElementRef<typeof View> | null>;
-  children?: React.ReactNode;
+  anchorRef: React.RefObject<null | React.ElementRef<typeof View>>;
   closeOnOutsidePress: boolean;
   offset: number;
-  onClose: () => void;
   passive: boolean;
   placement: PopoverPlacement;
+  children?: React.ReactNode;
   testID?: string;
+  onClose: () => void;
 }
 
 const absoluteFill: ViewStyle = {

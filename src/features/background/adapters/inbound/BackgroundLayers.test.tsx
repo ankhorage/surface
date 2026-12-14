@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { GradientRendererProps } from '../../../../types/background.js';
 import { View } from '../../../layout/public.js';
 import { ThemeProvider } from '../../../theme/runtime.js';
+
 import { GradientRendererProvider } from './GradientRendererProvider.js';
 
 /*** Hook-using function component, which must be rendered as an element rather than called. */
@@ -72,7 +73,7 @@ test('skips gradient layers when the host supplies no renderer', () => {
 });
 
 test('renders hook-using renderers as elements and survives adding a gradient layer', () => {
-  const color = { type: 'color', color: '#112233' } as const;
+  const color = { color: '#112233', type: 'color' } as const;
   const gradient = { type: 'gradient', colors: ['#000000', 'accent', '#ffffff'] } as const;
   expect(render([color, gradient])).toContain('data-gradient="#000000|');
   expect(render([color])).not.toContain('data-gradient');

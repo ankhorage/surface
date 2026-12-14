@@ -14,10 +14,10 @@ const EMPTY_FONT_MAP: Record<FontWeight, string | undefined> = {
   normal: undefined,
 };
 
-const DEFAULT_TOKENS: Omit<ThemeTokens, 'colors' | 'swatches' | 'semantics' | 'colorDiagnostics'> =
+const DEFAULT_TOKENS: Omit<ThemeTokens, 'colorDiagnostics' | 'colors' | 'semantics' | 'swatches'> =
   {
-    spacing: { none: 0, xs: 4, s: 8, m: 16, l: 24, xl: 32, xxl: 48 },
-    radii: { none: 0, s: 4, m: 8, l: 16, full: 9999 },
+    spacing: { l: 24, m: 16, none: 0, s: 8, xl: 32, xs: 4, xxl: 48 },
+    radii: { full: 9999, l: 16, m: 8, none: 0, s: 4 },
     typography: {
       headings: {
         1: { size: 32, lineHeight: 40, weight: 'bold' },
@@ -28,12 +28,6 @@ const DEFAULT_TOKENS: Omit<ThemeTokens, 'colors' | 'swatches' | 'semantics' | 'c
         6: { size: 14, lineHeight: 20, weight: 'semiBold' },
       },
       sizes: {
-        xs: 12,
-        s: 14,
-        m: 16,
-        l: 18,
-        xl: 20,
-        xxl: 24,
         '3xl': 30,
         h1: 32,
         h2: 24,
@@ -41,21 +35,27 @@ const DEFAULT_TOKENS: Omit<ThemeTokens, 'colors' | 'swatches' | 'semantics' | 'c
         h4: 18,
         h5: 16,
         h6: 14,
+        l: 18,
+        m: 16,
+        s: 14,
+        xl: 20,
+        xs: 12,
+        xxl: 24,
       },
       weights: {
-        thin: '100',
-        extraLight: '200',
-        light: '300',
-        regular: '400',
-        medium: '500',
-        semiBold: '600',
+        black: '900',
         bold: '700',
         extraBold: '800',
-        black: '900',
+        extraLight: '200',
+        light: '300',
+        medium: '500',
+        regular: '400',
+        semiBold: '600',
+        thin: '100',
       },
       fonts: { normal: { ...EMPTY_FONT_MAP }, italic: { ...EMPTY_FONT_MAP } },
     },
-    shadows: { soft: 2, medium: 4, hard: 8 },
+    shadows: { hard: 8, medium: 4, soft: 2 },
   };
 
 export const SURFACE_COLOR_POLICY = {

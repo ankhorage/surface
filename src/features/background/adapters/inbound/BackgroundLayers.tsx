@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View as ReactNativeView } from 'react-native';
+import { View as ReactNativeView, StyleSheet } from 'react-native';
 
 import { resolvePointerEvents } from '../../../../internal/resolvePointerEvents.js';
 import type {
@@ -15,10 +15,11 @@ import { Image } from '../../../image/public.js';
 import { useTheme } from '../../../theme/runtime.js';
 import { resolveToken } from '../../../theme/utils/resolveToken.js';
 import { resolveBackgroundLayerKey } from '../../utils/resolveBackgroundLayerKey.js';
+
 import { GradientRendererContext } from './GradientRendererContext.js';
 
 const styles = StyleSheet.create({
-  fill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, overflow: 'hidden' },
+  fill: { bottom: 0, left: 0, overflow: 'hidden', position: 'absolute', right: 0, top: 0 },
 });
 
 /*** Renders ordered, decorative color, image and gradient layers behind sibling content. */
@@ -59,10 +60,10 @@ function renderLayer(
     case 'image':
       return (
         <Image
-          key={key}
           alt=""
           fit={layer.fit ?? 'cover'}
           height="100%"
+          key={key}
           source={layer.source}
           style={styles.fill}
           width="100%"

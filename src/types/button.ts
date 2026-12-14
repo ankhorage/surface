@@ -7,45 +7,45 @@ import type { SurfaceColor } from './surfaceColor.js';
 import type { TextWeight } from './typography.js';
 
 export type ButtonIconSpec = IconSource;
-export type ButtonLabelWeight = Extract<TextWeight, 'semiBold' | 'bold'>;
-export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'soft';
+export type ButtonLabelWeight = Extract<TextWeight, 'bold' | 'semiBold'>;
+export type ButtonVariant = 'ghost' | 'outline' | 'soft' | 'solid';
 export type ButtonOrientation = 'horizontal' | 'vertical';
 
 /*** Shared Button props before the accessible-name contract is applied. */
 export interface ButtonBaseProps extends Omit<PressableProps, 'children' | 'style'> {
   children?: React.ReactNode;
-  orientation?: ButtonOrientation;
-  variant?: ButtonVariant;
   color?: SurfaceColor;
-  size?: ControlSize;
-  labelWeight?: ButtonLabelWeight;
-  loading?: boolean;
-  leadingIcon?: ButtonIconSpec;
-  trailingIcon?: ButtonIconSpec;
   fullWidth?: boolean;
+  labelWeight?: ButtonLabelWeight;
+  leadingIcon?: ButtonIconSpec;
+  loading?: boolean;
+  orientation?: ButtonOrientation;
+  size?: ControlSize;
+  trailingIcon?: ButtonIconSpec;
+  variant?: ButtonVariant;
 }
 
 /*** Children that exclude null, undefined and boolean. This does not guarantee visible content or an accessible name (for example, an empty string or empty array). */
-type ButtonVisibleChildren = Exclude<React.ReactNode, null | undefined | boolean>;
+type ButtonVisibleChildren = Exclude<React.ReactNode, boolean | null | undefined>;
 
 /*** Button whose children exclude null, undefined and boolean; `accessibilityLabel` stays optional. */
 type ButtonLabelledProps = ButtonBaseProps & { children: ButtonVisibleChildren };
 
 /*** Button whose children may be empty (null, undefined or boolean); an explicit accessible name is required. */
 type ButtonExplicitlyLabelledProps = ButtonBaseProps & {
-  children?: React.ReactNode;
   accessibilityLabel: string;
+  children?: React.ReactNode;
 };
 
-export type ButtonProps = ButtonLabelledProps | ButtonExplicitlyLabelledProps;
+export type ButtonProps = ButtonExplicitlyLabelledProps | ButtonLabelledProps;
 
 export interface IconButtonProps extends Omit<
   PressableProps,
-  'children' | 'style' | 'accessibilityLabel'
+  'accessibilityLabel' | 'children' | 'style'
 > {
-  icon: IconSource;
   accessibilityLabel: string;
-  variant?: ButtonVariant;
+  icon: IconSource;
   color?: SurfaceColor;
   size?: ControlSize;
+  variant?: ButtonVariant;
 }

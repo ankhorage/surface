@@ -3,11 +3,12 @@ import { View } from 'react-native';
 
 import { useControllableState } from '../../../../internal/useControllableState.js';
 import type { PopoverProps } from '../../../../types/popover.js';
+
 import { PopoverOverlay } from './PopoverOverlay.js';
 
 /*** Renders anchored overlay content through the shared Surface overlay stack. */
 export function Popover(props: PopoverProps) {
-  const anchorRef = React.useRef<React.ElementRef<typeof View> | null>(null);
+  const anchorRef = React.useRef<null | React.ElementRef<typeof View>>(null);
   const [resolvedOpen, setResolvedOpen] = useControllableState<boolean>({
     defaultValue: props.defaultOpen ?? false,
     onChange: props.onOpenChange,
@@ -36,10 +37,10 @@ export function Popover(props: PopoverProps) {
           anchorRef={anchorRef}
           closeOnOutsidePress={props.closeOnOutsidePress ?? true}
           offset={props.offset ?? 8}
-          onClose={close}
           passive={passive}
           placement={props.placement ?? 'bottom-start'}
           testID={props.testID}
+          onClose={close}
         >
           {props.children}
         </PopoverOverlay>

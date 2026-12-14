@@ -3,7 +3,7 @@ import type { ImageSourcePropType, ImageURISource } from 'react-native';
 import type { SurfaceImageSource } from '../../../types/image.js';
 
 /*** Derives a stable runtime key for one Surface image source. */
-export function getSourceKey(source: SurfaceImageSource | null | undefined): string | null {
+export function getSourceKey(source: null | SurfaceImageSource | undefined): null | string {
   if (source === null || source === undefined) return null;
   if (typeof source === 'string') return `uri:${source}`;
   if (typeof source === 'number') return `asset:${source}`;

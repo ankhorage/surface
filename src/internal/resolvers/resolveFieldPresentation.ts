@@ -1,11 +1,12 @@
 import type { SurfaceColor, SurfaceEmphasis } from '../../types/surfaceColor.js';
+
 import type { FieldState } from './resolveFieldState.js';
 
 export interface ResolvedFieldPresentation {
-  helperColor?: Extract<SurfaceColor, 'error'>;
   helperEmphasis: Extract<SurfaceEmphasis, 'default' | 'muted'>;
-  labelColor?: Extract<SurfaceColor, 'error'>;
   labelEmphasis: Extract<SurfaceEmphasis, 'default' | 'muted'>;
+  helperColor?: Extract<SurfaceColor, 'error'>;
+  labelColor?: Extract<SurfaceColor, 'error'>;
 }
 
 export function resolveFieldPresentation(fieldState: FieldState): ResolvedFieldPresentation {

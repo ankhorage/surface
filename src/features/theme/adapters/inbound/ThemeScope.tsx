@@ -1,9 +1,11 @@
-import { deepMerge } from '@ankhorage/utility/object';
 import { useMemo } from 'react';
+
+import { deepMerge } from '@ankhorage/utility/object';
 
 import type { ThemeRuntime, ThemeScopeProps } from '../../../../types/theme.js';
 import { useFontRuntime } from '../../../font/adapters/inbound/useFontRuntime.js';
 import { createTheme } from '../../application/use-cases/createTheme.js';
+
 import { ThemeRuntimeContext } from './ThemeRuntimeContext.js';
 import { useTheme } from './useTheme.js';
 

@@ -5,8 +5,8 @@ import { useResponsiveRuntime } from './ResponsiveProvider.js';
 import type { Responsive } from './types.js';
 
 export interface ShowProps {
-  when: Responsive<boolean>;
   children: React.ReactNode;
+  when: Responsive<boolean>;
   fallback?: React.ReactNode;
 }
 

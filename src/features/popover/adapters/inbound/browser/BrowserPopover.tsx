@@ -46,13 +46,13 @@ export function BrowserPopover(props: PopoverProps) {
   return (
     <>
       <div
+        data-testid={props.testID ? `${props.testID}-anchor` : undefined}
         ref={anchorRef}
         style={anchorStyle}
-        data-testid={props.testID ? `${props.testID}-anchor` : undefined}
       >
         {props.anchor({ close, open, toggle })}
       </div>
-      <Portal layer="popover" onDismiss={close} visible={open}>
+      <Portal layer="popover" visible={open} onDismiss={close}>
         {content}
       </Portal>
     </>
@@ -128,9 +128,9 @@ function BrowserPopoverContent({
   useBrowserPopoverDismissal(anchorRef, close, contentElement, true, closeOnOutsidePress);
   return (
     <div
-      ref={setContentElement}
       data-surface-overlay-parent-id={overlay?.parentId}
       data-testid={testID ? `${testID}-content` : undefined}
+      ref={setContentElement}
       role="dialog"
       style={contentStyle({ offset, placement }, layout)}
     >
@@ -141,15 +141,15 @@ function BrowserPopoverContent({
 
 interface BrowserPopoverContentProps {
   anchorRef: React.RefObject<HTMLDivElement | null>;
-  children?: React.ReactNode;
-  close: () => void;
   closeOnOutsidePress: boolean | undefined;
   contentElement: HTMLDivElement | null;
   layout: BrowserPopoverLayout | null;
   offset: PopoverProps['offset'];
   placement: PopoverProps['placement'];
   setContentElement: React.Dispatch<React.SetStateAction<HTMLDivElement | null>>;
+  children?: React.ReactNode;
   testID?: string;
+  close: () => void;
 }
 
 /*** Tracks the anchor in viewport coordinates while the browser overlay is visible. */

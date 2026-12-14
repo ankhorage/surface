@@ -256,8 +256,8 @@ test('RN Web portals shared overlays outside clipped provider roots after hydrat
 test('RN Web 0.21 renders keyboard-safe content through the Surface layout boundary', () => {
   const markup = renderToString(
     <KeyboardAvoidingView
-      behavior="padding"
       enabled
+      behavior="padding"
       keyboardVerticalOffset={24}
       testID="keyboard-safe"
     >
@@ -274,9 +274,9 @@ test('RN Web renders controlled refresh state without simulating a native pull g
   const markup = renderToString(
     <ThemeProvider>
       <ScrollView
-        onRefresh={() => refreshSignals.push(undefined)}
         refreshing
         testID="refreshable-scroll-view"
+        onRefresh={() => refreshSignals.push(undefined)}
       >
         <ReactNativeWeb.Text>refreshable content</ReactNativeWeb.Text>
       </ScrollView>

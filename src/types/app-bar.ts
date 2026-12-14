@@ -4,10 +4,10 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import type { ViewProps } from './layout.js';
 
 export interface AppBarProps extends Omit<ViewProps, 'children'> {
-  leading?: React.ReactNode;
-  trailing?: React.ReactNode;
   children?: React.ReactNode;
-  safeAreaTop?: boolean;
-  divider?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
+  divider?: boolean;
+  leading?: React.ReactNode;
+  safeAreaTop?: boolean;
+  trailing?: React.ReactNode;
 }

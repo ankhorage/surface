@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type {
   ColorSwatchDiagnostics,
   ColorSwatchSelectionResult,
@@ -9,108 +11,107 @@ import type {
   ThemeColorMode,
 } from '@ankhorage/color-theory';
 import type { ThemeConfig as ContractsThemeConfig } from '@ankhorage/contracts';
-import type { ReactNode } from 'react';
 
 export interface NeutralSemantics {
   bg: string;
   bgSubtle: string;
-  surface: string;
-  surfaceHover: string;
-  surfaceActive: string;
   border: string;
   borderStrong: string;
+  disabledBg: string;
+  disabledText: string;
   divider: string;
+  surface: string;
+  surfaceActive: string;
+  surfaceHover: string;
   text: string;
   textMuted: string;
   textSubtle: string;
-  disabledBg: string;
-  disabledText: string;
 }
 
 export interface RoleSemantics {
   base: string;
+  disabledBg: string;
   hover: string;
-  strong: string;
+  onDisabledText: string;
+  onHoverText: string;
+  onSoftActiveText: string;
+  onSoftHoverText: string;
+  onSoftText: string;
+  onSolidText: string;
+  onStrongText: string;
+  onSurfaceText: string;
+  outline: string;
+  softActive: string;
   softBg: string;
   softHover: string;
-  softActive: string;
-  outline: string;
-  onSurfaceText: string;
-  onSolidText: string;
-  onHoverText: string;
-  onStrongText: string;
-  onSoftText: string;
-  onSoftHoverText: string;
-  onSoftActiveText: string;
-  disabledBg: string;
-  onDisabledText: string;
+  strong: string;
 }
 
 export interface SurfaceSemantics {
   default: string;
-  subtle: string;
-  raised: string;
-  sunken: string;
-  overlay: string;
-  scrim: string;
   disabled: string;
   inverse: string;
+  overlay: string;
+  raised: string;
+  scrim: string;
+  subtle: string;
+  sunken: string;
 }
 
 export interface ContentSemantics {
   default: string;
-  muted: string;
-  subtle: string;
   disabled: string;
   icon: string;
-  link: string;
-  visited: string;
   inverse: string;
+  link: string;
+  muted: string;
+  subtle: string;
+  visited: string;
 }
 
 export interface BorderSemantics {
   default: string;
-  subtle: string;
-  strong: string;
   divider: string;
   focus: string;
+  strong: string;
+  subtle: string;
 }
 
 export interface SelectionSemantics {
   background: string;
-  content: string;
   border: string;
+  content: string;
 }
 
 export interface ActionSemantics {
-  primary: RoleSemantics;
-  neutral: RoleSemantics;
   danger: RoleSemantics;
+  neutral: RoleSemantics;
+  primary: RoleSemantics;
 }
 
 export interface ThemeSemantics {
-  neutral: NeutralSemantics;
-  brand: RoleSemantics;
-  secondary: RoleSemantics;
   accent: RoleSemantics;
-  highlight: RoleSemantics;
-  danger: RoleSemantics;
-  success: RoleSemantics;
-  warning: RoleSemantics;
-  error: RoleSemantics;
-  info: RoleSemantics;
-  surface: SurfaceSemantics;
-  content: ContentSemantics;
-  border: BorderSemantics;
-  selection: SelectionSemantics;
   action: ActionSemantics;
+  border: BorderSemantics;
+  brand: RoleSemantics;
+  content: ContentSemantics;
+  danger: RoleSemantics;
+  error: RoleSemantics;
+  highlight: RoleSemantics;
+  info: RoleSemantics;
+  neutral: NeutralSemantics;
+  secondary: RoleSemantics;
+  selection: SelectionSemantics;
+  success: RoleSemantics;
+  surface: SurfaceSemantics;
+  warning: RoleSemantics;
 }
 
 export interface SurfaceContrastDiagnostic {
-  id: string;
-  foreground: HexColor;
   background: HexColor;
   contrast: number;
+  foreground: HexColor;
+  id: string;
   minimumContrast: number;
   passes: boolean;
 }
@@ -123,12 +124,12 @@ export interface SurfaceColorSelectionDiagnostic {
 
 /** Owner-produced color evidence used to explain a resolved Surface theme. */
 export interface SurfaceColorDiagnostics {
-  mode: ThemeColorMode;
+  contrasts: readonly SurfaceContrastDiagnostic[];
   generated: GeneratedThemeModeColors;
+  mode: ThemeColorMode;
+  selections: readonly SurfaceColorSelectionDiagnostic[];
   semanticReferences: SemanticColorReferenceMap;
   statusSwatches: Record<DefaultSemanticStatusRole, ColorSwatchDiagnostics>;
-  selections: readonly SurfaceColorSelectionDiagnostic[];
-  contrasts: readonly SurfaceContrastDiagnostic[];
   surfaceSeparation: readonly SurfaceContrastDiagnostic[];
 }
 
@@ -136,62 +137,68 @@ export type FontWeight =
   '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900' | 'bold' | 'normal';
 
 export interface ThemeTokens {
-  colors: {
-    primary: string;
-    secondary: string;
-    accent: string;
-    highlight: string;
-    tertiary: string;
-    quaternary: string;
-    background: string;
-    surface: string;
-    text: string;
-    textSecondary: string;
-    border: string;
-    error: string;
-    success: string;
-    warning: string;
-    info: string;
-    [key: string]: string;
-  };
-  swatches: GeneratedThemeSwatches;
-  semantics: ThemeSemantics;
   /** Generated owner evidence; this is runtime output and is not persisted in ThemeConfig. */
   colorDiagnostics: SurfaceColorDiagnostics;
-  spacing: {
-    none: 0;
-    xs: number;
-    s: number;
-    m: number;
+  colors: {
+    accent: string;
+    background: string;
+    border: string;
+    error: string;
+    highlight: string;
+    info: string;
+    primary: string;
+    quaternary: string;
+    secondary: string;
+    success: string;
+    surface: string;
+    tertiary: string;
+    text: string;
+    textSecondary: string;
+    warning: string;
+    [key: string]: string;
+  };
+  radii: {
+    full: number;
     l: number;
+    m: number;
+    none: 0;
+    s: number;
+    [key: string]: number;
+  };
+  semantics: ThemeSemantics;
+  shadows: {
+    hard: number;
+    medium: number;
+    soft: number;
+    [key: string]: number;
+  };
+  spacing: {
+    l: number;
+    m: number;
+    none: 0;
+    s: number;
     xl: number;
+    xs: number;
     xxl: number;
     [key: string]: number;
   };
-  radii: {
-    none: 0;
-    s: number;
-    m: number;
-    l: number;
-    full: number;
-    [key: string]: number;
-  };
+  swatches: GeneratedThemeSwatches;
   typography: {
+    fonts: {
+      /** Map of weight -> fontFamily name for italic style */
+      italic: Record<FontWeight, string | undefined>;
+      /** Map of weight -> fontFamily name for normal style */
+      normal: Record<FontWeight, string | undefined>;
+    };
     headings: Record<
       1 | 2 | 3 | 4 | 5 | 6,
       {
-        size: number;
         lineHeight: number;
-        weight: 'regular' | 'medium' | 'semiBold' | 'bold';
+        size: number;
+        weight: 'bold' | 'medium' | 'regular' | 'semiBold';
       }
     >;
     sizes: {
-      xs: number;
-      s: number;
-      m: number;
-      l: number;
-      xl: number;
-      xxl: number;
       '3xl': number;
       h1: number;
       h2: number;
@@ -199,31 +206,25 @@ export interface ThemeTokens {
       h4: number;
       h5: number;
       h6: number;
+      l: number;
+      m: number;
+      s: number;
+      xl: number;
+      xs: number;
+      xxl: number;
       [key: string]: number;
     };
     weights: {
-      thin: FontWeight;
-      extraLight: FontWeight;
-      light: FontWeight;
-      regular: FontWeight;
-      medium: FontWeight;
-      semiBold: FontWeight;
+      black: FontWeight;
       bold: FontWeight;
       extraBold: FontWeight;
-      black: FontWeight;
+      extraLight: FontWeight;
+      light: FontWeight;
+      medium: FontWeight;
+      regular: FontWeight;
+      semiBold: FontWeight;
+      thin: FontWeight;
     };
-    fonts: {
-      /** Map of weight -> fontFamily name for normal style */
-      normal: Record<FontWeight, string | undefined>;
-      /** Map of weight -> fontFamily name for italic style */
-      italic: Record<FontWeight, string | undefined>;
-    };
-  };
-  shadows: {
-    soft: number;
-    medium: number;
-    hard: number;
-    [key: string]: number;
   };
 }
 
@@ -232,14 +233,14 @@ export interface SurfaceTheme extends ThemeTokens {
   inverted?: boolean;
 }
 
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'dark' | 'light';
 
 export interface ThemeRuntime {
-  theme: SurfaceTheme;
   mode: ThemeMode;
+  theme: SurfaceTheme;
   inverted?: boolean;
-  setThemeConfig: (config: Partial<ContractsThemeConfig>) => void;
   setMode: (mode: ThemeMode) => void;
+  setThemeConfig: (config: Partial<ContractsThemeConfig>) => void;
 }
 
 export interface ThemeProviderProps {
@@ -250,7 +251,7 @@ export interface ThemeProviderProps {
 
 export interface ThemeScopeProps {
   children: ReactNode;
-  themeConfig?: Partial<ContractsThemeConfig>;
-  mode?: ThemeMode;
   inverted?: boolean;
+  mode?: ThemeMode;
+  themeConfig?: Partial<ContractsThemeConfig>;
 }

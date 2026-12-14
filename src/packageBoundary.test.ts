@@ -3,6 +3,8 @@ import { dirname, resolve } from 'node:path';
 
 import { expect, test } from 'bun:test';
 
+import type * as WebApi from './web.js';
+
 const extensionlessRelativeDeclarationSpecifier =
   /(?:from|import)\s*\(?\s*['"]\.\.?\/[^'"]*(?<!\.js)['"]/gu;
 
@@ -35,7 +37,7 @@ test('emits a compiled web facade without source-path declaration leaks', async 
   expect(webRuntime).not.toMatch(/from\s+['"][^'"]*\/src\//u);
   expect(webRuntime).toMatch(/from\s+['"]react-native-web['"]/u);
 
-  const webApi = await import('../web-dist/web.js');
+  const webApi = (await import('../web-dist/web.js')) as typeof WebApi;
   expect(webApi.Button).toBeDefined();
   expect(webApi.ThemeProvider).toBeDefined();
   expect(webApi.ThemeScope).toBeDefined();
