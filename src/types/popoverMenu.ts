@@ -3,25 +3,25 @@ import type React from 'react';
 import type { InteractionPolicy } from './interactionPolicy.js';
 import type { PopoverAnchorRenderProps } from './popover.js';
 
-export type PopoverMenuActionIntent = 'default' | 'danger';
+export type PopoverMenuActionIntent = 'danger' | 'default';
 
 export interface PopoverMenuAction {
   id: string;
   title: React.ReactNode;
   description?: React.ReactNode;
-  leading?: React.ReactNode;
-  trailing?: React.ReactNode;
-  intent?: PopoverMenuActionIntent;
   disabled?: boolean;
+  intent?: PopoverMenuActionIntent;
+  leading?: React.ReactNode;
   selected?: boolean;
+  trailing?: React.ReactNode;
   activate?: () => void;
 }
 
 export interface PopoverMenuProps {
-  trigger: (controls: PopoverAnchorRenderProps) => React.ReactNode;
   actions: readonly PopoverMenuAction[];
-  dismiss?: () => void;
   closeOnSelect?: boolean;
   interactionPolicy?: InteractionPolicy;
   testID?: string;
+  trigger: (controls: PopoverAnchorRenderProps) => React.ReactNode;
+  dismiss?: () => void;
 }

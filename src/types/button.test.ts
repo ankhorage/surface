@@ -8,7 +8,7 @@ function accept(props: ButtonProps): ButtonProps {
 }
 
 /*** Returns a value whose type may be nullish, to model conditional children. */
-function maybe<T>(value: T): T | null | undefined {
+function maybe<T>(value: T): null | T | undefined {
   return value;
 }
 

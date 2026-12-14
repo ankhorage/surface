@@ -33,11 +33,11 @@ export function Tab({
       aria-controls={getPanelId(value)}
       disabled={disabled}
       nativeID={getTabId(value)}
+      ref={pressableRef}
+      testID={testID}
       onBlur={() => setFocusedValue(undefined)}
       onFocus={() => setFocusedValue(value)}
       onPress={onPress}
-      ref={pressableRef}
-      testID={testID}
     >
       <View
         px="m"
@@ -91,7 +91,7 @@ function resolveTabStyle({
   disabled: boolean;
   radius: number;
   selected: boolean;
-  variant: 'line' | 'attached';
+  variant: 'attached' | 'line';
 }): ViewStyle {
   if (variant === 'attached') {
     return {

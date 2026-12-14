@@ -4,8 +4,8 @@ import type { SurfaceProps, SurfaceVariant } from './surface.js';
 
 export interface CardProps extends Omit<SurfaceProps, 'children' | 'variant'> {
   children?: React.ReactNode;
-  variant?: SurfaceVariant;
-  onPress?: (() => void) | undefined;
   disabled?: boolean;
+  onPress?: (() => void) | undefined;
   testID?: string;
+  variant?: SurfaceVariant;
 }

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 
-import { isCapability } from '@ankhorage/capability';
 import { expect, test } from 'bun:test';
+
+import { isCapability } from '@ankhorage/capability';
 
 import { CAPABILITIES } from './index';
 

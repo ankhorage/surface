@@ -4,22 +4,22 @@ import type { RoleSemantics } from '../../../types/theme.js';
 import { SURFACE_COLOR_POLICY } from '../constants.js';
 
 interface ResolveRoleSemanticsInput {
-  base?: HexColor;
   disabledBg: HexColor;
   disabledText: HexColor;
-  hover?: HexColor;
   id: string;
   isDark: boolean;
+  onSurfaceText: HexColor;
+  outline: HexColor;
+  swatch: ColorSwatch;
+  base?: HexColor;
+  hover?: HexColor;
   measureForeground: (
     id: string,
     foreground: HexColor,
     background: HexColor,
     minimumContrast: number,
   ) => HexColor;
-  onSurfaceText: HexColor;
-  outline: HexColor;
   selectForeground: (id: string, background: HexColor, minimumContrast: number) => HexColor;
-  swatch: ColorSwatch;
 }
 
 interface RoleStateColors {

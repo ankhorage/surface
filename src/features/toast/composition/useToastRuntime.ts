@@ -39,9 +39,9 @@ interface ToastEntry extends ToastOptions {
 
 interface UseToastTimersInput {
   defaultDuration: number;
-  dismissToast: (id: string) => void;
   timersRef: React.RefObject<Map<string, ReturnType<typeof setTimeout>>>;
   toasts: readonly ToastEntry[];
+  dismissToast: (id: string) => void;
 }
 
 /*** Synchronizes toast lifetimes with timer side effects and cleans them up on unmount. */

@@ -7,6 +7,7 @@ import type { ToastProviderProps } from '../../../../types/toast.js';
 import { View } from '../../../layout/public.js';
 import { ToastContext } from '../../composition/ToastContext.js';
 import { useToastRuntime } from '../../composition/useToastRuntime.js';
+
 import { Toast } from './Toast.js';
 
 /*** Provides the toast runtime context and renders its shared portal host. */
@@ -27,10 +28,10 @@ export function ToastProvider({ children, defaultDuration = 4000 }: ToastProvide
             <Toast
               description={toast.description}
               key={toast.id}
-              onDismiss={() => controller.dismissToast(toast.id)}
               status={toast.status}
               testID={toast.testID}
               title={toast.title}
+              onDismiss={() => controller.dismissToast(toast.id)}
             />
           ))}
         </View>

@@ -7,6 +7,6 @@ export interface TooltipProps {
   content?: React.ReactNode;
   delay?: number;
   interactionPolicy?: InteractionPolicy;
-  placement?: 'top' | 'bottom';
+  placement?: 'bottom' | 'top';
   testID?: string;
 }

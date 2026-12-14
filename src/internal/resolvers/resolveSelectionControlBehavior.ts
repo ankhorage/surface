@@ -6,8 +6,8 @@ export function resolveSelectionControlNextChecked({
   disabled = false,
   readOnly = false,
 }: {
-  kind: SelectionControlKind;
   checked: boolean;
+  kind: SelectionControlKind;
   disabled?: boolean;
   readOnly?: boolean;
 }): boolean | null {

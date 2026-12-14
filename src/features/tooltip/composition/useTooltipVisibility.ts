@@ -2,7 +2,7 @@ import React from 'react';
 
 /*** Manages delayed tooltip visibility and timer cleanup. */
 export function useTooltipVisibility(delay: number, passive: boolean) {
-  const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timeoutRef = React.useRef<null | ReturnType<typeof setTimeout>>(null);
   const [visible, setVisible] = React.useState(false);
 
   const clearTimer = React.useCallback(() => {

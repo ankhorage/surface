@@ -21,20 +21,21 @@ import type {
   ThemeSemantics,
 } from '../../../types/theme.js';
 import { SURFACE_COLOR_POLICY } from '../constants.js';
+
 import { createSurfaceColorDiagnosticCollector } from './createSurfaceColorDiagnosticCollector.js';
 import { resolveInverseSurface } from './resolveInverseSurface.js';
 
 type Collector = ReturnType<typeof createSurfaceColorDiagnosticCollector>;
 
 interface InverseSelection {
+  borderTarget: ColorSelectionTarget;
   collector: Collector;
   contexts: readonly ColorContrastContext[];
-  tiePolicy: ColorSwatchTiePolicy;
-  textTarget: ColorSelectionTarget;
   mutedTarget: ColorSelectionTarget;
-  subtleTarget: ColorSelectionTarget;
-  borderTarget: ColorSelectionTarget;
   neutral: ColorSwatch;
+  subtleTarget: ColorSelectionTarget;
+  textTarget: ColorSelectionTarget;
+  tiePolicy: ColorSwatchTiePolicy;
 }
 
 /*** Project normal canonical theme semantics onto the opposite surface polarity. */

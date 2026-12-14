@@ -1,11 +1,11 @@
 import React from 'react';
 
 interface FocusableTarget {
-  focus: () => void;
   disabled?: boolean;
   hidden?: boolean;
   tabIndex?: number;
-  getAttribute?: (name: string) => string | null;
+  focus: () => void;
+  getAttribute?: (name: string) => null | string;
 }
 
 interface FocusContainer {
@@ -15,8 +15,8 @@ interface FocusContainer {
 
 interface WebKeyboardEventLike {
   key?: string;
-  preventDefault: () => void;
   shiftKey?: boolean;
+  preventDefault: () => void;
 }
 
 interface WebDocumentLike {
@@ -27,7 +27,7 @@ interface WebDocumentLike {
 
 const FOCUSABLE_SELECTOR = 'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])';
 
-function getWebDocument(): WebDocumentLike | null {
+function getWebDocument(): null | WebDocumentLike {
   const maybeDocument = (globalThis as { document?: unknown }).document;
 
   if (!maybeDocument || typeof maybeDocument !== 'object') {

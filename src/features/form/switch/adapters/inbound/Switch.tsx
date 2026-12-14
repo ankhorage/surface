@@ -49,8 +49,8 @@ export function Switch({
       accessibilityRole="switch"
       accessibilityState={{ checked: isChecked }}
       disabled={disabled}
-      onPress={nextChecked === null ? undefined : () => setChecked(nextChecked)}
       testID={testID}
+      onPress={nextChecked === null ? undefined : () => setChecked(nextChecked)}
     >
       {(interactionState) =>
         renderSwitchContent(

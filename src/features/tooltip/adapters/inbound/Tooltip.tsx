@@ -23,12 +23,6 @@ export function Tooltip({
 
   return (
     <Popover
-      closeOnOutsidePress={false}
-      interactionPolicy={interactionPolicy}
-      onOpenChange={setVisible}
-      open={visible}
-      placement={placement}
-      testID={testID}
       anchor={() => (
         <Pressable
           onBlur={passive ? undefined : hide}
@@ -39,6 +33,12 @@ export function Tooltip({
           {children}
         </Pressable>
       )}
+      closeOnOutsidePress={false}
+      interactionPolicy={interactionPolicy}
+      open={visible}
+      placement={placement}
+      testID={testID}
+      onOpenChange={setVisible}
     >
       <View pointerEvents="none">
         <Surface

@@ -2,13 +2,14 @@ import type { ThemeGlobalTokenOverrides } from '@ankhorage/contracts';
 
 import type { ThemeTokens } from '../../../types/theme.js';
 import { DEFAULT_TOKENS } from '../constants.js';
+
 import { resolveHeadingTokenOverrides } from './resolveHeadingTokenOverrides.js';
 import { resolveNumericTokenOverrides } from './resolveNumericTokenOverrides.js';
 import { resolveWeightTokenOverrides } from './resolveWeightTokenOverrides.js';
 
 type GlobalThemeTokens = Omit<
   ThemeTokens,
-  'colors' | 'swatches' | 'semantics' | 'colorDiagnostics'
+  'colorDiagnostics' | 'colors' | 'semantics' | 'swatches'
 >;
 
 export function resolveGlobalTokens(overrides?: ThemeGlobalTokenOverrides): GlobalThemeTokens {

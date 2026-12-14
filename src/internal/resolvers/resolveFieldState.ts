@@ -1,10 +1,10 @@
-type FieldStateName = 'default' | 'focused' | 'disabled' | 'invalid' | 'readOnly';
+type FieldStateName = 'default' | 'disabled' | 'focused' | 'invalid' | 'readOnly';
 
 export interface FieldState {
-  name: FieldStateName;
-  focused: boolean;
   disabled: boolean;
+  focused: boolean;
   invalid: boolean;
+  name: FieldStateName;
   readOnly: boolean;
 }
 

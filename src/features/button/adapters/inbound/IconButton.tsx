@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { IconButtonProps } from '../../../../types/button.js';
 import { Icon } from '../../../icon/public.js';
+
 import { ButtonPresentation } from './ButtonPresentation.js';
 
 /*** Renders a compact accessible icon-only action control through the canonical Button. */

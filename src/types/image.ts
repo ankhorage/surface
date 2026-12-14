@@ -1,28 +1,28 @@
 import type {
-  ImageProps as ReactNativeImageProps,
   ImageResizeMode,
   ImageSourcePropType,
   ImageStyle,
+  ImageProps as ReactNativeImageProps,
   StyleProp,
 } from 'react-native';
 
 import type { SurfaceTheme } from './theme.js';
 
-export type SurfaceImageSource = string | ImageSourcePropType;
+export type SurfaceImageSource = ImageSourcePropType | string;
 export type ImageFit = ImageResizeMode;
 
 export interface ImageProps {
-  source?: SurfaceImageSource | null;
-  fallbackSource?: SurfaceImageSource | null;
-  alt?: string;
   accessibilityLabel?: string;
-  width?: number | string;
-  height?: number | string;
+  alt?: string;
   aspectRatio?: number;
+  fallbackSource?: null | SurfaceImageSource;
   fit?: ImageFit;
+  height?: number | string;
+  onError?: ReactNativeImageProps['onError'];
+  radius?: keyof SurfaceTheme['radii'] | number;
   resizeMode?: ImageResizeMode;
-  radius?: number | keyof SurfaceTheme['radii'];
+  source?: null | SurfaceImageSource;
   style?: StyleProp<ImageStyle>;
   testID?: string;
-  onError?: ReactNativeImageProps['onError'];
+  width?: number | string;
 }

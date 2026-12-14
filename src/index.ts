@@ -96,17 +96,17 @@ export { List, ListItem } from './features/list/public.js';
 export type { ModalProps } from './features/modal/public.js';
 export { Modal } from './features/modal/public.js';
 export type {
-  PopoverAnchorRenderProps,
-  PopoverPlacement,
-  PopoverProps,
-} from './features/popover/public.js';
-export { Popover } from './features/popover/public.js';
-export type {
   PopoverMenuAction,
   PopoverMenuActionIntent,
   PopoverMenuProps,
 } from './features/popover-menu/public.js';
 export { PopoverMenu } from './features/popover-menu/public.js';
+export type {
+  PopoverAnchorRenderProps,
+  PopoverPlacement,
+  PopoverProps,
+} from './features/popover/public.js';
+export { Popover } from './features/popover/public.js';
 export type { PressableFeedback, PressableProps } from './features/pressable/public.js';
 export { Pressable } from './features/pressable/public.js';
 export type { SurfaceProps, SurfaceVariant } from './features/surface/public.js';

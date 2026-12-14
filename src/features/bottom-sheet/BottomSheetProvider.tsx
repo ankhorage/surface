@@ -8,6 +8,7 @@ import {
 import React from 'react';
 
 import type { BottomSheetController, BottomSheetPresentOptions } from '../../types/bottomSheet.js';
+
 import { BottomSheetContext } from './BottomSheetContext.js';
 
 /*** Installs the shared bottom-sheet modal host and controller for descendant consumers. */
@@ -53,9 +54,9 @@ export function BottomSheetProvider({ children }: { children: React.ReactNode })
         {children}
         <BottomSheetHost
           activeRequest={activeRequest}
-          handleDismiss={handleDismiss}
           modalRef={modalRef}
           presentedRef={presentedRef}
+          handleDismiss={handleDismiss}
         />
       </BottomSheetModalProvider>
     </BottomSheetContext>
@@ -64,9 +65,9 @@ export function BottomSheetProvider({ children }: { children: React.ReactNode })
 
 interface BottomSheetHostProps {
   readonly activeRequest: BottomSheetPresentOptions | null;
-  readonly handleDismiss: () => void;
   readonly modalRef: React.RefObject<BottomSheetModal | null>;
   readonly presentedRef: React.RefObject<boolean>;
+  readonly handleDismiss: () => void;
 }
 
 /*** Renders and presents the single Gorhom modal owned by the provider. */
@@ -92,7 +93,6 @@ function BottomSheetHost({
 
   return (
     <BottomSheetModal
-      ref={modalRef}
       backdropComponent={renderBackdrop}
       enableDynamicSizing={activeRequest.enableDynamicSizing ?? true}
       enablePanDownToClose={activeRequest.enablePanDownToClose ?? true}
@@ -100,9 +100,10 @@ function BottomSheetHost({
       keyboardBehavior={activeRequest.keyboardBehavior ?? 'interactive'}
       keyboardBlurBehavior={activeRequest.keyboardBlurBehavior ?? 'restore'}
       maxDynamicContentSize={activeRequest.maxDynamicContentSize}
+      ref={modalRef}
+      snapPoints={snapPoints}
       onChange={activeRequest.onIndexChange}
       onDismiss={handleDismiss}
-      snapPoints={snapPoints}
     >
       {renderBottomSheetContent(activeRequest)}
     </BottomSheetModal>

@@ -2,6 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 import type { AccordionItemProps } from '../../../../types/accordion.js';
+
 import { AccordionContext } from './AccordionContext.js';
 import { AccordionItemContext } from './AccordionItemContext.js';
 

@@ -1,3 +1,5 @@
+import { expect, it } from 'bun:test';
+
 import type { SemanticColorToken } from '@ankhorage/color-theory';
 import {
   COLOR_HARMONIES,
@@ -7,7 +9,6 @@ import {
 } from '@ankhorage/color-theory';
 import type { ThemeConfig } from '@ankhorage/contracts';
 import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
-import { expect, it } from 'bun:test';
 
 import { generatePalette } from './generatePalette';
 import { resolveSemanticColors } from './resolveSemanticColors';
@@ -16,12 +17,12 @@ const mockConfig: ThemeConfig = {
   id: 'test',
   name: 'Test Theme',
   light: {
-    primaryColor: '#3B82F6',
     harmony: 'triadic',
+    primaryColor: '#3B82F6',
   },
   dark: {
-    primaryColor: '#3B82F6',
     harmony: 'triadic',
+    primaryColor: '#3B82F6',
   },
 };
 
@@ -69,8 +70,8 @@ it('generates a valid palette for dark mode', () => {
 it('uses the Color Theory status owner independently from brand harmony', () => {
   const statusConfig: ThemeConfig = {
     ...mockConfig,
-    light: { primaryColor: '#dc2626', harmony: 'monochromatic' },
-    dark: { primaryColor: '#dc2626', harmony: 'monochromatic' },
+    light: { harmony: 'monochromatic', primaryColor: '#dc2626' },
+    dark: { harmony: 'monochromatic', primaryColor: '#dc2626' },
   };
   const light = generatePalette(statusConfig, 'light');
   const dark = generatePalette(statusConfig, 'dark');
@@ -189,7 +190,7 @@ it('reports neutral and surface-separation evidence without hiding failed separa
 it('preserves owner diagnostics for achromatic and low-chroma inputs', () => {
   const achromaticConfig: ThemeConfig = {
     ...mockConfig,
-    light: { primaryColor: '#777777', harmony: 'square' },
+    light: { harmony: 'square', primaryColor: '#777777' },
   };
   const palette = generatePalette(achromaticConfig, 'light');
 

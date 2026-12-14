@@ -1,6 +1,7 @@
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { resolvePointerEvents } from '../resolvePointerEvents.js';
+
 import { type OverlayEntry, OverlayEntryContext } from './useOverlayStack.js';
 
 const boxNonePointerEvents = resolvePointerEvents('box-none');

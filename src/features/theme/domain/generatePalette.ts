@@ -8,6 +8,7 @@ import {
 import type { ThemeConfig } from '@ankhorage/contracts';
 
 import type { SurfaceColorDiagnostics, ThemeSemantics, ThemeTokens } from '../../../types/theme.js';
+
 import { resolveSemanticColors } from './resolveSemanticColors.js';
 import { resolveSurfaceSemanticModel } from './resolveSurfaceSemanticModel.js';
 
@@ -15,10 +16,10 @@ export function generatePalette(
   config: ThemeConfig,
   mode: ThemeColorMode = 'light',
 ): {
-  colors: ThemeTokens['colors'];
-  swatches: GeneratedThemeSwatches;
-  semantics: ThemeSemantics;
   colorDiagnostics: SurfaceColorDiagnostics;
+  colors: ThemeTokens['colors'];
+  semantics: ThemeSemantics;
+  swatches: GeneratedThemeSwatches;
 } {
   const modeConfig = mode === 'dark' ? config.dark : config.light;
   const isDark = mode === 'dark';

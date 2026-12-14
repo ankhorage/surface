@@ -10,6 +10,7 @@ import {
 
 import type { BottomSheetController, BottomSheetPresentOptions } from '../../types/bottomSheet.js';
 import { Surface } from '../surface/public.js';
+
 import { BottomSheetContext } from './BottomSheetContext.js';
 
 /*** Installs the shared bottom-sheet controller with a React Native Web modal host. */
@@ -59,13 +60,13 @@ function BottomSheetWebHost({ activeRequest, dismiss }: BottomSheetWebHostProps)
   if (activeRequest === null) return null;
 
   return (
-    <Modal animationType="slide" onRequestClose={dismiss} transparent visible>
+    <Modal transparent visible animationType="slide" onRequestClose={dismiss}>
       <View style={styles.overlay}>
         <Pressable
           accessibilityLabel="Close bottom sheet"
           disabled={activeRequest.dismissOnBackdropPress === false}
-          onPress={activeRequest.dismissOnBackdropPress === false ? undefined : dismiss}
           style={styles.backdrop}
+          onPress={activeRequest.dismissOnBackdropPress === false ? undefined : dismiss}
         />
         <Surface
           radius="l"
@@ -80,7 +81,7 @@ function BottomSheetWebHost({ activeRequest, dismiss }: BottomSheetWebHostProps)
 }
 
 /*** Resolves the selected initial snap point into a portable Web height constraint. */
-function resolveSheetSize(activeRequest: BottomSheetPresentOptions): ViewStyle | undefined {
+function resolveSheetSize(activeRequest: BottomSheetPresentOptions): undefined | ViewStyle {
   const snapPoint = activeRequest.snapPoints?.at(resolveInitialIndex(activeRequest));
   if (snapPoint === undefined) {
     return activeRequest.maxDynamicContentSize === undefined

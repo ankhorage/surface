@@ -1,5 +1,6 @@
-import type { ThemeConfig } from '@ankhorage/contracts';
 import { describe, expect, it } from 'bun:test';
+
+import type { ThemeConfig } from '@ankhorage/contracts';
 
 import { generatePalette } from './generatePalette';
 
@@ -7,12 +8,12 @@ const config: ThemeConfig = {
   id: 'inverse-semantics-test',
   name: 'Inverse semantics test',
   light: {
-    primaryColor: '#3B82F6',
     harmony: 'monochromatic',
+    primaryColor: '#3B82F6',
   },
   dark: {
-    primaryColor: '#3B82F6',
     harmony: 'monochromatic',
+    primaryColor: '#3B82F6',
   },
 };
 

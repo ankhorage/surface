@@ -3,7 +3,7 @@ import type { PressableProps, ViewProps } from 'react-native';
 
 import type { InteractionPolicy, InteractionPolicyProps } from './interactionPolicy.js';
 
-export type AccordionMode = 'single' | 'multiple';
+export type AccordionMode = 'multiple' | 'single';
 
 interface AccordionBaseProps extends Omit<ViewProps, 'children'>, InteractionPolicyProps {
   children?: React.ReactNode;
@@ -11,22 +11,22 @@ interface AccordionBaseProps extends Omit<ViewProps, 'children'>, InteractionPol
 }
 
 export interface AccordionSingleProps extends AccordionBaseProps {
+  collapsible?: boolean;
+  defaultValue?: string;
   type?: 'single';
   value?: string;
-  defaultValue?: string;
   onValueChange?: (value: string | undefined) => void;
-  collapsible?: boolean;
 }
 
 export interface AccordionMultipleProps extends AccordionBaseProps {
   type: 'multiple';
-  value?: readonly string[];
-  defaultValue?: readonly string[];
-  onValueChange?: (value: readonly string[]) => void;
   collapsible?: never;
+  defaultValue?: readonly string[];
+  value?: readonly string[];
+  onValueChange?: (value: readonly string[]) => void;
 }
 
-export type AccordionProps = AccordionSingleProps | AccordionMultipleProps;
+export type AccordionProps = AccordionMultipleProps | AccordionSingleProps;
 
 export interface AccordionItemProps extends Omit<ViewProps, 'children'>, InteractionPolicyProps {
   value: string;
@@ -63,7 +63,7 @@ export interface AccordionItemContextValue {
   disabled: boolean;
   interactionPolicy: InteractionPolicy;
   open: boolean;
-  toggle: () => void;
   triggerId: string;
   value: string;
+  toggle: () => void;
 }

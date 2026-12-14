@@ -1,8 +1,8 @@
 import React from 'react';
 import {
-  RefreshControl,
   ScrollView as ReactNativeScrollView,
   type ScrollViewProps as ReactNativeScrollViewProps,
+  RefreshControl,
 } from 'react-native';
 
 import { useResponsiveRuntime } from '../../../../core/responsive/index.js';
@@ -56,7 +56,7 @@ function resolveRefreshControl({
 }) {
   if (onRefresh === undefined && refreshing === undefined) return nativeRefreshControl;
 
-  return <RefreshControl onRefresh={onRefresh} refreshing={refreshing ?? false} />;
+  return <RefreshControl refreshing={refreshing ?? false} onRefresh={onRefresh} />;
 }
 
 /*** Splits spacing-aware Surface props from native ScrollView props. */

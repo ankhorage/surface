@@ -3,16 +3,15 @@ import type React from 'react';
 import type { InteractionPolicy } from './interactionPolicy.js';
 
 export type PopoverPlacement =
-  'bottom-start' | 'bottom' | 'bottom-end' | 'top-start' | 'top' | 'top-end';
+  'bottom' | 'bottom-end' | 'bottom-start' | 'top' | 'top-end' | 'top-start';
 
 export interface PopoverAnchorRenderProps {
-  close: () => void;
   open: boolean;
+  close: () => void;
   toggle: () => void;
 }
 
 export interface PopoverProps {
-  anchor: (controls: PopoverAnchorRenderProps) => React.ReactNode;
   children?: React.ReactNode;
   closeOnOutsidePress?: boolean;
   defaultOpen?: boolean;
@@ -22,4 +21,5 @@ export interface PopoverProps {
   open?: boolean;
   placement?: PopoverPlacement;
   testID?: string;
+  anchor: (controls: PopoverAnchorRenderProps) => React.ReactNode;
 }

@@ -18,39 +18,39 @@ export type BackgroundGradientLocations = readonly [number, number, ...number[]]
 
 /** Color layer filled with a theme color token or an arbitrary color string. */
 export interface ColorBackgroundLayer {
-  type: 'color';
   color: ColorValue;
+  type: 'color';
 }
 
 /** Image layer rendered through the Surface Image renderer. */
 export interface ImageBackgroundLayer {
-  type: 'image';
   source: SurfaceImageSource;
+  type: 'image';
   /** Defaults to `cover`. */
-  fit?: 'cover' | 'contain' | 'stretch' | 'center';
+  fit?: 'center' | 'contain' | 'cover' | 'stretch';
 }
 
 /** Gradient layer painted by the host-supplied gradient renderer. */
 export interface GradientBackgroundLayer {
-  type: 'gradient';
   /** At least two colors. */
   colors: BackgroundGradientColors<ColorValue>;
+  type: 'gradient';
+  end?: BackgroundGradientPoint;
   /** One location per color; requires at least two entries. */
   locations?: BackgroundGradientLocations;
   start?: BackgroundGradientPoint;
-  end?: BackgroundGradientPoint;
 }
 
 /** One layer of a View background. Layers are ordered bottom to top. */
-export type BackgroundLayer = ColorBackgroundLayer | ImageBackgroundLayer | GradientBackgroundLayer;
+export type BackgroundLayer = ColorBackgroundLayer | GradientBackgroundLayer | ImageBackgroundLayer;
 
 /** Resolved gradient handed to the host renderer component; colors are concrete color strings. */
 export interface GradientRendererProps {
-  children?: React.ReactNode;
   colors: BackgroundGradientColors<string>;
+  children?: React.ReactNode;
+  end?: BackgroundGradientPoint;
   locations?: BackgroundGradientLocations;
   start?: BackgroundGradientPoint;
-  end?: BackgroundGradientPoint;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -58,8 +58,8 @@ export interface GradientRendererProps {
 export type GradientRenderer = React.ComponentType<GradientRendererProps>;
 
 export interface GradientRendererProviderProps {
-  children?: React.ReactNode;
   renderer: GradientRenderer;
+  children?: React.ReactNode;
 }
 
 export interface BackgroundLayersProps {
@@ -71,13 +71,13 @@ export interface BackgroundLayersProps {
 /** Corner radius styles copied from the effective View style. */
 export type BackgroundCornerRadii = Pick<
   ViewStyle,
-  | 'borderRadius'
-  | 'borderTopLeftRadius'
-  | 'borderTopRightRadius'
+  | 'borderBottomEndRadius'
   | 'borderBottomLeftRadius'
   | 'borderBottomRightRadius'
-  | 'borderTopStartRadius'
-  | 'borderTopEndRadius'
   | 'borderBottomStartRadius'
-  | 'borderBottomEndRadius'
+  | 'borderRadius'
+  | 'borderTopEndRadius'
+  | 'borderTopLeftRadius'
+  | 'borderTopRightRadius'
+  | 'borderTopStartRadius'
 >;

@@ -8,15 +8,15 @@ export interface ListProps {
 }
 
 export interface ListItemProps extends InteractionPolicyProps {
-  children?: React.ReactNode;
-  title?: React.ReactNode;
-  description?: React.ReactNode;
-  leading?: React.ReactNode;
-  trailing?: React.ReactNode;
-  onPress?: (() => void) | undefined;
-  disabled?: boolean;
-  selected?: boolean;
-  compact?: boolean;
   accessibilityLabel?: string;
+  children?: React.ReactNode;
+  compact?: boolean;
+  description?: React.ReactNode;
+  disabled?: boolean;
+  leading?: React.ReactNode;
+  onPress?: (() => void) | undefined;
+  selected?: boolean;
   testID?: string;
+  title?: React.ReactNode;
+  trailing?: React.ReactNode;
 }

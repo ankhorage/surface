@@ -26,18 +26,18 @@ export function PopoverMenu({
 
   return (
     <Popover
-      anchor={trigger}
       closeOnOutsidePress
+      anchor={trigger}
       interactionPolicy={interactionPolicy}
-      onOpenChange={controller.handleOpenChange}
       open={controller.open}
       placement="bottom-start"
       testID={testID}
+      onOpenChange={controller.handleOpenChange}
     >
       <PopoverMenuContent
         actions={actions}
-        activeIndex={controller.activeIndex}
         activateAction={controller.activateAction}
+        activeIndex={controller.activeIndex}
         close={controller.close}
         passive={passive}
         setActiveIndex={controller.setActiveIndex}
@@ -50,11 +50,11 @@ export function PopoverMenu({
 interface PopoverMenuContentProps {
   actions: readonly PopoverMenuAction[];
   activeIndex: number;
-  activateAction: (action: PopoverMenuAction) => void;
-  close: () => void;
   passive: boolean;
   setActiveIndex: React.Dispatch<React.SetStateAction<number>>;
   testID?: string;
+  activateAction: (action: PopoverMenuAction) => void;
+  close: () => void;
 }
 
 /*** Renders menu semantics and keyboard navigation inside an open Popover. */
@@ -75,8 +75,8 @@ function PopoverMenuContent({
         {actions.map((action, index) => (
           <PopoverMenuItem
             action={action}
-            active={index === activeIndex}
             activateAction={activateAction}
+            active={index === activeIndex}
             key={action.id}
             passive={passive}
             testID={testID}
@@ -104,7 +104,7 @@ function usePopoverMenuKeyboard({
         if (passive) return;
         const { key } = event;
         if (key === undefined) return;
-        if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) {
+        if (['ArrowDown', 'ArrowUp', 'End', 'Home'].includes(key)) {
           event.preventDefault();
           setActiveIndex((current) => resolveNextMenuIndex(actions, current, key));
           return;
@@ -134,9 +134,9 @@ function PopoverMenuItem({
 }: {
   action: PopoverMenuAction;
   active: boolean;
-  activateAction: (action: PopoverMenuAction) => void;
   passive: boolean;
   testID?: string;
+  activateAction: (action: PopoverMenuAction) => void;
 }) {
   const { theme } = useTheme();
   const selected = action.selected ?? active;
@@ -146,8 +146,8 @@ function PopoverMenuItem({
       accessibilityRole="menuitem"
       accessibilityState={{ disabled: action.disabled, selected }}
       disabled={action.disabled}
-      onPress={passive ? undefined : () => activateAction(action)}
       testID={testID ? `${testID}-item-${action.id}` : undefined}
+      onPress={passive ? undefined : () => activateAction(action)}
     >
       <View
         bg={selected ? theme.semantics.action.neutral.softBg : 'transparent'}

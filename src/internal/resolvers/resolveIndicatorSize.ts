@@ -5,9 +5,9 @@ export interface ResolvedIndicatorSize {
   checkboxIndicator: number;
   radio: number;
   radioDot: number;
-  switchWidth: number;
   switchHeight: number;
   switchThumb: number;
+  switchWidth: number;
 }
 
 export function resolveIndicatorSize(size: ControlSize = 'm'): ResolvedIndicatorSize {

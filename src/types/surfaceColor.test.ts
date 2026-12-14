@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'bun:test';
 
 import { SURFACE_COLORS, SURFACE_EMPHASES } from '../constants/surfaceColor';
+
 import type { SurfaceColor, SurfaceEmphasis } from './surfaceColor';
 
 describe('surface color type ownership', () => {

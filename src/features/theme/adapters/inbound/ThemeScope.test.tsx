@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import type { ThemeRuntime } from '../../../../types/theme';
 import { createTheme } from '../../application/use-cases/createTheme';
+
 import { ThemeRuntimeContext } from './ThemeRuntimeContext';
 import { ThemeScope } from './ThemeScope';
 import { useTheme } from './useTheme';

@@ -5,32 +5,32 @@ import type { SurfaceColor, SurfaceEmphasis } from './surfaceColor.js';
 import type { FontWeight, SurfaceTheme } from './theme.js';
 
 export type TextVariant = 'body' | 'bodySmall' | 'caption' | 'label' | 'mono';
-export type TextWeight = keyof SurfaceTheme['typography']['weights'] | FontWeight;
+export type TextWeight = FontWeight | keyof SurfaceTheme['typography']['weights'];
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface HeadingProps {
-  text?: string;
+  align?: 'auto' | 'center' | 'justify' | 'left' | 'right';
   children?: React.ReactNode;
-  level?: HeadingLevel;
-  align?: 'auto' | 'left' | 'right' | 'center' | 'justify';
   color?: SurfaceColor;
   emphasis?: SurfaceEmphasis;
-  numberOfLines?: number;
   i18nKey?: string;
+  level?: HeadingLevel;
+  numberOfLines?: number;
   testID?: string;
+  text?: string;
 }
 
 export interface TextProps {
-  children?: React.ReactNode;
-  i18nKey?: string;
-  variant?: TextVariant;
-  emphasis?: SurfaceEmphasis;
-  color?: SurfaceColor;
   align?: TextStyle['textAlign'];
-  weight?: TextWeight;
+  children?: React.ReactNode;
+  color?: SurfaceColor;
+  emphasis?: SurfaceEmphasis;
+  i18nKey?: string;
   italic?: boolean;
   numberOfLines?: number;
-  testID?: string;
   style?: TextStyle;
+  testID?: string;
+  variant?: TextVariant;
+  weight?: TextWeight;
 }

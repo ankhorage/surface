@@ -9,7 +9,7 @@ const { Button } = await import('./Button.web');
 const { ThemeProvider } = await import('../../../theme/runtime');
 
 /*** Renders a public Button against the browser adapter to inspect its resolved typography. */
-function renderButton(labelWeight?: 'semiBold' | 'bold') {
+function renderButton(labelWeight?: 'bold' | 'semiBold') {
   return renderToStaticMarkup(
     <ThemeProvider>
       <Button labelWeight={labelWeight}>Continue</Button>
@@ -34,7 +34,7 @@ function render(node: React.ReactNode) {
 
 test('arranges icon and label in a column when orientation is vertical', () => {
   const html = render(
-    <Button orientation="vertical" leadingIcon={{ name: 'home' }}>
+    <Button leadingIcon={{ name: 'home' }} orientation="vertical">
       Home
     </Button>,
   );
@@ -69,7 +69,7 @@ test('renders the trailing icon glyph after the label', () => {
 
 test('renders a vertical Button with the glyph above the label', () => {
   const html = render(
-    <Button orientation="vertical" leadingIcon={{ name: 'home' }}>
+    <Button leadingIcon={{ name: 'home' }} orientation="vertical">
       Home
     </Button>,
   );

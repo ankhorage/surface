@@ -5,6 +5,7 @@ import { resolveResponsive, useResponsiveRuntime } from '../../../../core/respon
 import type { GridProps } from '../../../../types/layout.js';
 import { resolveSpacing } from '../../../../utils/resolveSpacing.js';
 import { useTheme } from '../../../theme/runtime.js';
+
 import { View } from './View.js';
 
 /*** Lays out children in a responsive wrapping grid. */

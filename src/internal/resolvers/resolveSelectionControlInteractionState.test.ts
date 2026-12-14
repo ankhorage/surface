@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import { createTheme } from '../../features/theme/application/use-cases/createTheme';
+
 import { resolveSelectionControlInteractionState } from './resolveSelectionControlInteractionState';
 
 describe('resolveSelectionControlInteractionState', () => {

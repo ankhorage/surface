@@ -86,8 +86,8 @@ function RadioControl({
       accessibilityRole="radio"
       accessibilityState={{ checked: isChecked }}
       disabled={disabled}
-      onPress={nextChecked === null ? undefined : () => setChecked(nextChecked)}
       testID={testID}
+      onPress={nextChecked === null ? undefined : () => setChecked(nextChecked)}
     >
       {(interactionState) =>
         renderRadioContent({
@@ -187,10 +187,10 @@ interface RadioControlProps {
   invalid: boolean;
   isChecked: boolean;
   readOnly: boolean;
-  setChecked: (checked: boolean) => void;
   size: NonNullable<RadioProps['size']>;
   testID: RadioProps['testID'];
   theme: SurfaceTheme;
+  setChecked: (checked: boolean) => void;
 }
 
 interface RadioContentInput {
