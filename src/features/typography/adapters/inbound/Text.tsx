@@ -25,12 +25,12 @@ export function Text({
   return (
     <ReactNativeText
       numberOfLines={numberOfLines}
-      testID={testID}
       style={[
         resolveTextStyles(theme, { align, italic, variant, weight }),
         { color: resolveTextColor(theme, emphasis, color) },
         style,
       ]}
+      testID={testID}
     >
       {content}
     </ReactNativeText>

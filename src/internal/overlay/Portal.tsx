@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { OverlayLayer } from '../resolvers/resolveOverlayZIndex.js';
+
 import { useOverlayEntry, useOverlayStackActions } from './useOverlayStack.js';
 
 let portalCounter = 0;

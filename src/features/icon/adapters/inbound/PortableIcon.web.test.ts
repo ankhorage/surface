@@ -5,7 +5,7 @@ import type { PortableIcon } from './PortableIcon.web';
 type WebPortableIcon = typeof PortableIcon;
 
 test('web icon adapter remains a native-free platform boundary', async () => {
-  const portableIconType: WebPortableIcon | undefined = undefined;
+  const portableIconType: undefined | WebPortableIcon = undefined;
   expect(portableIconType).toBeUndefined();
 
   const source = await Bun.file('src/features/icon/adapters/inbound/PortableIcon.web.tsx').text();

@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   Platform,
-  type StyleProp,
   TextInput as ReactNativeTextInput,
+  type StyleProp,
   type TextStyle,
   View,
   type ViewStyle,
@@ -41,6 +41,9 @@ export function TextInput(props: TextInputProps) {
         {...nativeProps}
         editable={presentation.editable}
         numberOfLines={presentation.numberOfLines}
+        placeholderTextColor={presentation.placeholderColor}
+        readOnly={readOnly}
+        style={resolveInputStyle(presentation.inputStyle, nativeProps.multiline, nativeProps.style)}
         onBlur={(event) => {
           setFocused(false);
           nativeProps.onBlur?.(event);
@@ -52,9 +55,6 @@ export function TextInput(props: TextInputProps) {
           setFocused(true);
           nativeProps.onFocus?.(event);
         }}
-        placeholderTextColor={presentation.placeholderColor}
-        readOnly={readOnly}
-        style={resolveInputStyle(presentation.inputStyle, nativeProps.multiline, nativeProps.style)}
       />
       {renderAccessory(trailingAccessory, presentation.accessorySpacing, 'trailing')}
     </View>

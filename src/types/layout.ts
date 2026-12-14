@@ -1,12 +1,13 @@
 import type React from 'react';
 import type {
   ScrollViewProps as ReactNativeScrollViewProps,
-  StyleProp,
   ViewProps as ReactNativeViewProps,
+  StyleProp,
   ViewStyle,
 } from 'react-native';
 
 import type { Responsive } from '../core/responsive/index.js';
+
 import type { BackgroundLayer } from './background.js';
 import type { SelectionDecoration } from './selectionDecoration.js';
 import type { SurfaceTheme } from './theme.js';
@@ -17,57 +18,57 @@ type ColorToken = keyof SurfaceTheme['colors'];
 type RadiusValue = number | RadiusToken;
 
 export type SpaceValue = number | SpaceToken;
-export type ColorValue = string | ColorToken;
-export type SafeAreaEdge = 'top' | 'right' | 'bottom' | 'left';
+export type ColorValue = ColorToken | string;
+export type SafeAreaEdge = 'bottom' | 'left' | 'right' | 'top';
 
 export interface ViewStyleProps {
-  p?: Responsive<SpaceValue>;
-  px?: Responsive<SpaceValue>;
-  py?: Responsive<SpaceValue>;
-  pt?: Responsive<SpaceValue>;
-  pb?: Responsive<SpaceValue>;
-  pl?: Responsive<SpaceValue>;
-  pr?: Responsive<SpaceValue>;
-  m?: Responsive<SpaceValue>;
-  mx?: Responsive<SpaceValue>;
-  my?: Responsive<SpaceValue>;
-  mt?: Responsive<SpaceValue>;
-  mb?: Responsive<SpaceValue>;
-  ml?: Responsive<SpaceValue>;
-  mr?: Responsive<SpaceValue>;
-  gap?: Responsive<SpaceValue>;
-  rowGap?: Responsive<SpaceValue>;
-  columnGap?: Responsive<SpaceValue>;
+  align?: Responsive<'baseline' | 'center' | 'flex-end' | 'flex-start' | 'stretch'>;
+  alignSelf?: Responsive<ViewStyle['alignSelf']>;
   bg?: Responsive<ColorValue>;
-  radius?: Responsive<RadiusValue>;
-  borderWidth?: Responsive<number>;
   borderColor?: Responsive<ColorValue>;
-  width?: Responsive<number | string>;
-  height?: Responsive<number | string>;
-  minWidth?: Responsive<number | string>;
-  maxWidth?: Responsive<number | string>;
-  minHeight?: Responsive<number | string>;
-  maxHeight?: Responsive<number | string>;
+  borderWidth?: Responsive<number>;
+  bottom?: Responsive<number>;
+  columnGap?: Responsive<SpaceValue>;
+  direction?: Responsive<'column' | 'row'>;
   flex?: Responsive<number>;
+  flexBasis?: Responsive<number | string>;
   flexGrow?: Responsive<number>;
   flexShrink?: Responsive<number>;
-  flexBasis?: Responsive<number | string>;
-  direction?: Responsive<'row' | 'column'>;
-  align?: Responsive<'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline'>;
+  gap?: Responsive<SpaceValue>;
+  height?: Responsive<number | string>;
   justify?: Responsive<
-    'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'
+    'center' | 'flex-end' | 'flex-start' | 'space-around' | 'space-between' | 'space-evenly'
   >;
-  wrap?: Responsive<'nowrap' | 'wrap'>;
-  alignSelf?: Responsive<ViewStyle['alignSelf']>;
-  position?: Responsive<ViewStyle['position']>;
-  top?: Responsive<number>;
-  bottom?: Responsive<number>;
   left?: Responsive<number>;
-  right?: Responsive<number>;
-  overflow?: Responsive<ViewStyle['overflow']>;
-  zIndex?: Responsive<number>;
+  m?: Responsive<SpaceValue>;
+  maxHeight?: Responsive<number | string>;
+  maxWidth?: Responsive<number | string>;
+  mb?: Responsive<SpaceValue>;
+  minHeight?: Responsive<number | string>;
+  minWidth?: Responsive<number | string>;
+  ml?: Responsive<SpaceValue>;
+  mr?: Responsive<SpaceValue>;
+  mt?: Responsive<SpaceValue>;
+  mx?: Responsive<SpaceValue>;
+  my?: Responsive<SpaceValue>;
   opacity?: Responsive<number>;
+  overflow?: Responsive<ViewStyle['overflow']>;
+  p?: Responsive<SpaceValue>;
+  pb?: Responsive<SpaceValue>;
+  pl?: Responsive<SpaceValue>;
+  position?: Responsive<ViewStyle['position']>;
+  pr?: Responsive<SpaceValue>;
+  pt?: Responsive<SpaceValue>;
+  px?: Responsive<SpaceValue>;
+  py?: Responsive<SpaceValue>;
+  radius?: Responsive<RadiusValue>;
+  right?: Responsive<number>;
+  rowGap?: Responsive<SpaceValue>;
   style?: StyleProp<ViewStyle>;
+  top?: Responsive<number>;
+  width?: Responsive<number | string>;
+  wrap?: Responsive<'nowrap' | 'wrap'>;
+  zIndex?: Responsive<number>;
 }
 
 export interface ViewProps extends ViewStyleProps {
@@ -89,18 +90,18 @@ export interface ViewProps extends ViewStyleProps {
 }
 
 export interface DividerProps extends Omit<ViewProps, 'bg' | 'height' | 'width'> {
-  orientation?: 'horizontal' | 'vertical';
   color?: ColorValue;
+  orientation?: 'horizontal' | 'vertical';
   thickness?: number;
 }
 
 export interface GridProps extends Omit<ViewProps, 'children'> {
   children?: React.ReactNode;
+  colGap?: Responsive<SpaceValue>;
   cols?: Responsive<number>;
   gap?: Responsive<SpaceValue>;
-  rowGap?: Responsive<SpaceValue>;
-  colGap?: Responsive<SpaceValue>;
   minItemWidth?: Responsive<number>;
+  rowGap?: Responsive<SpaceValue>;
 }
 
 export interface ScrollViewProps

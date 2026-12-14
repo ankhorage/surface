@@ -3,8 +3,8 @@ type ResolvedToken<TMap, TValue> = TValue extends keyof TMap ? TMap[TValue] : TV
 
 /*** Resolve a mapped theme token or return the supplied raw value unchanged. */
 export function resolveToken<
-  TMap extends Record<string | number, unknown>,
-  TValue extends string | number | undefined,
+  TMap extends Record<number | string, unknown>,
+  TValue extends number | string | undefined,
 >(map: TMap, value: TValue): ResolvedToken<TMap, TValue> {
   if (value === undefined) return undefined as ResolvedToken<TMap, TValue>;
 

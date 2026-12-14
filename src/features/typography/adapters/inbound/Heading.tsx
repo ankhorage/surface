@@ -22,9 +22,9 @@ export function Heading({
   return (
     <ReactNativeText
       accessibilityRole="header"
-      testID={testID}
       numberOfLines={numberOfLines}
       style={resolveHeadingTextStyle(theme, level, align, emphasis, color)}
+      testID={testID}
     >
       {content}
     </ReactNativeText>

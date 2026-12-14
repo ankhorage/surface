@@ -1,6 +1,6 @@
 import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { StyleSheet, View as ReactNativeView } from 'react-native';
+import { View as ReactNativeView, StyleSheet } from 'react-native';
 
 import { useResponsiveRuntime } from '../../../../core/responsive/index.js';
 import { resolvePointerEvents } from '../../../../internal/resolvePointerEvents.js';
@@ -9,6 +9,7 @@ import type { ViewProps } from '../../../../types/layout.js';
 import { resolveViewStyles } from '../../../../utils/resolveViewStyles.js';
 import { BackgroundLayers } from '../../../background/adapters/inbound/BackgroundLayers.js';
 import { useTheme } from '../../../theme/runtime.js';
+
 import { SafeAreaEdgesContext } from './SafeAreaEdgesContext.js';
 import { useSafeAreaPadding } from './useSafeAreaPadding.js';
 
@@ -73,34 +74,34 @@ function renderViewContent({
   viewStyle,
 }: Pick<
   ViewProps,
-  | 'accessible'
   | 'accessibilityLabel'
   | 'accessibilityLabelledBy'
   | 'accessibilityRole'
   | 'accessibilityState'
+  | 'accessible'
   | 'backgroundLayers'
   | 'children'
   | 'nativeID'
   | 'testID'
 > & {
-  pointerEvents: ReturnType<typeof resolvePointerEvents> | null;
+  pointerEvents: null | ReturnType<typeof resolvePointerEvents>;
   selectionResponder: ReturnType<typeof resolveSelectionResponder>;
   viewStyle: StyleProp<ViewStyle>;
 }) {
   return (
     <ReactNativeView
       {...pointerEvents?.props}
-      accessible={accessible}
       accessibilityLabel={accessibilityLabel}
       accessibilityLabelledBy={accessibilityLabelledBy}
       accessibilityRole={accessibilityRole}
       accessibilityState={accessibilityState}
+      accessible={accessible}
       nativeID={nativeID}
+      style={viewStyle}
+      testID={testID}
       onResponderRelease={selectionResponder.onResponderRelease}
       onResponderTerminationRequest={selectionResponder.onResponderTerminationRequest}
       onStartShouldSetResponder={selectionResponder.onStartShouldSetResponder}
-      testID={testID}
-      style={viewStyle}
     >
       {renderBackgroundLayers(backgroundLayers, viewStyle)}
       {children}
@@ -114,7 +115,7 @@ function renderBackgroundLayers(
   viewStyle: StyleProp<ViewStyle>,
 ) {
   if (!backgroundLayers || backgroundLayers.length === 0) return null;
-  return <BackgroundLayers layers={backgroundLayers} cornerRadii={resolveCornerRadii(viewStyle)} />;
+  return <BackgroundLayers cornerRadii={resolveCornerRadii(viewStyle)} layers={backgroundLayers} />;
 }
 
 /*** Resolves direct target responder behavior while allowing scroll views to take an active gesture. */

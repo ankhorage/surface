@@ -7,7 +7,7 @@ import { resolveToken } from '../../theme/utils/resolveToken.js';
 /*** Resolves token-aware dimensions and radius for a Surface image. */
 export function resolveImageStyle(
   theme: SurfaceTheme,
-  props: Pick<ImageProps, 'width' | 'height' | 'aspectRatio' | 'radius'>,
+  props: Pick<ImageProps, 'aspectRatio' | 'height' | 'radius' | 'width'>,
 ): ImageStyle {
   const width = resolveToken(theme.spacing, props.width);
   const height = resolveToken(theme.spacing, props.height);

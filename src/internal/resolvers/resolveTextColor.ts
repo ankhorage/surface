@@ -1,5 +1,6 @@
 import type { SurfaceColor, SurfaceEmphasis } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
+
 import { resolveSurfaceColor } from './resolveSurfaceColor.js';
 
 export function resolveTextColor(

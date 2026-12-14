@@ -29,7 +29,7 @@ export function Image({
 }: ImageProps) {
   const { theme } = useTheme();
   const primaryKey = React.useMemo(() => getSourceKey(source), [source]);
-  const [failedPrimaryKey, setFailedPrimaryKey] = React.useState<string | null>(null);
+  const [failedPrimaryKey, setFailedPrimaryKey] = React.useState<null | string>(null);
   const showFallback = primaryKey !== null && failedPrimaryKey === primaryKey;
   const normalizedPrimary = normalizeSource(source);
   const normalizedFallback = normalizeSource(fallbackSource);
@@ -42,14 +42,14 @@ export function Image({
       accessibilityLabel={resolveAccessibilityLabel(alt, accessibilityLabel)}
       accessibilityRole="image"
       alt={resolveAlt(alt, accessibilityLabel)}
-      onError={(event) => {
-        onError?.(event);
-        if (!showFallback && normalizedFallback) setFailedPrimaryKey(primaryKey);
-      }}
       resizeMode={resolveResizeMode(fit, resizeMode)}
       source={resolvedSource}
       style={[resolveImageStyle(theme, { width, height, aspectRatio, radius }), style]}
       testID={testID}
+      onError={(event) => {
+        onError?.(event);
+        if (!showFallback && normalizedFallback) setFailedPrimaryKey(primaryKey);
+      }}
     />
   );
 }

@@ -37,8 +37,8 @@ test('creates a controlled native RefreshControl from Surface refresh props', ()
   const onRefresh = () => undefined;
   const rendered = renderScrollView({ onRefresh, refreshing: true });
   const refreshControl = rendered.refreshControl as React.ReactElement<{
-    onRefresh?: () => void;
     refreshing: boolean;
+    onRefresh?: () => void;
   }>;
 
   expect(refreshControl.type).toBeDefined();

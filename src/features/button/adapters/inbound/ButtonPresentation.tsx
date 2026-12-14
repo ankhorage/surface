@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   ActivityIndicator,
-  type TextStyle,
   View as ReactNativeView,
+  type TextStyle,
   type ViewStyle,
 } from 'react-native';
 
@@ -29,9 +29,9 @@ export function ButtonPresentation({ Icon, ...props }: ButtonPresentationProps) 
     <Pressable
       {...extractPressableProps(props)}
       disabled={disabled || loading}
-      onPress={onPress}
       style={resolvePressableStyle(fullWidth, iconOnly)}
       testID={testID}
+      onPress={onPress}
     >
       {(state) => <ButtonContent Icon={Icon} iconOnly={iconOnly} state={state} {...props} />}
     </Pressable>
@@ -119,7 +119,7 @@ function isIconOnly(
 }
 
 /*** Resolves the outer Pressable layout style. */
-function resolvePressableStyle(fullWidth: boolean, iconOnly: boolean): ViewStyle | undefined {
+function resolvePressableStyle(fullWidth: boolean, iconOnly: boolean): undefined | ViewStyle {
   return iconOnly && !fullWidth ? undefined : { alignSelf: fullWidth ? 'stretch' : 'flex-start' };
 }
 
@@ -159,9 +159,9 @@ function resolveAccessoryStyle(
 type AccessoryPosition = 'leading' | 'trailing';
 
 interface ButtonLayout {
-  orientation: NonNullable<ButtonBaseProps['orientation']>;
   fullWidth: boolean;
   iconOnly: boolean;
+  orientation: NonNullable<ButtonBaseProps['orientation']>;
   variant: NonNullable<ButtonBaseProps['variant']>;
 }
 

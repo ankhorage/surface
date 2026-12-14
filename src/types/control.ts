@@ -1,1 +1,1 @@
-export type ControlSize = 's' | 'm' | 'l';
+export type ControlSize = 'l' | 'm' | 's';

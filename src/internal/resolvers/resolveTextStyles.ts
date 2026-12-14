@@ -10,11 +10,11 @@ interface VariantStyle {
 }
 
 export interface ResolveTextStyleOptions {
-  variant?: TextVariant;
   align?: TextStyle['textAlign'];
-  weight?: TextWeight;
   italic?: boolean;
   level?: 1 | 2 | 3 | 4 | 5 | 6;
+  variant?: TextVariant;
+  weight?: TextWeight;
 }
 
 function resolveWeight(theme: SurfaceTheme, value: TextWeight | undefined): FontWeight {

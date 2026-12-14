@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, View } from 'react-native';
 
 import type { AccordionTriggerProps } from '../../../../types/accordion.js';
+
 import { AccordionItemContext } from './AccordionItemContext.js';
 
 /*** Renders the accessible button that toggles its owning accordion item. */

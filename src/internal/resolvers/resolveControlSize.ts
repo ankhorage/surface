@@ -2,12 +2,12 @@ import type { ControlSize } from '../../types/control.js';
 import type { SurfaceTheme } from '../../types/theme.js';
 
 export interface ResolvedControlSize {
+  borderRadius: number;
+  iconSize: number;
   minHeight: number;
   paddingHorizontal: number;
   paddingVertical: number;
-  borderRadius: number;
-  textVariant: 'bodySmall' | 'body';
-  iconSize: number;
+  textVariant: 'body' | 'bodySmall';
 }
 
 export function resolveControlSize(

@@ -28,7 +28,7 @@ export function Card({
   }
 
   return (
-    <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress} testID={testID}>
+    <Pressable accessibilityRole="button" disabled={disabled} testID={testID} onPress={onPress}>
       {(state) => (
         <Surface
           {...props}

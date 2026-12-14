@@ -1,5 +1,6 @@
-import { getContrastRatio, parseHexColorOrThrow } from '@ankhorage/color-theory';
 import { expect, it } from 'bun:test';
+
+import { getContrastRatio, parseHexColorOrThrow } from '@ankhorage/color-theory';
 
 import { createTheme } from './features/theme/application/use-cases/createTheme';
 import { SURFACE_COLOR_POLICY } from './features/theme/constants';
@@ -9,7 +10,7 @@ import {
 } from './internal/resolvers/resolveInteractiveColors';
 
 const idle = { disabled: false, focused: false, hovered: false, pressed: false };
-const modes: ('light' | 'dark')[] = ['light', 'dark'];
+const modes: ('dark' | 'light')[] = ['light', 'dark'];
 
 it.each(modes)('%s inversion keeps mode and self-owned role pairs', (mode) => {
   const normal = createTheme(undefined, mode);

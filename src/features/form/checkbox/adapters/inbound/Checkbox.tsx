@@ -85,8 +85,8 @@ function CheckboxControl({
       accessibilityRole="checkbox"
       accessibilityState={{ checked: isChecked }}
       disabled={disabled}
-      onPress={nextChecked === null ? undefined : () => setChecked(nextChecked)}
       testID={testID}
+      onPress={nextChecked === null ? undefined : () => setChecked(nextChecked)}
     >
       {(interactionState) =>
         renderCheckboxContent({
@@ -181,10 +181,10 @@ interface CheckboxControlProps {
   invalid: boolean;
   isChecked: boolean;
   readOnly: boolean;
-  setChecked: (checked: boolean) => void;
   size: NonNullable<CheckboxProps['size']>;
   testID: CheckboxProps['testID'];
   theme: SurfaceTheme;
+  setChecked: (checked: boolean) => void;
 }
 
 interface CheckboxContentInput {

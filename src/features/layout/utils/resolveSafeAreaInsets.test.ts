@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 
 import { resolveSafeAreaInsets } from './resolveSafeAreaInsets';
 
-const insets = { top: 24, right: 4, bottom: 16, left: 4 };
+const insets = { bottom: 16, left: 4, right: 4, top: 24 };
 
 test('resolveSafeAreaInsets adds selected system edges to responsive padding', () => {
   expect(
@@ -14,7 +14,7 @@ test('resolveSafeAreaInsets adds selected system edges to responsive padding', (
     }),
   ).toEqual({
     consumedEdges: ['top', 'right', 'bottom', 'left'],
-    style: { paddingTop: 36, paddingRight: 12, paddingBottom: 24, paddingLeft: 12 },
+    style: { paddingBottom: 24, paddingLeft: 12, paddingRight: 12, paddingTop: 36 },
   });
 });
 
@@ -28,7 +28,7 @@ test('resolveSafeAreaInsets only applies the selected edges', () => {
     }),
   ).toEqual({
     consumedEdges: ['top', 'bottom'],
-    style: { paddingTop: 30, paddingBottom: 22 },
+    style: { paddingBottom: 22, paddingTop: 30 },
   });
 });
 

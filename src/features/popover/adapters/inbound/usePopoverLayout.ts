@@ -44,7 +44,7 @@ export function usePopoverLayout({ anchorRef, offset, open, placement }: UsePopo
 }
 
 interface UsePopoverLayoutInput {
-  anchorRef: React.RefObject<React.ElementRef<typeof View> | null>;
+  anchorRef: React.RefObject<null | React.ElementRef<typeof View>>;
   offset: number;
   open: boolean;
   placement: PopoverPlacement;

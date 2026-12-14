@@ -3,6 +3,7 @@ import type { ModalProps as ReactNativeModalProps } from 'react-native';
 import { Modal as ReactNativeModal } from 'react-native';
 
 import type { ModalProps } from '../../../../types/modal.js';
+
 import { Modal } from './Modal.js';
 
 const reactNativeModalProps: ReactNativeModalProps = {

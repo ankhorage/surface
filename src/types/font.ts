@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
 
 export interface FontRuntime {
+  activeFontId: null | string;
   fontsLoaded: boolean;
-  activeFontId: string | null;
   setActiveFontId: (id: string) => void;
 }
 
 export interface FontProviderProps {
-  fontsLoaded: boolean;
-  activeFontId?: string | null;
   children: ReactNode;
+  fontsLoaded: boolean;
+  activeFontId?: null | string;
   onActiveFontChange?: (id: string) => void;
 }

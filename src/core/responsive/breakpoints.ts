@@ -1,8 +1,8 @@
 export const BREAKPOINTS = {
   base: 0,
-  sm: 480,
-  md: 768,
   lg: 1024,
+  md: 768,
+  sm: 480,
   xl: 1280,
 } as const;
 

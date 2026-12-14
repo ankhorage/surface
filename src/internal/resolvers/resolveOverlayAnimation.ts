@@ -1,9 +1,9 @@
 import type { OverlayLayer } from './resolveOverlayZIndex.js';
 
 export interface OverlayAnimationValues {
+  backdropOpacity: number;
   enterDuration: number;
   exitDuration: number;
-  backdropOpacity: number;
   offset: number;
 }
 

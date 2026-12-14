@@ -3,14 +3,14 @@ import type React from 'react';
 import type { InteractionPolicy } from './interactionPolicy.js';
 import type { ViewStyleProps } from './layout.js';
 
-export type TabsVariant = 'line' | 'attached';
+export type TabsVariant = 'attached' | 'line';
 
 export interface TabsProps extends ViewStyleProps {
   children?: React.ReactNode;
-  value?: string;
   defaultValue?: string;
   onValueChange?: ((value: string) => void) | undefined;
   testID?: string;
+  value?: string;
   variant?: TabsVariant;
 }
 
@@ -37,22 +37,22 @@ export interface TabPanelProps extends ViewStyleProps {
 
 export interface TabRegistration {
   disabled: boolean;
-  focus: () => void;
   value: string;
+  focus: () => void;
 }
 
 export interface TabsContextValue {
   activeValue: string | undefined;
   focusedValue: string | undefined;
+  tabs: readonly TabRegistration[];
+  variant: TabsVariant;
   getPanelId: (value: string) => string;
   getTabId: (value: string) => string;
   registerTab: (tab: TabRegistration) => void;
   setActiveValue: (value: string) => void;
   setFocusedValue: (value: string | undefined) => void;
-  tabs: readonly TabRegistration[];
   unregisterTab: (value: string) => void;
-  variant: TabsVariant;
 }
 
 export type TabNavigationKey =
-  'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown' | 'Home' | 'End';
+  'ArrowDown' | 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'End' | 'Home';

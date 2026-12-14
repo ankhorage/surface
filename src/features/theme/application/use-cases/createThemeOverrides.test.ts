@@ -1,7 +1,9 @@
-import type { ThemeConfig } from '@ankhorage/contracts';
 import { describe, expect, it } from 'bun:test';
 
+import type { ThemeConfig } from '@ankhorage/contracts';
+
 import { DEFAULT_TOKENS } from '../../constants';
+
 import { createTheme } from './createTheme';
 
 const defaultConfig = createTheme().config;
@@ -20,14 +22,14 @@ describe('createTheme authored global tokens', () => {
     const config: ThemeConfig = {
       ...defaultConfig,
       tokens: {
-        spacing: { m: 18, hero: 64 },
+        spacing: { hero: 64, m: 18 },
         radii: { l: 20, pill: 999 },
         typography: {
-          sizes: { m: 17, display: 44 },
+          sizes: { display: 44, m: 17 },
           weights: { medium: '600' },
           headings: { '1': { size: 36, lineHeight: 44, weight: 'semiBold' } },
         },
-        shadows: { soft: 3, floating: 12 },
+        shadows: { floating: 12, soft: 3 },
       },
     };
     const theme = createTheme(config);

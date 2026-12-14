@@ -3,6 +3,7 @@ import type { ViewStyle } from 'react-native';
 
 import type { SafeAreaEdge } from '../../../../types/layout.js';
 import { resolveSafeAreaInsets } from '../../utils/resolveSafeAreaInsets.js';
+
 import { SafeAreaInsetsContext } from './SafeAreaInsetsContext.js';
 
 const zeroInsets = { bottom: 0, left: 0, right: 0, top: 0 };
@@ -16,7 +17,7 @@ export function useSafeAreaPadding({
   inheritedEdges: readonly SafeAreaEdge[];
   safeArea: readonly SafeAreaEdge[];
   style: ViewStyle;
-}): { consumedEdges: readonly SafeAreaEdge[]; style: ViewStyle | undefined } {
+}): { consumedEdges: readonly SafeAreaEdge[]; style: undefined | ViewStyle } {
   const insets = React.use(SafeAreaInsetsContext);
   return resolveSafeAreaInsets({
     inheritedEdges,

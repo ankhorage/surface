@@ -5,8 +5,8 @@ export function useControllableState<T>({
   defaultValue,
   onChange,
 }: {
-  value: T | undefined;
   defaultValue: T;
+  value: T | undefined;
   onChange?: ((nextValue: T) => void) | undefined;
 }) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue);

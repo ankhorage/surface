@@ -6,6 +6,7 @@ import type {
   SurfaceTheme,
 } from '../../../types/theme.js';
 import { SURFACE_COLOR_POLICY } from '../constants.js';
+
 import type { createSurfaceColorDiagnosticCollector } from './createSurfaceColorDiagnosticCollector.js';
 
 type Collector = ReturnType<typeof createSurfaceColorDiagnosticCollector>;

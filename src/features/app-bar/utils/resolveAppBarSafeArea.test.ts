@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import { resolveSafeAreaInsets } from '../../layout/utils/resolveSafeAreaInsets';
+
 import { resolveAppBarSafeArea } from './resolveAppBarSafeArea';
 
 test('delegates AppBar top safe-area padding to View without reapplying an ancestor inset', () => {

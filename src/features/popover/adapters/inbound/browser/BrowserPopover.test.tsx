@@ -125,9 +125,9 @@ async function renderBrowserPopover() {
       root.render(
         <BrowserPopover
           closeOnOutsidePress
+          anchor={({ toggle }) => <button onClick={toggle}>Open</button>}
           placement="top-end"
           testID="popover"
-          anchor={({ toggle }) => <button onClick={toggle}>Open</button>}
         >
           <span>Content</span>
         </BrowserPopover>,
@@ -163,13 +163,13 @@ async function renderNestedBrowserPopovers() {
         <OverlayProvider>
           <BrowserPopover
             closeOnOutsidePress
-            testID="outer"
             anchor={({ toggle }) => <button onClick={toggle}>Open outer</button>}
+            testID="outer"
           >
             <BrowserPopover
               closeOnOutsidePress
-              testID="inner"
               anchor={({ toggle }) => <button onClick={toggle}>Open inner</button>}
+              testID="inner"
             >
               <span>Inner content</span>
             </BrowserPopover>
@@ -195,7 +195,7 @@ async function clickButton(button: unknown, name: string): Promise<void> {
 }
 
 /*** Narrows a button from the isolated happy-dom document without mixing its DOM types. */
-function isButton(value: unknown): value is { click: () => void; textContent: string | null } {
+function isButton(value: unknown): value is { textContent: null | string; click: () => void } {
   return (
     typeof value === 'object' &&
     value !== null &&

@@ -10,17 +10,17 @@ export function useTabRegistration({
 }: {
   disabled: boolean;
   value: string;
-}): React.RefObject<React.ElementRef<typeof Pressable> | null> {
+}): React.RefObject<null | React.ElementRef<typeof Pressable>> {
   const { registerTab, unregisterTab } = useTabsContext();
-  const pressableRef = React.useRef<React.ElementRef<typeof Pressable> | null>(null);
+  const pressableRef = React.useRef<null | React.ElementRef<typeof Pressable>>(null);
 
   React.useEffect(() => {
     registerTab({
       disabled,
       focus: () => {
-        const focusable = pressableRef.current as unknown as {
+        const focusable = pressableRef.current as unknown as null | {
           focus?: (() => void) | undefined;
-        } | null;
+        };
         focusable?.focus?.();
       },
       value,

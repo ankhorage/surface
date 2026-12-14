@@ -1,5 +1,6 @@
-import type { ThemeConfig, ThemeGlobalTokenOverrides } from '@ankhorage/contracts';
 import { describe, expect, it } from 'bun:test';
+
+import type { ThemeConfig, ThemeGlobalTokenOverrides } from '@ankhorage/contracts';
 
 import { createTheme } from './createTheme';
 

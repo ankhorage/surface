@@ -17,6 +17,7 @@ import type {
   SurfaceColorDiagnostics,
   ThemeSemantics,
 } from '../../../types/theme.js';
+
 import { createSurfaceColorDiagnosticCollector } from './createSurfaceColorDiagnosticCollector.js';
 import { createSurfaceSemanticPolicy } from './createSurfaceSemanticPolicy.js';
 import { resolveRoleSemantics } from './resolveRoleSemantics.js';
@@ -48,8 +49,8 @@ interface ResolveSurfaceSemanticModelInput {
 
 /** Resolve the complete Surface-owned semantic model from canonical Color Theory output. */
 export function resolveSurfaceSemanticModel(input: ResolveSurfaceSemanticModelInput): {
-  semantics: ThemeSemantics;
   colorDiagnostics: SurfaceColorDiagnostics;
+  semantics: ThemeSemantics;
 } {
   const context = createResolutionContext(input);
   const roles = resolveSemanticRoles(context);

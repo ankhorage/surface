@@ -9,6 +9,6 @@ export function resolveFocusRingStyles(color: string, focused: boolean, isWeb: b
     shadowColor: color,
     shadowOpacity: 0.22,
     shadowRadius: 6,
-    shadowOffset: { width: 0, height: 0 },
+    shadowOffset: { height: 0, width: 0 },
   };
 }

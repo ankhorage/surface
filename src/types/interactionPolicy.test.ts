@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'bun:test';
 
 import type { PressableFeedback, PressableProps } from '../features/pressable/public';
+
 import type { InteractionPolicy, InteractionPolicyProps } from './interactionPolicy';
 
 const indexSource = readFileSync(new URL('../index.ts', import.meta.url), 'utf8');

@@ -73,7 +73,7 @@ test.each(['light', 'dark'] as const)(
 );
 
 /*** Render attached tabs and return their observable web presentation styles. */
-function renderAttachedStyles(mode: 'light' | 'dark', inverted: boolean) {
+function renderAttachedStyles(mode: 'dark' | 'light', inverted: boolean) {
   const markup = renderToStaticMarkup(
     <ThemeProvider initialMode={mode}>
       <ThemeScope inverted={inverted}>

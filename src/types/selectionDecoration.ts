@@ -4,7 +4,7 @@ import type { InteractionPolicy } from './interactionPolicy.js';
 
 /*** Describes selection input and decoration applied directly to a Surface layout target. */
 export interface SelectionDecoration {
+  selected: boolean;
   interactionPolicy?: InteractionPolicy;
   onPress?: (event: GestureResponderEvent) => void;
-  selected: boolean;
 }

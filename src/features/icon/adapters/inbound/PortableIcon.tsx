@@ -1,6 +1,6 @@
-import { FontAwesome } from '@react-native-vector-icons/fontawesome/static';
 import { FontAwesome5 } from '@react-native-vector-icons/fontawesome5/static';
 import { FontAwesome6 } from '@react-native-vector-icons/fontawesome6/static';
+import { FontAwesome } from '@react-native-vector-icons/fontawesome/static';
 import { Ionicons } from '@react-native-vector-icons/ionicons/static';
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons/static';
 import React from 'react';
@@ -63,7 +63,7 @@ type SharedIconProps = PortableIconPresentationProps & { style?: StyleProp<TextS
 const styles = StyleSheet.create({ bundledSvgImage: { height: '100%', width: '100%' } });
 
 /*** Resolves an SVG URI directly or through React Native's bundled-asset API. */
-function resolveSvgIconUri(source: SurfaceImageSource): string | null {
+function resolveSvgIconUri(source: SurfaceImageSource): null | string {
   if (typeof source === 'string') return source;
   if (isImageUriSource(source) && typeof source.uri === 'string') return source.uri;
   if (typeof Image.resolveAssetSource !== 'function') return null;

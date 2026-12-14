@@ -8,12 +8,12 @@ export interface SwitchProps extends Omit<
   PressableProps,
   'accessibilityRole' | 'accessibilityState' | 'children' | 'onPress' | 'style'
 > {
-  children?: React.ReactNode;
   checked?: boolean;
-  defaultChecked?: boolean;
-  onCheckedChange?: ((checked: boolean) => void) | undefined;
+  children?: React.ReactNode;
   color?: SurfaceColor;
-  size?: ControlSize;
+  defaultChecked?: boolean;
   invalid?: boolean;
+  onCheckedChange?: ((checked: boolean) => void) | undefined;
   readOnly?: boolean;
+  size?: ControlSize;
 }
