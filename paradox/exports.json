@@ -10,7 +10,7 @@
     "modulePath": "src/features/accordion/adapters/inbound/Accordion.tsx",
     "sourceLocation": {
       "filePath": "src/features/accordion/adapters/inbound/Accordion.tsx",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -48,7 +48,7 @@
     "modulePath": "src/features/accordion/adapters/inbound/AccordionContent.tsx",
     "sourceLocation": {
       "filePath": "src/features/accordion/adapters/inbound/AccordionContent.tsx",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -914,7 +914,7 @@
     "modulePath": "src/features/accordion/adapters/inbound/AccordionItem.tsx",
     "sourceLocation": {
       "filePath": "src/features/accordion/adapters/inbound/AccordionItem.tsx",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -3584,7 +3584,7 @@
     "modulePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
     "sourceLocation": {
       "filePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -4543,7 +4543,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 85,
+      "line": 86,
       "column": 1
     },
     "exportPaths": [
@@ -4678,14 +4678,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -4804,7 +4804,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -5263,7 +5263,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"error\" | \"success\" | \"warning\" | \"info\" | \"neutral\" | \"danger\" | undefined",
+        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
         "required": false,
         "description": null
       },
@@ -5291,7 +5291,7 @@
       {
         "name": "variant",
         "kind": "property",
-        "type": "\"solid\" | \"outline\" | \"soft\" | undefined",
+        "type": "\"outline\" | \"soft\" | \"solid\" | undefined",
         "required": false,
         "description": null
       }
@@ -5309,7 +5309,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 71,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -5433,7 +5433,7 @@
     "modulePath": "src/features/button/adapters/inbound/Button.tsx",
     "sourceLocation": {
       "filePath": "src/features/button/adapters/inbound/Button.tsx",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -5649,14 +5649,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -5747,7 +5747,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -6101,14 +6101,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -6164,7 +6164,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"error\" | \"success\" | \"warning\" | \"info\" | \"neutral\" | \"danger\" | undefined",
+        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
         "required": false,
         "description": null
       },
@@ -6262,7 +6262,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -6576,7 +6576,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 60,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -6711,7 +6711,7 @@
     "modulePath": "src/features/layout/adapters/inbound/Divider.tsx",
     "sourceLocation": {
       "filePath": "src/features/layout/adapters/inbound/Divider.tsx",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -6749,7 +6749,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 91,
+      "line": 92,
       "column": 1
     },
     "exportPaths": [
@@ -6800,14 +6800,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -6905,7 +6905,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -7321,7 +7321,7 @@
     "modulePath": "src/features/font/adapters/inbound/FontProvider.tsx",
     "sourceLocation": {
       "filePath": "src/features/font/adapters/inbound/FontProvider.tsx",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -7454,7 +7454,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 135,
+      "line": 136,
       "column": 1
     },
     "exportPaths": [
@@ -7485,7 +7485,7 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(width: number) => \"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+        "label": "(width: number) => \"base\" | \"lg\" | \"md\" | \"sm\" | \"xl\"",
         "parameters": [
           {
             "name": "width",
@@ -7494,7 +7494,7 @@
             "description": null
           }
         ],
-        "returnType": "\"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+        "returnType": "\"base\" | \"lg\" | \"md\" | \"sm\" | \"xl\"",
         "returnDescription": null
       }
     ],
@@ -7665,7 +7665,7 @@
     "modulePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
     "sourceLocation": {
       "filePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -7742,7 +7742,7 @@
     "modulePath": "src/features/layout/adapters/inbound/Grid.tsx",
     "sourceLocation": {
       "filePath": "src/features/layout/adapters/inbound/Grid.tsx",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -7780,7 +7780,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 97,
+      "line": 98,
       "column": 1
     },
     "exportPaths": [
@@ -7831,14 +7831,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -7957,7 +7957,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -8315,7 +8315,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"error\" | \"success\" | \"warning\" | \"info\" | \"neutral\" | \"danger\" | undefined",
+        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
         "required": false,
         "description": null
       },
@@ -8375,7 +8375,7 @@
     "modulePath": "src/features/icon/adapters/inbound/Icon.tsx",
     "sourceLocation": {
       "filePath": "src/features/icon/adapters/inbound/Icon.tsx",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -8413,7 +8413,7 @@
     "modulePath": "src/features/button/adapters/inbound/IconButton.tsx",
     "sourceLocation": {
       "filePath": "src/features/button/adapters/inbound/IconButton.tsx",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -8505,14 +8505,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -8554,7 +8554,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"error\" | \"success\" | \"warning\" | \"info\" | \"neutral\" | \"danger\" | undefined",
+        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
         "required": false,
         "description": null
       },
@@ -8645,7 +8645,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -9062,7 +9062,7 @@
       {
         "name": "fit",
         "kind": "property",
-        "type": "\"center\" | \"stretch\" | \"cover\" | \"contain\" | undefined",
+        "type": "\"center\" | \"stretch\" | \"contain\" | \"cover\" | undefined",
         "required": false,
         "description": null
       },
@@ -9634,7 +9634,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -9748,7 +9748,7 @@
     "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
     "sourceLocation": {
       "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -10279,14 +10279,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -10412,7 +10412,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -10759,14 +10759,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -10822,7 +10822,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"error\" | \"success\" | \"warning\" | \"info\" | \"neutral\" | \"danger\" | undefined",
+        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
         "required": false,
         "description": null
       },
@@ -10920,7 +10920,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -11237,11 +11237,11 @@
     ],
     "signatures": [
       {
-        "label": "(value: Responsive<T> | undefined, breakpoint: \"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\") => T | undefined",
+        "label": "(value: Responsive<T> | undefined, breakpoint: \"base\" | \"lg\" | \"md\" | \"sm\" | \"xl\") => T | undefined",
         "parameters": [
           {
             "name": "breakpoint",
-            "type": "\"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+            "type": "\"base\" | \"lg\" | \"md\" | \"sm\" | \"xl\"",
             "required": true,
             "description": null
           },
@@ -11340,7 +11340,7 @@
       {
         "name": "breakpoint",
         "kind": "property",
-        "type": "\"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+        "type": "\"base\" | \"lg\" | \"md\" | \"sm\" | \"xl\"",
         "required": true,
         "description": null
       },
@@ -11365,7 +11365,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 30,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -11500,7 +11500,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -11560,7 +11560,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 106,
+      "line": 107,
       "column": 1
     },
     "exportPaths": [
@@ -11686,14 +11686,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -12106,7 +12106,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -13153,7 +13153,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 79,
+      "line": 80,
       "column": 1
     },
     "exportPaths": [
@@ -13451,7 +13451,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 125,
+      "line": 126,
       "column": 1
     },
     "exportPaths": [
@@ -13501,7 +13501,7 @@
       {
         "name": "statusSwatches",
         "kind": "property",
-        "type": "Record<\"success\" | \"warning\" | \"info\" | \"danger\", ColorSwatchDiagnostics>",
+        "type": "Record<\"info\" | \"success\" | \"warning\" | \"danger\", ColorSwatchDiagnostics>",
         "required": true,
         "description": null
       },
@@ -13526,7 +13526,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 119,
+      "line": 120,
       "column": 1
     },
     "exportPaths": [
@@ -13563,7 +13563,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 109,
+      "line": 110,
       "column": 1
     },
     "exportPaths": [
@@ -13746,14 +13746,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -13837,7 +13837,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -14107,7 +14107,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 49,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
@@ -14208,7 +14208,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 230,
+      "line": 231,
       "column": 1
     },
     "exportPaths": [
@@ -14231,7 +14231,7 @@
       {
         "name": "colors",
         "kind": "property",
-        "type": "{ [key: string]: string; primary: string; secondary: string; accent: string; highlight: string; tertiary: string; quaternary: string; background: string; surface: string; text: string; textSecondary: string; border: string; error: string; success: string; warning: string; info: string; }",
+        "type": "{ [key: string]: string; accent: string; background: string; border: string; error: string; highlight: string; info: string; primary: string; quaternary: string; secondary: string; success: string; surface: string; tertiary: string; text: string; textSecondary: string; warning: string; }",
         "required": true,
         "description": null
       },
@@ -14252,7 +14252,7 @@
       {
         "name": "radii",
         "kind": "property",
-        "type": "{ [key: string]: number; none: 0; s: number; m: number; l: number; full: number; }",
+        "type": "{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }",
         "required": true,
         "description": null
       },
@@ -14266,14 +14266,14 @@
       {
         "name": "shadows",
         "kind": "property",
-        "type": "{ [key: string]: number; soft: number; medium: number; hard: number; }",
+        "type": "{ [key: string]: number; hard: number; medium: number; soft: number; }",
         "required": true,
         "description": null
       },
       {
         "name": "spacing",
         "kind": "property",
-        "type": "{ [key: string]: number; none: 0; xs: number; s: number; m: number; l: number; xl: number; xxl: number; }",
+        "type": "{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }",
         "required": true,
         "description": null
       },
@@ -14287,7 +14287,7 @@
       {
         "name": "typography",
         "kind": "property",
-        "type": "{ headings: Record<1 | 2 | 3 | 4 | 5 | 6, { size: number; lineHeight: number; weight: \"regular\" | \"medium\" | \"semiBold\" | \"bold\"; }>; sizes: { xs: number; s: number; m: number; l: number; xl: number; xxl: number; \"3xl\": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; [key: string]: number; }; weights: { thin: FontWeight; extraLight: FontWeight; light: FontWeight; regular: FontWeight; medium: FontWeight; semiBold: FontWeight; bold: FontWeight; extraBold: FontWeight; black: FontWeight; }; fonts: { normal: Record<FontWeight, string | undefined>; italic: Record<FontWeight, string | undefined>; }; }",
+        "type": "{ fonts: { italic: Record<FontWeight, string | undefined>; normal: Record<FontWeight, string | undefined>; }; headings: Record<1 | 2 | 3 | 4 | 5 | 6, { lineHeight: number; size: number; weight: \"bold\" | \"medium\" | \"regular\" | \"semiBold\"; }>; sizes: { \"3xl\": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; l: number; m: number; s: number; xl: number; xs: number; xxl: number; [key: string]: number; }; weights: { black: FontWeight; bold: FontWeight; extraBold: FontWeight; extraLight: FontWeight; light: FontWeight; medium: FontWeight; regular: FontWeight; semiBold: FontWeight; thin: FontWeight; }; }",
         "required": true,
         "description": null
       }
@@ -14487,14 +14487,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -14550,7 +14550,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"error\" | \"success\" | \"warning\" | \"info\" | \"neutral\" | \"danger\" | undefined",
+        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
         "required": false,
         "description": null
       },
@@ -14648,7 +14648,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -15097,14 +15097,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -15202,7 +15202,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -15564,14 +15564,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -15676,7 +15676,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },
@@ -17304,7 +17304,7 @@
       {
         "name": "textAlignVertical",
         "kind": "property",
-        "type": "\"auto\" | \"top\" | \"bottom\" | \"center\" | undefined",
+        "type": "\"auto\" | \"bottom\" | \"top\" | \"center\" | undefined",
         "required": false,
         "description": null
       },
@@ -17383,7 +17383,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"error\" | \"success\" | \"warning\" | \"info\" | \"neutral\" | \"danger\" | undefined",
+        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
         "required": false,
         "description": null
       },
@@ -17457,7 +17457,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 235,
+      "line": 236,
       "column": 1
     },
     "exportPaths": [
@@ -17479,7 +17479,7 @@
     "modulePath": "src/features/theme/adapters/inbound/ThemeProvider.tsx",
     "sourceLocation": {
       "filePath": "src/features/theme/adapters/inbound/ThemeProvider.tsx",
-      "line": 13,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -17517,7 +17517,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 245,
+      "line": 246,
       "column": 1
     },
     "exportPaths": [
@@ -17563,7 +17563,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 237,
+      "line": 238,
       "column": 1
     },
     "exportPaths": [
@@ -17624,7 +17624,7 @@
     "modulePath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
     "sourceLocation": {
       "filePath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
-      "line": 11,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -17662,7 +17662,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 251,
+      "line": 252,
       "column": 1
     },
     "exportPaths": [
@@ -17715,7 +17715,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 91,
+      "line": 92,
       "column": 1
     },
     "exportPaths": [
@@ -17851,7 +17851,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 138,
+      "line": 139,
       "column": 1
     },
     "exportPaths": [
@@ -17874,14 +17874,14 @@
       {
         "name": "colors",
         "kind": "property",
-        "type": "{ [key: string]: string; primary: string; secondary: string; accent: string; highlight: string; tertiary: string; quaternary: string; background: string; surface: string; text: string; textSecondary: string; border: string; error: string; success: string; warning: string; info: string; }",
+        "type": "{ [key: string]: string; accent: string; background: string; border: string; error: string; highlight: string; info: string; primary: string; quaternary: string; secondary: string; success: string; surface: string; tertiary: string; text: string; textSecondary: string; warning: string; }",
         "required": true,
         "description": null
       },
       {
         "name": "radii",
         "kind": "property",
-        "type": "{ [key: string]: number; none: 0; s: number; m: number; l: number; full: number; }",
+        "type": "{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }",
         "required": true,
         "description": null
       },
@@ -17895,14 +17895,14 @@
       {
         "name": "shadows",
         "kind": "property",
-        "type": "{ [key: string]: number; soft: number; medium: number; hard: number; }",
+        "type": "{ [key: string]: number; hard: number; medium: number; soft: number; }",
         "required": true,
         "description": null
       },
       {
         "name": "spacing",
         "kind": "property",
-        "type": "{ [key: string]: number; none: 0; xs: number; s: number; m: number; l: number; xl: number; xxl: number; }",
+        "type": "{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }",
         "required": true,
         "description": null
       },
@@ -17916,7 +17916,7 @@
       {
         "name": "typography",
         "kind": "property",
-        "type": "{ headings: Record<1 | 2 | 3 | 4 | 5 | 6, { size: number; lineHeight: number; weight: \"regular\" | \"medium\" | \"semiBold\" | \"bold\"; }>; sizes: { xs: number; s: number; m: number; l: number; xl: number; xxl: number; \"3xl\": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; [key: string]: number; }; weights: { thin: FontWeight; extraLight: FontWeight; light: FontWeight; regular: FontWeight; medium: FontWeight; semiBold: FontWeight; bold: FontWeight; extraBold: FontWeight; black: FontWeight; }; fonts: { normal: Record<FontWeight, string | undefined>; italic: Record<FontWeight, string | undefined>; }; }",
+        "type": "{ fonts: { italic: Record<FontWeight, string | undefined>; normal: Record<FontWeight, string | undefined>; }; headings: Record<1 | 2 | 3 | 4 | 5 | 6, { lineHeight: number; size: number; weight: \"bold\" | \"medium\" | \"regular\" | \"semiBold\"; }>; sizes: { \"3xl\": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; l: number; m: number; s: number; xl: number; xs: number; xxl: number; [key: string]: number; }; weights: { black: FontWeight; bold: FontWeight; extraBold: FontWeight; extraLight: FontWeight; light: FontWeight; medium: FontWeight; regular: FontWeight; semiBold: FontWeight; thin: FontWeight; }; }",
         "required": true,
         "description": null
       }
@@ -18154,7 +18154,7 @@
     "modulePath": "src/features/toast/adapters/inbound/ToastProvider.tsx",
     "sourceLocation": {
       "filePath": "src/features/toast/adapters/inbound/ToastProvider.tsx",
-      "line": 13,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -18331,7 +18331,7 @@
       {
         "name": "placement",
         "kind": "property",
-        "type": "\"top\" | \"bottom\" | undefined",
+        "type": "\"bottom\" | \"top\" | undefined",
         "required": false,
         "description": null
       },
@@ -18365,9 +18365,9 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "() => \"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+        "label": "() => \"base\" | \"lg\" | \"md\" | \"sm\" | \"xl\"",
         "parameters": [],
-        "returnType": "\"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+        "returnType": "\"base\" | \"lg\" | \"md\" | \"sm\" | \"xl\"",
         "returnDescription": null
       }
     ],
@@ -18416,7 +18416,7 @@
     "modulePath": "src/features/theme/adapters/inbound/useTheme.ts",
     "sourceLocation": {
       "filePath": "src/features/theme/adapters/inbound/useTheme.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -18478,7 +18478,7 @@
     "modulePath": "src/features/layout/adapters/inbound/View.tsx",
     "sourceLocation": {
       "filePath": "src/features/layout/adapters/inbound/View.tsx",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -18516,7 +18516,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 73,
+      "line": 74,
       "column": 1
     },
     "exportPaths": [
@@ -18567,14 +18567,14 @@
       {
         "name": "align",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\"> | undefined",
+        "type": "Responsive<\"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\"> | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "alignSelf",
         "kind": "property",
-        "type": "Responsive<\"auto\" | \"flex-start\" | \"center\" | \"flex-end\" | \"stretch\" | \"baseline\" | undefined>",
+        "type": "Responsive<\"auto\" | \"baseline\" | \"center\" | \"flex-end\" | \"flex-start\" | \"stretch\" | undefined>",
         "required": false,
         "description": null
       },
@@ -18679,7 +18679,7 @@
       {
         "name": "justify",
         "kind": "property",
-        "type": "Responsive<\"flex-start\" | \"center\" | \"flex-end\" | \"space-between\" | \"space-around\" | \"space-evenly\"> | undefined",
+        "type": "Responsive<\"center\" | \"flex-end\" | \"flex-start\" | \"space-around\" | \"space-between\" | \"space-evenly\"> | undefined",
         "required": false,
         "description": null
       },

@@ -2,7 +2,7 @@
 
 ## Accordion
 
-Source: `src/features/accordion/adapters/inbound/Accordion.tsx:14:1`
+Source: `src/features/accordion/adapters/inbound/Accordion.tsx:15:1`
 
 Coordinates controlled or uncontrolled accordion expansion state.
 
@@ -134,7 +134,7 @@ Export paths: `src/index.ts`
 
 ## AccordionContent
 
-Source: `src/features/accordion/adapters/inbound/AccordionContent.tsx:8:1`
+Source: `src/features/accordion/adapters/inbound/AccordionContent.tsx:9:1`
 
 Renders an accordion item's content when expanded or force-mounted.
 
@@ -260,7 +260,7 @@ Export paths: `src/index.ts`
 
 ## AccordionItem
 
-Source: `src/features/accordion/adapters/inbound/AccordionItem.tsx:9:1`
+Source: `src/features/accordion/adapters/inbound/AccordionItem.tsx:10:1`
 
 Provides one accordion item's value, state, and trigger/content identifiers.
 
@@ -388,7 +388,7 @@ Export paths: `src/index.ts`
 
 ## AccordionTrigger
 
-Source: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx:8:1`
+Source: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx:9:1`
 
 Renders the accessible button that toggles its owning accordion item.
 
@@ -540,7 +540,7 @@ Export paths: `src/index.ts`
 | accessibilityRole | `ReactNativeViewProps['accessibilityRole'] \| undefined` | no | — |  |
 | accessibilityState | `ReactNativeViewProps['accessibilityState'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -550,7 +550,7 @@ Export paths: `src/index.ts`
 | children | `React.ReactNode \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | contentStyle | `StyleProp<ViewStyle> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | divider | `boolean \| undefined` | no | `false` |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
@@ -559,7 +559,7 @@ Export paths: `src/index.ts`
 | gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | height | `Responsive<number \| string> \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | leading | `React.ReactNode \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
@@ -614,11 +614,11 @@ Export paths: `src/index.ts`
 | content | `React.ReactNode \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | `'s'` |  |
 | testID | `string \| undefined` | no | — |  |
-| variant | `Extract<ButtonVariant, 'solid' \| 'soft' \| 'outline'> \| undefined` | no | `'soft'` |  |
+| variant | `Extract<ButtonVariant, 'outline' \| 'soft' \| 'solid'> \| undefined` | no | `'soft'` |  |
 
 ## Button
 
-Source: `src/features/button/adapters/inbound/Button.tsx:6:1`
+Source: `src/features/button/adapters/inbound/Button.tsx:7:1`
 
 Renders the primary Surface action control with semantic visual states.
 
@@ -631,7 +631,7 @@ Export paths: `src/index.ts`
 | accessibilityRole | `AccessibilityRole \| undefined` | no | — |  |
 | accessibilityState | `AccessibilityState \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -641,7 +641,7 @@ Export paths: `src/index.ts`
 | children | `React.ReactNode \| undefined` | no | — |  |
 | color | `SurfaceColor \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
 | feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
@@ -653,7 +653,7 @@ Export paths: `src/index.ts`
 | height | `Responsive<number \| string> \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | labelWeight | `ButtonLabelWeight \| undefined` | no | — |  |
 | leadingIcon | `ButtonIconSpec \| undefined` | no | — |  |
@@ -713,13 +713,13 @@ Export paths: `src/index.ts`
 | accessibilityRole | `ReactNativeViewProps['accessibilityRole'] \| undefined` | no | — |  |
 | accessibilityState | `ReactNativeViewProps['accessibilityState'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | `false` |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
@@ -728,7 +728,7 @@ Export paths: `src/index.ts`
 | gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | height | `Responsive<number \| string> \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -781,7 +781,7 @@ Export paths: `src/index.ts`
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -793,7 +793,7 @@ Export paths: `src/index.ts`
 | color | `SurfaceColor \| undefined` | no | `'primary'` |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | defaultChecked | `boolean \| undefined` | no | `false` |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | `false` |  |
 | feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
@@ -805,7 +805,7 @@ Export paths: `src/index.ts`
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | invalid | `boolean \| undefined` | no | `false` |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -847,7 +847,7 @@ Export paths: `src/index.ts`
 
 ## Divider
 
-Source: `src/features/layout/adapters/inbound/Divider.tsx:7:1`
+Source: `src/features/layout/adapters/inbound/Divider.tsx:8:1`
 
 Renders a horizontal or vertical separator using layout tokens.
 
@@ -860,7 +860,7 @@ Export paths: `src/index.ts`
 | accessibilityRole | `ReactNativeViewProps['accessibilityRole'] \| undefined` | no | — |  |
 | accessibilityState | `ReactNativeViewProps['accessibilityState'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -869,14 +869,14 @@ Export paths: `src/index.ts`
 | children | `React.ReactNode \| undefined` | no | — |  |
 | color | `ColorValue \| undefined` | no | `'border'` |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
 | flexShrink | `Responsive<number> \| undefined` | no | — |  |
 | gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -937,7 +937,7 @@ Export paths: `src/index.ts`
 
 ## FontProvider
 
-Source: `src/features/font/adapters/inbound/FontProvider.tsx:7:1`
+Source: `src/features/font/adapters/inbound/FontProvider.tsx:8:1`
 
 Provide loaded-font state and the active font id to Surface theme composition.
 
@@ -945,14 +945,14 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| activeFontId | `string \| null \| undefined` | no | — |  |
+| activeFontId | `null \| string \| undefined` | no | — |  |
 | children | `ReactNode \| undefined` | no | — |  |
 | fontsLoaded | `boolean` | yes | — |  |
 | onActiveFontChange | `(id: string) => void \| undefined` | no | — |  |
 
 ## GradientRendererProvider
 
-Source: `src/features/background/adapters/inbound/GradientRendererProvider.tsx:7:1`
+Source: `src/features/background/adapters/inbound/GradientRendererProvider.tsx:8:1`
 
 Supplies the host gradient renderer; Surface never renders gradients itself.
 
@@ -965,7 +965,7 @@ Export paths: `src/index.ts`
 
 ## Grid
 
-Source: `src/features/layout/adapters/inbound/Grid.tsx:11:1`
+Source: `src/features/layout/adapters/inbound/Grid.tsx:12:1`
 
 Lays out children in a responsive wrapping grid.
 
@@ -978,7 +978,7 @@ Export paths: `src/index.ts`
 | accessibilityRole | `ReactNativeViewProps['accessibilityRole'] \| undefined` | no | — |  |
 | accessibilityState | `ReactNativeViewProps['accessibilityState'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -989,7 +989,7 @@ Export paths: `src/index.ts`
 | colGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | cols | `Responsive<number> \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -997,7 +997,7 @@ Export paths: `src/index.ts`
 | gap | `Responsive<SpaceValue> \| undefined` | no | `0` |  |
 | height | `Responsive<number \| string> \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -1046,7 +1046,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| align | `'auto' \| 'left' \| 'right' \| 'center' \| 'justify' \| undefined` | no | — |  |
+| align | `'auto' \| 'center' \| 'justify' \| 'left' \| 'right' \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
 | color | `SurfaceColor \| undefined` | no | — |  |
 | emphasis | `SurfaceEmphasis \| undefined` | no | `'default'` |  |
@@ -1058,7 +1058,7 @@ Export paths: `src/index.ts`
 
 ## Icon
 
-Source: `src/features/icon/adapters/inbound/Icon.tsx:6:1`
+Source: `src/features/icon/adapters/inbound/Icon.tsx:7:1`
 
 Renders a theme-aware font or SVG icon through the portable icon adapter.
 
@@ -1067,16 +1067,16 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | color | `keyof SurfaceTheme['colors'] \| string \| undefined` | no | — |  |
-| name | `IoniconsIconName \| undefined` | no | — |  |
-| provider | `'Ionicons' \| undefined` | no | — |  |
+| name | `FontAwesome5BrandIconName \| undefined` | no | — |  |
+| provider | `'FontAwesome5' \| undefined` | no | — |  |
 | size | `keyof SurfaceTheme['spacing'] \| number \| undefined` | no | — |  |
 | style | `StyleProp<TextStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
-| variant | `never \| undefined` | no | — |  |
+| variant | `'brand' \| undefined` | no | — |  |
 
 ## IconButton
 
-Source: `src/features/button/adapters/inbound/IconButton.tsx:8:1`
+Source: `src/features/button/adapters/inbound/IconButton.tsx:9:1`
 
 Renders a compact accessible icon-only action control through the canonical Button.
 
@@ -1089,7 +1089,7 @@ Export paths: `src/index.ts`
 | accessibilityRole | `AccessibilityRole \| undefined` | no | — |  |
 | accessibilityState | `AccessibilityState \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -1098,7 +1098,7 @@ Export paths: `src/index.ts`
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | color | `SurfaceColor \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
 | feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
@@ -1110,7 +1110,7 @@ Export paths: `src/index.ts`
 | icon | `IconSource` | yes | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -1163,13 +1163,13 @@ Export paths: `src/index.ts`
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | alt | `string \| undefined` | no | — |  |
 | aspectRatio | `number \| undefined` | no | — |  |
-| fallbackSource | `SurfaceImageSource \| null \| undefined` | no | — |  |
+| fallbackSource | `null \| SurfaceImageSource \| undefined` | no | — |  |
 | fit | `ImageFit \| undefined` | no | — |  |
 | height | `number \| string \| undefined` | no | — |  |
 | onError | `ReactNativeImageProps['onError'] \| undefined` | no | — |  |
-| radius | `number \| keyof SurfaceTheme['radii'] \| undefined` | no | — |  |
+| radius | `keyof SurfaceTheme['radii'] \| number \| undefined` | no | — |  |
 | resizeMode | `ImageResizeMode \| undefined` | no | — |  |
-| source | `SurfaceImageSource \| null \| undefined` | no | — |  |
+| source | `null \| SurfaceImageSource \| undefined` | no | — |  |
 | style | `StyleProp<ImageStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | width | `number \| string \| undefined` | no | — |  |
@@ -1482,7 +1482,7 @@ Export paths: `src/index.ts`
 
 ## Popover
 
-Source: `src/features/popover/adapters/inbound/Popover.tsx:9:1`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:10:1`
 
 Renders anchored overlay content through the shared Surface overlay stack.
 
@@ -1533,16 +1533,16 @@ Export paths: `src/index.ts`
 | accessibilityRole | `AccessibilityRole \| undefined` | no | `'button'` |  |
 | accessibilityState | `AccessibilityState \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
 | borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
-| children | `React.ReactNode \| ((state: InteractionState) => React.ReactNode) \| undefined` | no | — |  |
+| children | `((state: InteractionState) => React.ReactNode) \| React.ReactNode \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | `false` |  |
 | feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
@@ -1553,7 +1553,7 @@ Export paths: `src/index.ts`
 | height | `Responsive<number \| string> \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | `'enabled'` |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -1605,7 +1605,7 @@ Export paths: `src/index.ts`
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -1617,7 +1617,7 @@ Export paths: `src/index.ts`
 | color | `SurfaceColor \| undefined` | no | `'primary'` |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | defaultChecked | `boolean \| undefined` | no | `false` |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | `false` |  |
 | feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
@@ -1629,7 +1629,7 @@ Export paths: `src/index.ts`
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | invalid | `boolean \| undefined` | no | `false` |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -1713,7 +1713,7 @@ Export paths: `src/index.ts`
 | accessibilityValue | `AccessibilityValue \| undefined` | no | — |  |
 | accessibilityViewIsModal | `boolean \| undefined` | no | — |  |
 | accessible | `boolean \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | alwaysBounceHorizontal | `boolean \| undefined` | no | — |  |
 | alwaysBounceVertical | `boolean \| undefined` | no | — |  |
@@ -1751,7 +1751,7 @@ Export paths: `src/index.ts`
 | contentInsetAdjustmentBehavior | `("automatic" \| "scrollableAxes" \| "never" \| "always") \| undefined` | no | — |  |
 | contentOffset | `PointProp \| undefined` | no | — |  |
 | decelerationRate | `DecelerationRateType \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | directionalLockEnabled | `boolean \| undefined` | no | — |  |
 | disableIntervalMomentum | `boolean \| undefined` | no | — |  |
 | disableScrollViewPanResponder | `boolean \| undefined` | no | — |  |
@@ -1777,7 +1777,7 @@ Export paths: `src/index.ts`
 | innerViewRef | `React.Ref<InnerViewInstance> \| undefined` | no | — |  |
 | invertStickyHeaders | `boolean \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | keyboardDismissMode | `("none" \| "on-drag" \| "interactive") \| undefined` | no | — |  |
 | keyboardShouldPersistTaps | `("always" \| "never" \| "handled") \| undefined` | no | — |  |
@@ -1959,13 +1959,13 @@ Export paths: `src/index.ts`
 | accessibilityRole | `ReactNativeViewProps['accessibilityRole'] \| undefined` | no | — |  |
 | accessibilityState | `ReactNativeViewProps['accessibilityState'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -1973,7 +1973,7 @@ Export paths: `src/index.ts`
 | gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | height | `Responsive<number \| string> \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -2025,7 +2025,7 @@ Export paths: `src/index.ts`
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -2037,7 +2037,7 @@ Export paths: `src/index.ts`
 | color | `SurfaceColor \| undefined` | no | `'primary'` |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | defaultChecked | `boolean \| undefined` | no | `false` |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | `false` |  |
 | feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
@@ -2049,7 +2049,7 @@ Export paths: `src/index.ts`
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | invalid | `boolean \| undefined` | no | `false` |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -2130,7 +2130,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
 | borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -2138,7 +2138,7 @@ Export paths: `src/index.ts`
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -2146,7 +2146,7 @@ Export paths: `src/index.ts`
 | gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | height | `Responsive<number \| string> \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -2191,7 +2191,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
 | borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -2200,7 +2200,7 @@ Export paths: `src/index.ts`
 | children | `React.ReactNode \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | defaultValue | `string \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -2208,7 +2208,7 @@ Export paths: `src/index.ts`
 | gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | height | `Responsive<number \| string> \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -2469,7 +2469,7 @@ Export paths: `src/index.ts`
 
 ## ThemeProvider
 
-Source: `src/features/theme/adapters/inbound/ThemeProvider.tsx:13:1`
+Source: `src/features/theme/adapters/inbound/ThemeProvider.tsx:15:1`
 
 Install the app-level Surface theme together with global responsive and overlay runtime.
 
@@ -2483,7 +2483,7 @@ Export paths: `src/index.ts`
 
 ## ThemeScope
 
-Source: `src/features/theme/adapters/inbound/ThemeScope.tsx:11:1`
+Source: `src/features/theme/adapters/inbound/ThemeScope.tsx:13:1`
 
 Apply nested theme, mode, or inherited surface-polarity overrides without remounting providers.
 
@@ -2515,7 +2515,7 @@ Export paths: `src/index.ts`
 
 ## ToastProvider
 
-Source: `src/features/toast/adapters/inbound/ToastProvider.tsx:13:1`
+Source: `src/features/toast/adapters/inbound/ToastProvider.tsx:14:1`
 
 Provides the toast runtime context and renders its shared portal host.
 
@@ -2540,12 +2540,12 @@ Export paths: `src/index.ts`
 | content | `React.ReactNode \| undefined` | no | — |  |
 | delay | `number \| undefined` | no | `150` |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | `'enabled'` |  |
-| placement | `'top' \| 'bottom' \| undefined` | no | `'top'` |  |
+| placement | `'bottom' \| 'top' \| undefined` | no | `'top'` |  |
 | testID | `string \| undefined` | no | — |  |
 
 ## View
 
-Source: `src/features/layout/adapters/inbound/View.tsx:16:1`
+Source: `src/features/layout/adapters/inbound/View.tsx:17:1`
 
 Renders the token-aware responsive Surface adapter for React Native View.
 
@@ -2558,7 +2558,7 @@ Export paths: `src/index.ts`
 | accessibilityRole | `ReactNativeViewProps['accessibilityRole'] \| undefined` | no | — |  |
 | accessibilityState | `ReactNativeViewProps['accessibilityState'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
-| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
 | bg | `Responsive<ColorValue> \| undefined` | no | — |  |
@@ -2567,7 +2567,7 @@ Export paths: `src/index.ts`
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
-| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -2575,7 +2575,7 @@ Export paths: `src/index.ts`
 | gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | height | `Responsive<number \| string> \| undefined` | no | — |  |
 | justify | `Responsive<
-    'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
   > \| undefined` | no | — |  |
 | left | `Responsive<number> \| undefined` | no | — |  |
 | m | `Responsive<SpaceValue> \| undefined` | no | — |  |

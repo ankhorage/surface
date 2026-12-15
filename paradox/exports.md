@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/features/accordion/adapters/inbound/Accordion.tsx`
-Source: `src/features/accordion/adapters/inbound/Accordion.tsx:14:1`
+Source: `src/features/accordion/adapters/inbound/Accordion.tsx:15:1`
 
 Coordinates controlled or uncontrolled accordion expansion state.
 
@@ -18,7 +18,7 @@ Coordinates controlled or uncontrolled accordion expansion state.
 
 Kind: `function`
 Module: `src/features/accordion/adapters/inbound/AccordionContent.tsx`
-Source: `src/features/accordion/adapters/inbound/AccordionContent.tsx:8:1`
+Source: `src/features/accordion/adapters/inbound/AccordionContent.tsx:9:1`
 
 Renders an accordion item's content when expanded or force-mounted.
 
@@ -168,7 +168,7 @@ Source: `src/types/accordion.ts:48:1`
 
 Kind: `function`
 Module: `src/features/accordion/adapters/inbound/AccordionItem.tsx`
-Source: `src/features/accordion/adapters/inbound/AccordionItem.tsx:9:1`
+Source: `src/features/accordion/adapters/inbound/AccordionItem.tsx:10:1`
 
 Provides one accordion item's value, state, and trigger/content identifiers.
 
@@ -598,7 +598,7 @@ Source: `src/types/accordion.ts:13:1`
 
 Kind: `function`
 Module: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx`
-Source: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx:8:1`
+Source: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx:9:1`
 
 Renders the accessible button that toggles its owning accordion item.
 
@@ -761,7 +761,7 @@ Source: `src/types/accordion.ts:37:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:85:1`
+Source: `src/types/theme.ts:86:1`
 
 ### Members
 
@@ -822,8 +822,8 @@ Source: `src/types/app-bar.ts:6:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -840,7 +840,7 @@ Source: `src/types/app-bar.ts:6:1`
 | flexShrink | property | `Responsive<number> \| undefined` | no |  |
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | leading | property | `React.ReactNode` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -953,17 +953,17 @@ Source: `src/types/badge.ts:7:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| color | property | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "error" \| "success" \| "warning" \| "info" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
 | content | property | `React.ReactNode` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
-| variant | property | `"solid" \| "outline" \| "soft" \| undefined` | no |  |
+| variant | property | `"outline" \| "soft" \| "solid" \| undefined` | no |  |
 
 ## BorderSemantics
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:71:1`
+Source: `src/types/theme.ts:72:1`
 
 ### Members
 
@@ -997,7 +997,7 @@ Source: `src/core/responsive/breakpoints.ts:1:14`
 
 Kind: `function`
 Module: `src/features/button/adapters/inbound/Button.tsx`
-Source: `src/features/button/adapters/inbound/Button.tsx:6:1`
+Source: `src/features/button/adapters/inbound/Button.tsx:7:1`
 
 Renders the primary Surface action control with semantic visual states.
 
@@ -1076,8 +1076,8 @@ Source: `src/types/card.ts:5:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
@@ -1090,7 +1090,7 @@ Source: `src/types/card.ts:5:1`
 | flexShrink | property | `Responsive<number> \| undefined` | no |  |
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -1182,8 +1182,8 @@ Source: `src/types/checkbox.ts:7:1`
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -1191,7 +1191,7 @@ Source: `src/types/checkbox.ts:7:1`
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | checked | property | `boolean \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "error" \| "success" \| "warning" \| "info" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
@@ -1205,7 +1205,7 @@ Source: `src/types/checkbox.ts:7:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | invalid | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -1261,7 +1261,7 @@ Source: `src/types/background.ts:20:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:60:1`
+Source: `src/types/theme.ts:61:1`
 
 ### Members
 
@@ -1297,7 +1297,7 @@ Resolve canonical theme source into a normal or inverted Surface runtime theme.
 
 Kind: `function`
 Module: `src/features/layout/adapters/inbound/Divider.tsx`
-Source: `src/features/layout/adapters/inbound/Divider.tsx:7:1`
+Source: `src/features/layout/adapters/inbound/Divider.tsx:8:1`
 
 Renders a horizontal or vertical separator using layout tokens.
 
@@ -1321,7 +1321,7 @@ Renders a horizontal or vertical separator using layout tokens.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:91:1`
+Source: `src/types/layout.ts:92:1`
 
 ### Members
 
@@ -1332,8 +1332,8 @@ Source: `src/types/layout.ts:91:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -1347,7 +1347,7 @@ Source: `src/types/layout.ts:91:1`
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
 | flexShrink | property | `Responsive<number> \| undefined` | no |  |
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -1449,7 +1449,7 @@ Source: `src/types/icon.ts:26:1`
 
 Kind: `function`
 Module: `src/features/font/adapters/inbound/FontProvider.tsx`
-Source: `src/features/font/adapters/inbound/FontProvider.tsx:7:1`
+Source: `src/features/font/adapters/inbound/FontProvider.tsx:8:1`
 
 Provide loaded-font state and the active font id to Surface theme composition.
 
@@ -1502,7 +1502,7 @@ Source: `src/types/font.ts:3:1`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:135:1`
+Source: `src/types/theme.ts:136:1`
 
 ## getBreakpointFromWidth
 
@@ -1512,9 +1512,9 @@ Source: `src/core/responsive/getBreakpointFromWidth.ts:4:1`
 
 ### Signatures
 
-- `(width: number) => "base" | "sm" | "md" | "lg" | "xl"`
+- `(width: number) => "base" | "lg" | "md" | "sm" | "xl"`
   - width: `number`
-  - returns: `"base" | "sm" | "md" | "lg" | "xl"`
+  - returns: `"base" | "lg" | "md" | "sm" | "xl"`
 
 ## GradientBackgroundLayer
 
@@ -1559,7 +1559,7 @@ Source: `src/types/background.ts:48:1`
 
 Kind: `function`
 Module: `src/features/background/adapters/inbound/GradientRendererProvider.tsx`
-Source: `src/features/background/adapters/inbound/GradientRendererProvider.tsx:7:1`
+Source: `src/features/background/adapters/inbound/GradientRendererProvider.tsx:8:1`
 
 Supplies the host gradient renderer; Surface never renders gradients itself.
 
@@ -1586,7 +1586,7 @@ Source: `src/types/background.ts:60:1`
 
 Kind: `function`
 Module: `src/features/layout/adapters/inbound/Grid.tsx`
-Source: `src/features/layout/adapters/inbound/Grid.tsx:11:1`
+Source: `src/features/layout/adapters/inbound/Grid.tsx:12:1`
 
 Lays out children in a responsive wrapping grid.
 
@@ -1616,7 +1616,7 @@ Lays out children in a responsive wrapping grid.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:97:1`
+Source: `src/types/layout.ts:98:1`
 
 ### Members
 
@@ -1627,8 +1627,8 @@ Source: `src/types/layout.ts:97:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -1645,7 +1645,7 @@ Source: `src/types/layout.ts:97:1`
 | flexShrink | property | `Responsive<number> \| undefined` | no |  |
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -1733,7 +1733,7 @@ Source: `src/types/typography.ts:12:1`
 | --- | --- | --- | --- | --- |
 | align | property | `"auto" \| "justify" \| "left" \| "right" \| "center" \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "error" \| "success" \| "warning" \| "info" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
 | emphasis | property | `"default" \| "subtle" \| "muted" \| "inverse" \| undefined` | no |  |
 | i18nKey | property | `string \| undefined` | no |  |
 | level | property | `HeadingLevel \| undefined` | no |  |
@@ -1745,7 +1745,7 @@ Source: `src/types/typography.ts:12:1`
 
 Kind: `function`
 Module: `src/features/icon/adapters/inbound/Icon.tsx`
-Source: `src/features/icon/adapters/inbound/Icon.tsx:6:1`
+Source: `src/features/icon/adapters/inbound/Icon.tsx:7:1`
 
 Renders a theme-aware font or SVG icon through the portable icon adapter.
 
@@ -1759,7 +1759,7 @@ Renders a theme-aware font or SVG icon through the portable icon adapter.
 
 Kind: `function`
 Module: `src/features/button/adapters/inbound/IconButton.tsx`
-Source: `src/features/button/adapters/inbound/IconButton.tsx:8:1`
+Source: `src/features/button/adapters/inbound/IconButton.tsx:9:1`
 
 Renders a compact accessible icon-only action control through the canonical Button.
 
@@ -1784,14 +1784,14 @@ Source: `src/types/button.ts:42:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
-| color | property | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "error" \| "success" \| "warning" \| "info" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
@@ -1804,7 +1804,7 @@ Source: `src/types/button.ts:42:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | icon | property | `IconSource` | yes |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -1919,7 +1919,7 @@ Source: `src/types/background.ts:26:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| fit | property | `"center" \| "stretch" \| "cover" \| "contain" \| undefined` | no |  |
+| fit | property | `"center" \| "stretch" \| "contain" \| "cover" \| undefined` | no |  |
 | source | property | `SurfaceImageSource` | yes |  |
 | type | property | `"image"` | yes |  |
 
@@ -2079,7 +2079,7 @@ Source: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts:13
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:14:1`
+Source: `src/types/theme.ts:15:1`
 
 ### Members
 
@@ -2103,7 +2103,7 @@ Source: `src/types/theme.ts:14:1`
 
 Kind: `function`
 Module: `src/features/popover/adapters/inbound/Popover.tsx`
-Source: `src/features/popover/adapters/inbound/Popover.tsx:9:1`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:10:1`
 
 Renders anchored overlay content through the shared Surface overlay stack.
 
@@ -2286,8 +2286,8 @@ Source: `src/types/pressable.ts:17:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -2305,7 +2305,7 @@ Source: `src/types/pressable.ts:17:1`
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -2396,8 +2396,8 @@ Source: `src/types/radio.ts:7:1`
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -2405,7 +2405,7 @@ Source: `src/types/radio.ts:7:1`
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | checked | property | `boolean \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "error" \| "success" \| "warning" \| "info" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
@@ -2419,7 +2419,7 @@ Source: `src/types/radio.ts:7:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | invalid | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -2479,8 +2479,8 @@ Source: `src/core/responsive/resolve.ts:8:1`
 
 ### Signatures
 
-- `(value: Responsive<T> | undefined, breakpoint: "base" | "sm" | "md" | "lg" | "xl") => T | undefined`
-  - breakpoint: `"base" | "sm" | "md" | "lg" | "xl"`
+- `(value: Responsive<T> | undefined, breakpoint: "base" | "lg" | "md" | "sm" | "xl") => T | undefined`
+  - breakpoint: `"base" | "lg" | "md" | "sm" | "xl"`
   - value: `Responsive<T> | undefined`
   - returns: `T | undefined`
 
@@ -2512,14 +2512,14 @@ Source: `src/core/responsive/types.ts:7:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| breakpoint | property | `"base" \| "sm" \| "md" \| "lg" \| "xl"` | yes |  |
+| breakpoint | property | `"base" \| "lg" \| "md" \| "sm" \| "xl"` | yes |  |
 | width | property | `number` | yes |  |
 
 ## RoleSemantics
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:30:1`
+Source: `src/types/theme.ts:31:1`
 
 ### Members
 
@@ -2546,7 +2546,7 @@ Source: `src/types/theme.ts:30:1`
 
 Kind: `unknown`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:21:1`
+Source: `src/types/layout.ts:22:1`
 
 ## ScrollView
 
@@ -2566,7 +2566,7 @@ Renders the token-aware responsive Surface adapter for React Native ScrollView.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:106:1`
+Source: `src/types/layout.ts:107:1`
 
 ### Members
 
@@ -2588,8 +2588,8 @@ Source: `src/types/layout.ts:106:1`
 | accessibilityValue | property | `Readonly<{ min?: number \| undefined; max?: number \| undefined; now?: number \| undefined; text?: string \| undefined; }> \| undefined` | no |  |
 | accessibilityViewIsModal | property | `boolean \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | alwaysBounceHorizontal | property | `boolean \| undefined` | no |  |
 | alwaysBounceVertical | property | `boolean \| undefined` | no |  |
 | aria-busy | property | `boolean \| undefined` | no |  |
@@ -2648,7 +2648,7 @@ Source: `src/types/layout.ts:106:1`
 | indicatorStyle | property | `"default" \| "black" \| "white" \| undefined` | no |  |
 | innerViewRef | property | `React.Ref<import("../../../src/private/webapis/dom/nodes/ReactNativeElement").default> \| undefined` | no |  |
 | invertStickyHeaders | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | keyboardDismissMode | property | `"none" \| "on-drag" \| "interactive" \| undefined` | no |  |
 | keyboardShouldPersistTaps | property | `"never" \| "always" \| "handled" \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
@@ -2801,7 +2801,7 @@ Source: `src/types/layout.ts:106:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:79:1`
+Source: `src/types/theme.ts:80:1`
 
 ### Members
 
@@ -2893,7 +2893,7 @@ Source: `src/types/surfaceColor.ts:10:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:125:1`
+Source: `src/types/theme.ts:126:1`
 
 ### Members
 
@@ -2904,14 +2904,14 @@ Source: `src/types/theme.ts:125:1`
 | mode | property | `ThemeColorMode` | yes |  |
 | selections | property | `readonly SurfaceColorSelectionDiagnostic[]` | yes |  |
 | semanticReferences | property | `SemanticColorReferenceMap` | yes |  |
-| statusSwatches | property | `Record<"success" \| "warning" \| "info" \| "danger", ColorSwatchDiagnostics>` | yes |  |
+| statusSwatches | property | `Record<"info" \| "success" \| "warning" \| "danger", ColorSwatchDiagnostics>` | yes |  |
 | surfaceSeparation | property | `readonly SurfaceContrastDiagnostic[]` | yes |  |
 
 ## SurfaceColorSelectionDiagnostic
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:119:1`
+Source: `src/types/theme.ts:120:1`
 
 ### Members
 
@@ -2924,7 +2924,7 @@ Source: `src/types/theme.ts:119:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:109:1`
+Source: `src/types/theme.ts:110:1`
 
 ### Members
 
@@ -2970,8 +2970,8 @@ Source: `src/types/surface.ts:5:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
@@ -2983,7 +2983,7 @@ Source: `src/types/surface.ts:5:1`
 | flexShrink | property | `Responsive<number> \| undefined` | no |  |
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -3025,7 +3025,7 @@ Source: `src/types/surface.ts:5:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:49:1`
+Source: `src/types/theme.ts:50:1`
 
 ### Members
 
@@ -3050,22 +3050,22 @@ Source: `src/types/surfaceColor.ts:9:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:230:1`
+Source: `src/types/theme.ts:231:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | colorDiagnostics | property | `SurfaceColorDiagnostics` | yes |  |
-| colors | property | `{ [key: string]: string; primary: string; secondary: string; accent: string; highlight: string; tertiary: string; quaternary: string; background: string; surface: string; text: string; textSecondary: string; border: string; error: string; success: string; warning: string; info: string; }` | yes |  |
+| colors | property | `{ [key: string]: string; accent: string; background: string; border: string; error: string; highlight: string; info: string; primary: string; quaternary: string; secondary: string; success: string; surface: string; tertiary: string; text: string; textSecondary: string; warning: string; }` | yes |  |
 | config | property | `ContractsThemeConfig` | yes |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| radii | property | `{ [key: string]: number; none: 0; s: number; m: number; l: number; full: number; }` | yes |  |
+| radii | property | `{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }` | yes |  |
 | semantics | property | `ThemeSemantics` | yes |  |
-| shadows | property | `{ [key: string]: number; soft: number; medium: number; hard: number; }` | yes |  |
-| spacing | property | `{ [key: string]: number; none: 0; xs: number; s: number; m: number; l: number; xl: number; xxl: number; }` | yes |  |
+| shadows | property | `{ [key: string]: number; hard: number; medium: number; soft: number; }` | yes |  |
+| spacing | property | `{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }` | yes |  |
 | swatches | property | `GeneratedThemeSwatches` | yes |  |
-| typography | property | `{ headings: Record<1 \| 2 \| 3 \| 4 \| 5 \| 6, { size: number; lineHeight: number; weight: "regular" \| "medium" \| "semiBold" \| "bold"; }>; sizes: { xs: number; s: number; m: number; l: number; xl: number; xxl: number; "3xl": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; [key: string]: number; }; weights: { thin: FontWeight; extraLight: FontWeight; light: FontWeight; regular: FontWeight; medium: FontWeight; semiBold: FontWeight; bold: FontWeight; extraBold: FontWeight; black: FontWeight; }; fonts: { normal: Record<FontWeight, string \| undefined>; italic: Record<FontWeight, string \| undefined>; }; }` | yes |  |
+| typography | property | `{ fonts: { italic: Record<FontWeight, string \| undefined>; normal: Record<FontWeight, string \| undefined>; }; headings: Record<1 \| 2 \| 3 \| 4 \| 5 \| 6, { lineHeight: number; size: number; weight: "bold" \| "medium" \| "regular" \| "semiBold"; }>; sizes: { "3xl": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; l: number; m: number; s: number; xl: number; xs: number; xxl: number; [key: string]: number; }; weights: { black: FontWeight; bold: FontWeight; extraBold: FontWeight; extraLight: FontWeight; light: FontWeight; medium: FontWeight; regular: FontWeight; semiBold: FontWeight; thin: FontWeight; }; }` | yes |  |
 
 ## SurfaceVariant
 
@@ -3148,8 +3148,8 @@ Source: `src/types/switch.ts:7:1`
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -3157,7 +3157,7 @@ Source: `src/types/switch.ts:7:1`
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | checked | property | `boolean \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "error" \| "success" \| "warning" \| "info" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
@@ -3171,7 +3171,7 @@ Source: `src/types/switch.ts:7:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | invalid | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -3290,8 +3290,8 @@ Source: `src/types/tabs.ts:32:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -3305,7 +3305,7 @@ Source: `src/types/tabs.ts:32:1`
 | flexShrink | property | `Responsive<number> \| undefined` | no |  |
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -3396,8 +3396,8 @@ Source: `src/types/tabs.ts:8:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -3412,7 +3412,7 @@ Source: `src/types/tabs.ts:8:1`
 | flexShrink | property | `Responsive<number> \| undefined` | no |  |
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -3696,7 +3696,7 @@ Source: `src/types/text-input.ts:11:1`
 | tabIndex | property | `0 \| -1 \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | textAlign | property | `"left" \| "right" \| "center" \| "end" \| "start" \| undefined` | no |  |
-| textAlignVertical | property | `"auto" \| "top" \| "bottom" \| "center" \| undefined` | no |  |
+| textAlignVertical | property | `"auto" \| "bottom" \| "top" \| "center" \| undefined` | no |  |
 | textBreakStrategy | property | `"simple" \| "highQuality" \| "balanced" \| undefined` | no |  |
 | textContentType | property | `TextContentType \| undefined` | no |  |
 | trailingAccessory | property | `React.ReactNode` | no |  |
@@ -3715,7 +3715,7 @@ Source: `src/types/typography.ts:24:1`
 | --- | --- | --- | --- | --- |
 | align | property | `"auto" \| "justify" \| "left" \| "right" \| "center" \| "end" \| "start" \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "error" \| "success" \| "warning" \| "info" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
 | emphasis | property | `"default" \| "subtle" \| "muted" \| "inverse" \| undefined` | no |  |
 | i18nKey | property | `string \| undefined` | no |  |
 | italic | property | `boolean \| undefined` | no |  |
@@ -3729,13 +3729,13 @@ Source: `src/types/typography.ts:24:1`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:235:1`
+Source: `src/types/theme.ts:236:1`
 
 ## ThemeProvider
 
 Kind: `function`
 Module: `src/features/theme/adapters/inbound/ThemeProvider.tsx`
-Source: `src/features/theme/adapters/inbound/ThemeProvider.tsx:13:1`
+Source: `src/features/theme/adapters/inbound/ThemeProvider.tsx:15:1`
 
 Install the app-level Surface theme together with global responsive and overlay runtime.
 
@@ -3757,7 +3757,7 @@ Install the app-level Surface theme together with global responsive and overlay 
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:245:1`
+Source: `src/types/theme.ts:246:1`
 
 ### Members
 
@@ -3771,7 +3771,7 @@ Source: `src/types/theme.ts:245:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:237:1`
+Source: `src/types/theme.ts:238:1`
 
 ### Members
 
@@ -3787,7 +3787,7 @@ Source: `src/types/theme.ts:237:1`
 
 Kind: `function`
 Module: `src/features/theme/adapters/inbound/ThemeScope.tsx`
-Source: `src/features/theme/adapters/inbound/ThemeScope.tsx:11:1`
+Source: `src/features/theme/adapters/inbound/ThemeScope.tsx:13:1`
 
 Apply nested theme, mode, or inherited surface-polarity overrides without remounting providers.
 
@@ -3801,7 +3801,7 @@ Apply nested theme, mode, or inherited surface-polarity overrides without remoun
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:251:1`
+Source: `src/types/theme.ts:252:1`
 
 ### Members
 
@@ -3816,7 +3816,7 @@ Source: `src/types/theme.ts:251:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:91:1`
+Source: `src/types/theme.ts:92:1`
 
 ### Members
 
@@ -3842,20 +3842,20 @@ Source: `src/types/theme.ts:91:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:138:1`
+Source: `src/types/theme.ts:139:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | colorDiagnostics | property | `SurfaceColorDiagnostics` | yes |  |
-| colors | property | `{ [key: string]: string; primary: string; secondary: string; accent: string; highlight: string; tertiary: string; quaternary: string; background: string; surface: string; text: string; textSecondary: string; border: string; error: string; success: string; warning: string; info: string; }` | yes |  |
-| radii | property | `{ [key: string]: number; none: 0; s: number; m: number; l: number; full: number; }` | yes |  |
+| colors | property | `{ [key: string]: string; accent: string; background: string; border: string; error: string; highlight: string; info: string; primary: string; quaternary: string; secondary: string; success: string; surface: string; tertiary: string; text: string; textSecondary: string; warning: string; }` | yes |  |
+| radii | property | `{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }` | yes |  |
 | semantics | property | `ThemeSemantics` | yes |  |
-| shadows | property | `{ [key: string]: number; soft: number; medium: number; hard: number; }` | yes |  |
-| spacing | property | `{ [key: string]: number; none: 0; xs: number; s: number; m: number; l: number; xl: number; xxl: number; }` | yes |  |
+| shadows | property | `{ [key: string]: number; hard: number; medium: number; soft: number; }` | yes |  |
+| spacing | property | `{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }` | yes |  |
 | swatches | property | `GeneratedThemeSwatches` | yes |  |
-| typography | property | `{ headings: Record<1 \| 2 \| 3 \| 4 \| 5 \| 6, { size: number; lineHeight: number; weight: "regular" \| "medium" \| "semiBold" \| "bold"; }>; sizes: { xs: number; s: number; m: number; l: number; xl: number; xxl: number; "3xl": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; [key: string]: number; }; weights: { thin: FontWeight; extraLight: FontWeight; light: FontWeight; regular: FontWeight; medium: FontWeight; semiBold: FontWeight; bold: FontWeight; extraBold: FontWeight; black: FontWeight; }; fonts: { normal: Record<FontWeight, string \| undefined>; italic: Record<FontWeight, string \| undefined>; }; }` | yes |  |
+| typography | property | `{ fonts: { italic: Record<FontWeight, string \| undefined>; normal: Record<FontWeight, string \| undefined>; }; headings: Record<1 \| 2 \| 3 \| 4 \| 5 \| 6, { lineHeight: number; size: number; weight: "bold" \| "medium" \| "regular" \| "semiBold"; }>; sizes: { "3xl": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; l: number; m: number; s: number; xl: number; xs: number; xxl: number; [key: string]: number; }; weights: { black: FontWeight; bold: FontWeight; extraBold: FontWeight; extraLight: FontWeight; light: FontWeight; medium: FontWeight; regular: FontWeight; semiBold: FontWeight; thin: FontWeight; }; }` | yes |  |
 
 ## Toast
 
@@ -3937,7 +3937,7 @@ Source: `src/types/toast.ts:8:1`
 
 Kind: `function`
 Module: `src/features/toast/adapters/inbound/ToastProvider.tsx`
-Source: `src/features/toast/adapters/inbound/ToastProvider.tsx:13:1`
+Source: `src/features/toast/adapters/inbound/ToastProvider.tsx:14:1`
 
 Provides the toast runtime context and renders its shared portal host.
 
@@ -4008,7 +4008,7 @@ Source: `src/types/tooltip.ts:5:1`
 | content | property | `React.ReactNode` | no |  |
 | delay | property | `number \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| placement | property | `"top" \| "bottom" \| undefined` | no |  |
+| placement | property | `"bottom" \| "top" \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 
 ## useBreakpoint
@@ -4021,8 +4021,8 @@ Returns the hydration-stable responsive breakpoint without requiring a provider.
 
 ### Signatures
 
-- `() => "base" | "sm" | "md" | "lg" | "xl"`
-  - returns: `"base" | "sm" | "md" | "lg" | "xl"`
+- `() => "base" | "lg" | "md" | "sm" | "xl"`
+  - returns: `"base" | "lg" | "md" | "sm" | "xl"`
 
 ## useResponsiveRuntime
 
@@ -4039,7 +4039,7 @@ Source: `src/core/responsive/ResponsiveProvider.tsx:22:1`
 
 Kind: `function`
 Module: `src/features/theme/adapters/inbound/useTheme.ts`
-Source: `src/features/theme/adapters/inbound/useTheme.ts:7:1`
+Source: `src/features/theme/adapters/inbound/useTheme.ts:8:1`
 
 Read the active Surface theme runtime.
 
@@ -4065,7 +4065,7 @@ Returns the toast controller installed by ToastProvider.
 
 Kind: `function`
 Module: `src/features/layout/adapters/inbound/View.tsx`
-Source: `src/features/layout/adapters/inbound/View.tsx:16:1`
+Source: `src/features/layout/adapters/inbound/View.tsx:17:1`
 
 Renders the token-aware responsive Surface adapter for React Native View.
 
@@ -4079,7 +4079,7 @@ Renders the token-aware responsive Surface adapter for React Native View.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:73:1`
+Source: `src/types/layout.ts:74:1`
 
 ### Members
 
@@ -4090,8 +4090,8 @@ Source: `src/types/layout.ts:73:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| "flex-start" \| "center" \| "flex-end" \| "stretch" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"auto" \| "baseline" \| "center" \| "flex-end" \| "flex-start" \| "stretch" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -4106,7 +4106,7 @@ Source: `src/types/layout.ts:73:1`
 | flexShrink | property | `Responsive<number> \| undefined` | no |  |
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
-| justify | property | `Responsive<"flex-start" \| "center" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |

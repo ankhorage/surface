@@ -1,5 +1,15 @@
 # @ankhorage/surface
 
+## 13.0.0
+
+### Major Changes
+
+- 02c9d45: Remove the obsolete `@ankhorage/surface/authoring-controls` aggregate. Use the canonical individual component and provider entrypoints instead.
+
+### Patch Changes
+
+- 19ee98c: Update dependencies: `@ankhorage/contracts`.
+
 ## 12.1.1
 
 ### Patch Changes
