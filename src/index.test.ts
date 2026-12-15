@@ -6,14 +6,6 @@ import type { SelectionSemantics, SurfaceColorDiagnostics } from './features/the
 import { createTheme } from './features/theme/public';
 
 const indexSource = readFileSync(new URL('./index.ts', import.meta.url), 'utf8');
-const authoringControlsSource = readFileSync(
-  new URL('./features/authoring/public.ts', import.meta.url),
-  'utf8',
-);
-const browserAuthoringControlsSource = readFileSync(
-  new URL('./features/authoring/browser.ts', import.meta.url),
-  'utf8',
-);
 const packageJson = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as {
@@ -39,16 +31,6 @@ const webExport = {
     default: './web-dist/web.js',
     import: './web-dist/web.js',
     types: './web-dist/web.d.ts',
-  },
-};
-
-const authoringControlsExport = {
-  './authoring-controls': {
-    'react-native': './dist/features/authoring/public.js',
-    browser: './web-dist/authoring-controls.js',
-    default: './dist/features/authoring/public.js',
-    import: './dist/features/authoring/public.js',
-    types: './dist/features/authoring/public.d.ts',
   },
 };
 
@@ -117,31 +99,6 @@ describe('feature-owned root barrel contract', () => {
   });
 });
 
-describe('authoring controls facade contract', () => {
-  it('keeps the authoring selection closure on canonical feature facades for native and browser consumers', () => {
-    for (const source of [authoringControlsSource, browserAuthoringControlsSource]) {
-      expect(source).toContain("export type { FieldProps } from '../form/field/public.js';");
-      expect(source).toContain("export { Field } from '../form/field/public.js';");
-      expect(source).toContain("export { Popover } from '../popover/");
-      expect(source).toContain("export { Switch } from '../form/switch/public.js';");
-      expect(source).toContain(
-        "export type { PressableFeedback, PressableProps } from '../pressable/public.js';",
-      );
-      expect(source).toContain("export { Pressable } from '../pressable/public.js';");
-      expect(source).toContain(
-        "export { SelectionDecoration } from './adapters/inbound/SelectionDecoration.js';",
-      );
-      expect(source).toContain("export { Surface } from '../surface/public.js';");
-      expect(source).toContain(
-        "export { ResponsiveProvider } from '../../core/responsive/index.js';",
-      );
-      expect(source).toContain(
-        "export { ThemeProvider, ThemeScope, useTheme } from '../theme/runtime.js';",
-      );
-    }
-  });
-});
-
 describe('remaining root barrel contract', () => {
   it('keeps deliberate cross-cutting public APIs', () => {
     expectedCrossCuttingRootExports.forEach((line) => expect(indexSource).toContain(line));
@@ -202,7 +159,6 @@ describe('public package metadata contract', () => {
         import: './dist/features/popover/browser.js',
         types: './dist/features/popover/browser.d.ts',
       },
-      ...authoringControlsExport,
       './color': {
         bun: './dist/constants/surfaceColor.js',
         'react-native': './dist/constants/surfaceColor.js',
@@ -222,6 +178,7 @@ describe('public package metadata contract', () => {
       },
       './package.json': './package.json',
     });
+    expect(packageJson.exports['./authoring-controls']).toBeUndefined();
   });
 });
 

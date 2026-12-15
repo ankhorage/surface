@@ -56,13 +56,6 @@
       "import": "./dist/features/popover/browser.js",
       "default": "./dist/features/popover/browser.js"
     },
-    "./authoring-controls": {
-      "react-native": "./dist/features/authoring/public.js",
-      "browser": "./web-dist/authoring-controls.js",
-      "types": "./dist/features/authoring/public.d.ts",
-      "import": "./dist/features/authoring/public.js",
-      "default": "./dist/features/authoring/public.js"
-    },
     "./color": {
       "bun": "./dist/constants/surfaceColor.js",
       "react-native": "./dist/constants/surfaceColor.js",

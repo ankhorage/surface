@@ -4,12 +4,9 @@ export default createKnipConfig({
   entry: [
     'src/index.ts',
     'src/web.ts',
-    'src/authoring-controls.browser.ts',
     'src/features/bottom-sheet/public.ts',
     'src/features/bottom-sheet/browser.ts',
     'src/features/popover/browser.ts',
-    'src/features/authoring/public.ts',
-    'src/features/authoring/browser.ts',
     'src/features/layout/adapters/inbound/useSafeAreaPadding.web.ts',
     'src/constants/surfaceColor.ts',
     'src/features/theme/public.ts',

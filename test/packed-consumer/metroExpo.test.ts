@@ -191,7 +191,7 @@ async function writeConsumer(
   ThemeProvider,
   View,
 } from '@ankhorage/surface';
-import { Button } from '@ankhorage/surface/authoring-controls';
+import { Button } from '@ankhorage/surface/button';
 import { BottomSheetView } from '@ankhorage/surface/bottom-sheet';
 import { SURFACE_COLORS } from '@ankhorage/surface/color';
 import { createTheme } from '@ankhorage/surface/theme';
@@ -255,10 +255,7 @@ async function assertPackedExportMap(directory: string): Promise<void> {
     browser: './web-dist/web.js',
     'react-native': './dist/index.js',
   });
-  expect(packageJson.exports['./authoring-controls']).toMatchObject({
-    browser: './web-dist/authoring-controls.js',
-    'react-native': './dist/features/authoring/public.js',
-  });
+  expect(packageJson.exports['./authoring-controls']).toBeUndefined();
   expect(packageJson.exports['./bottom-sheet']).toMatchObject({
     browser: './web-dist/bottom-sheet.js',
     'react-native': './dist/features/bottom-sheet/public.js',
