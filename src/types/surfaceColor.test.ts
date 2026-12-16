@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 
 import { SURFACE_COLORS, SURFACE_EMPHASES } from '../constants/surfaceColor';
 

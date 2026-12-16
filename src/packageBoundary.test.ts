@@ -1,7 +1,6 @@
+import { expect, test } from 'bun:test';
 import { access, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import type * as WebApi from './web.js';
 

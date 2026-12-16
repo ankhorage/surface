@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 
 describe('theme runtime ownership', () => {
   it('keeps nested scopes on the Surface runtime boundary without exposing raw context', () => {

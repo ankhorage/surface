@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 
 import type { SelectionSemantics, SurfaceColorDiagnostics } from './features/theme/public';
 import { createTheme } from './features/theme/public';

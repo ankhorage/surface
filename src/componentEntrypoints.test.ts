@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-
 import { expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
 
 const packageJson = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),

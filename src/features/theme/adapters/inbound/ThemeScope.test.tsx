@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import type { ThemeRuntime } from '../../../../types/theme';

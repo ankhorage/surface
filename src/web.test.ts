@@ -1,6 +1,6 @@
+import { expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 
-import { expect, test } from 'bun:test';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 

@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'bun:test';
+
 import * as ReactNativeWeb from 'react-native-web';
 
 await mock.module('react-native', () => ReactNativeWeb);
