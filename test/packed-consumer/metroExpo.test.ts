@@ -45,7 +45,7 @@ const expo58Dependencies = (vectorIconVersion: (typeof supportedVectorIconVersio
   'react-native-safe-area-context': '~5.11.1',
   'react-native-svg': '15.16.0',
   'react-native-web': '~0.21.4',
-  'react-native-worklets': '0.13.0',
+  'react-native-worklets': '0.13.3',
 });
 
 for (const vectorIconVersion of supportedVectorIconVersions) {

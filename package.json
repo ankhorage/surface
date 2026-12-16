@@ -554,7 +554,7 @@
     "react-native-safe-area-context": "~5.7.0 || ~5.10.0 || ~5.11.0",
     "react-native-svg": "15.15.4 || 15.15.5 || 15.16.0 || 15.16",
     "react-native-web": "~0.21.0",
-    "react-native-worklets": "0.10.1 || 0.13.0 || 0.14"
+    "react-native-worklets": "0.10.1 || 0.13.0 || 0.13.3 || 0.14"
   },
   "peerDependenciesMeta": {
     "react-dom": {
