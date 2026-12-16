@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'bun:test';
+
 import type { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { renderToString } from 'react-dom/server';

@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import type { ModalProps as ReactNativeModalProps } from 'react-native';
 import { Modal as ReactNativeModal } from 'react-native';
 

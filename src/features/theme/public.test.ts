@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
 
 import { createTheme, type SurfaceTheme } from './public';
 

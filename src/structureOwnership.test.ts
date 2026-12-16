@@ -1,6 +1,5 @@
-import { existsSync } from 'node:fs';
-
 import { describe, expect, it } from 'bun:test';
+import { existsSync } from 'node:fs';
 
 describe('canonical Surface ownership', () => {
   it('does not retain superseded technical roots or local generic deep utilities', () => {

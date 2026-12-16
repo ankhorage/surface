@@ -1,6 +1,6 @@
+import { describe, expect, mock, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 
-import { describe, expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as ReactNativeWeb from 'react-native-web';

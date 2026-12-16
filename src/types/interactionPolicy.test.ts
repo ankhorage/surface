@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 
 import type { PressableFeedback, PressableProps } from '../features/pressable/public';
 
