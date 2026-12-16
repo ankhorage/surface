@@ -564,7 +564,7 @@
   "devDependencies": {
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/devtools": "^3.4.4",
-    "@ankhorage/paradox": "^0.7.7",
+    "@ankhorage/paradox": "^0.7.8",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
     "@react-native-vector-icons/fontawesome5": "^14.0.0",
     "@react-native-vector-icons/fontawesome6": "^14.0.0",
@@ -572,7 +572,7 @@
     "@react-native-vector-icons/material-design-icons": "^14.0.0",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/react-native-web": "^0.19.3",
     "happy-dom": "^21.0.4",
