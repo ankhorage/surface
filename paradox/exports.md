@@ -1,5 +1,59 @@
 # Public API
 
+## AbsoluteView
+
+Kind: `function`
+Module: `src/features/layout/adapters/inbound/AbsoluteView.tsx`
+Source: `src/features/layout/adapters/inbound/AbsoluteView.tsx:9:1`
+
+Renders a parent-relative absolute layer for positioned presentation content.
+
+### Signatures
+
+- `({
+  accessibilityLabel,
+  blocking = false,
+  children,
+  interactionPolicy,
+  padding = 0,
+  placement = 'fill',
+  testID,
+}: AbsoluteViewProps) => React.JSX.Element`
+  - {
+  accessibilityLabel,
+  blocking = false,
+  children,
+  interactionPolicy,
+  padding = 0,
+  placement = 'fill',
+  testID,
+}: `AbsoluteViewProps`
+  - returns: `React.JSX.Element`
+
+## AbsoluteViewPlacement
+
+Kind: `unknown`
+Module: `src/types/layout.ts`
+Source: `src/types/layout.ts:24:1`
+
+## AbsoluteViewProps
+
+Kind: `type`
+Module: `src/types/layout.ts`
+Source: `src/types/layout.ts:95:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| blocking | property | `boolean \| undefined` | no |  |
+| children | property | `React.ReactNode` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| padding | property | `number \| undefined` | no |  |
+| placement | property | `AbsoluteViewPlacement \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+
 ## Accordion
 
 Kind: `function`
@@ -1321,7 +1375,7 @@ Renders a horizontal or vertical separator using layout tokens.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:92:1`
+Source: `src/types/layout.ts:104:1`
 
 ### Members
 
@@ -1616,7 +1670,7 @@ Lays out children in a responsive wrapping grid.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:98:1`
+Source: `src/types/layout.ts:110:1`
 
 ### Members
 
@@ -2343,13 +2397,13 @@ Source: `src/types/pressable.ts:17:1`
 | wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
 | zIndex | property | `Responsive<number> \| undefined` | no |  |
 
-## Radio
+## RadioButton
 
 Kind: `function`
-Module: `src/features/form/radio/adapters/inbound/Radio.tsx`
-Source: `src/features/form/radio/adapters/inbound/Radio.tsx:20:1`
+Module: `src/features/form/radio/adapters/inbound/RadioButton.tsx`
+Source: `src/features/form/radio/adapters/inbound/RadioButton.tsx:20:1`
 
-Renders one accessible radio control with text or structured label content.
+Renders one accessible radio button with text or structured label content.
 
 ### Signatures
 
@@ -2366,7 +2420,7 @@ Renders one accessible radio control with text or structured label content.
   size = 'm',
   testID,
   ...buttonProps
-}: RadioProps) => React.JSX.Element`
+}: RadioButtonProps) => React.JSX.Element`
   - {
   accessibilityLabel,
   checked,
@@ -2380,14 +2434,14 @@ Renders one accessible radio control with text or structured label content.
   size = 'm',
   testID,
   ...buttonProps
-}: `RadioProps`
+}: `RadioButtonProps`
   - returns: `React.JSX.Element`
 
-## RadioProps
+## RadioButtonProps
 
 Kind: `type`
-Module: `src/types/radio.ts`
-Source: `src/types/radio.ts:7:1`
+Module: `src/types/radioButton.ts`
+Source: `src/types/radioButton.ts:7:1`
 
 ### Members
 
@@ -2546,7 +2600,7 @@ Source: `src/types/theme.ts:31:1`
 
 Kind: `unknown`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:22:1`
+Source: `src/types/layout.ts:23:1`
 
 ## ScrollView
 
@@ -2566,7 +2620,7 @@ Renders the token-aware responsive Surface adapter for React Native ScrollView.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:107:1`
+Source: `src/types/layout.ts:119:1`
 
 ### Members
 
@@ -4079,7 +4133,7 @@ Renders the token-aware responsive Surface adapter for React Native View.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:74:1`
+Source: `src/types/layout.ts:77:1`
 
 ### Members
 

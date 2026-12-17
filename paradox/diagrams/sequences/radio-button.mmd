@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_RadioButton as RadioButton
+  participant participant_use as use
+  participant participant_useControllableState as useControllableState
+  participant participant_useTheme as useTheme
+  participant_RadioButton->>participant_useTheme: useTheme()
+  participant_useTheme->>participant_use: use()
+  participant_use-->>participant_useTheme: return
+  participant_useTheme-->>participant_RadioButton: return
+  participant_RadioButton->>participant_useControllableState: useControllableState()
+  participant_useControllableState-->>participant_RadioButton: return

@@ -1,5 +1,23 @@
 # Components
 
+## AbsoluteView
+
+Source: `src/features/layout/adapters/inbound/AbsoluteView.tsx:9:1`
+
+Renders a parent-relative absolute layer for positioned presentation content.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | `ViewProps['accessibilityLabel'] \| undefined` | no | — |  |
+| blocking | `boolean \| undefined` | no | `false` |  |
+| children | `React.ReactNode \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| padding | `number \| undefined` | no | `0` |  |
+| placement | `AbsoluteViewPlacement \| undefined` | no | `'fill'` |  |
+| testID | `string \| undefined` | no | — |  |
+
 ## Accordion
 
 Source: `src/features/accordion/adapters/inbound/Accordion.tsx:15:1`
@@ -1592,11 +1610,11 @@ Export paths: `src/index.ts`
 | wrap | `Responsive<'nowrap' \| 'wrap'> \| undefined` | no | — |  |
 | zIndex | `Responsive<number> \| undefined` | no | — |  |
 
-## Radio
+## RadioButton
 
-Source: `src/features/form/radio/adapters/inbound/Radio.tsx:20:1`
+Source: `src/features/form/radio/adapters/inbound/RadioButton.tsx:20:1`
 
-Renders one accessible radio control with text or structured label content.
+Renders one accessible radio button with text or structured label content.
 
 Export paths: `src/index.ts`
 

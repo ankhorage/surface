@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v13.0.4",
+      "value": "v14.0.0",
       "color": "cb3837"
     },
     {
@@ -105,6 +105,16 @@
     "src/index.ts"
   ],
   "modules": [
+    {
+      "path": "src/absolute-view.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "AbsoluteView",
+        "AbsoluteViewPlacement",
+        "AbsoluteViewProps"
+      ]
+    },
     {
       "path": "src/accordion-content.ts",
       "isEntrypoint": false,
@@ -1135,7 +1145,7 @@
       ]
     },
     {
-      "path": "src/features/form/radio/adapters/inbound/Radio.test.ts",
+      "path": "src/features/form/radio/adapters/inbound/RadioButton.test.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/form/radio/utils/isRadioTextContent.ts"
@@ -1143,7 +1153,7 @@
       "exports": []
     },
     {
-      "path": "src/features/form/radio/adapters/inbound/Radio.tsx",
+      "path": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/form/radio/utils/isRadioTextContent.ts",
@@ -1154,11 +1164,11 @@
         "src/internal/resolvers/index.ts",
         "src/internal/useControllableState.ts",
         "src/types/pressable.ts",
-        "src/types/radio.ts",
+        "src/types/radioButton.ts",
         "src/types/theme.ts"
       ],
       "exports": [
-        "Radio"
+        "RadioButton"
       ]
     },
     {
@@ -1166,8 +1176,8 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "Radio",
-        "RadioProps"
+        "RadioButton",
+        "RadioButtonProps"
       ]
     },
     {
@@ -1473,6 +1483,23 @@
       ]
     },
     {
+      "path": "src/features/layout/adapters/inbound/AbsoluteView.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/adapters/inbound/View.tsx",
+        "src/types/layout.ts"
+      ],
+      "exports": [
+        "AbsoluteView"
+      ]
+    },
+    {
       "path": "src/features/layout/adapters/inbound/Divider.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -1594,6 +1621,9 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "AbsoluteView",
+        "AbsoluteViewPlacement",
+        "AbsoluteViewProps",
         "Divider",
         "DividerProps",
         "Grid",
@@ -2744,6 +2774,9 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "AbsoluteView",
+        "AbsoluteViewPlacement",
+        "AbsoluteViewProps",
         "Accordion",
         "AccordionContent",
         "AccordionContentProps",
@@ -2835,8 +2868,8 @@
         "Pressable",
         "PressableFeedback",
         "PressableProps",
-        "Radio",
-        "RadioProps",
+        "RadioButton",
+        "RadioButtonProps",
         "ReactNativeWebStyleSheet",
         "resolveResponsive",
         "Responsive",
@@ -3501,12 +3534,12 @@
       ]
     },
     {
-      "path": "src/radio.ts",
+      "path": "src/radio-button.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "Radio",
-        "RadioProps"
+        "RadioButton",
+        "RadioButtonProps"
       ]
     },
     {
@@ -3900,10 +3933,13 @@
       "dependencies": [
         "src/core/responsive/index.ts",
         "src/types/background.ts",
+        "src/types/interactionPolicy.ts",
         "src/types/selectionDecoration.ts",
         "src/types/theme.ts"
       ],
       "exports": [
+        "AbsoluteViewPlacement",
+        "AbsoluteViewProps",
         "ColorValue",
         "DividerProps",
         "GridProps",
@@ -3972,7 +4008,7 @@
       ]
     },
     {
-      "path": "src/types/radio.ts",
+      "path": "src/types/radioButton.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/types/control.ts",
@@ -3980,7 +4016,7 @@
         "src/types/surfaceColor.ts"
       ],
       "exports": [
-        "RadioProps"
+        "RadioButtonProps"
       ]
     },
     {
@@ -4225,6 +4261,9 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "AbsoluteView",
+        "AbsoluteViewPlacement",
+        "AbsoluteViewProps",
         "Accordion",
         "AccordionContent",
         "AccordionContentProps",
@@ -4325,8 +4364,8 @@
         "Pressable",
         "PressableFeedback",
         "PressableProps",
-        "Radio",
-        "RadioProps",
+        "RadioButton",
+        "RadioButtonProps",
         "ReactNativeWebStyleSheet",
         "resolveResponsive",
         "Responsive",
@@ -4408,6 +4447,141 @@
     }
   ],
   "exports": [
+    {
+      "name": "AbsoluteView",
+      "title": null,
+      "description": "Renders a parent-relative absolute layer for positioned presentation content.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "AbsoluteViewProps"
+      ],
+      "signatures": [
+        {
+          "label": "({\n  accessibilityLabel,\n  blocking = false,\n  children,\n  interactionPolicy,\n  padding = 0,\n  placement = 'fill',\n  testID,\n}: AbsoluteViewProps) => React.JSX.Element",
+          "parameters": [
+            {
+              "name": "{\n  accessibilityLabel,\n  blocking = false,\n  children,\n  interactionPolicy,\n  padding = 0,\n  placement = 'fill',\n  testID,\n}",
+              "type": "AbsoluteViewProps",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "React.JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "AbsoluteViewPlacement",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/layout.ts",
+      "sourceLocation": {
+        "filePath": "src/types/layout.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "AbsoluteViewProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/layout.ts",
+      "sourceLocation": {
+        "filePath": "src/types/layout.ts",
+        "line": 95,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "AbsoluteViewPlacement",
+        "InteractionPolicy"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accessibilityLabel",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "blocking",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "kind": "property",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "padding",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "placement",
+          "kind": "property",
+          "type": "AbsoluteViewPlacement | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
     {
       "name": "Accordion",
       "title": null,
@@ -11158,7 +11332,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 92,
+        "line": 104,
         "column": 1
       },
       "exportPaths": [
@@ -12189,7 +12363,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 98,
+        "line": 110,
         "column": 1
       },
       "exportPaths": [
@@ -15081,16 +15255,16 @@
       "structuredRows": []
     },
     {
-      "name": "Radio",
+      "name": "RadioButton",
       "title": null,
-      "description": "Renders one accessible radio control with text or structured label content.",
+      "description": "Renders one accessible radio button with text or structured label content.",
       "isReadme": false,
       "see": [],
       "security": [],
       "kind": "function",
-      "modulePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+      "modulePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
       "sourceLocation": {
-        "filePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "line": 20,
         "column": 1
       },
@@ -15098,15 +15272,15 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "RadioProps"
+        "RadioButtonProps"
       ],
       "signatures": [
         {
-          "label": "({\n  accessibilityLabel,\n  checked,\n  children,\n  color = 'primary',\n  defaultChecked = false,\n  disabled = false,\n  invalid = false,\n  onCheckedChange,\n  readOnly = false,\n  size = 'm',\n  testID,\n  ...buttonProps\n}: RadioProps) => React.JSX.Element",
+          "label": "({\n  accessibilityLabel,\n  checked,\n  children,\n  color = 'primary',\n  defaultChecked = false,\n  disabled = false,\n  invalid = false,\n  onCheckedChange,\n  readOnly = false,\n  size = 'm',\n  testID,\n  ...buttonProps\n}: RadioButtonProps) => React.JSX.Element",
           "parameters": [
             {
               "name": "{\n  accessibilityLabel,\n  checked,\n  children,\n  color = 'primary',\n  defaultChecked = false,\n  disabled = false,\n  invalid = false,\n  onCheckedChange,\n  readOnly = false,\n  size = 'm',\n  testID,\n  ...buttonProps\n}",
-              "type": "RadioProps",
+              "type": "RadioButtonProps",
               "required": true,
               "description": null
             }
@@ -15119,16 +15293,16 @@
       "structuredRows": []
     },
     {
-      "name": "RadioProps",
+      "name": "RadioButtonProps",
       "title": null,
       "description": null,
       "isReadme": false,
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/radio.ts",
+      "modulePath": "src/types/radioButton.ts",
       "sourceLocation": {
-        "filePath": "src/types/radio.ts",
+        "filePath": "src/types/radioButton.ts",
         "line": 7,
         "column": 1
       },
@@ -15909,7 +16083,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -15969,7 +16143,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 107,
+        "line": 119,
         "column": 1
       },
       "exportPaths": [
@@ -22925,7 +23099,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 74,
+        "line": 77,
         "column": 1
       },
       "exportPaths": [
@@ -23342,6 +23516,69 @@
     }
   ],
   "components": [
+    {
+      "name": "AbsoluteView",
+      "description": "Renders a parent-relative absolute layer for positioned presentation content.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "ViewProps['accessibilityLabel'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "blocking",
+          "type": "boolean | undefined",
+          "required": false,
+          "defaultValue": "false",
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "padding",
+          "type": "number | undefined",
+          "required": false,
+          "defaultValue": "0",
+          "description": null
+        },
+        {
+          "name": "placement",
+          "type": "AbsoluteViewPlacement | undefined",
+          "required": false,
+          "defaultValue": "'fill'",
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
     {
       "name": "Accordion",
       "description": "Coordinates controlled or uncontrolled accordion expansion state.",
@@ -31631,14 +31868,14 @@
       ]
     },
     {
-      "name": "Radio",
-      "description": "Renders one accessible radio control with text or structured label content.",
+      "name": "RadioButton",
+      "description": "Renders one accessible radio button with text or structured label content.",
       "isReadme": false,
       "see": [],
       "security": [],
-      "modulePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+      "modulePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
       "sourceLocation": {
-        "filePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "line": 20,
         "column": 1
       },
@@ -37624,12 +37861,12 @@
       }
     },
     {
-      "name": "Radio",
-      "description": "Renders one accessible radio control with text or structured label content.",
+      "name": "RadioButton",
+      "description": "Renders one accessible radio button with text or structured label content.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "line": 20,
         "column": 1
       }
@@ -37640,7 +37877,7 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "line": 61,
         "column": 1
       }
@@ -37651,7 +37888,7 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "line": 110,
         "column": 1
       }
@@ -37662,7 +37899,7 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "line": 155,
         "column": 1
       }
@@ -37673,7 +37910,7 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "line": 160,
         "column": 1
       }
@@ -37684,14 +37921,14 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "line": 177,
         "column": 1
       }
     },
     {
       "name": "isRadioTextContent",
-      "description": "Reports whether Radio content should use the built-in text-label presentation.",
+      "description": "Reports whether radio button content should use the built-in text-label presentation.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -38192,6 +38429,28 @@
       "sourceLocation": {
         "filePath": "src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx",
         "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "AbsoluteView",
+      "description": "Renders a parent-relative absolute layer for positioned presentation content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAbsoluteViewPlacementStyle",
+      "description": "Resolves alignment within the parent-relative absolute layer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+        "line": 31,
         "column": 1
       }
     },
@@ -40718,6 +40977,14 @@
   "sequenceScenarios": [
     {
       "kind": "export",
+      "name": "AbsoluteView",
+      "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+      "symbolName": "AbsoluteView",
+      "description": "Renders a parent-relative absolute layer for positioned presentation content.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "Accordion",
       "sourcePath": "src/features/accordion/adapters/inbound/Accordion.tsx",
       "symbolName": "Accordion",
@@ -40926,10 +41193,10 @@
     },
     {
       "kind": "export",
-      "name": "Radio",
-      "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
-      "symbolName": "Radio",
-      "description": "Renders one accessible radio control with text or structured label content.",
+      "name": "RadioButton",
+      "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
+      "symbolName": "RadioButton",
+      "description": "Renders one accessible radio button with text or structured label content.",
       "isReadme": false
     },
     {
@@ -41119,6 +41386,16 @@
   ],
   "graphs": {
     "imports": [
+      {
+        "fromPath": "src/absolute-view.ts",
+        "toPath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+        "sourcePath": "src/absolute-view.ts"
+      },
+      {
+        "fromPath": "src/absolute-view.ts",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/absolute-view.ts"
+      },
       {
         "fromPath": "src/accordion-content.ts",
         "toPath": "src/features/accordion/adapters/inbound/AccordionContent.tsx",
@@ -41665,14 +41942,14 @@
         "sourcePath": "src/pressable.ts"
       },
       {
-        "fromPath": "src/radio.ts",
-        "toPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
-        "sourcePath": "src/radio.ts"
+        "fromPath": "src/radio-button.ts",
+        "toPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
+        "sourcePath": "src/radio-button.ts"
       },
       {
-        "fromPath": "src/radio.ts",
-        "toPath": "src/types/radio.ts",
-        "sourcePath": "src/radio.ts"
+        "fromPath": "src/radio-button.ts",
+        "toPath": "src/types/radioButton.ts",
+        "sourcePath": "src/radio-button.ts"
       },
       {
         "fromPath": "src/react-native-web-style-sheet.ts",
@@ -42056,6 +42333,11 @@
       },
       {
         "fromPath": "src/types/layout.ts",
+        "toPath": "src/types/interactionPolicy.ts",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromPath": "src/types/layout.ts",
         "toPath": "src/types/selectionDecoration.ts",
         "sourcePath": "src/types/layout.ts"
       },
@@ -42095,19 +42377,19 @@
         "sourcePath": "src/types/pressable.ts"
       },
       {
-        "fromPath": "src/types/radio.ts",
+        "fromPath": "src/types/radioButton.ts",
         "toPath": "src/types/control.ts",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromPath": "src/types/radio.ts",
+        "fromPath": "src/types/radioButton.ts",
         "toPath": "src/types/pressable.ts",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromPath": "src/types/radio.ts",
+        "fromPath": "src/types/radioButton.ts",
         "toPath": "src/types/surfaceColor.ts",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
         "fromPath": "src/types/selectionDecoration.ts",
@@ -42632,6 +42914,11 @@
       {
         "fromPath": "src/features/layout/public.ts",
         "toPath": "src/types/layout.ts",
+        "sourcePath": "src/features/layout/public.ts"
+      },
+      {
+        "fromPath": "src/features/layout/public.ts",
+        "toPath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
         "sourcePath": "src/features/layout/public.ts"
       },
       {
@@ -43346,12 +43633,12 @@
       },
       {
         "fromPath": "src/features/form/radio/public.ts",
-        "toPath": "src/types/radio.ts",
+        "toPath": "src/types/radioButton.ts",
         "sourcePath": "src/features/form/radio/public.ts"
       },
       {
         "fromPath": "src/features/form/radio/public.ts",
-        "toPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "toPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "sourcePath": "src/features/form/radio/public.ts"
       },
       {
@@ -44260,6 +44547,16 @@
         "sourcePath": "src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx"
       },
       {
+        "fromPath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx"
+      },
+      {
+        "fromPath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+        "toPath": "src/features/layout/adapters/inbound/View.tsx",
+        "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx"
+      },
+      {
         "fromPath": "src/features/layout/adapters/inbound/Divider.tsx",
         "toPath": "src/types/layout.ts",
         "sourcePath": "src/features/layout/adapters/inbound/Divider.tsx"
@@ -45020,59 +45317,59 @@
         "sourcePath": "src/features/form/field/adapters/inbound/Field.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.test.ts",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.test.ts",
         "toPath": "src/features/form/radio/utils/isRadioTextContent.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.test.ts"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.test.ts"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/internal/resolvers/index.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/internal/useControllableState.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/types/pressable.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
-        "toPath": "src/types/radio.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
+        "toPath": "src/types/radioButton.ts",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/types/theme.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/features/layout/public.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/features/pressable/public.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/features/theme/runtime.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/features/typography/public.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromPath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/features/form/radio/utils/isRadioTextContent.ts",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromPath": "src/features/form/switch/adapters/inbound/Switch.tsx",
@@ -48587,6 +48884,24 @@
         "sourcePath": "src/features/image/adapters/inbound/Image.tsx"
       },
       {
+        "fromSymbol": "src/features/layout/adapters/inbound/AbsoluteView.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/layout/adapters/inbound/AbsoluteView.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.test.ts"
+      },
+      {
+        "fromSymbol": "AbsoluteView",
+        "toSymbol": "resolveAbsoluteViewPlacementStyle",
+        "callExpression": "resolveAbsoluteViewPlacementStyle",
+        "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx"
+      },
+      {
         "fromSymbol": "Grid",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -49775,82 +50090,82 @@
         "sourcePath": "src/features/form/field/adapters/inbound/Field.tsx"
       },
       {
-        "fromSymbol": "src/features/form/radio/adapters/inbound/Radio.test.ts",
+        "fromSymbol": "src/features/form/radio/adapters/inbound/RadioButton.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.test.ts"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.test.ts"
       },
       {
-        "fromSymbol": "src/features/form/radio/adapters/inbound/Radio.test.ts",
+        "fromSymbol": "src/features/form/radio/adapters/inbound/RadioButton.test.ts",
         "toSymbol": "expect",
         "callExpression": "expect",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.test.ts"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.test.ts"
       },
       {
-        "fromSymbol": "src/features/form/radio/adapters/inbound/Radio.test.ts",
+        "fromSymbol": "src/features/form/radio/adapters/inbound/RadioButton.test.ts",
         "toSymbol": "isRadioTextContent",
         "callExpression": "isRadioTextContent",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.test.ts"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.test.ts"
       },
       {
-        "fromSymbol": "Radio",
+        "fromSymbol": "RadioButton",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromSymbol": "Radio",
+        "fromSymbol": "RadioButton",
         "toSymbol": "useControllableState",
         "callExpression": "useControllableState",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromSymbol": "RadioControl",
         "toSymbol": "resolveSelectionControlNextChecked",
         "callExpression": "resolveSelectionControlNextChecked",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromSymbol": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromSymbol": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toSymbol": "setChecked",
         "callExpression": "setChecked",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromSymbol": "src/features/form/radio/adapters/inbound/Radio.tsx",
+        "fromSymbol": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toSymbol": "renderRadioContent",
         "callExpression": "renderRadioContent",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromSymbol": "renderRadioContent",
         "toSymbol": "resolveSelectionControlInteractionState",
         "callExpression": "resolveSelectionControlInteractionState",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromSymbol": "renderRadioContent",
         "toSymbol": "resolveSelectionRowStyle",
         "callExpression": "resolveSelectionRowStyle",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromSymbol": "renderRadioContent",
         "toSymbol": "resolveRadioIndicatorStyle",
         "callExpression": "resolveRadioIndicatorStyle",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromSymbol": "renderRadioContent",
         "toSymbol": "resolveRadioDotStyle",
         "callExpression": "resolveRadioDotStyle",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromSymbol": "renderRadioContent",
         "toSymbol": "isRadioTextContent",
         "callExpression": "isRadioTextContent",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromSymbol": "Switch",
@@ -51159,79 +51474,79 @@
         "sourcePath": "src/features/form/field/adapters/inbound/Field.tsx"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "BackgroundLayer",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "ColorValue",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "ControlSize",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "GestureResponderEvent",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "InteractionPolicy",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "PressableFeedback",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "RadiusValue",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "React",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "ReactNode",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "Responsive",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "SafeAreaEdge",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "SelectionDecoration",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "RadioProps",
+        "fromSymbol": "RadioButtonProps",
         "toType": "SpaceValue",
-        "sourcePath": "src/types/radio.ts"
+        "sourcePath": "src/types/radioButton.ts"
       },
       {
-        "fromSymbol": "Radio",
-        "toType": "RadioProps",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "fromSymbol": "RadioButton",
+        "toType": "RadioButtonProps",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
-        "fromSymbol": "Radio",
+        "fromSymbol": "RadioButton",
         "toType": "React",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromSymbol": "SwitchProps",
@@ -51589,6 +51904,26 @@
         "sourcePath": "src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx"
       },
       {
+        "fromSymbol": "AbsoluteViewProps",
+        "toType": "AbsoluteViewPlacement",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "AbsoluteViewProps",
+        "toType": "InteractionPolicy",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "AbsoluteViewProps",
+        "toType": "React",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "AbsoluteViewProps",
+        "toType": "ReactNode",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
         "fromSymbol": "DividerProps",
         "toType": "AccessibilityState",
         "sourcePath": "src/types/layout.ts"
@@ -51932,6 +52267,16 @@
         "fromSymbol": "ViewProps",
         "toType": "ViewStyle",
         "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "AbsoluteView",
+        "toType": "AbsoluteViewProps",
+        "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx"
+      },
+      {
+        "fromSymbol": "AbsoluteView",
+        "toType": "React",
+        "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx"
       },
       {
         "fromSymbol": "Divider",
@@ -52851,6 +53196,12 @@
     ],
     "componentComposition": [
       {
+        "fromComponent": "AbsoluteView",
+        "toComponent": "View",
+        "jsxElement": "<View\n      {...(accessibilityLabel === undefined ? {} : { accessibilityLabel })}\n      {...(testID === undefined ? {} : { testID })}\n      pointerEvents={interactionPolicy === 'passive' ? 'none' : blocking ? 'auto' : 'box-none'}\n      style={[styles.root, resolveAbsoluteViewPlacementStyle(placement), { padding }]}\n    >",
+        "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx"
+      },
+      {
         "fromComponent": "Accordion",
         "toComponent": "AccordionContext",
         "jsxElement": "<AccordionContext value={contextValue}>",
@@ -53085,10 +53436,10 @@
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
-        "fromComponent": "Radio",
+        "fromComponent": "RadioButton",
         "toComponent": "RadioControl",
         "jsxElement": "<RadioControl\n      accessibilityLabel={accessibilityLabel}\n      buttonProps={buttonProps}\n      color={color}\n      disabled={disabled}\n      invalid={invalid}\n      isChecked={isChecked}\n      readOnly={readOnly}\n      setChecked={setChecked}\n      size={size}\n      testID={testID}\n      theme={theme}\n    >",
-        "sourcePath": "src/features/form/radio/adapters/inbound/Radio.tsx"
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
         "fromComponent": "ResponsiveProvider",

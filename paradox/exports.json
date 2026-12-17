@@ -1,5 +1,140 @@
 [
   {
+    "name": "AbsoluteView",
+    "title": null,
+    "description": "Renders a parent-relative absolute layer for positioned presentation content.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "AbsoluteViewProps"
+    ],
+    "signatures": [
+      {
+        "label": "({\n  accessibilityLabel,\n  blocking = false,\n  children,\n  interactionPolicy,\n  padding = 0,\n  placement = 'fill',\n  testID,\n}: AbsoluteViewProps) => React.JSX.Element",
+        "parameters": [
+          {
+            "name": "{\n  accessibilityLabel,\n  blocking = false,\n  children,\n  interactionPolicy,\n  padding = 0,\n  placement = 'fill',\n  testID,\n}",
+            "type": "AbsoluteViewProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "React.JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "AbsoluteViewPlacement",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/layout.ts",
+    "sourceLocation": {
+      "filePath": "src/types/layout.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "AbsoluteViewProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/layout.ts",
+    "sourceLocation": {
+      "filePath": "src/types/layout.ts",
+      "line": 95,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "AbsoluteViewPlacement",
+      "InteractionPolicy"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accessibilityLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "blocking",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "children",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "padding",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "placement",
+        "kind": "property",
+        "type": "AbsoluteViewPlacement | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "Accordion",
     "title": null,
     "description": "Coordinates controlled or uncontrolled accordion expansion state.",
@@ -6749,7 +6884,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 92,
+      "line": 104,
       "column": 1
     },
     "exportPaths": [
@@ -7780,7 +7915,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 98,
+      "line": 110,
       "column": 1
     },
     "exportPaths": [
@@ -10672,16 +10807,16 @@
     "structuredRows": []
   },
   {
-    "name": "Radio",
+    "name": "RadioButton",
     "title": null,
-    "description": "Renders one accessible radio control with text or structured label content.",
+    "description": "Renders one accessible radio button with text or structured label content.",
     "isReadme": false,
     "see": [],
     "security": [],
     "kind": "function",
-    "modulePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+    "modulePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
     "sourceLocation": {
-      "filePath": "src/features/form/radio/adapters/inbound/Radio.tsx",
+      "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
       "line": 20,
       "column": 1
     },
@@ -10689,15 +10824,15 @@
       "src/index.ts"
     ],
     "relatedSymbols": [
-      "RadioProps"
+      "RadioButtonProps"
     ],
     "signatures": [
       {
-        "label": "({\n  accessibilityLabel,\n  checked,\n  children,\n  color = 'primary',\n  defaultChecked = false,\n  disabled = false,\n  invalid = false,\n  onCheckedChange,\n  readOnly = false,\n  size = 'm',\n  testID,\n  ...buttonProps\n}: RadioProps) => React.JSX.Element",
+        "label": "({\n  accessibilityLabel,\n  checked,\n  children,\n  color = 'primary',\n  defaultChecked = false,\n  disabled = false,\n  invalid = false,\n  onCheckedChange,\n  readOnly = false,\n  size = 'm',\n  testID,\n  ...buttonProps\n}: RadioButtonProps) => React.JSX.Element",
         "parameters": [
           {
             "name": "{\n  accessibilityLabel,\n  checked,\n  children,\n  color = 'primary',\n  defaultChecked = false,\n  disabled = false,\n  invalid = false,\n  onCheckedChange,\n  readOnly = false,\n  size = 'm',\n  testID,\n  ...buttonProps\n}",
-            "type": "RadioProps",
+            "type": "RadioButtonProps",
             "required": true,
             "description": null
           }
@@ -10710,16 +10845,16 @@
     "structuredRows": []
   },
   {
-    "name": "RadioProps",
+    "name": "RadioButtonProps",
     "title": null,
     "description": null,
     "isReadme": false,
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/radio.ts",
+    "modulePath": "src/types/radioButton.ts",
     "sourceLocation": {
-      "filePath": "src/types/radio.ts",
+      "filePath": "src/types/radioButton.ts",
       "line": 7,
       "column": 1
     },
@@ -11500,7 +11635,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -11560,7 +11695,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 107,
+      "line": 119,
       "column": 1
     },
     "exportPaths": [
@@ -18516,7 +18651,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 74,
+      "line": 77,
       "column": 1
     },
     "exportPaths": [
