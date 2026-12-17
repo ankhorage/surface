@@ -527,7 +527,7 @@
     "devtools:knip:check": "ankh devtools knip check",
     "devtools:lint:apply": "ankh devtools lint apply",
     "devtools:lint:check": "ankh devtools lint check",
-    "docs": "paradox && ankhorage-prettier --write README.md paradox",
+    "docs": "paradox && ankhorage-prettier apply README.md paradox",
     "prepack": "bun run build",
     "test": "bun test src",
     "test:browser": "bun run build && node --check dist/features/popover/adapters/inbound/browser/BrowserPopover.js && bun test ./test/browser/browserPopover.ts",
