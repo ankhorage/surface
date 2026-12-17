@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 14.0.5
+
+### Patch Changes
+
+- bb162db: Update dependencies: `@ankhorage/contracts`.
+
 ## 14.0.4
 
 ### Patch Changes
