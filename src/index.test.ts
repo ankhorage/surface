@@ -199,7 +199,9 @@ describe('native peer compatibility contract', () => {
     expect(packageJson.peerDependencies['react-native-reanimated']).toBe(
       '4.5.1 || 4.7.0 || 4.7 || 4.8',
     );
-    expect(packageJson.peerDependencies['react-native-worklets']).toBe('0.10.1 || 0.13.0 || 0.14');
+    expect(packageJson.peerDependencies['react-native-worklets']).toBe(
+      '0.10.1 || 0.13.0 || 0.13.3 || 0.14',
+    );
     expect(packageJson.peerDependencies['@react-native-vector-icons/fontawesome']).toBe(
       '^13.1.4 || 14.0.0',
     );
