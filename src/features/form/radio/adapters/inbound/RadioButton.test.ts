@@ -11,8 +11,8 @@ test('classifies only primitive labels for the built-in text presentation', () =
   expect(isRadioTextContent(null)).toBe(false);
 });
 
-test('Radio preserves one radio interaction boundary and renders structured content directly', async () => {
-  const source = await Bun.file(new URL('./Radio.tsx', import.meta.url)).text();
+test('RadioButton preserves one radio interaction boundary and renders structured content directly', async () => {
+  const source = await Bun.file(new URL('./RadioButton.tsx', import.meta.url)).text();
   expect(source).toContain('accessibilityRole="radio"');
   expect(source).toContain('accessibilityState={{ checked: isChecked }}');
   expect(source).toContain('isRadioTextContent(input.children)');

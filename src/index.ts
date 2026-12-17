@@ -54,8 +54,8 @@ export type { CheckboxProps } from './features/form/checkbox/public.js';
 export { Checkbox } from './features/form/checkbox/public.js';
 export type { FieldProps } from './features/form/field/public.js';
 export { Field } from './features/form/field/public.js';
-export type { RadioProps } from './features/form/radio/public.js';
-export { Radio } from './features/form/radio/public.js';
+export type { RadioButtonProps } from './features/form/radio/public.js';
+export { RadioButton } from './features/form/radio/public.js';
 export type { SwitchProps } from './features/form/switch/public.js';
 export { Switch } from './features/form/switch/public.js';
 export type { TextInputProps } from './features/form/text-input/public.js';
@@ -78,6 +78,8 @@ export type {
 } from './features/keyboard-avoiding-view/public.js';
 export { KeyboardAvoidingView } from './features/keyboard-avoiding-view/public.js';
 export type {
+  AbsoluteViewPlacement,
+  AbsoluteViewProps,
   DividerProps,
   GridProps,
   SafeAreaEdge,
@@ -85,6 +87,7 @@ export type {
   ViewProps,
 } from './features/layout/public.js';
 export {
+  AbsoluteView,
   Divider,
   Grid,
   ReactNativeWebStyleSheet,

@@ -7,7 +7,7 @@ import {
 } from '../../../../../internal/resolvers/index.js';
 import { useControllableState } from '../../../../../internal/useControllableState.js';
 import type { InteractionState } from '../../../../../types/pressable.js';
-import type { RadioProps } from '../../../../../types/radio.js';
+import type { RadioButtonProps } from '../../../../../types/radioButton.js';
 import type { SurfaceTheme } from '../../../../../types/theme.js';
 import { View } from '../../../../layout/public.js';
 import type { PressableProps } from '../../../../pressable/public.js';
@@ -16,8 +16,8 @@ import { useTheme } from '../../../../theme/runtime.js';
 import { Text } from '../../../../typography/public.js';
 import { isRadioTextContent } from '../../utils/isRadioTextContent.js';
 
-/*** Renders one accessible radio control with text or structured label content. */
-export function Radio({
+/*** Renders one accessible radio button with text or structured label content. */
+export function RadioButton({
   accessibilityLabel,
   checked,
   children,
@@ -30,7 +30,7 @@ export function Radio({
   size = 'm',
   testID,
   ...buttonProps
-}: RadioProps) {
+}: RadioButtonProps) {
   const { theme } = useTheme();
   const [isChecked, setChecked] = useControllableState<boolean>({
     value: checked,
@@ -179,28 +179,28 @@ function resolveRadioDotStyle(backgroundColor: string, size: number): ViewStyle 
 }
 
 interface RadioControlProps {
-  accessibilityLabel: RadioProps['accessibilityLabel'];
+  accessibilityLabel: RadioButtonProps['accessibilityLabel'];
   buttonProps: PressableProps;
-  children: RadioProps['children'];
-  color: NonNullable<RadioProps['color']>;
+  children: RadioButtonProps['children'];
+  color: NonNullable<RadioButtonProps['color']>;
   disabled: boolean;
   invalid: boolean;
   isChecked: boolean;
   readOnly: boolean;
-  size: NonNullable<RadioProps['size']>;
-  testID: RadioProps['testID'];
+  size: NonNullable<RadioButtonProps['size']>;
+  testID: RadioButtonProps['testID'];
   theme: SurfaceTheme;
   setChecked: (checked: boolean) => void;
 }
 
 interface RadioContentInput {
-  children: RadioProps['children'];
-  color: NonNullable<RadioProps['color']>;
+  children: RadioButtonProps['children'];
+  color: NonNullable<RadioButtonProps['color']>;
   disabled: boolean;
   interactionState: InteractionState;
   invalid: boolean;
   isChecked: boolean;
   readOnly: boolean;
-  size: NonNullable<RadioProps['size']>;
+  size: NonNullable<RadioButtonProps['size']>;
   theme: SurfaceTheme;
 }
