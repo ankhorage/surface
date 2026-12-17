@@ -112,6 +112,13 @@
       "import": "./web-dist/app-bar.js",
       "default": "./web-dist/app-bar.js"
     },
+    "./absolute-view": {
+      "react-native": "./dist/absolute-view.js",
+      "browser": "./web-dist/absolute-view.js",
+      "types": "./dist/absolute-view.d.ts",
+      "import": "./web-dist/absolute-view.js",
+      "default": "./web-dist/absolute-view.js"
+    },
     "./badge": {
       "react-native": "./dist/badge.js",
       "browser": "./web-dist/badge.js",
@@ -196,12 +203,12 @@
       "import": "./web-dist/field.js",
       "default": "./web-dist/field.js"
     },
-    "./radio": {
-      "react-native": "./dist/radio.js",
-      "browser": "./web-dist/radio.js",
-      "types": "./dist/radio.d.ts",
-      "import": "./web-dist/radio.js",
-      "default": "./web-dist/radio.js"
+    "./radio-button": {
+      "react-native": "./dist/radio-button.js",
+      "browser": "./web-dist/radio-button.js",
+      "types": "./dist/radio-button.d.ts",
+      "import": "./web-dist/radio-button.js",
+      "default": "./web-dist/radio-button.js"
     },
     "./switch": {
       "react-native": "./dist/switch.js",

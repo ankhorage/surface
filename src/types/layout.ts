@@ -9,6 +9,7 @@ import type {
 import type { Responsive } from '../core/responsive/index.js';
 
 import type { BackgroundLayer } from './background.js';
+import type { InteractionPolicyProps } from './interactionPolicy.js';
 import type { SelectionDecoration } from './selectionDecoration.js';
 import type { SurfaceTheme } from './theme.js';
 
@@ -20,6 +21,8 @@ type RadiusValue = number | RadiusToken;
 export type SpaceValue = number | SpaceToken;
 export type ColorValue = ColorToken | string;
 export type SafeAreaEdge = 'bottom' | 'left' | 'right' | 'top';
+export type AbsoluteViewPlacement =
+  'bottom' | 'bottom-left' | 'bottom-right' | 'center' | 'fill' | 'top' | 'top-left' | 'top-right';
 
 export interface ViewStyleProps {
   align?: Responsive<'baseline' | 'center' | 'flex-end' | 'flex-start' | 'stretch'>;
@@ -86,6 +89,15 @@ export interface ViewProps extends ViewStyleProps {
   safeArea?: readonly SafeAreaEdge[];
   /** Selection behavior and outline applied to this View without a wrapper. */
   selectionDecoration?: SelectionDecoration;
+  testID?: string;
+}
+
+export interface AbsoluteViewProps extends InteractionPolicyProps {
+  accessibilityLabel?: ViewProps['accessibilityLabel'];
+  blocking?: boolean;
+  children?: React.ReactNode;
+  padding?: number;
+  placement?: AbsoluteViewPlacement;
   testID?: string;
 }
 

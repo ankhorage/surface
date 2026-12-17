@@ -4,7 +4,7 @@ import type { ControlSize } from './control.js';
 import type { PressableProps } from './pressable.js';
 import type { SurfaceColor } from './surfaceColor.js';
 
-export interface RadioProps extends Omit<
+export interface RadioButtonProps extends Omit<
   PressableProps,
   'accessibilityRole' | 'accessibilityState' | 'children' | 'onPress' | 'style'
 > {
