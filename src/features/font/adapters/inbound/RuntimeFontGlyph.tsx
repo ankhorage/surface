@@ -1,10 +1,8 @@
-import React from 'react';
-import { Text } from 'react-native';
+import { useCallback } from 'react';
 
 import type { RuntimeFontGlyphProps } from '../../../../types/font.js';
-import { getRuntimeFontGlyphPresentation } from '../../utils/getRuntimeFontGlyphPresentation.js';
-import { getRuntimeFontIdentity } from '../../utils/getRuntimeFontIdentity.js';
 
+import { RuntimeFontGlyphContent } from './RuntimeFontGlyphContent.js';
 import { useFontRuntime } from './useFontRuntime.js';
 
 const nativeFontRegistrations = new Map<string, Promise<void>>();
@@ -12,41 +10,24 @@ const nativeFontRegistrations = new Map<string, Promise<void>>();
 /*** Renders one selected glyph after the native host has registered its verified Runtime font. */
 export function RuntimeFontGlyph(props: RuntimeFontGlyphProps) {
   const { registerRuntimeFont } = useFontRuntime();
-  const fontFamily = getRuntimeFontIdentity(props.font);
-  const presentation = getRuntimeFontGlyphPresentation(props);
-  const [loadedFontFamily, setLoadedFontFamily] = React.useState<null | string>(null);
+  const registerRuntimeFontAsync = useCallback(
+    (font: RuntimeFontGlyphProps['font'], fontFamily: string) => {
+      if (registerRuntimeFont === undefined) {
+        return Promise.reject(new Error('Runtime font registration is unavailable.'));
+      }
 
-  React.useEffect(() => {
-    if (fontFamily === null || registerRuntimeFont === undefined) return;
-
-    let active = true;
-    void registerNativeRuntimeFontAsync(props.font, fontFamily, registerRuntimeFont).then(
-      () => {
-        if (active) setLoadedFontFamily(fontFamily);
-      },
-      () => undefined,
-    );
-
-    return () => {
-      active = false;
-    };
-  }, [fontFamily, props.font, registerRuntimeFont]);
-
-  if (loadedFontFamily !== fontFamily || presentation === null) return null;
+      return registerNativeRuntimeFontAsync(font, fontFamily, registerRuntimeFont);
+    },
+    [registerRuntimeFont],
+  );
 
   return (
-    <Text
-      style={{
-        color: presentation.color,
-        fontFamily: presentation.fontFamily,
-        fontSize: presentation.fontSize,
-        fontStyle: presentation.fontStyle,
-        fontWeight: presentation.fontWeight,
-      }}
-      testID={props.testID}
-    >
-      {presentation.glyph}
-    </Text>
+    <RuntimeFontGlyphContent
+      props={props}
+      registerRuntimeFontAsync={
+        registerRuntimeFont === undefined ? undefined : registerRuntimeFontAsync
+      }
+    />
   );
 }
 
