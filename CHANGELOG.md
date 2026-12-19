@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 14.1.0
+
+### Minor Changes
+
+- f93ed99: Add Runtime-resolved source-linked font glyph rendering with explicit selected typography.
+
 ## 14.0.13
 
 ### Patch Changes

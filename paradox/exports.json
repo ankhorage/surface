@@ -7467,10 +7467,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  fontsLoaded,\n  activeFontId: initialActiveFontId = null,\n  children,\n  onActiveFontChange,\n}: FontProviderProps) => import(\"react\").JSX.Element",
+        "label": "({\n  fontsLoaded,\n  activeFontId: initialActiveFontId = null,\n  children,\n  onActiveFontChange,\n  registerRuntimeFont,\n}: FontProviderProps) => import(\"react\").JSX.Element",
         "parameters": [
           {
-            "name": "{\n  fontsLoaded,\n  activeFontId: initialActiveFontId = null,\n  children,\n  onActiveFontChange,\n}",
+            "name": "{\n  fontsLoaded,\n  activeFontId: initialActiveFontId = null,\n  children,\n  onActiveFontChange,\n  registerRuntimeFont,\n}",
             "type": "FontProviderProps",
             "required": true,
             "description": null
@@ -7494,13 +7494,15 @@
     "modulePath": "src/types/font.ts",
     "sourceLocation": {
       "filePath": "src/types/font.ts",
-      "line": 9,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "RuntimeFontRegistration"
+    ],
     "signatures": [],
     "members": [
       {
@@ -7530,6 +7532,13 @@
         "type": "((id: string) => void) | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "registerRuntimeFont",
+        "kind": "property",
+        "type": "RuntimeFontRegistration | undefined",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -7545,13 +7554,15 @@
     "modulePath": "src/types/font.ts",
     "sourceLocation": {
       "filePath": "src/types/font.ts",
-      "line": 3,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "RuntimeFontRegistration"
+    ],
     "signatures": [],
     "members": [
       {
@@ -7566,6 +7577,13 @@
         "kind": "property",
         "type": "boolean",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "registerRuntimeFont",
+        "kind": "property",
+        "type": "RuntimeFontRegistration | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -11622,6 +11640,117 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "RuntimeFontGlyph",
+    "title": null,
+    "description": "Renders one selected glyph after the native host has registered its verified Runtime font.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RuntimeFontGlyphProps"
+    ],
+    "signatures": [
+      {
+        "label": "(props: RuntimeFontGlyphProps) => import(\"react\").JSX.Element",
+        "parameters": [
+          {
+            "name": "props",
+            "type": "RuntimeFontGlyphProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "import(\"react\").JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "RuntimeFontGlyphProps",
+    "title": null,
+    "description": "Renders a selected observed glyph only after its verified Runtime font is registered.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/font.ts",
+    "sourceLocation": {
+      "filePath": "src/types/font.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "font",
+        "kind": "property",
+        "type": "RuntimeResolvedMediaAsset",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "glyph",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "observation",
+        "kind": "property",
+        "type": "WebsiteRecognizedFontGlyphObservation",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RuntimeFontRegistration",
+    "title": null,
+    "description": "Registers one verified Runtime font with the native host under Surface's stable family name.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/font.ts",
+    "sourceLocation": {
+      "filePath": "src/types/font.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {

@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_RuntimeFontGlyph as RuntimeFontGlyph
+  participant participant_use as use
+  participant participant_useCallback as useCallback
+  participant participant_useFontRuntime as useFontRuntime
+  participant_RuntimeFontGlyph->>participant_useFontRuntime: useFontRuntime()
+  participant_useFontRuntime->>participant_use: use()
+  participant_use-->>participant_useFontRuntime: return
+  participant_useFontRuntime-->>participant_RuntimeFontGlyph: return
+  participant_RuntimeFontGlyph->>participant_useCallback: useCallback()
+  participant_useCallback-->>participant_RuntimeFontGlyph: return

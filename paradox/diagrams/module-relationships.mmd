@@ -94,8 +94,14 @@ graph LR
   module_src_features_card_public_ts["src/features/card/public.ts"]
   module_src_features_font_adapters_inbound_FontProvider_tsx["src/features/font/adapters/inbound/FontProvider.tsx"]
   module_src_features_font_adapters_inbound_FontRuntimeContext_tsx["src/features/font/adapters/inbound/FontRuntimeContext.tsx"]
+  module_src_features_font_adapters_inbound_RuntimeFontGlyph_tsx["src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"]
+  module_src_features_font_adapters_inbound_RuntimeFontGlyph_web_tsx["src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx"]
+  module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx["src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"]
   module_src_features_font_adapters_inbound_useFontRuntime_ts["src/features/font/adapters/inbound/useFontRuntime.ts"]
   module_src_features_font_public_ts["src/features/font/public.ts"]
+  module_src_features_font_utils_getRuntimeFontGlyphPresentation_test_ts["src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts"]
+  module_src_features_font_utils_getRuntimeFontGlyphPresentation_ts["src/features/font/utils/getRuntimeFontGlyphPresentation.ts"]
+  module_src_features_font_utils_getRuntimeFontIdentity_ts["src/features/font/utils/getRuntimeFontIdentity.ts"]
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx["src/features/form/checkbox/adapters/inbound/Checkbox.tsx"]
   module_src_features_form_checkbox_adapters_inbound_Checkbox_web_test_tsx["src/features/form/checkbox/adapters/inbound/Checkbox.web.test.tsx"]
   module_src_features_form_checkbox_public_ts["src/features/form/checkbox/public.ts"]
@@ -313,6 +319,8 @@ graph LR
   module_src_react_native_web_style_sheet_ts["src/react-native-web-style-sheet.ts"]
   module_src_resolve_responsive_ts["src/resolve-responsive.ts"]
   module_src_responsive_provider_ts["src/responsive-provider.ts"]
+  module_src_runtime_font_glyph_browser_ts["src/runtime-font-glyph.browser.ts"]
+  module_src_runtime_font_glyph_ts["src/runtime-font-glyph.ts"]
   module_src_scroll_view_ts["src/scroll-view.ts"]
   module_src_selection_decoration_ts["src/selection-decoration.ts"]
   module_src_show_ts["src/show.ts"]
@@ -479,8 +487,21 @@ graph LR
   module_src_features_font_adapters_inbound_FontProvider_tsx --> module_src_features_font_adapters_inbound_FontRuntimeContext_tsx
   module_src_features_font_adapters_inbound_FontProvider_tsx --> module_src_types_font_ts
   module_src_features_font_adapters_inbound_FontRuntimeContext_tsx --> module_src_types_font_ts
+  module_src_features_font_adapters_inbound_RuntimeFontGlyph_tsx --> module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx
+  module_src_features_font_adapters_inbound_RuntimeFontGlyph_tsx --> module_src_features_font_adapters_inbound_useFontRuntime_ts
+  module_src_features_font_adapters_inbound_RuntimeFontGlyph_tsx --> module_src_types_font_ts
+  module_src_features_font_adapters_inbound_RuntimeFontGlyph_web_tsx --> module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx
+  module_src_features_font_adapters_inbound_RuntimeFontGlyph_web_tsx --> module_src_types_font_ts
+  module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx --> module_src_features_font_utils_getRuntimeFontGlyphPresentation_ts
+  module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx --> module_src_features_font_utils_getRuntimeFontIdentity_ts
+  module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx --> module_src_types_font_ts
   module_src_features_font_adapters_inbound_useFontRuntime_ts --> module_src_features_font_adapters_inbound_FontRuntimeContext_tsx
   module_src_features_font_adapters_inbound_useFontRuntime_ts --> module_src_types_font_ts
+  module_src_features_font_utils_getRuntimeFontGlyphPresentation_test_ts --> module_src_features_font_utils_getRuntimeFontGlyphPresentation_ts
+  module_src_features_font_utils_getRuntimeFontGlyphPresentation_test_ts --> module_src_features_font_utils_getRuntimeFontIdentity_ts
+  module_src_features_font_utils_getRuntimeFontGlyphPresentation_test_ts --> module_src_types_font_ts
+  module_src_features_font_utils_getRuntimeFontGlyphPresentation_ts --> module_src_features_font_utils_getRuntimeFontIdentity_ts
+  module_src_features_font_utils_getRuntimeFontGlyphPresentation_ts --> module_src_types_font_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_layout_public_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_pressable_public_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_theme_runtime_ts

@@ -967,6 +967,7 @@ Export paths: `src/index.ts`
 | children | `ReactNode \| undefined` | no | — |  |
 | fontsLoaded | `boolean` | yes | — |  |
 | onActiveFontChange | `(id: string) => void \| undefined` | no | — |  |
+| registerRuntimeFont | `RuntimeFontRegistration \| undefined` | no | — |  |
 
 ## GradientRendererProvider
 
@@ -1704,6 +1705,21 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `React.ReactNode \| undefined` | no | — |  |
+
+## RuntimeFontGlyph
+
+Source: `src/features/font/adapters/inbound/RuntimeFontGlyph.tsx:11:1`
+
+Renders one selected glyph after the native host has registered its verified Runtime font.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| font | `RuntimeResolvedMediaAsset` | yes | — |  |
+| glyph | `string` | yes | — |  |
+| observation | `WebsiteRecognizedFontGlyphObservation` | yes | — |  |
+| testID | `string \| undefined` | no | — |  |
 
 ## ScrollView
 

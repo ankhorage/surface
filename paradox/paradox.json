@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v14.0.13",
+      "value": "v14.1.0",
       "color": "cb3837"
     },
     {
@@ -1069,6 +1069,41 @@
       ]
     },
     {
+      "path": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "src/features/font/adapters/inbound/useFontRuntime.ts",
+        "src/types/font.ts"
+      ],
+      "exports": [
+        "RuntimeFontGlyph"
+      ]
+    },
+    {
+      "path": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "src/types/font.ts"
+      ],
+      "exports": [
+        "RuntimeFontGlyph"
+      ]
+    },
+    {
+      "path": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "src/features/font/utils/getRuntimeFontIdentity.ts",
+        "src/types/font.ts"
+      ],
+      "exports": [
+        "RuntimeFontGlyphContent"
+      ]
+    },
+    {
       "path": "src/features/font/adapters/inbound/useFontRuntime.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1086,7 +1121,39 @@
       "exports": [
         "FontProvider",
         "FontProviderProps",
-        "FontRuntime"
+        "FontRuntime",
+        "RuntimeFontGlyph",
+        "RuntimeFontGlyphProps",
+        "RuntimeFontRegistration"
+      ]
+    },
+    {
+      "path": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "src/features/font/utils/getRuntimeFontIdentity.ts",
+        "src/types/font.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/font/utils/getRuntimeFontIdentity.ts",
+        "src/types/font.ts"
+      ],
+      "exports": [
+        "getRuntimeFontGlyphPresentation"
+      ]
+    },
+    {
+      "path": "src/features/font/utils/getRuntimeFontIdentity.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "getRuntimeFontIdentity"
       ]
     },
     {
@@ -2681,7 +2748,9 @@
       "exports": [
         "FontProvider",
         "FontProviderProps",
-        "FontRuntime"
+        "FontRuntime",
+        "RuntimeFontGlyphProps",
+        "RuntimeFontRegistration"
       ]
     },
     {
@@ -2876,6 +2945,9 @@
         "ResponsiveProvider",
         "ResponsiveRuntime",
         "RoleSemantics",
+        "RuntimeFontGlyph",
+        "RuntimeFontGlyphProps",
+        "RuntimeFontRegistration",
         "SafeAreaEdge",
         "ScrollView",
         "ScrollViewProps",
@@ -3569,6 +3641,24 @@
       ]
     },
     {
+      "path": "src/runtime-font-glyph.browser.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "RuntimeFontGlyph",
+        "RuntimeFontGlyphProps"
+      ]
+    },
+    {
+      "path": "src/runtime-font-glyph.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "RuntimeFontGlyph",
+        "RuntimeFontGlyphProps"
+      ]
+    },
+    {
       "path": "src/scroll-view.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -3868,7 +3958,9 @@
       "dependencies": [],
       "exports": [
         "FontProviderProps",
-        "FontRuntime"
+        "FontRuntime",
+        "RuntimeFontGlyphProps",
+        "RuntimeFontRegistration"
       ]
     },
     {
@@ -4372,6 +4464,9 @@
         "ResponsiveProvider",
         "ResponsiveRuntime",
         "RoleSemantics",
+        "RuntimeFontGlyph",
+        "RuntimeFontGlyphProps",
+        "RuntimeFontRegistration",
         "SafeAreaEdge",
         "ScrollView",
         "ScrollViewProps",
@@ -11915,10 +12010,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  fontsLoaded,\n  activeFontId: initialActiveFontId = null,\n  children,\n  onActiveFontChange,\n}: FontProviderProps) => import(\"react\").JSX.Element",
+          "label": "({\n  fontsLoaded,\n  activeFontId: initialActiveFontId = null,\n  children,\n  onActiveFontChange,\n  registerRuntimeFont,\n}: FontProviderProps) => import(\"react\").JSX.Element",
           "parameters": [
             {
-              "name": "{\n  fontsLoaded,\n  activeFontId: initialActiveFontId = null,\n  children,\n  onActiveFontChange,\n}",
+              "name": "{\n  fontsLoaded,\n  activeFontId: initialActiveFontId = null,\n  children,\n  onActiveFontChange,\n  registerRuntimeFont,\n}",
               "type": "FontProviderProps",
               "required": true,
               "description": null
@@ -11942,13 +12037,15 @@
       "modulePath": "src/types/font.ts",
       "sourceLocation": {
         "filePath": "src/types/font.ts",
-        "line": 9,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "RuntimeFontRegistration"
+      ],
       "signatures": [],
       "members": [
         {
@@ -11978,6 +12075,13 @@
           "type": "((id: string) => void) | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "registerRuntimeFont",
+          "kind": "property",
+          "type": "RuntimeFontRegistration | undefined",
+          "required": false,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -11993,13 +12097,15 @@
       "modulePath": "src/types/font.ts",
       "sourceLocation": {
         "filePath": "src/types/font.ts",
-        "line": 3,
+        "line": 6,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "RuntimeFontRegistration"
+      ],
       "signatures": [],
       "members": [
         {
@@ -12014,6 +12120,13 @@
           "kind": "property",
           "type": "boolean",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "registerRuntimeFont",
+          "kind": "property",
+          "type": "RuntimeFontRegistration | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -16070,6 +16183,117 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "RuntimeFontGlyph",
+      "title": null,
+      "description": "Renders one selected glyph after the native host has registered its verified Runtime font.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RuntimeFontGlyphProps"
+      ],
+      "signatures": [
+        {
+          "label": "(props: RuntimeFontGlyphProps) => import(\"react\").JSX.Element",
+          "parameters": [
+            {
+              "name": "props",
+              "type": "RuntimeFontGlyphProps",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "import(\"react\").JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "RuntimeFontGlyphProps",
+      "title": null,
+      "description": "Renders a selected observed glyph only after its verified Runtime font is registered.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/font.ts",
+      "sourceLocation": {
+        "filePath": "src/types/font.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "font",
+          "kind": "property",
+          "type": "RuntimeResolvedMediaAsset",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "glyph",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "observation",
+          "kind": "property",
+          "type": "WebsiteRecognizedFontGlyphObservation",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RuntimeFontRegistration",
+      "title": null,
+      "description": "Registers one verified Runtime font with the native host under Surface's stable family name.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/font.ts",
+      "sourceLocation": {
+        "filePath": "src/types/font.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -28663,6 +28887,12 @@
           "type": "(id: string) => void | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "registerRuntimeFont",
+          "type": "RuntimeFontRegistration | undefined",
+          "required": false,
+          "description": null
         }
       ]
     },
@@ -32311,6 +32541,48 @@
         {
           "name": "children",
           "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "name": "RuntimeFontGlyph",
+      "description": "Renders one selected glyph after the native host has registered its verified Runtime font.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "font",
+          "type": "RuntimeResolvedMediaAsset",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "glyph",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "observation",
+          "type": "WebsiteRecognizedFontGlyphObservation",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
           "required": false,
           "description": null
         }
@@ -37729,6 +38001,72 @@
       }
     },
     {
+      "name": "RuntimeFontGlyph",
+      "description": "Renders one selected glyph after the native host has registered its verified Runtime font.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "registerNativeRuntimeFontAsync",
+      "description": "Deduplicates native host registration by the canonical Runtime media identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "RuntimeFontGlyph",
+      "description": "Renders one selected glyph after the browser has loaded its verified Runtime font face.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "registerWebRuntimeFontAsync",
+      "description": "Loads a verified Runtime URL through FontFace and deduplicates it by canonical font identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadWebRuntimeFontAsync",
+      "description": "Adds one canonical Runtime font URL to the browser document's FontFaceSet.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "RuntimeFontGlyphContent",
+      "description": "Renders a glyph after the platform-specific Runtime font registration succeeds.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
       "name": "useFontRuntime",
       "description": "Read the internal font runtime used by Surface theme composition.",
       "see": [],
@@ -37736,6 +38074,61 @@
       "sourceLocation": {
         "filePath": "src/features/font/adapters/inbound/useFontRuntime.ts",
         "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "getRuntimeFontGlyphPresentation",
+      "description": "Validates one selected glyph's structured typography for native and web text rendering.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "getPixelFontSize",
+      "description": "Converts the serialized computed pixel font size into React Native's numeric text size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
+      "name": "getFontStyle",
+      "description": "Restricts observed font style to the cross-platform text style vocabulary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "getFontWeight",
+      "description": "Restricts observed font weight to the cross-platform text style vocabulary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "getRuntimeFontIdentity",
+      "description": "Derives the one stable registered family name for a verified Runtime font asset.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font/utils/getRuntimeFontIdentity.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -41225,6 +41618,14 @@
     },
     {
       "kind": "export",
+      "name": "RuntimeFontGlyph",
+      "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+      "symbolName": "RuntimeFontGlyph",
+      "description": "Renders one selected glyph after the native host has registered its verified Runtime font.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "ScrollView",
       "sourcePath": "src/features/layout/adapters/inbound/ScrollView.tsx",
       "symbolName": "ScrollView",
@@ -41975,6 +42376,26 @@
         "fromPath": "src/responsive-provider.ts",
         "toPath": "src/core/responsive/types.ts",
         "sourcePath": "src/responsive-provider.ts"
+      },
+      {
+        "fromPath": "src/runtime-font-glyph.browser.ts",
+        "toPath": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx",
+        "sourcePath": "src/runtime-font-glyph.browser.ts"
+      },
+      {
+        "fromPath": "src/runtime-font-glyph.browser.ts",
+        "toPath": "src/types/font.ts",
+        "sourcePath": "src/runtime-font-glyph.browser.ts"
+      },
+      {
+        "fromPath": "src/runtime-font-glyph.ts",
+        "toPath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "sourcePath": "src/runtime-font-glyph.ts"
+      },
+      {
+        "fromPath": "src/runtime-font-glyph.ts",
+        "toPath": "src/types/font.ts",
+        "sourcePath": "src/runtime-font-glyph.ts"
       },
       {
         "fromPath": "src/scroll-view.ts",
@@ -42872,6 +43293,11 @@
         "sourcePath": "src/features/font/public.ts"
       },
       {
+        "fromPath": "src/features/font/public.ts",
+        "toPath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "sourcePath": "src/features/font/public.ts"
+      },
+      {
         "fromPath": "src/features/icon/constants.ts",
         "toPath": "src/types/icon.ts",
         "sourcePath": "src/features/icon/constants.ts"
@@ -43610,6 +44036,31 @@
         "fromPath": "src/features/background/utils/resolveBackgroundLayerKey.ts",
         "toPath": "src/types/background.ts",
         "sourcePath": "src/features/background/utils/resolveBackgroundLayerKey.ts"
+      },
+      {
+        "fromPath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts",
+        "toPath": "src/types/font.ts",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts"
+      },
+      {
+        "fromPath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts",
+        "toPath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts"
+      },
+      {
+        "fromPath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts",
+        "toPath": "src/features/font/utils/getRuntimeFontIdentity.ts",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts"
+      },
+      {
+        "fromPath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "toPath": "src/types/font.ts",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts"
+      },
+      {
+        "fromPath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "toPath": "src/features/font/utils/getRuntimeFontIdentity.ts",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts"
       },
       {
         "fromPath": "src/features/form/checkbox/public.ts",
@@ -44415,6 +44866,46 @@
         "fromPath": "src/features/font/adapters/inbound/FontRuntimeContext.tsx",
         "toPath": "src/types/font.ts",
         "sourcePath": "src/features/font/adapters/inbound/FontRuntimeContext.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "toPath": "src/types/font.ts",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "toPath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "toPath": "src/features/font/adapters/inbound/useFontRuntime.ts",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx",
+        "toPath": "src/types/font.ts",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx",
+        "toPath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "toPath": "src/types/font.ts",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "toPath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "toPath": "src/features/font/utils/getRuntimeFontIdentity.ts",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
       },
       {
         "fromPath": "src/features/font/adapters/inbound/useFontRuntime.ts",
@@ -47120,6 +47611,54 @@
         "sourcePath": "src/features/app-bar/utils/resolveAppBarSafeArea.test.ts"
       },
       {
+        "fromSymbol": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts",
+        "toSymbol": "getRuntimeFontIdentity",
+        "callExpression": "getRuntimeFontIdentity",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts",
+        "toSymbol": "getRuntimeFontGlyphPresentation",
+        "callExpression": "getRuntimeFontGlyphPresentation",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "getRuntimeFontGlyphPresentation",
+        "toSymbol": "getRuntimeFontIdentity",
+        "callExpression": "getRuntimeFontIdentity",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts"
+      },
+      {
+        "fromSymbol": "getRuntimeFontGlyphPresentation",
+        "toSymbol": "getPixelFontSize",
+        "callExpression": "getPixelFontSize",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts"
+      },
+      {
+        "fromSymbol": "getRuntimeFontGlyphPresentation",
+        "toSymbol": "getFontStyle",
+        "callExpression": "getFontStyle",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts"
+      },
+      {
+        "fromSymbol": "getRuntimeFontGlyphPresentation",
+        "toSymbol": "getFontWeight",
+        "callExpression": "getFontWeight",
+        "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.ts"
+      },
+      {
         "fromSymbol": "useResolvedIconProps",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -48606,6 +49145,60 @@
         "toSymbol": "createContext",
         "callExpression": "createContext",
         "sourcePath": "src/features/font/adapters/inbound/FontRuntimeContext.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyph",
+        "toSymbol": "useFontRuntime",
+        "callExpression": "useFontRuntime",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyph",
+        "toSymbol": "useCallback",
+        "callExpression": "useCallback",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"
+      },
+      {
+        "fromSymbol": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
+        "toSymbol": "registerNativeRuntimeFontAsync",
+        "callExpression": "registerNativeRuntimeFontAsync",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"
+      },
+      {
+        "fromSymbol": "registerNativeRuntimeFontAsync",
+        "toSymbol": "registerRuntimeFont",
+        "callExpression": "registerRuntimeFont",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"
+      },
+      {
+        "fromSymbol": "registerWebRuntimeFontAsync",
+        "toSymbol": "loadWebRuntimeFontAsync",
+        "callExpression": "loadWebRuntimeFontAsync",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.web.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyphContent",
+        "toSymbol": "getRuntimeFontIdentity",
+        "callExpression": "getRuntimeFontIdentity",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyphContent",
+        "toSymbol": "getRuntimeFontGlyphPresentation",
+        "callExpression": "getRuntimeFontGlyphPresentation",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
+      },
+      {
+        "fromSymbol": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "toSymbol": "registerRuntimeFontAsync",
+        "callExpression": "registerRuntimeFontAsync",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
+      },
+      {
+        "fromSymbol": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "toSymbol": "setLoadedFontFamily",
+        "callExpression": "setLoadedFontFamily",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
       },
       {
         "fromSymbol": "useFontRuntime",
@@ -51374,9 +51967,34 @@
         "sourcePath": "src/types/font.ts"
       },
       {
+        "fromSymbol": "FontProviderProps",
+        "toType": "RuntimeFontRegistration",
+        "sourcePath": "src/types/font.ts"
+      },
+      {
+        "fromSymbol": "FontRuntime",
+        "toType": "RuntimeFontRegistration",
+        "sourcePath": "src/types/font.ts"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyphProps",
+        "toType": "RuntimeResolvedMediaAsset",
+        "sourcePath": "src/types/font.ts"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyphProps",
+        "toType": "WebsiteRecognizedFontGlyphObservation",
+        "sourcePath": "src/types/font.ts"
+      },
+      {
         "fromSymbol": "FontProvider",
         "toType": "FontProviderProps",
         "sourcePath": "src/features/font/adapters/inbound/FontProvider.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyph",
+        "toType": "RuntimeFontGlyphProps",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"
       },
       {
         "fromSymbol": "CheckboxProps",
@@ -53446,6 +54064,12 @@
         "toComponent": "ResponsiveContext",
         "jsxElement": "<ResponsiveContext value={value}>",
         "sourcePath": "src/core/responsive/ResponsiveProvider.tsx"
+      },
+      {
+        "fromComponent": "RuntimeFontGlyph",
+        "toComponent": "RuntimeFontGlyphContent",
+        "jsxElement": "<RuntimeFontGlyphContent\n      props={props}\n      registerRuntimeFontAsync={\n        registerRuntimeFont === undefined ? undefined : registerRuntimeFontAsync\n      }\n    />",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx"
       },
       {
         "fromComponent": "ScrollView",

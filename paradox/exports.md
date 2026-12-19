@@ -1514,12 +1514,14 @@ Provide loaded-font state and the active font id to Surface theme composition.
   activeFontId: initialActiveFontId = null,
   children,
   onActiveFontChange,
+  registerRuntimeFont,
 }: FontProviderProps) => import("react").JSX.Element`
   - {
   fontsLoaded,
   activeFontId: initialActiveFontId = null,
   children,
   onActiveFontChange,
+  registerRuntimeFont,
 }: `FontProviderProps`
   - returns: `import("react").JSX.Element`
 
@@ -1527,7 +1529,7 @@ Provide loaded-font state and the active font id to Surface theme composition.
 
 Kind: `type`
 Module: `src/types/font.ts`
-Source: `src/types/font.ts:9:1`
+Source: `src/types/font.ts:27:1`
 
 ### Members
 
@@ -1537,12 +1539,13 @@ Source: `src/types/font.ts:9:1`
 | children | property | `ReactNode` | yes |  |
 | fontsLoaded | property | `boolean` | yes |  |
 | onActiveFontChange | property | `((id: string) => void) \| undefined` | no |  |
+| registerRuntimeFont | property | `RuntimeFontRegistration \| undefined` | no |  |
 
 ## FontRuntime
 
 Kind: `type`
 Module: `src/types/font.ts`
-Source: `src/types/font.ts:3:1`
+Source: `src/types/font.ts:6:1`
 
 ### Members
 
@@ -1550,6 +1553,7 @@ Source: `src/types/font.ts:3:1`
 | --- | --- | --- | --- | --- |
 | activeFontId | property | `string \| null` | yes |  |
 | fontsLoaded | property | `boolean` | yes |  |
+| registerRuntimeFont | property | `RuntimeFontRegistration \| undefined` | no |  |
 | setActiveFontId | property | `(id: string) => void` | yes |  |
 
 ## FontWeight
@@ -2595,6 +2599,45 @@ Source: `src/types/theme.ts:31:1`
 | softBg | property | `string` | yes |  |
 | softHover | property | `string` | yes |  |
 | strong | property | `string` | yes |  |
+
+## RuntimeFontGlyph
+
+Kind: `function`
+Module: `src/features/font/adapters/inbound/RuntimeFontGlyph.tsx`
+Source: `src/features/font/adapters/inbound/RuntimeFontGlyph.tsx:11:1`
+
+Renders one selected glyph after the native host has registered its verified Runtime font.
+
+### Signatures
+
+- `(props: RuntimeFontGlyphProps) => import("react").JSX.Element`
+  - props: `RuntimeFontGlyphProps`
+  - returns: `import("react").JSX.Element`
+
+## RuntimeFontGlyphProps
+
+Kind: `type`
+Module: `src/types/font.ts`
+Source: `src/types/font.ts:20:1`
+
+Renders a selected observed glyph only after its verified Runtime font is registered.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| font | property | `RuntimeResolvedMediaAsset` | yes |  |
+| glyph | property | `string` | yes |  |
+| observation | property | `WebsiteRecognizedFontGlyphObservation` | yes |  |
+| testID | property | `string \| undefined` | no |  |
+
+## RuntimeFontRegistration
+
+Kind: `unknown`
+Module: `src/types/font.ts`
+Source: `src/types/font.ts:14:1`
+
+Registers one verified Runtime font with the native host under Surface's stable family name.
 
 ## SafeAreaEdge
 
