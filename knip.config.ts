@@ -40,6 +40,8 @@ export default createKnipConfig({
     'src/switch.ts',
     'src/text-input.ts',
     'src/font-provider.ts',
+    'src/runtime-font-glyph.ts',
+    'src/runtime-font-glyph.browser.ts',
     'src/gradient-renderer-provider.ts',
     'src/icon.ts',
     'src/icon.browser.ts',

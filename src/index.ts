@@ -48,8 +48,13 @@ export type {
 export { Button, IconButton } from './features/button/public.js';
 export type { CardProps } from './features/card/public.js';
 export { Card } from './features/card/public.js';
-export type { FontProviderProps, FontRuntime } from './features/font/public.js';
-export { FontProvider } from './features/font/public.js';
+export type {
+  FontProviderProps,
+  FontRuntime,
+  RuntimeFontGlyphProps,
+  RuntimeFontRegistration,
+} from './features/font/public.js';
+export { FontProvider, RuntimeFontGlyph } from './features/font/public.js';
 export type { CheckboxProps } from './features/form/checkbox/public.js';
 export { Checkbox } from './features/form/checkbox/public.js';
 export type { FieldProps } from './features/form/field/public.js';

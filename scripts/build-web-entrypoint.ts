@@ -117,6 +117,18 @@ const sharedOptions = {
             : undefined,
         );
         build.onResolve(
+          { filter: /^\.\/adapters\/inbound\/RuntimeFontGlyph\.js$/u },
+          (arguments_) =>
+            arguments_.importer.endsWith('/features/font/public.ts')
+              ? {
+                  path: resolve(
+                    dirname(arguments_.importer),
+                    './adapters/inbound/RuntimeFontGlyph.web.tsx',
+                  ),
+                }
+              : undefined,
+        );
+        build.onResolve(
           { filter: /^(\.\.\/){4}internal\/overlay\/OverlayProvider\.js$/u },
           (arguments_) =>
             arguments_.importer.endsWith('/features/theme/adapters/inbound/ThemeProvider.tsx')
