@@ -28,6 +28,7 @@ const individualComponentEntrypoints = [
   'switch',
   'text-input',
   'font-provider',
+  'runtime-font-glyph',
   'gradient-renderer-provider',
   'icon',
   'image',

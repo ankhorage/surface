@@ -231,6 +231,13 @@
       "import": "./web-dist/font-provider.js",
       "default": "./web-dist/font-provider.js"
     },
+    "./runtime-font-glyph": {
+      "react-native": "./dist/runtime-font-glyph.js",
+      "browser": "./web-dist/runtime-font-glyph.js",
+      "types": "./dist/runtime-font-glyph.d.ts",
+      "import": "./web-dist/runtime-font-glyph.js",
+      "default": "./web-dist/runtime-font-glyph.js"
+    },
     "./gradient-renderer-provider": {
       "react-native": "./dist/gradient-renderer-provider.js",
       "browser": "./web-dist/gradient-renderer-provider.js",
@@ -544,6 +551,7 @@
   "dependencies": {
     "@ankhorage/color-theory": "^0.4.0",
     "@ankhorage/contracts": "^29.17.0",
+    "@ankhorage/runtime": "^6.5.0",
     "@ankhorage/utility": "^1.14.0",
     "@gorhom/bottom-sheet": "^5.2.14"
   },

@@ -10,18 +10,20 @@ export function FontProvider({
   activeFontId: initialActiveFontId = null,
   children,
   onActiveFontChange,
+  registerRuntimeFont,
 }: FontProviderProps) {
   const [activeFontId, setActiveFontIdState] = useState(initialActiveFontId);
   const value = useMemo<FontRuntime>(
     () => ({
       fontsLoaded,
       activeFontId,
+      registerRuntimeFont,
       setActiveFontId: (id: string) => {
         setActiveFontIdState(id);
         onActiveFontChange?.(id);
       },
     }),
-    [activeFontId, fontsLoaded, onActiveFontChange],
+    [activeFontId, fontsLoaded, onActiveFontChange, registerRuntimeFont],
   );
 
   return <FontRuntimeContext value={value}>{children}</FontRuntimeContext>;
