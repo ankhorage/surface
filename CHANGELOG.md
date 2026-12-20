@@ -1,5 +1,12 @@
 # @ankhorage/surface
 
+## 14.1.1
+
+### Patch Changes
+
+- ecd56fe: Update dependencies: `@ankhorage/contracts`.
+- 3959627: Update dependencies: `@ankhorage/runtime`.
+
 ## 14.1.0
 
 ### Minor Changes
