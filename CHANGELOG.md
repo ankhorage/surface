@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 14.1.14
+
+### Patch Changes
+
+- ead29b0: Update dependencies: `@ankhorage/runtime`.
+
 ## 14.1.13
 
 ### Patch Changes
