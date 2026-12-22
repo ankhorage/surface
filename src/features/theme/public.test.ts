@@ -1,7 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 
-import { createTheme, type SurfaceTheme } from './public';
+import {
+  createTheme,
+  resolveSurfaceColor,
+  resolveTextColor,
+  type SurfaceColor,
+  type SurfaceEmphasis,
+  type SurfaceTheme,
+} from './public';
 
 describe('public theme subpath', () => {
   test('resolves a complete theme through the pure owner entrypoint', () => {
@@ -9,6 +16,17 @@ describe('public theme subpath', () => {
 
     expect(theme.colorDiagnostics.generated.swatches).toBe(theme.swatches);
     expect(theme.semantics.selection.background).toBeDefined();
+  });
+
+  test('exports the canonical semantic color resolvers with their public inputs', () => {
+    const theme = createTheme();
+    const color: SurfaceColor = 'primary';
+    const emphasis: SurfaceEmphasis = 'inverse';
+
+    expect(resolveSurfaceColor(theme, color)).toBe(theme.semantics.action.primary);
+    expect(resolveTextColor(theme, emphasis, color)).toBe(
+      theme.semantics.action.primary.onSolidText,
+    );
   });
 
   test('keeps React and React Native outside the public module graph root', () => {
@@ -23,9 +41,9 @@ describe('public theme subpath', () => {
 
   test('imports and executes through the package subpath in plain Bun', async () => {
     const script = [
-      "import { createTheme } from '@ankhorage/surface/theme';",
+      "import { createTheme, resolveTextColor } from '@ankhorage/surface/theme';",
       'const theme = createTheme();',
-      'process.stdout.write(`${theme.config.id}:${theme.colorDiagnostics.mode}`);',
+      "process.stdout.write(`${theme.config.id}:${resolveTextColor(theme, 'muted')}`);",
     ].join('\n');
     const subprocess = Bun.spawn({
       cmd: [process.execPath, '-e', script],
@@ -39,6 +57,6 @@ describe('public theme subpath', () => {
     ]);
 
     expect(exitCode, stderr).toBe(0);
-    expect(stdout).toBe('default:light');
+    expect(stdout).toBe(`default:${createTheme().semantics.content.muted}`);
   });
 });
