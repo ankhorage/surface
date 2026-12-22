@@ -1,5 +1,15 @@
 # @ankhorage/surface
 
+## 14.2.0
+
+### Minor Changes
+
+- d1b19bc: Expose the canonical `resolveSurfaceColor` and `resolveTextColor` APIs from `@ankhorage/surface/theme`.
+
+### Patch Changes
+
+- 8bcec2a: Update dependencies: `@ankhorage/contracts`.
+
 ## 14.1.18
 
 ### Patch Changes

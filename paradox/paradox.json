@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v14.1.18",
+      "value": "v14.2.0",
       "color": "cb3837"
     },
     {
@@ -2468,11 +2468,15 @@
         "createTheme",
         "FontWeight",
         "NeutralSemantics",
+        "resolveSurfaceColor",
+        "resolveTextColor",
         "RoleSemantics",
         "SelectionSemantics",
+        "SurfaceColor",
         "SurfaceColorDiagnostics",
         "SurfaceColorSelectionDiagnostic",
         "SurfaceContrastDiagnostic",
+        "SurfaceEmphasis",
         "SurfaceSemantics",
         "SurfaceTheme",
         "ThemeMode",
@@ -43484,6 +43488,21 @@
       },
       {
         "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/internal/resolvers/resolveSurfaceColor.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/internal/resolvers/resolveTextColor.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/types/surfaceColor.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
         "toPath": "src/types/theme.ts",
         "sourcePath": "src/features/theme/public.ts"
       },
@@ -46774,6 +46793,18 @@
         "fromSymbol": "src/features/theme/public.test.ts",
         "toSymbol": "expect",
         "callExpression": "expect",
+        "sourcePath": "src/features/theme/public.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/public.test.ts",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/features/theme/public.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/public.test.ts",
+        "toSymbol": "resolveTextColor",
+        "callExpression": "resolveTextColor",
         "sourcePath": "src/features/theme/public.test.ts"
       },
       {
