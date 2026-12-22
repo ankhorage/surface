@@ -17,7 +17,7 @@ export function resolveInverseSurface(
   lightSurface: boolean,
   collector: Collector,
 ): { surface: SurfaceSemantics; surfaceSeparation: SurfaceContrastDiagnostic[] } {
-  const { neutral } = theme.swatches;
+  const { neutral } = theme.roleSwatches;
   const base = theme.semantics.surface.inverse;
   const adjacent = lightSurface ? neutral[100] : neutral[800];
   const sunken = lightSurface ? neutral[200] : neutral[950];

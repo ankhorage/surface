@@ -14,9 +14,10 @@ import type {
   SurfaceContrastDiagnostic,
   SurfaceSemantics,
 } from '../../../types/theme.js';
-import { SURFACE_COLOR_POLICY } from '../constants.js';
+import { SURFACE_COLOR_POLICY, SURFACE_SELECTION_TARGETS } from '../constants.js';
 
-type ResolvedSemanticColors = Record<SemanticColorToken, HexColor>;
+type ResolvedSemanticColors = Record<Exclude<SemanticColorToken, 'border' | 'divider'>, HexColor> &
+  Record<'border' | 'divider', string>;
 
 interface SurfaceSemanticMeasurements {
   measureForeground: (
@@ -145,7 +146,7 @@ class SurfaceSemanticPolicy {
   }
 
   roleTarget(): ColorSelectionTarget {
-    return { lightness: this.isDark ? 0.65 : 0.5, chroma: 0.15 };
+    return SURFACE_SELECTION_TARGETS.role[this.isDark ? 'dark' : 'light'];
   }
 
   strongNeutralTarget(): ColorSelectionTarget {
@@ -153,7 +154,7 @@ class SurfaceSemanticPolicy {
   }
 
   textTarget(): ColorSelectionTarget {
-    return { lightness: this.isDark ? 0.75 : 0.45, chroma: 0.15 };
+    return SURFACE_SELECTION_TARGETS.text[this.isDark ? 'dark' : 'light'];
   }
 
   private createSurfaceContexts(minimumContrast: number): readonly ColorContrastContext[] {

@@ -17,13 +17,16 @@ import type {
 } from '../../../types/theme.js';
 
 /** Collect deterministic Color Theory evidence while Surface resolves semantic colors. */
-export function createSurfaceColorDiagnosticCollector() {
-  return new SurfaceColorDiagnosticCollector();
+export function createSurfaceColorDiagnosticCollector(fallback?: ColorSwatch) {
+  return new SurfaceColorDiagnosticCollector(fallback);
 }
 
 class SurfaceColorDiagnosticCollector {
   readonly selections: SurfaceColorSelectionDiagnostic[] = [];
   readonly contrasts: SurfaceContrastDiagnostic[] = [];
+
+  /** Neutral swatch used when an explicitly chosen color cannot satisfy a contrast context. */
+  constructor(private readonly fallback?: ColorSwatch) {}
 
   readonly measureForeground = (
     id: string,
@@ -69,11 +72,33 @@ class SurfaceColorDiagnosticCollector {
   ): HexColor => {
     const result = selectColorSwatchStep(swatch, target, contexts, tiePolicy);
     this.selections.push({ id, result });
-    if (!result.selected) {
+    if (result.selected) return result.selected.hex;
+    if (!this.fallback) {
       throw new Error(`[surface] No '${id}' swatch step satisfies the required contrast.`);
     }
-    return result.selected.hex;
+    return this.selectFallbackColor(
+      this.fallback,
+      `${id}.neutralFallback`,
+      target,
+      contexts,
+      tiePolicy,
+    );
   };
+
+  /*** Select from the neutral swatch, then from readable black or white. */
+  private selectFallbackColor(
+    fallback: ColorSwatch,
+    id: string,
+    target: ColorSelectionTarget,
+    contexts: readonly ColorContrastContext[],
+    tiePolicy: ColorSwatchTiePolicy,
+  ): HexColor {
+    const result = selectColorSwatchStep(fallback, target, contexts, tiePolicy);
+    this.selections.push({ id, result });
+    const [context] = contexts;
+    if (result.selected || !context) return result.selected?.hex ?? fallback[500];
+    return this.selectForeground(id, context.against, context.minimumContrast);
+  }
 
   readonly selectForeground = (
     id: string,

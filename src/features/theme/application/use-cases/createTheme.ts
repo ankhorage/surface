@@ -19,11 +19,14 @@ export function createTheme(
   activeFontId?: null | string,
   inverted = false,
 ): SurfaceTheme {
-  const { colors, swatches, semantics, colorDiagnostics } = generatePalette(config, mode);
+  const { colors, swatches, colorSwatches, roleSwatches, semantics, colorDiagnostics } =
+    generatePalette(config, mode);
   const baseTheme: SurfaceTheme = {
     ...resolveGlobalTokens(config.tokens),
     colors,
     swatches,
+    colorSwatches,
+    roleSwatches,
     semantics,
     colorDiagnostics,
     config,

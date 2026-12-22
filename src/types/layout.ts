@@ -6,6 +6,8 @@ import type {
   ViewStyle,
 } from 'react-native';
 
+import type { ThemeColorSwatchReference } from '@ankhorage/contracts';
+
 import type { Responsive } from '../core/responsive/index.js';
 
 import type { BackgroundLayer } from './background.js';
@@ -19,7 +21,7 @@ type ColorToken = keyof SurfaceTheme['colors'];
 type RadiusValue = number | RadiusToken;
 
 export type SpaceValue = number | SpaceToken;
-export type ColorValue = ColorToken | string;
+export type ColorValue = ColorToken | string | ThemeColorSwatchReference;
 export type SafeAreaEdge = 'bottom' | 'left' | 'right' | 'top';
 export type AbsoluteViewPlacement =
   'bottom' | 'bottom-left' | 'bottom-right' | 'center' | 'fill' | 'top' | 'top-left' | 'top-right';

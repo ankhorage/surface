@@ -1,7 +1,9 @@
-import type { ColorSwatch, HexColor } from '@ankhorage/color-theory';
+import type { ColorSwatch, ColorSwatchStep, HexColor } from '@ankhorage/color-theory';
 
 import type { RoleSemantics } from '../../../types/theme.js';
 import { SURFACE_COLOR_POLICY } from '../constants.js';
+
+import { resolveEmphasisStep } from './resolveEmphasisStep.js';
 
 interface ResolveRoleSemanticsInput {
   disabledBg: HexColor;
@@ -12,6 +14,8 @@ interface ResolveRoleSemanticsInput {
   outline: HexColor;
   swatch: ColorSwatch;
   base?: HexColor;
+  /** Explicitly selected swatch step; emphasis states follow it. */
+  baseStep?: ColorSwatchStep;
   hover?: HexColor;
   measureForeground: (
     id: string,
@@ -34,6 +38,7 @@ interface RoleStateColors {
 /** Resolve every filled role state together with its measured foreground. */
 export function resolveRoleSemantics({
   base,
+  baseStep,
   disabledBg,
   disabledText,
   hover,
@@ -45,7 +50,7 @@ export function resolveRoleSemantics({
   selectForeground,
   swatch,
 }: ResolveRoleSemanticsInput): RoleSemantics {
-  const states = resolveRoleStateColors(swatch, isDark, base, hover);
+  const states = resolveRoleStateColors(swatch, isDark, base, hover, baseStep);
 
   return {
     ...states,
@@ -84,11 +89,16 @@ function resolveRoleStateColors(
   isDark: boolean,
   base?: HexColor,
   hover?: HexColor,
+  baseStep?: ColorSwatchStep,
 ): RoleStateColors {
+  const emphasis = resolveEmphasisStep(baseStep ?? 500, isDark);
+  const defaultStrong = isDark ? 300 : 700;
+  const furthest = isDark ? emphasis < defaultStrong : emphasis > defaultStrong;
+  const strongStep = baseStep !== undefined && furthest ? emphasis : defaultStrong;
   return {
-    base: base ?? swatch[500],
-    hover: hover ?? (isDark ? swatch[400] : swatch[600]),
-    strong: isDark ? swatch[300] : swatch[700],
+    base: base ?? swatch[baseStep ?? 500],
+    hover: hover ?? swatch[emphasis],
+    strong: swatch[strongStep],
     softBg: isDark ? swatch[900] : swatch[100],
     softHover: isDark ? swatch[800] : swatch[200],
     softActive: isDark ? swatch[700] : swatch[300],

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import type {
+  ColorSwatch,
   ColorSwatchDiagnostics,
   ColorSwatchSelectionResult,
   DefaultSemanticStatusRole,
@@ -136,6 +137,21 @@ export interface SurfaceColorDiagnostics {
 export type FontWeight =
   '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900' | 'bold' | 'normal';
 
+/** Effective source swatch of every semantic color role after manual mapping. */
+export interface ThemeRoleSwatches {
+  action: ColorSwatch;
+  brand: ColorSwatch;
+  danger: ColorSwatch;
+  info: ColorSwatch;
+  neutral: ColorSwatch;
+  primary: ColorSwatch;
+  quaternary: ColorSwatch;
+  secondary: ColorSwatch;
+  success: ColorSwatch;
+  tertiary: ColorSwatch;
+  warning: ColorSwatch;
+}
+
 export interface ThemeTokens {
   /** Generated owner evidence; this is runtime output and is not persisted in ThemeConfig. */
   colorDiagnostics: SurfaceColorDiagnostics;
@@ -157,6 +173,8 @@ export interface ThemeTokens {
     warning: string;
     [key: string]: string;
   };
+  /** Named source swatches: generated palette, status, and custom definitions. */
+  colorSwatches: Readonly<Record<string, ColorSwatch>>;
   radii: {
     full: number;
     l: number;
@@ -165,6 +183,7 @@ export interface ThemeTokens {
     s: number;
     [key: string]: number;
   };
+  roleSwatches: ThemeRoleSwatches;
   semantics: ThemeSemantics;
   shadows: {
     hard: number;

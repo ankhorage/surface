@@ -3,7 +3,7 @@ import type React from 'react';
 import type { ControlSize } from './control.js';
 import type { IconSource } from './icon.js';
 import type { PressableProps } from './pressable.js';
-import type { SurfaceColor } from './surfaceColor.js';
+import type { SurfaceColorValue } from './surfaceColor.js';
 import type { TextWeight } from './typography.js';
 
 export type ButtonIconSpec = IconSource;
@@ -14,7 +14,7 @@ export type ButtonOrientation = 'horizontal' | 'vertical';
 /*** Shared Button props before the accessible-name contract is applied. */
 export interface ButtonBaseProps extends Omit<PressableProps, 'children' | 'style'> {
   children?: React.ReactNode;
-  color?: SurfaceColor;
+  color?: SurfaceColorValue;
   fullWidth?: boolean;
   labelWeight?: ButtonLabelWeight;
   leadingIcon?: ButtonIconSpec;
@@ -45,7 +45,7 @@ export interface IconButtonProps extends Omit<
 > {
   accessibilityLabel: string;
   icon: IconSource;
-  color?: SurfaceColor;
+  color?: SurfaceColorValue;
   size?: ControlSize;
   variant?: ButtonVariant;
 }

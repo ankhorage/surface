@@ -4,6 +4,7 @@ import type { ViewStyle } from 'react-native';
 import {
   resolveSelectionControlInteractionState,
   resolveSelectionControlNextChecked,
+  resolveSurfaceColor,
 } from '../../../../../internal/resolvers/index.js';
 import { useControllableState } from '../../../../../internal/useControllableState.js';
 import type { CheckboxProps } from '../../../../../types/checkbox.js';
@@ -132,8 +133,12 @@ function renderCheckboxContent(input: CheckboxContentInput) {
       >
         {input.isChecked ? (
           <Text
-            color={input.disabled ? undefined : indicatorColor}
             emphasis={input.disabled ? 'muted' : 'inverse'}
+            style={
+              input.disabled
+                ? undefined
+                : { color: resolveSurfaceColor(input.theme, indicatorColor).onSolidText }
+            }
             variant="caption"
             weight="bold"
           >

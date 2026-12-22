@@ -1,10 +1,9 @@
 import { useMemo } from 'react';
 
-import { deepMerge } from '@ankhorage/utility/object';
-
 import type { ThemeRuntime, ThemeScopeProps } from '../../../../types/theme.js';
 import { useFontRuntime } from '../../../font/adapters/inbound/useFontRuntime.js';
 import { createTheme } from '../../application/use-cases/createTheme.js';
+import { mergeThemeConfig } from '../../utils/mergeThemeConfig.js';
 
 import { ThemeRuntimeContext } from './ThemeRuntimeContext.js';
 import { useTheme } from './useTheme.js';
@@ -16,7 +15,7 @@ export function ThemeScope({ children, themeConfig, mode, inverted }: ThemeScope
   const scopedMode = mode ?? parent.mode;
   const scopedInverted = inverted ?? parent.inverted ?? false;
   const scopedConfig = useMemo(
-    () => (themeConfig ? deepMerge(parent.theme.config, themeConfig) : parent.theme.config),
+    () => (themeConfig ? mergeThemeConfig(parent.theme.config, themeConfig) : parent.theme.config),
     [parent.theme.config, themeConfig],
   );
   const theme = useMemo(

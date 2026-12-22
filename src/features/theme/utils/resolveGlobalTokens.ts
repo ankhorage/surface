@@ -7,10 +7,7 @@ import { resolveHeadingTokenOverrides } from './resolveHeadingTokenOverrides.js'
 import { resolveNumericTokenOverrides } from './resolveNumericTokenOverrides.js';
 import { resolveWeightTokenOverrides } from './resolveWeightTokenOverrides.js';
 
-type GlobalThemeTokens = Omit<
-  ThemeTokens,
-  'colorDiagnostics' | 'colors' | 'semantics' | 'swatches'
->;
+type GlobalThemeTokens = Pick<ThemeTokens, 'radii' | 'shadows' | 'spacing' | 'typography'>;
 
 export function resolveGlobalTokens(overrides?: ThemeGlobalTokenOverrides): GlobalThemeTokens {
   validateZeroTokens(overrides);

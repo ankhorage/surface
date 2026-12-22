@@ -1,0 +1,110 @@
+import type {
+  ColorSwatch,
+  ColorSwatchStep,
+  GeneratedThemeSwatches,
+  SemanticColorReferenceMap,
+  SemanticColorToken,
+} from '@ankhorage/color-theory';
+import type { ThemeColorModeMapping, ThemeColorSwatchReference } from '@ankhorage/contracts';
+
+import type { ThemeRoleSwatches } from '../../../types/theme.js';
+import { resolveSwatch } from '../../../utils/resolveSwatch.js';
+import { resolveSwatchPaint } from '../../../utils/resolveSwatchPaint.js';
+
+type RoleKey = keyof ThemeRoleSwatches;
+
+/** Effective role sources, their explicitly selected steps, and explicit semantic token paints. */
+export interface ThemeColorSelection {
+  manual: boolean;
+  roleSteps: Partial<Record<RoleKey, ColorSwatchStep>>;
+  roleSwatches: ThemeRoleSwatches;
+  tokens: Partial<Record<SemanticColorToken, string>>;
+}
+
+/*** Translate one mode mapping into role sources and semantic token selections. */
+export function resolveThemeColorMapping(
+  mapping: ThemeColorModeMapping | undefined,
+  generated: GeneratedThemeSwatches,
+  sources: Readonly<Record<string, ColorSwatch>>,
+  references: SemanticColorReferenceMap,
+): ThemeColorSelection {
+  const roles = mapping?.strategy === 'manual' ? { ...mapping.roles } : {};
+  if (roles.danger && roles.error) {
+    throw new Error("[surface] Color mapping cannot select both 'danger' and 'error'.");
+  }
+  const { error, ...canonical } = roles;
+  const entries = Object.entries({ ...canonical, ...(error ? { danger: error } : {}) });
+  const palette = createGeneratedRoleSwatches(generated, sources);
+  const roleEntries = entries.filter(([target]) => Object.hasOwn(palette, target));
+  const tokenEntries = entries.filter(([target]) => !Object.hasOwn(palette, target));
+  const { primary } = roles;
+  const overrides = [
+    ...(primary
+      ? [
+          ['brand', primary],
+          ['action', primary],
+        ]
+      : []),
+    ...roleEntries,
+    ...tokenEntries.filter(([target]) => target === 'brand' || target === 'action'),
+  ] as [RoleKey, ThemeColorSwatchReference][];
+
+  for (const [target] of tokenEntries) {
+    if (!Object.hasOwn(references, target)) {
+      throw new Error(`[surface] Unknown color mapping target ${JSON.stringify(target)}.`);
+    }
+  }
+
+  return {
+    manual: mapping?.strategy === 'manual',
+    roleSteps: Object.fromEntries(overrides.map(([role, { step }]) => [role, step])),
+    roleSwatches: {
+      ...palette,
+      ...Object.fromEntries(
+        overrides.map(([role, { color }]) => [role, resolveSwatch(sources, color)]),
+      ),
+    },
+    tokens: Object.fromEntries(
+      entries.map(([target, reference]) => [
+        target,
+        resolveTargetPaint(target, reference, sources),
+      ]),
+    ),
+  };
+}
+
+/*** Give every semantic role its unmapped generated source. */
+function createGeneratedRoleSwatches(
+  generated: GeneratedThemeSwatches,
+  sources: Readonly<Record<string, ColorSwatch>>,
+): ThemeRoleSwatches {
+  return {
+    primary: generated.primary,
+    secondary: generated.secondary ?? generated.primary,
+    tertiary: generated.tertiary ?? generated.primary,
+    quaternary: generated.quaternary ?? generated.primary,
+    neutral: generated.neutral,
+    brand: generated.primary,
+    action: generated.primary,
+    danger: resolveSwatch(sources, 'danger'),
+    success: resolveSwatch(sources, 'success'),
+    warning: resolveSwatch(sources, 'warning'),
+    info: resolveSwatch(sources, 'info'),
+  };
+}
+
+/*** Resolve a mapped paint, rejecting translucency that contrast policy would have to compose. */
+function resolveTargetPaint(
+  target: string,
+  reference: ThemeColorSwatchReference,
+  sources: Readonly<Record<string, ColorSwatch>>,
+): string {
+  const paint = resolveSwatchPaint(sources, reference);
+  const measured = target !== 'border' && target !== 'divider';
+  if (measured && reference.alpha !== undefined && reference.alpha !== 1) {
+    throw new Error(
+      `[surface] Translucent '${target}' mapping needs color composition, which Color Theory does not provide.`,
+    );
+  }
+  return paint;
+}

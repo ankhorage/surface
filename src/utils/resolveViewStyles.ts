@@ -3,9 +3,10 @@ import type { ViewStyle } from 'react-native';
 import { resolveResponsive } from '../core/responsive/resolve.js';
 import type { Breakpoint } from '../core/responsive/types.js';
 import { resolveToken } from '../features/theme/utils/resolveToken.js';
-import type { ColorValue, ViewStyleProps } from '../types/layout.js';
+import type { ViewStyleProps } from '../types/layout.js';
 import type { SurfaceTheme } from '../types/theme.js';
 
+import { resolveColorPaint } from './resolveColorPaint.js';
 import { resolveSpacing } from './resolveSpacing.js';
 
 /*** Resolves responsive Surface View style props into one React Native view style. */
@@ -57,10 +58,10 @@ function resolveVisualStyles(
   props: ViewStyleProps,
 ): ViewStyle {
   return {
-    backgroundColor: resolveColor(theme, resolveResponsive(props.bg, breakpoint)),
+    backgroundColor: resolveColorPaint(theme, resolveResponsive(props.bg, breakpoint)),
     borderRadius: resolveRadius(theme, resolveResponsive(props.radius, breakpoint)),
     borderWidth: resolveResponsive(props.borderWidth, breakpoint),
-    borderColor: resolveColor(theme, resolveResponsive(props.borderColor, breakpoint)),
+    borderColor: resolveColorPaint(theme, resolveResponsive(props.borderColor, breakpoint)),
   };
 }
 
@@ -114,11 +115,6 @@ function resolveRadius(
   value: keyof SurfaceTheme['radii'] | number | undefined,
 ): number | undefined {
   return resolveToken(theme.radii, value);
-}
-
-/*** Resolves a Surface color token while preserving arbitrary color strings. */
-function resolveColor(theme: SurfaceTheme, value: ColorValue | undefined): string | undefined {
-  return resolveToken(theme.colors, value);
 }
 
 type PortableDimensionValue = 'auto' | `${number}%` | number;

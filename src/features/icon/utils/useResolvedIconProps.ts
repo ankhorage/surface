@@ -2,6 +2,7 @@ import { SURFACE_COLORS } from '../../../constants/surfaceColor.js';
 import { resolveTextColor } from '../../../internal/resolvers/resolveTextColor.js';
 import type { IconProps } from '../../../types/icon.js';
 import type { SurfaceColor } from '../../../types/surfaceColor.js';
+import { resolveColorPaint } from '../../../utils/resolveColorPaint.js';
 import { useTheme } from '../../theme/runtime.js';
 import { resolveToken } from '../../theme/utils/resolveToken.js';
 
@@ -14,7 +15,7 @@ export function useResolvedIconProps(props: IconProps) {
   const resolvedColor =
     typeof color === 'string' && isSurfaceColor(color)
       ? resolveTextColor(theme, 'default', color)
-      : resolveToken(theme.colors, color);
+      : resolveColorPaint(theme, color);
   return { ...props, color: resolvedColor, size: resolvedSize };
 }
 

@@ -7,6 +7,7 @@ import type {
 
 export type SurfaceSemanticColors = Record<SemanticColorToken, HexColor>;
 
+/*** Resolve every semantic token from its referenced swatch step. */
 export function resolveSemanticColors(
   generated: GeneratedThemeModeColors,
   references: SemanticColorReferenceMap,
