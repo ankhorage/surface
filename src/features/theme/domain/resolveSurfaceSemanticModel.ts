@@ -17,6 +17,7 @@ import type {
   SurfaceColorDiagnostics,
   ThemeSemantics,
 } from '../../../types/theme.js';
+import { resolveSwatchStep } from '../../../utils/resolveSwatchStep.js';
 
 import { createSurfaceColorDiagnosticCollector } from './createSurfaceColorDiagnosticCollector.js';
 import { createSurfaceSemanticPolicy } from './createSurfaceSemanticPolicy.js';
@@ -126,17 +127,21 @@ function applyColorSelection(
   { roleSteps, roleSwatches, tokens }: ThemeColorSelection,
   isDark: boolean,
 ): ResolvedSemanticColors {
-  const fill = (role: 'action' | 'brand', step: ColorSwatchStep | undefined) =>
+  const fill = (
+    role: 'action' | 'brand',
+    swatch: ColorSwatch,
+    step: ColorSwatchStep | undefined,
+  ) =>
     step === undefined
       ? {}
       : {
-          [role]: roleSwatches[role][step],
-          [`${role}Emphasis`]: roleSwatches[role][resolveEmphasisStep(step, isDark)],
+          [role]: resolveSwatchStep(swatch, step),
+          [`${role}Emphasis`]: resolveSwatchStep(swatch, resolveEmphasisStep(step, isDark)),
         };
   return {
     ...resolved,
-    ...fill('brand', roleSteps.brand),
-    ...fill('action', roleSteps.action),
+    ...fill('brand', roleSwatches.brand, roleSteps.brand),
+    ...fill('action', roleSwatches.action, roleSteps.action),
     // Mapped paints are validated: only border and divider may be translucent.
     ...(tokens as Partial<ResolvedSemanticColors>),
   };
@@ -208,14 +213,13 @@ function resolveContentSemantics(
 function resolveRole(
   context: SemanticResolutionContext,
   id: string,
-  role: keyof ThemeColorSelection['roleSwatches'],
+  { swatch, step }: { step: ColorSwatchStep | undefined; swatch: ColorSwatch },
   options: { base?: HexColor; hover?: HexColor; target?: ColorSelectionTarget } = {},
 ): RoleSemantics {
-  const { collector, isDark, policy, resolved, selection } = context;
-  const swatch: ColorSwatch = selection.roleSwatches[role];
+  const { collector, isDark, policy, resolved } = context;
   return resolveRoleSemantics({
     base: options.base,
-    baseStep: selection.roleSteps[role],
+    baseStep: step,
     disabledBg: resolved.disabledBg,
     disabledText: resolved.disabledText,
     hover: options.hover,
@@ -243,33 +247,45 @@ function resolveRole(
 
 /*** Resolve every role; action only diverges from brand when it was mapped separately. */
 function resolveSemanticRoles(context: SemanticResolutionContext) {
-  const { resolved, selection } = context;
-  const brand = resolveRole(context, 'brand', 'brand', {
+  const { resolved } = context;
+  const { roleSteps: steps, roleSwatches: swatches } = context.selection;
+  const brandSource = { swatch: swatches.brand, step: steps.brand };
+  const brand = resolveRole(context, 'brand', brandSource, {
     base: resolved.brand,
     hover: resolved.brandEmphasis,
   });
   const sharesBrand =
     resolved.action === resolved.brand &&
     resolved.actionEmphasis === resolved.brandEmphasis &&
-    selection.roleSwatches.action === selection.roleSwatches.brand &&
-    selection.roleSteps.action === selection.roleSteps.brand;
+    swatches.action === swatches.brand &&
+    steps.action === steps.brand;
+  const actionSource = { swatch: swatches.action, step: steps.action };
   return {
     brand,
     action: sharesBrand
       ? brand
-      : resolveRole(context, 'action', 'action', {
+      : resolveRole(context, 'action', actionSource, {
           base: resolved.action,
           hover: resolved.actionEmphasis,
         }),
-    secondary: resolveRole(context, 'secondary', 'secondary'),
-    accent: resolveRole(context, 'accent', 'tertiary'),
-    highlight: resolveRole(context, 'highlight', 'quaternary'),
-    danger: resolveRole(context, 'danger', 'danger'),
-    success: resolveRole(context, 'success', 'success'),
-    warning: resolveRole(context, 'warning', 'warning'),
-    info: resolveRole(context, 'info', 'info'),
-    neutralAction: resolveRole(context, 'neutral', 'neutral', {
-      target: context.policy.neutralTarget(),
+    secondary: resolveRole(context, 'secondary', {
+      swatch: swatches.secondary,
+      step: steps.secondary,
     }),
+    accent: resolveRole(context, 'accent', { swatch: swatches.tertiary, step: steps.tertiary }),
+    highlight: resolveRole(context, 'highlight', {
+      swatch: swatches.quaternary,
+      step: steps.quaternary,
+    }),
+    danger: resolveRole(context, 'danger', { swatch: swatches.danger, step: steps.danger }),
+    success: resolveRole(context, 'success', { swatch: swatches.success, step: steps.success }),
+    warning: resolveRole(context, 'warning', { swatch: swatches.warning, step: steps.warning }),
+    info: resolveRole(context, 'info', { swatch: swatches.info, step: steps.info }),
+    neutralAction: resolveRole(
+      context,
+      'neutral',
+      { swatch: swatches.neutral, step: steps.neutral },
+      { target: context.policy.neutralTarget() },
+    ),
   };
 }

@@ -24,7 +24,10 @@ export function resolveSwatchRole(
   // Fills follow the color mode; surface-relative colors follow the rendered polarity.
   const darkMode = theme.colorDiagnostics.mode === 'dark';
   const darkSurface = darkMode !== Boolean(theme.inverted);
-  const polarity = darkSurface ? 'dark' : 'light';
+  const { role: roleTargets, text: textTargets } = SURFACE_SELECTION_TARGETS;
+  const targets = darkSurface
+    ? { role: roleTargets.dark, text: textTargets.dark }
+    : { role: roleTargets.light, text: textTargets.light };
   const tiePolicy = darkSurface ? 'lower-step' : 'higher-step';
   const contexts = (minimumContrast: number) => surfaceContexts(theme, minimumContrast);
   return resolveRoleSemantics({
@@ -38,14 +41,14 @@ export function resolveSwatchRole(
     onSurfaceText: collector.selectColor(
       `${reference.color}.content`,
       swatch,
-      SURFACE_SELECTION_TARGETS.text[polarity],
+      targets.text,
       contexts(SURFACE_COLOR_POLICY.textContrast),
       tiePolicy,
     ),
     outline: collector.selectColor(
       `${reference.color}.outline`,
       swatch,
-      SURFACE_SELECTION_TARGETS.role[polarity],
+      targets.role,
       contexts(SURFACE_COLOR_POLICY.uiContrast),
       tiePolicy,
     ),

@@ -14,9 +14,10 @@ function replaceSwatchReferences(merged: unknown, override: unknown): unknown {
   if (!isRecord(merged) || !isRecord(override)) return merged;
   // The legacy `error` alias and `danger` name one role; the override wins.
   const replaced = override.danger ? 'error' : override.error ? 'danger' : undefined;
+  const overrides = new Map(Object.entries(override));
   return Object.fromEntries(
     Object.entries(merged)
-      .filter(([key]) => key !== replaced || !isSwatchReference(merged[key]))
-      .map(([key, value]) => [key, replaceSwatchReferences(value, override[key])]),
+      .filter(([key, value]) => key !== replaced || !isSwatchReference(value))
+      .map(([key, value]) => [key, replaceSwatchReferences(value, overrides.get(key))]),
   );
 }

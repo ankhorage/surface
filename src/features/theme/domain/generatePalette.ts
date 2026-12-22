@@ -77,7 +77,7 @@ function resolveModeSources(
     config.colors?.definitions,
   );
   const selection = resolveThemeColorMapping(
-    config.colors?.mapping[mode],
+    mode === 'dark' ? config.colors?.mapping.dark : config.colors?.mapping.light,
     swatches,
     colorSwatches,
     references,

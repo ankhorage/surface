@@ -1,6 +1,7 @@
 import type { ColorSwatch, ColorSwatchStep, HexColor } from '@ankhorage/color-theory';
 
 import type { RoleSemantics } from '../../../types/theme.js';
+import { resolveSwatchStep } from '../../../utils/resolveSwatchStep.js';
 import { SURFACE_COLOR_POLICY } from '../constants.js';
 
 import { resolveEmphasisStep } from './resolveEmphasisStep.js';
@@ -97,8 +98,8 @@ function resolveRoleStateColors(
   const strongStep = baseStep !== undefined && furthest ? emphasis : defaultStrong;
   return {
     base: base ?? swatch[baseStep ?? 500],
-    hover: hover ?? swatch[emphasis],
-    strong: swatch[strongStep],
+    hover: hover ?? resolveSwatchStep(swatch, emphasis),
+    strong: resolveSwatchStep(swatch, strongStep),
     softBg: isDark ? swatch[900] : swatch[100],
     softHover: isDark ? swatch[800] : swatch[200],
     softActive: isDark ? swatch[700] : swatch[300],
