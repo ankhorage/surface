@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 14.1.16
+
+### Patch Changes
+
+- fbc5a1c: Update dependencies: `@ankhorage/contracts`.
+
 ## 14.1.15
 
 ### Patch Changes
