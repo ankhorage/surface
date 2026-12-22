@@ -1,3 +1,6 @@
+export { resolveSurfaceColor } from '../../internal/resolvers/resolveSurfaceColor.js';
+export { resolveTextColor } from '../../internal/resolvers/resolveTextColor.js';
+export type { SurfaceColor, SurfaceEmphasis } from '../../types/surfaceColor.js';
 export type {
   ActionSemantics,
   BorderSemantics,
