@@ -105,7 +105,7 @@ function createGeneratedRoleSwatches(
   };
 }
 
-/*** Resolve a mapped paint; only the outermost background has no theme-owned backdrop. */
+/*** Resolve a mapped paint; the contract requires the root backdrop `background` to be opaque. */
 function resolveTargetPaint(
   target: string,
   reference: ThemeColorSwatchReference,
@@ -114,7 +114,7 @@ function resolveTargetPaint(
   const paint = resolveSwatchPaint(sources, reference);
   if (target === 'background' && reference.alpha !== undefined && reference.alpha !== 1) {
     throw new Error(
-      "[surface] Translucent 'background' mapping has no defined backdrop to measure contrast against.",
+      "[surface] The 'background' mapping is the root backdrop and must be opaque: omit alpha or use 1.",
     );
   }
   return paint;

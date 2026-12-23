@@ -27,7 +27,7 @@ function measured(theme: ReturnType<typeof createTheme>, id: string) {
   return diagnostic;
 }
 
-test('accepts every alpha on every mapping target that has a defined backdrop', () => {
+test('accepts every alpha on every mapping target except the root background', () => {
   const targets = [
     'action',
     'actionEmphasis',
@@ -62,15 +62,23 @@ test('accepts every alpha on every mapping target that has a defined backdrop', 
   }
 });
 
-test('rejects only a translucent background, whose backdrop no contract defines', () => {
+test('accepts an opaque root background with omitted or full alpha in both modes', () => {
   const background = { color: 'neutral', step: 50 } as const;
 
-  for (const alpha of [0, 0.5]) {
-    expect(() => createTheme(withRoles({ background: { ...background, alpha } }))).toThrow(
-      'no defined backdrop',
-    );
+  for (const reference of [background, { ...background, alpha: 1 } as const]) {
+    for (const mode of ['light', 'dark'] as const) {
+      const theme = createTheme(withRoles({ background: reference }), mode);
+      expect(theme.colors.background).toBe(resolveSwatch(theme.colorSwatches, 'neutral')[50]);
+    }
   }
-  expect(() => createTheme(withRoles({ background: { ...background, alpha: 1 } }))).not.toThrow();
+});
+
+test('rejects a translucent root background, as the owner contract requires', () => {
+  for (const alpha of [0, 0.5]) {
+    // @ts-expect-error The contract only admits an opaque root background.
+    const config = withRoles({ background: { alpha, color: 'neutral', step: 50 } });
+    expect(() => createTheme(config)).toThrow('must be opaque');
+  }
 });
 
 test('keeps role alpha on the referenced paint and measures it over both surfaces', () => {

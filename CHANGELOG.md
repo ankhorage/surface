@@ -1,5 +1,20 @@
 # @ankhorage/surface
 
+## 14.2.6
+
+### Patch Changes
+
+- 3c8d5cc: Update dependencies: `@ankhorage/color-theory`.
+- 0572877: Update dependencies: `@ankhorage/runtime`.
+
+## 14.2.5
+
+### Patch Changes
+
+- aa01b06: Update dependencies: `@ankhorage/runtime`.
+- 129ff34: Update dependencies: `@ankhorage/contracts`.
+- f2ad9bb: Update dependencies: `@ankhorage/contracts`.
+
 ## 14.2.4
 
 ### Patch Changes
