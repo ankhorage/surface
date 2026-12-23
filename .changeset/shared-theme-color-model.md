@@ -1,5 +1,5 @@
 ---
-'@ankhorage/surface': minor
+'@ankhorage/surface': major
 ---
 
 Implement the canonical shared color model: custom color definitions, per-mode manual swatch
