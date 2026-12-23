@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 14.2.3
+
+### Patch Changes
+
+- 8c49c64: Update dependencies: `@ankhorage/runtime`.
+
 ## 14.2.2
 
 ### Patch Changes
