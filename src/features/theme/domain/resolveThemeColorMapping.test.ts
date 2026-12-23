@@ -173,15 +173,6 @@ test('keeps foregrounds readable and records failures for hostile manual choices
   expect(theme.colorDiagnostics.selections.some(({ result }) => !result.selected)).toBe(true);
 });
 
-test('fails explicitly for translucent paints that contrast policy would have to compose', () => {
-  expect(() =>
-    createTheme(withLightRoles({ primary: { alpha: 0.5, color: 'sand', step: 500 } })),
-  ).toThrow('composition');
-  expect(() =>
-    resolveSurfaceColor(createTheme(), { color: 'primary', step: 500, alpha: 0 }),
-  ).toThrow('composition');
-});
-
 test('derives complete role semantics for an exact reference on normal and inverted surfaces', () => {
   const reference = { alpha: 1, color: 'primary', step: 800 } as const;
   const theme = createTheme(legacy);

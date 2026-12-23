@@ -1,6 +1,7 @@
-import type { ColorSwatch, HexColor } from '@ankhorage/color-theory';
+import type { ColorSwatch } from '@ankhorage/color-theory';
 import type { ThemeColorSwatchReference } from '@ankhorage/contracts';
 
+import { formatPaint } from './formatPaint.js';
 import { resolveSwatch } from './resolveSwatch.js';
 import { resolveSwatchStep } from './resolveSwatchStep.js';
 
@@ -13,13 +14,5 @@ export function resolveSwatchPaint(
   if (!Number.isFinite(alpha) || alpha < 0 || alpha > 1) {
     throw new RangeError(`[surface] Color alpha must be from 0 through 1: ${alpha}.`);
   }
-  return alpha === 1 ? hex : formatTranslucentPaint(hex, alpha);
-}
-
-/*** Serialize an exact alpha, avoiding the rounding of eight-digit hex and exponent notation. */
-function formatTranslucentPaint(hex: HexColor, alpha: number): string {
-  const channels = [1, 3, 5].map((offset) => Number.parseInt(hex.slice(offset, offset + 2), 16));
-  const serialized = String(alpha);
-  const opacity = serialized.includes('e') ? alpha.toFixed(20) : serialized;
-  return `rgba(${channels.join(', ')}, ${opacity})`;
+  return formatPaint(hex, alpha);
 }

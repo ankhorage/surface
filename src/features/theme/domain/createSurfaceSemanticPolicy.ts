@@ -14,18 +14,19 @@ import type {
   SurfaceContrastDiagnostic,
   SurfaceSemantics,
 } from '../../../types/theme.js';
+import { resolveEffectiveColor } from '../../../utils/resolveEffectiveColor.js';
 import { SURFACE_COLOR_POLICY, SURFACE_SELECTION_TARGETS } from '../constants.js';
 
-type ResolvedSemanticColors = Record<Exclude<SemanticColorToken, 'border' | 'divider'>, HexColor> &
-  Record<'border' | 'divider', string>;
+type ResolvedSemanticColors = Record<SemanticColorToken, string>;
 
 interface SurfaceSemanticMeasurements {
   measureForeground: (
     id: string,
-    foreground: HexColor,
-    background: HexColor,
+    foreground: string,
+    background: string,
     minimumContrast: number,
-  ) => HexColor;
+    backdrops: readonly ColorContrastContext[],
+  ) => string;
   measureSurface: (
     id: string,
     foreground: HexColor,
@@ -90,46 +91,20 @@ class SurfaceSemanticPolicy {
   }
 
   measureContent(content: ContentSemantics, surface: SurfaceSemantics): void {
+    const [background] = this.textSurfaceContexts;
+    const base = background ? [background] : [];
+    const { textContrast, disabledContrast } = SURFACE_COLOR_POLICY;
+    const levels = this.textSurfaceContexts;
     const pairs = [
-      [
-        'content.default/background',
-        content.default,
-        surface.sunken,
-        SURFACE_COLOR_POLICY.textContrast,
-      ],
-      [
-        'content.default/surface',
-        content.default,
-        surface.default,
-        SURFACE_COLOR_POLICY.textContrast,
-      ],
-      ['content.muted/surface', content.muted, surface.default, SURFACE_COLOR_POLICY.textContrast],
-      [
-        'content.subtle/surface',
-        content.subtle,
-        surface.default,
-        SURFACE_COLOR_POLICY.textContrast,
-      ],
-      [
-        'content.disabled/disabled',
-        content.disabled,
-        surface.disabled,
-        SURFACE_COLOR_POLICY.disabledContrast,
-      ],
-      [
-        'content.inverse/inverse',
-        content.inverse,
-        surface.inverse,
-        SURFACE_COLOR_POLICY.textContrast,
-      ],
+      ['content.default/background', content.default, surface.sunken, textContrast, base],
+      ['content.default/surface', content.default, surface.default, textContrast, base],
+      ['content.muted/surface', content.muted, surface.default, textContrast, base],
+      ['content.subtle/surface', content.subtle, surface.default, textContrast, base],
+      ['content.disabled/disabled', content.disabled, surface.disabled, disabledContrast, levels],
+      ['content.inverse/inverse', content.inverse, surface.inverse, textContrast, base],
     ] as const;
-    for (const [id, foreground, background, minimumContrast] of pairs) {
-      this.measurements.measureForeground(
-        id,
-        parseHexColorOrThrow(foreground),
-        parseHexColorOrThrow(background),
-        minimumContrast,
-      );
+    for (const [id, foreground, fill, minimumContrast, backdrops] of pairs) {
+      this.measurements.measureForeground(id, foreground, fill, minimumContrast, backdrops);
     }
   }
 
@@ -157,18 +132,22 @@ class SurfaceSemanticPolicy {
     return SURFACE_SELECTION_TARGETS.text[this.isDark ? 'dark' : 'light'];
   }
 
+  /** The surface level is painted over the background; both are measured as they appear. */
   private createSurfaceContexts(minimumContrast: number): readonly ColorContrastContext[] {
+    const background = parseHexColorOrThrow(this.resolved.background);
+    const surface = resolveEffectiveColor(this.resolved.surface, background);
     return [
-      { id: 'background', against: this.resolved.background, minimumContrast },
-      { id: 'surface', against: this.resolved.surface, minimumContrast },
+      { id: 'background', against: background, minimumContrast },
+      { id: 'surface', against: surface, minimumContrast },
     ];
   }
 
   private measureSurface(id: string, foreground: string): SurfaceContrastDiagnostic {
+    const background = parseHexColorOrThrow(this.resolved.background);
     return this.measurements.measureSurface(
       id,
-      parseHexColorOrThrow(foreground),
-      this.resolved.background,
+      resolveEffectiveColor(foreground, background),
+      background,
       SURFACE_COLOR_POLICY.surfaceSeparation,
     );
   }

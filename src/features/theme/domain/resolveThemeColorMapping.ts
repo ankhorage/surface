@@ -13,9 +13,10 @@ import { resolveSwatchPaint } from '../../../utils/resolveSwatchPaint.js';
 
 type RoleKey = keyof ThemeRoleSwatches;
 
-/** Effective role sources, their explicitly selected steps, and explicit semantic token paints. */
+/** Effective role sources, their explicitly selected steps and paints, and token paints. */
 export interface ThemeColorSelection {
   manual: boolean;
+  rolePaints: Partial<Record<RoleKey, string>>;
   roleSteps: Partial<Record<RoleKey, ColorSwatchStep>>;
   roleSwatches: ThemeRoleSwatches;
   tokens: Partial<Record<SemanticColorToken, string>>;
@@ -57,6 +58,7 @@ export function resolveThemeColorMapping(
 
   return {
     manual: mapping?.strategy === 'manual',
+    rolePaints: resolveRolePaints(overrides, sources),
     roleSteps: Object.fromEntries(overrides.map(([role, { step }]) => [role, step])),
     roleSwatches: {
       ...palette,
@@ -71,6 +73,16 @@ export function resolveThemeColorMapping(
       ]),
     ),
   };
+}
+
+/*** Paint every explicitly selected role source with the alpha of its own reference. */
+function resolveRolePaints(
+  overrides: readonly [RoleKey, ThemeColorSwatchReference][],
+  sources: Readonly<Record<string, ColorSwatch>>,
+): ThemeColorSelection['rolePaints'] {
+  return Object.fromEntries(
+    overrides.map(([role, reference]) => [role, resolveSwatchPaint(sources, reference)]),
+  );
 }
 
 /*** Give every semantic role its unmapped generated source. */
@@ -93,17 +105,16 @@ function createGeneratedRoleSwatches(
   };
 }
 
-/*** Resolve a mapped paint, rejecting translucency that contrast policy would have to compose. */
+/*** Resolve a mapped paint; only the outermost background has no theme-owned backdrop. */
 function resolveTargetPaint(
   target: string,
   reference: ThemeColorSwatchReference,
   sources: Readonly<Record<string, ColorSwatch>>,
 ): string {
   const paint = resolveSwatchPaint(sources, reference);
-  const measured = target !== 'border' && target !== 'divider';
-  if (measured && reference.alpha !== undefined && reference.alpha !== 1) {
+  if (target === 'background' && reference.alpha !== undefined && reference.alpha !== 1) {
     throw new Error(
-      `[surface] Translucent '${target}' mapping needs color composition, which Color Theory does not provide.`,
+      "[surface] Translucent 'background' mapping has no defined backdrop to measure contrast against.",
     );
   }
   return paint;

@@ -16,6 +16,7 @@ import type {
   SurfaceTheme,
   ThemeSemantics,
 } from '../../../types/theme.js';
+import { isTranslucentPaint } from '../../../utils/isTranslucentPaint.js';
 import { SURFACE_COLOR_POLICY } from '../constants.js';
 
 import { createSurfaceColorDiagnosticCollector } from './createSurfaceColorDiagnosticCollector.js';
@@ -185,7 +186,7 @@ function resolveInverseRoles(theme: SurfaceTheme, selection: InverseSelection) {
   };
 }
 
-/*** Keep opaque and soft role pairs intact while selecting inverse-safe transparent colors. */
+/*** Keep self-contained role pairs intact while selecting inverse-safe surface-relative colors. */
 function projectRole(
   id: string,
   role: RoleSemantics,
@@ -194,8 +195,36 @@ function projectRole(
 ): RoleSemantics {
   return {
     ...role,
+    ...projectTranslucentPairs(id, role, selection),
     onSurfaceText: selectText(`${id}.onSurfaceText`, swatch, selection.textTarget, selection),
     outline: selectOutline(`${id}.outline`, swatch, selection.borderTarget, selection),
+  };
+}
+
+/*** Re-measure translucent fills, whose readability depends on the inverse surfaces below. */
+function projectTranslucentPairs(id: string, role: RoleSemantics, selection: InverseSelection) {
+  const { collector, contexts } = selection;
+  const onFill = (state: string, fill: string, current: string) =>
+    isTranslucentPaint(fill)
+      ? collector.selectForeground(
+          `inverse.${id}.${state}`,
+          fill,
+          SURFACE_COLOR_POLICY.textContrast,
+          contexts,
+        )
+      : current;
+  if (isTranslucentPaint(role.disabledBg) || isTranslucentPaint(role.onDisabledText)) {
+    collector.measureForeground(
+      `inverse.${id}.disabled`,
+      role.onDisabledText,
+      role.disabledBg,
+      SURFACE_COLOR_POLICY.disabledContrast,
+      contexts,
+    );
+  }
+  return {
+    onSolidText: onFill('base', role.base, role.onSolidText),
+    onHoverText: onFill('hover', role.hover, role.onHoverText),
   };
 }
 
@@ -242,6 +271,7 @@ function selectText(
       color,
       context.against,
       minimumContrast,
+      contexts,
     );
   }
   return color;
@@ -265,6 +295,7 @@ function selectOutline(
       color,
       context.against,
       SURFACE_COLOR_POLICY.uiContrast,
+      contexts,
     );
   }
   return color;

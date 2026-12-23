@@ -92,18 +92,18 @@ function resolveModeSources(
 
 /*** Project role sources and semantics onto the flat color token map. */
 function createFlatColors(
-  { roleSteps, roleSwatches }: ReturnType<typeof resolveThemeColorMapping>,
+  { rolePaints, roleSwatches }: ReturnType<typeof resolveThemeColorMapping>,
   semantics: ThemeSemantics,
 ): ThemeTokens['colors'] {
   const { border, content, error, info, neutral, success, surface, warning } = semantics;
 
   return {
-    primary: roleSwatches.primary[roleSteps.primary ?? 500],
-    secondary: roleSwatches.secondary[roleSteps.secondary ?? 500],
-    accent: roleSwatches.tertiary[roleSteps.tertiary ?? 500],
-    highlight: roleSwatches.quaternary[roleSteps.quaternary ?? 500],
-    tertiary: roleSwatches.tertiary[roleSteps.tertiary ?? 500],
-    quaternary: roleSwatches.quaternary[roleSteps.quaternary ?? 500],
+    primary: rolePaints.primary ?? roleSwatches.primary[500],
+    secondary: rolePaints.secondary ?? roleSwatches.secondary[500],
+    accent: rolePaints.tertiary ?? roleSwatches.tertiary[500],
+    highlight: rolePaints.quaternary ?? roleSwatches.quaternary[500],
+    tertiary: rolePaints.tertiary ?? roleSwatches.tertiary[500],
+    quaternary: rolePaints.quaternary ?? roleSwatches.quaternary[500],
     background: neutral.bg,
     surface: surface.default,
     text: content.default,
