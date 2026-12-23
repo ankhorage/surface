@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 
 import {
   createTheme,
+  isSwatchReference,
   resolveSurfaceColor,
   resolveTextColor,
   type SurfaceColor,
@@ -27,6 +28,11 @@ describe('public theme subpath', () => {
     expect(resolveTextColor(theme, emphasis, color)).toBe(
       theme.semantics.action.primary.onSolidText,
     );
+  });
+
+  test('exports the swatch reference guard', () => {
+    expect(isSwatchReference({ color: 'primary', step: 500, alpha: 0 })).toBe(true);
+    expect(isSwatchReference({ color: 'primary', step: 550 })).toBe(false);
   });
 
   test('keeps React and React Native outside the public module graph root', () => {

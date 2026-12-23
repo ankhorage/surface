@@ -19,4 +19,5 @@ export type {
   ThemeSemantics,
   ThemeTokens,
 } from '../../types/theme.js';
+export { isSwatchReference } from '../../utils/isSwatchReference.js';
 export { createTheme } from './application/use-cases/createTheme.js';

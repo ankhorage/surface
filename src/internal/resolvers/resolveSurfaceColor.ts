@@ -1,6 +1,6 @@
 import type { SurfaceColorValue } from '../../types/surfaceColor.js';
 import type { RoleSemantics, SurfaceTheme } from '../../types/theme.js';
-import { isSwatchReference } from '../../utils/isSwatchReference.js';
+import { hasSwatchReferenceShape } from '../../utils/hasSwatchReferenceShape.js';
 
 import { resolveSwatchRole } from './resolveSwatchRole.js';
 
@@ -9,7 +9,7 @@ export function resolveSurfaceColor(
   theme: SurfaceTheme,
   color: SurfaceColorValue = 'primary',
 ): RoleSemantics {
-  if (isSwatchReference(color)) return resolveSwatchRole(theme, color);
+  if (hasSwatchReferenceShape(color)) return resolveSwatchRole(theme, color);
 
   switch (color) {
     case 'secondary':

@@ -1,6 +1,6 @@
 import type { SurfaceColorValue, SurfaceEmphasis } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
-import { isSwatchReference } from '../../utils/isSwatchReference.js';
+import { hasSwatchReferenceShape } from '../../utils/hasSwatchReferenceShape.js';
 import { resolveSwatchPaint } from '../../utils/resolveSwatchPaint.js';
 
 import { resolveSurfaceColor } from './resolveSurfaceColor.js';
@@ -11,7 +11,7 @@ export function resolveTextColor(
   emphasis: SurfaceEmphasis = 'default',
   color?: SurfaceColorValue,
 ): string {
-  if (isSwatchReference(color)) return resolveSwatchPaint(theme.colorSwatches, color);
+  if (hasSwatchReferenceShape(color)) return resolveSwatchPaint(theme.colorSwatches, color);
 
   if (color) {
     if (emphasis === 'inverse') {
