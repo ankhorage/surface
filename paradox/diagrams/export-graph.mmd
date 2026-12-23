@@ -212,20 +212,27 @@ graph LR
   module_src_features_theme_application_use_cases_createThemeOverrides_test_ts["src/features/theme/application/use-cases/createThemeOverrides.test.ts"]
   module_src_features_theme_application_use_cases_createThemeValidation_test_ts["src/features/theme/application/use-cases/createThemeValidation.test.ts"]
   module_src_features_theme_constants_ts["src/features/theme/constants.ts"]
+  module_src_features_theme_domain_applyColorSelection_ts["src/features/theme/domain/applyColorSelection.ts"]
   module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts["src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"]
   module_src_features_theme_domain_createSurfaceSemanticPolicy_ts["src/features/theme/domain/createSurfaceSemanticPolicy.ts"]
+  module_src_features_theme_domain_createThemeColorSources_ts["src/features/theme/domain/createThemeColorSources.ts"]
   module_src_features_theme_domain_generatePalette_test_ts["src/features/theme/domain/generatePalette.test.ts"]
   module_src_features_theme_domain_generatePalette_ts["src/features/theme/domain/generatePalette.ts"]
   module_src_features_theme_domain_inverseSemantics_test_ts["src/features/theme/domain/inverseSemantics.test.ts"]
   module_src_features_theme_domain_projectInvertedTheme_ts["src/features/theme/domain/projectInvertedTheme.ts"]
+  module_src_features_theme_domain_resolveEmphasisStep_ts["src/features/theme/domain/resolveEmphasisStep.ts"]
   module_src_features_theme_domain_resolveInverseSurface_ts["src/features/theme/domain/resolveInverseSurface.ts"]
   module_src_features_theme_domain_resolveRoleSemantics_ts["src/features/theme/domain/resolveRoleSemantics.ts"]
   module_src_features_theme_domain_resolveSemanticColors_ts["src/features/theme/domain/resolveSemanticColors.ts"]
   module_src_features_theme_domain_resolveSurfaceSemanticModel_ts["src/features/theme/domain/resolveSurfaceSemanticModel.ts"]
+  module_src_features_theme_domain_resolveThemeColorMapping_test_ts["src/features/theme/domain/resolveThemeColorMapping.test.ts"]
+  module_src_features_theme_domain_resolveThemeColorMapping_ts["src/features/theme/domain/resolveThemeColorMapping.ts"]
+  module_src_features_theme_domain_translucentColors_test_ts["src/features/theme/domain/translucentColors.test.ts"]
   module_src_features_theme_public_test_ts["src/features/theme/public.test.ts"]
   module_src_features_theme_public_ts["src/features/theme/public.ts"]
   module_src_features_theme_runtime_test_ts["src/features/theme/runtime.test.ts"]
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
+  module_src_features_theme_utils_mergeThemeConfig_ts["src/features/theme/utils/mergeThemeConfig.ts"]
   module_src_features_theme_utils_resolveGlobalTokens_ts["src/features/theme/utils/resolveGlobalTokens.ts"]
   module_src_features_theme_utils_resolveHeadingTokenOverrides_ts["src/features/theme/utils/resolveHeadingTokenOverrides.ts"]
   module_src_features_theme_utils_resolveNumericTokenOverrides_ts["src/features/theme/utils/resolveNumericTokenOverrides.ts"]
@@ -298,6 +305,7 @@ graph LR
   module_src_internal_resolvers_resolveSelectionControlInteractionState_ts["src/internal/resolvers/resolveSelectionControlInteractionState.ts"]
   module_src_internal_resolvers_resolveSurfaceColor_test_ts["src/internal/resolvers/resolveSurfaceColor.test.ts"]
   module_src_internal_resolvers_resolveSurfaceColor_ts["src/internal/resolvers/resolveSurfaceColor.ts"]
+  module_src_internal_resolvers_resolveSwatchRole_ts["src/internal/resolvers/resolveSwatchRole.ts"]
   module_src_internal_resolvers_resolveTextColor_test_ts["src/internal/resolvers/resolveTextColor.test.ts"]
   module_src_internal_resolvers_resolveTextColor_ts["src/internal/resolvers/resolveTextColor.ts"]
   module_src_internal_resolvers_resolveTextStyles_test_ts["src/internal/resolvers/resolveTextStyles.test.ts"]
@@ -335,6 +343,7 @@ graph LR
   module_src_text_ts["src/text.ts"]
   module_src_theme_provider_ts["src/theme-provider.ts"]
   module_src_theme_scope_ts["src/theme-scope.ts"]
+  module_src_themeColorProps_test_tsx["src/themeColorProps.test.tsx"]
   module_src_toast_provider_ts["src/toast-provider.ts"]
   module_src_toast_ts["src/toast.ts"]
   module_src_tooltip_ts["src/tooltip.ts"]
@@ -377,7 +386,16 @@ graph LR
   module_src_use_responsive_runtime_ts["src/use-responsive-runtime.ts"]
   module_src_use_theme_ts["src/use-theme.ts"]
   module_src_use_toast_ts["src/use-toast.ts"]
+  module_src_utils_formatPaint_ts["src/utils/formatPaint.ts"]
+  module_src_utils_isSwatchReference_ts["src/utils/isSwatchReference.ts"]
+  module_src_utils_isTranslucentPaint_ts["src/utils/isTranslucentPaint.ts"]
+  module_src_utils_resolveColorPaint_test_ts["src/utils/resolveColorPaint.test.ts"]
+  module_src_utils_resolveColorPaint_ts["src/utils/resolveColorPaint.ts"]
+  module_src_utils_resolveEffectiveColor_ts["src/utils/resolveEffectiveColor.ts"]
   module_src_utils_resolveSpacing_ts["src/utils/resolveSpacing.ts"]
+  module_src_utils_resolveSwatch_ts["src/utils/resolveSwatch.ts"]
+  module_src_utils_resolveSwatchPaint_ts["src/utils/resolveSwatchPaint.ts"]
+  module_src_utils_resolveSwatchStep_ts["src/utils/resolveSwatchStep.ts"]
   module_src_utils_resolveViewStyles_test_ts["src/utils/resolveViewStyles.test.ts"]
   module_src_utils_resolveViewStyles_ts["src/utils/resolveViewStyles.ts"]
   module_src_view_ts["src/view.ts"]
@@ -449,6 +467,7 @@ graph LR
   export_Badge -.-> export_BadgeProps
   export_BadgeProps["BadgeProps"]
   module_src_types_badge_ts --> export_BadgeProps
+  export_BadgeProps -.-> export_SurfaceColorValue
   export_BorderSemantics["BorderSemantics"]
   module_src_types_theme_ts --> export_BorderSemantics
   export_Breakpoint["Breakpoint"]
@@ -487,6 +506,7 @@ graph LR
   export_CheckboxProps -.-> export_PressableFeedback
   export_CheckboxProps -.-> export_Responsive
   export_CheckboxProps -.-> export_SafeAreaEdge
+  export_CheckboxProps -.-> export_SurfaceColorValue
   export_ColorBackgroundLayer["ColorBackgroundLayer"]
   module_src_types_background_ts --> export_ColorBackgroundLayer
   export_ContentSemantics["ContentSemantics"]
@@ -556,6 +576,7 @@ graph LR
   export_HeadingProps["HeadingProps"]
   module_src_types_typography_ts --> export_HeadingProps
   export_HeadingProps -.-> export_HeadingLevel
+  export_HeadingProps -.-> export_SurfaceColorValue
   export_Icon["Icon"]
   module_src_features_icon_adapters_inbound_Icon_tsx --> export_Icon
   export_Icon -.-> export_IconProps
@@ -570,6 +591,7 @@ graph LR
   export_IconButtonProps -.-> export_PressableFeedback
   export_IconButtonProps -.-> export_Responsive
   export_IconButtonProps -.-> export_SafeAreaEdge
+  export_IconButtonProps -.-> export_SurfaceColorValue
   export_IconProps["IconProps"]
   module_src_types_icon_ts --> export_IconProps
   export_IconProvider["IconProvider"]
@@ -665,6 +687,7 @@ graph LR
   export_RadioButtonProps -.-> export_PressableFeedback
   export_RadioButtonProps -.-> export_Responsive
   export_RadioButtonProps -.-> export_SafeAreaEdge
+  export_RadioButtonProps -.-> export_SurfaceColorValue
   export_ReactNativeWebStyleSheet["ReactNativeWebStyleSheet"]
   module_src_features_layout_adapters_inbound_ReactNativeWebStyleSheet_tsx --> export_ReactNativeWebStyleSheet
   export_resolveResponsive["resolveResponsive"]
@@ -722,6 +745,8 @@ graph LR
   export_SurfaceColorDiagnostics -.-> export_SurfaceContrastDiagnostic
   export_SurfaceColorSelectionDiagnostic["SurfaceColorSelectionDiagnostic"]
   module_src_types_theme_ts --> export_SurfaceColorSelectionDiagnostic
+  export_SurfaceColorValue["SurfaceColorValue"]
+  module_src_types_surfaceColor_ts --> export_SurfaceColorValue
   export_SurfaceContrastDiagnostic["SurfaceContrastDiagnostic"]
   module_src_types_theme_ts --> export_SurfaceContrastDiagnostic
   export_SurfaceEmphasis["SurfaceEmphasis"]
@@ -744,6 +769,7 @@ graph LR
   module_src_types_theme_ts --> export_SurfaceTheme
   export_SurfaceTheme -.-> export_FontWeight
   export_SurfaceTheme -.-> export_SurfaceColorDiagnostics
+  export_SurfaceTheme -.-> export_ThemeRoleSwatches
   export_SurfaceTheme -.-> export_ThemeSemantics
   export_SurfaceVariant["SurfaceVariant"]
   module_src_types_surface_ts --> export_SurfaceVariant
@@ -763,6 +789,7 @@ graph LR
   export_SwitchProps -.-> export_PressableFeedback
   export_SwitchProps -.-> export_Responsive
   export_SwitchProps -.-> export_SafeAreaEdge
+  export_SwitchProps -.-> export_SurfaceColorValue
   export_Tab["Tab"]
   module_src_features_tabs_adapters_inbound_Tab_tsx --> export_Tab
   export_Tab -.-> export_TabProps
@@ -800,6 +827,7 @@ graph LR
   export_TextInputProps -.-> export_InteractionPolicy
   export_TextProps["TextProps"]
   module_src_types_typography_ts --> export_TextProps
+  export_TextProps -.-> export_SurfaceColorValue
   export_ThemeMode["ThemeMode"]
   module_src_types_theme_ts --> export_ThemeMode
   export_ThemeProvider["ThemeProvider"]
@@ -808,6 +836,8 @@ graph LR
   export_ThemeProviderProps["ThemeProviderProps"]
   module_src_types_theme_ts --> export_ThemeProviderProps
   export_ThemeProviderProps -.-> export_ThemeMode
+  export_ThemeRoleSwatches["ThemeRoleSwatches"]
+  module_src_types_theme_ts --> export_ThemeRoleSwatches
   export_ThemeRuntime["ThemeRuntime"]
   module_src_types_theme_ts --> export_ThemeRuntime
   export_ThemeRuntime -.-> export_SurfaceTheme
@@ -831,6 +861,7 @@ graph LR
   module_src_types_theme_ts --> export_ThemeTokens
   export_ThemeTokens -.-> export_FontWeight
   export_ThemeTokens -.-> export_SurfaceColorDiagnostics
+  export_ThemeTokens -.-> export_ThemeRoleSwatches
   export_ThemeTokens -.-> export_ThemeSemantics
   export_Toast["Toast"]
   module_src_features_toast_adapters_inbound_Toast_tsx --> export_Toast

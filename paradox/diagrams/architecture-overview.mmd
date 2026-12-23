@@ -81,6 +81,7 @@ graph TD
   package__ankhorage_surface -.-> module_src_core_responsive_resolve_ts
   module_src_core_responsive_resolve_ts --> module_src_core_responsive_breakpoints_ts
   module_src_core_responsive_resolve_ts --> module_src_core_responsive_types_ts
+  module_src_core_responsive_resolve_ts --> module_src_utils_isSwatchReference_ts
   module_src_core_responsive_ResponsiveContext_ts["src/core/responsive/ResponsiveContext.ts"]
   package__ankhorage_surface -.-> module_src_core_responsive_ResponsiveContext_ts
   module_src_core_responsive_ResponsiveContext_ts --> module_src_core_responsive_types_ts
@@ -172,11 +173,11 @@ graph TD
   module_src_features_background_adapters_inbound_BackgroundLayers_tsx --> module_src_features_background_utils_resolveBackgroundLayerKey_ts
   module_src_features_background_adapters_inbound_BackgroundLayers_tsx --> module_src_features_image_public_ts
   module_src_features_background_adapters_inbound_BackgroundLayers_tsx --> module_src_features_theme_runtime_ts
-  module_src_features_background_adapters_inbound_BackgroundLayers_tsx --> module_src_features_theme_utils_resolveToken_ts
   module_src_features_background_adapters_inbound_BackgroundLayers_tsx --> module_src_internal_resolvePointerEvents_ts
   module_src_features_background_adapters_inbound_BackgroundLayers_tsx --> module_src_types_background_ts
   module_src_features_background_adapters_inbound_BackgroundLayers_tsx --> module_src_types_layout_ts
   module_src_features_background_adapters_inbound_BackgroundLayers_tsx --> module_src_types_theme_ts
+  module_src_features_background_adapters_inbound_BackgroundLayers_tsx --> module_src_utils_resolveColorPaint_ts
   module_src_features_background_adapters_inbound_GradientRendererContext_ts["src/features/background/adapters/inbound/GradientRendererContext.ts"]
   package__ankhorage_surface -.-> module_src_features_background_adapters_inbound_GradientRendererContext_ts
   module_src_features_background_adapters_inbound_GradientRendererContext_ts --> module_src_types_background_ts
@@ -308,7 +309,9 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx
   module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx --> module_src_features_font_utils_getRuntimeFontGlyphPresentation_ts
   module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx --> module_src_features_font_utils_getRuntimeFontIdentity_ts
+  module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx --> module_src_features_theme_runtime_ts
   module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx --> module_src_types_font_ts
+  module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx --> module_src_utils_resolveColorPaint_ts
   module_src_features_font_adapters_inbound_useFontRuntime_ts["src/features/font/adapters/inbound/useFontRuntime.ts"]
   package__ankhorage_surface -.-> module_src_features_font_adapters_inbound_useFontRuntime_ts
   module_src_features_font_adapters_inbound_useFontRuntime_ts --> module_src_features_font_adapters_inbound_FontRuntimeContext_tsx
@@ -429,6 +432,7 @@ graph TD
   module_src_features_icon_utils_useResolvedIconProps_ts --> module_src_internal_resolvers_resolveTextColor_ts
   module_src_features_icon_utils_useResolvedIconProps_ts --> module_src_types_icon_ts
   module_src_features_icon_utils_useResolvedIconProps_ts --> module_src_types_surfaceColor_ts
+  module_src_features_icon_utils_useResolvedIconProps_ts --> module_src_utils_resolveColorPaint_ts
   module_src_features_image_adapters_inbound_Image_tsx["src/features/image/adapters/inbound/Image.tsx"]
   package__ankhorage_surface -.-> module_src_features_image_adapters_inbound_Image_tsx
   module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_image_utils_getSourceKey_ts
@@ -732,6 +736,7 @@ graph TD
   module_src_features_theme_adapters_inbound_ThemeProvider_tsx --> module_src_features_font_adapters_inbound_useFontRuntime_ts
   module_src_features_theme_adapters_inbound_ThemeProvider_tsx --> module_src_features_theme_adapters_inbound_ThemeRuntimeContext_tsx
   module_src_features_theme_adapters_inbound_ThemeProvider_tsx --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_features_theme_adapters_inbound_ThemeProvider_tsx --> module_src_features_theme_utils_mergeThemeConfig_ts
   module_src_features_theme_adapters_inbound_ThemeProvider_tsx --> module_src_internal_overlay_OverlayProvider_tsx
   module_src_features_theme_adapters_inbound_ThemeProvider_tsx --> module_src_types_theme_ts
   module_src_features_theme_adapters_inbound_ThemeRuntimeContext_tsx["src/features/theme/adapters/inbound/ThemeRuntimeContext.tsx"]
@@ -751,6 +756,7 @@ graph TD
   module_src_features_theme_adapters_inbound_ThemeScope_tsx --> module_src_features_theme_adapters_inbound_ThemeRuntimeContext_tsx
   module_src_features_theme_adapters_inbound_ThemeScope_tsx --> module_src_features_theme_adapters_inbound_useTheme_ts
   module_src_features_theme_adapters_inbound_ThemeScope_tsx --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_features_theme_adapters_inbound_ThemeScope_tsx --> module_src_features_theme_utils_mergeThemeConfig_ts
   module_src_features_theme_adapters_inbound_ThemeScope_tsx --> module_src_types_theme_ts
   module_src_features_theme_adapters_inbound_useTheme_ts["src/features/theme/adapters/inbound/useTheme.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_adapters_inbound_useTheme_ts
@@ -772,21 +778,34 @@ graph TD
   module_src_features_theme_constants_ts["src/features/theme/constants.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_constants_ts
   module_src_features_theme_constants_ts --> module_src_types_theme_ts
+  module_src_features_theme_domain_applyColorSelection_ts["src/features/theme/domain/applyColorSelection.ts"]
+  package__ankhorage_surface -.-> module_src_features_theme_domain_applyColorSelection_ts
+  module_src_features_theme_domain_applyColorSelection_ts --> module_src_features_theme_domain_resolveEmphasisStep_ts
+  module_src_features_theme_domain_applyColorSelection_ts --> module_src_features_theme_domain_resolveThemeColorMapping_ts
+  module_src_features_theme_domain_applyColorSelection_ts --> module_src_utils_resolveSwatchStep_ts
   module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts["src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts
   module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts --> module_src_types_theme_ts
+  module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts --> module_src_utils_isTranslucentPaint_ts
+  module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts --> module_src_utils_resolveEffectiveColor_ts
   module_src_features_theme_domain_createSurfaceSemanticPolicy_ts["src/features/theme/domain/createSurfaceSemanticPolicy.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_domain_createSurfaceSemanticPolicy_ts
   module_src_features_theme_domain_createSurfaceSemanticPolicy_ts --> module_src_features_theme_constants_ts
   module_src_features_theme_domain_createSurfaceSemanticPolicy_ts --> module_src_types_theme_ts
+  module_src_features_theme_domain_createSurfaceSemanticPolicy_ts --> module_src_utils_resolveEffectiveColor_ts
+  module_src_features_theme_domain_createThemeColorSources_ts["src/features/theme/domain/createThemeColorSources.ts"]
+  package__ankhorage_surface -.-> module_src_features_theme_domain_createThemeColorSources_ts
+  module_src_features_theme_domain_createThemeColorSources_ts --> module_src_constants_surfaceColor_ts
   module_src_features_theme_domain_generatePalette_test_ts["src/features/theme/domain/generatePalette.test.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_domain_generatePalette_test_ts
   module_src_features_theme_domain_generatePalette_test_ts --> module_src_features_theme_domain_generatePalette_ts
   module_src_features_theme_domain_generatePalette_test_ts --> module_src_features_theme_domain_resolveSemanticColors_ts
   module_src_features_theme_domain_generatePalette_ts["src/features/theme/domain/generatePalette.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_domain_generatePalette_ts
+  module_src_features_theme_domain_generatePalette_ts --> module_src_features_theme_domain_createThemeColorSources_ts
   module_src_features_theme_domain_generatePalette_ts --> module_src_features_theme_domain_resolveSemanticColors_ts
   module_src_features_theme_domain_generatePalette_ts --> module_src_features_theme_domain_resolveSurfaceSemanticModel_ts
+  module_src_features_theme_domain_generatePalette_ts --> module_src_features_theme_domain_resolveThemeColorMapping_ts
   module_src_features_theme_domain_generatePalette_ts --> module_src_types_theme_ts
   module_src_features_theme_domain_inverseSemantics_test_ts["src/features/theme/domain/inverseSemantics.test.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_domain_inverseSemantics_test_ts
@@ -797,6 +816,9 @@ graph TD
   module_src_features_theme_domain_projectInvertedTheme_ts --> module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts
   module_src_features_theme_domain_projectInvertedTheme_ts --> module_src_features_theme_domain_resolveInverseSurface_ts
   module_src_features_theme_domain_projectInvertedTheme_ts --> module_src_types_theme_ts
+  module_src_features_theme_domain_projectInvertedTheme_ts --> module_src_utils_isTranslucentPaint_ts
+  module_src_features_theme_domain_resolveEmphasisStep_ts["src/features/theme/domain/resolveEmphasisStep.ts"]
+  package__ankhorage_surface -.-> module_src_features_theme_domain_resolveEmphasisStep_ts
   module_src_features_theme_domain_resolveInverseSurface_ts["src/features/theme/domain/resolveInverseSurface.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_domain_resolveInverseSurface_ts
   module_src_features_theme_domain_resolveInverseSurface_ts --> module_src_features_theme_constants_ts
@@ -805,15 +827,36 @@ graph TD
   module_src_features_theme_domain_resolveRoleSemantics_ts["src/features/theme/domain/resolveRoleSemantics.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_domain_resolveRoleSemantics_ts
   module_src_features_theme_domain_resolveRoleSemantics_ts --> module_src_features_theme_constants_ts
+  module_src_features_theme_domain_resolveRoleSemantics_ts --> module_src_features_theme_domain_resolveEmphasisStep_ts
   module_src_features_theme_domain_resolveRoleSemantics_ts --> module_src_types_theme_ts
+  module_src_features_theme_domain_resolveRoleSemantics_ts --> module_src_utils_resolveSwatchStep_ts
   module_src_features_theme_domain_resolveSemanticColors_ts["src/features/theme/domain/resolveSemanticColors.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_domain_resolveSemanticColors_ts
   module_src_features_theme_domain_resolveSurfaceSemanticModel_ts["src/features/theme/domain/resolveSurfaceSemanticModel.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_domain_resolveSurfaceSemanticModel_ts
+  module_src_features_theme_domain_resolveSurfaceSemanticModel_ts --> module_src_features_theme_domain_applyColorSelection_ts
   module_src_features_theme_domain_resolveSurfaceSemanticModel_ts --> module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts
   module_src_features_theme_domain_resolveSurfaceSemanticModel_ts --> module_src_features_theme_domain_createSurfaceSemanticPolicy_ts
   module_src_features_theme_domain_resolveSurfaceSemanticModel_ts --> module_src_features_theme_domain_resolveRoleSemantics_ts
+  module_src_features_theme_domain_resolveSurfaceSemanticModel_ts --> module_src_features_theme_domain_resolveThemeColorMapping_ts
   module_src_features_theme_domain_resolveSurfaceSemanticModel_ts --> module_src_types_theme_ts
+  module_src_features_theme_domain_resolveThemeColorMapping_test_ts["src/features/theme/domain/resolveThemeColorMapping.test.ts"]
+  package__ankhorage_surface -.-> module_src_features_theme_domain_resolveThemeColorMapping_test_ts
+  module_src_features_theme_domain_resolveThemeColorMapping_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_features_theme_domain_resolveThemeColorMapping_test_ts --> module_src_features_theme_utils_mergeThemeConfig_ts
+  module_src_features_theme_domain_resolveThemeColorMapping_test_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
+  module_src_features_theme_domain_resolveThemeColorMapping_test_ts --> module_src_utils_resolveSwatch_ts
+  module_src_features_theme_domain_resolveThemeColorMapping_ts["src/features/theme/domain/resolveThemeColorMapping.ts"]
+  package__ankhorage_surface -.-> module_src_features_theme_domain_resolveThemeColorMapping_ts
+  module_src_features_theme_domain_resolveThemeColorMapping_ts --> module_src_types_theme_ts
+  module_src_features_theme_domain_resolveThemeColorMapping_ts --> module_src_utils_resolveSwatch_ts
+  module_src_features_theme_domain_resolveThemeColorMapping_ts --> module_src_utils_resolveSwatchPaint_ts
+  module_src_features_theme_domain_translucentColors_test_ts["src/features/theme/domain/translucentColors.test.ts"]
+  package__ankhorage_surface -.-> module_src_features_theme_domain_translucentColors_test_ts
+  module_src_features_theme_domain_translucentColors_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_features_theme_domain_translucentColors_test_ts --> module_src_internal_resolvers_resolveInteractiveColors_ts
+  module_src_features_theme_domain_translucentColors_test_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
+  module_src_features_theme_domain_translucentColors_test_ts --> module_src_utils_resolveSwatch_ts
   module_src_features_theme_public_test_ts["src/features/theme/public.test.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_public_test_ts
   module_src_features_theme_public_test_ts --> module_src_features_theme_public_ts
@@ -823,6 +866,9 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_theme_runtime_test_ts
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_runtime_ts
+  module_src_features_theme_utils_mergeThemeConfig_ts["src/features/theme/utils/mergeThemeConfig.ts"]
+  package__ankhorage_surface -.-> module_src_features_theme_utils_mergeThemeConfig_ts
+  module_src_features_theme_utils_mergeThemeConfig_ts --> module_src_utils_isSwatchReference_ts
   module_src_features_theme_utils_resolveGlobalTokens_ts["src/features/theme/utils/resolveGlobalTokens.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_utils_resolveGlobalTokens_ts
   module_src_features_theme_utils_resolveGlobalTokens_ts --> module_src_features_theme_constants_ts
@@ -1076,8 +1122,19 @@ graph TD
   module_src_internal_resolvers_resolveSurfaceColor_test_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
   module_src_internal_resolvers_resolveSurfaceColor_ts["src/internal/resolvers/resolveSurfaceColor.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveSurfaceColor_ts
+  module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_internal_resolvers_resolveSwatchRole_ts
   module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_types_surfaceColor_ts
   module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_types_theme_ts
+  module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_utils_isSwatchReference_ts
+  module_src_internal_resolvers_resolveSwatchRole_ts["src/internal/resolvers/resolveSwatchRole.ts"]
+  package__ankhorage_surface -.-> module_src_internal_resolvers_resolveSwatchRole_ts
+  module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_features_theme_constants_ts
+  module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts
+  module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_features_theme_domain_resolveRoleSemantics_ts
+  module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_types_theme_ts
+  module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_utils_resolveEffectiveColor_ts
+  module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_utils_resolveSwatch_ts
+  module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_utils_resolveSwatchPaint_ts
   module_src_internal_resolvers_resolveTextColor_test_ts["src/internal/resolvers/resolveTextColor.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveTextColor_test_ts
   module_src_internal_resolvers_resolveTextColor_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
@@ -1087,6 +1144,8 @@ graph TD
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_types_surfaceColor_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_types_theme_ts
+  module_src_internal_resolvers_resolveTextColor_ts --> module_src_utils_isSwatchReference_ts
+  module_src_internal_resolvers_resolveTextColor_ts --> module_src_utils_resolveSwatchPaint_ts
   module_src_internal_resolvers_resolveTextStyles_test_ts["src/internal/resolvers/resolveTextStyles.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveTextStyles_test_ts
   module_src_internal_resolvers_resolveTextStyles_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
@@ -1166,6 +1225,17 @@ graph TD
   package__ankhorage_surface -.-> module_src_theme_provider_ts
   module_src_theme_scope_ts["src/theme-scope.ts"]
   package__ankhorage_surface -.-> module_src_theme_scope_ts
+  module_src_themeColorProps_test_tsx["src/themeColorProps.test.tsx"]
+  package__ankhorage_surface -.-> module_src_themeColorProps_test_tsx
+  module_src_themeColorProps_test_tsx --> module_src_features_font_adapters_inbound_RuntimeFontGlyphContent_tsx
+  module_src_themeColorProps_test_tsx --> module_src_features_layout_public_ts
+  module_src_themeColorProps_test_tsx --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_themeColorProps_test_tsx --> module_src_features_theme_runtime_ts
+  module_src_themeColorProps_test_tsx --> module_src_features_typography_public_ts
+  module_src_themeColorProps_test_tsx --> module_src_internal_resolvers_resolveInteractiveColors_ts
+  module_src_themeColorProps_test_tsx --> module_src_internal_resolvers_resolveSelectionControlColors_ts
+  module_src_themeColorProps_test_tsx --> module_src_types_font_ts
+  module_src_themeColorProps_test_tsx --> module_src_utils_resolveSwatch_ts
   module_src_toast_provider_ts["src/toast-provider.ts"]
   package__ankhorage_surface -.-> module_src_toast_provider_ts
   module_src_toast_ts["src/toast.ts"]
@@ -1213,9 +1283,11 @@ graph TD
   package__ankhorage_surface -.-> module_src_types_field_ts
   module_src_types_font_ts["src/types/font.ts"]
   package__ankhorage_surface -.-> module_src_types_font_ts
+  module_src_types_font_ts --> module_src_types_layout_ts
   module_src_types_icon_ts["src/types/icon.ts"]
   package__ankhorage_surface -.-> module_src_types_icon_ts
   module_src_types_icon_ts --> module_src_types_image_ts
+  module_src_types_icon_ts --> module_src_types_layout_ts
   module_src_types_icon_ts --> module_src_types_theme_ts
   module_src_types_image_ts["src/types/image.ts"]
   package__ankhorage_surface -.-> module_src_types_image_ts
@@ -1303,11 +1375,44 @@ graph TD
   package__ankhorage_surface -.-> module_src_use_theme_ts
   module_src_use_toast_ts["src/use-toast.ts"]
   package__ankhorage_surface -.-> module_src_use_toast_ts
+  module_src_utils_formatPaint_ts["src/utils/formatPaint.ts"]
+  package__ankhorage_surface -.-> module_src_utils_formatPaint_ts
+  module_src_utils_isSwatchReference_ts["src/utils/isSwatchReference.ts"]
+  package__ankhorage_surface -.-> module_src_utils_isSwatchReference_ts
+  module_src_utils_isTranslucentPaint_ts["src/utils/isTranslucentPaint.ts"]
+  package__ankhorage_surface -.-> module_src_utils_isTranslucentPaint_ts
+  module_src_utils_resolveColorPaint_test_ts["src/utils/resolveColorPaint.test.ts"]
+  package__ankhorage_surface -.-> module_src_utils_resolveColorPaint_test_ts
+  module_src_utils_resolveColorPaint_test_ts --> module_src_core_responsive_resolve_ts
+  module_src_utils_resolveColorPaint_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_utils_resolveColorPaint_test_ts --> module_src_internal_resolvers_resolveTextColor_ts
+  module_src_utils_resolveColorPaint_test_ts --> module_src_utils_resolveColorPaint_ts
+  module_src_utils_resolveColorPaint_test_ts --> module_src_utils_resolveSwatch_ts
+  module_src_utils_resolveColorPaint_test_ts --> module_src_utils_resolveViewStyles_ts
+  module_src_utils_resolveColorPaint_ts["src/utils/resolveColorPaint.ts"]
+  package__ankhorage_surface -.-> module_src_utils_resolveColorPaint_ts
+  module_src_utils_resolveColorPaint_ts --> module_src_features_theme_utils_resolveToken_ts
+  module_src_utils_resolveColorPaint_ts --> module_src_types_layout_ts
+  module_src_utils_resolveColorPaint_ts --> module_src_types_theme_ts
+  module_src_utils_resolveColorPaint_ts --> module_src_utils_isSwatchReference_ts
+  module_src_utils_resolveColorPaint_ts --> module_src_utils_resolveSwatchPaint_ts
+  module_src_utils_resolveEffectiveColor_ts["src/utils/resolveEffectiveColor.ts"]
+  package__ankhorage_surface -.-> module_src_utils_resolveEffectiveColor_ts
+  module_src_utils_resolveEffectiveColor_ts --> module_src_utils_isTranslucentPaint_ts
   module_src_utils_resolveSpacing_ts["src/utils/resolveSpacing.ts"]
   package__ankhorage_surface -.-> module_src_utils_resolveSpacing_ts
   module_src_utils_resolveSpacing_ts --> module_src_features_theme_utils_resolveToken_ts
   module_src_utils_resolveSpacing_ts --> module_src_types_layout_ts
   module_src_utils_resolveSpacing_ts --> module_src_types_theme_ts
+  module_src_utils_resolveSwatch_ts["src/utils/resolveSwatch.ts"]
+  package__ankhorage_surface -.-> module_src_utils_resolveSwatch_ts
+  module_src_utils_resolveSwatchPaint_ts["src/utils/resolveSwatchPaint.ts"]
+  package__ankhorage_surface -.-> module_src_utils_resolveSwatchPaint_ts
+  module_src_utils_resolveSwatchPaint_ts --> module_src_utils_formatPaint_ts
+  module_src_utils_resolveSwatchPaint_ts --> module_src_utils_resolveSwatch_ts
+  module_src_utils_resolveSwatchPaint_ts --> module_src_utils_resolveSwatchStep_ts
+  module_src_utils_resolveSwatchStep_ts["src/utils/resolveSwatchStep.ts"]
+  package__ankhorage_surface -.-> module_src_utils_resolveSwatchStep_ts
   module_src_utils_resolveViewStyles_test_ts["src/utils/resolveViewStyles.test.ts"]
   package__ankhorage_surface -.-> module_src_utils_resolveViewStyles_test_ts
   module_src_utils_resolveViewStyles_test_ts --> module_src_types_theme_ts
@@ -1319,6 +1424,7 @@ graph TD
   module_src_utils_resolveViewStyles_ts --> module_src_features_theme_utils_resolveToken_ts
   module_src_utils_resolveViewStyles_ts --> module_src_types_layout_ts
   module_src_utils_resolveViewStyles_ts --> module_src_types_theme_ts
+  module_src_utils_resolveViewStyles_ts --> module_src_utils_resolveColorPaint_ts
   module_src_utils_resolveViewStyles_ts --> module_src_utils_resolveSpacing_ts
   module_src_view_ts["src/view.ts"]
   package__ankhorage_surface -.-> module_src_view_ts

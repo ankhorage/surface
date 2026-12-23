@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v14.2.8",
+      "value": "v15.0.0",
       "color": "cb3837"
     },
     {
@@ -77,13 +77,6 @@
       "message": "Exported function getBreakpointFromWidth has no documentation description.",
       "sourcePath": "src/core/responsive/getBreakpointFromWidth.ts",
       "line": 4
-    },
-    {
-      "ruleId": "documentation.public-function.description",
-      "severity": "warning",
-      "message": "Exported function resolveResponsive has no documentation description.",
-      "sourcePath": "src/core/responsive/resolve.ts",
-      "line": 8
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -414,7 +407,8 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/core/responsive/breakpoints.ts",
-        "src/core/responsive/types.ts"
+        "src/core/responsive/types.ts",
+        "src/utils/isSwatchReference.ts"
       ],
       "exports": [
         "resolveResponsive"
@@ -678,11 +672,11 @@
         "src/features/background/utils/resolveBackgroundLayerKey.ts",
         "src/features/image/public.ts",
         "src/features/theme/runtime.ts",
-        "src/features/theme/utils/resolveToken.ts",
         "src/internal/resolvePointerEvents.ts",
         "src/types/background.ts",
         "src/types/layout.ts",
-        "src/types/theme.ts"
+        "src/types/theme.ts",
+        "src/utils/resolveColorPaint.ts"
       ],
       "exports": [
         "BackgroundLayers"
@@ -1097,7 +1091,9 @@
       "dependencies": [
         "src/features/font/utils/getRuntimeFontGlyphPresentation.ts",
         "src/features/font/utils/getRuntimeFontIdentity.ts",
-        "src/types/font.ts"
+        "src/features/theme/runtime.ts",
+        "src/types/font.ts",
+        "src/utils/resolveColorPaint.ts"
       ],
       "exports": [
         "RuntimeFontGlyphContent"
@@ -1411,7 +1407,8 @@
         "src/features/theme/utils/resolveToken.ts",
         "src/internal/resolvers/resolveTextColor.ts",
         "src/types/icon.ts",
-        "src/types/surfaceColor.ts"
+        "src/types/surfaceColor.ts",
+        "src/utils/resolveColorPaint.ts"
       ],
       "exports": [
         "useResolvedIconProps"
@@ -2245,6 +2242,7 @@
         "src/features/font/adapters/inbound/useFontRuntime.ts",
         "src/features/theme/adapters/inbound/ThemeRuntimeContext.tsx",
         "src/features/theme/application/use-cases/createTheme.ts",
+        "src/features/theme/utils/mergeThemeConfig.ts",
         "src/internal/overlay/OverlayProvider.tsx",
         "src/types/theme.ts"
       ],
@@ -2283,6 +2281,7 @@
         "src/features/theme/adapters/inbound/ThemeRuntimeContext.tsx",
         "src/features/theme/adapters/inbound/useTheme.ts",
         "src/features/theme/application/use-cases/createTheme.ts",
+        "src/features/theme/utils/mergeThemeConfig.ts",
         "src/types/theme.ts"
       ],
       "exports": [
@@ -2338,14 +2337,29 @@
       ],
       "exports": [
         "DEFAULT_TOKENS",
-        "SURFACE_COLOR_POLICY"
+        "SURFACE_COLOR_POLICY",
+        "SURFACE_SELECTION_TARGETS"
+      ]
+    },
+    {
+      "path": "src/features/theme/domain/applyColorSelection.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/domain/resolveEmphasisStep.ts",
+        "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "src/utils/resolveSwatchStep.ts"
+      ],
+      "exports": [
+        "applyColorSelection"
       ]
     },
     {
       "path": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/theme.ts"
+        "src/types/theme.ts",
+        "src/utils/isTranslucentPaint.ts",
+        "src/utils/resolveEffectiveColor.ts"
       ],
       "exports": [
         "createSurfaceColorDiagnosticCollector"
@@ -2356,10 +2370,21 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/theme/constants.ts",
-        "src/types/theme.ts"
+        "src/types/theme.ts",
+        "src/utils/resolveEffectiveColor.ts"
       ],
       "exports": [
         "createSurfaceSemanticPolicy"
+      ]
+    },
+    {
+      "path": "src/features/theme/domain/createThemeColorSources.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/surfaceColor.ts"
+      ],
+      "exports": [
+        "createThemeColorSources"
       ]
     },
     {
@@ -2375,8 +2400,10 @@
       "path": "src/features/theme/domain/generatePalette.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/theme/domain/createThemeColorSources.ts",
         "src/features/theme/domain/resolveSemanticColors.ts",
         "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
+        "src/features/theme/domain/resolveThemeColorMapping.ts",
         "src/types/theme.ts"
       ],
       "exports": [
@@ -2398,10 +2425,19 @@
         "src/features/theme/constants.ts",
         "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
         "src/features/theme/domain/resolveInverseSurface.ts",
-        "src/types/theme.ts"
+        "src/types/theme.ts",
+        "src/utils/isTranslucentPaint.ts"
       ],
       "exports": [
         "projectInvertedTheme"
+      ]
+    },
+    {
+      "path": "src/features/theme/domain/resolveEmphasisStep.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveEmphasisStep"
       ]
     },
     {
@@ -2421,7 +2457,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/theme/constants.ts",
-        "src/types/theme.ts"
+        "src/features/theme/domain/resolveEmphasisStep.ts",
+        "src/types/theme.ts",
+        "src/utils/resolveSwatchStep.ts"
       ],
       "exports": [
         "resolveRoleSemantics"
@@ -2440,14 +2478,51 @@
       "path": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/theme/domain/applyColorSelection.ts",
         "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
         "src/features/theme/domain/createSurfaceSemanticPolicy.ts",
         "src/features/theme/domain/resolveRoleSemantics.ts",
+        "src/features/theme/domain/resolveThemeColorMapping.ts",
         "src/types/theme.ts"
       ],
       "exports": [
         "resolveSurfaceSemanticModel"
       ]
+    },
+    {
+      "path": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/application/use-cases/createTheme.ts",
+        "src/features/theme/utils/mergeThemeConfig.ts",
+        "src/internal/resolvers/resolveSurfaceColor.ts",
+        "src/utils/resolveSwatch.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/theme/domain/resolveThemeColorMapping.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/theme.ts",
+        "src/utils/resolveSwatch.ts",
+        "src/utils/resolveSwatchPaint.ts"
+      ],
+      "exports": [
+        "resolveThemeColorMapping",
+        "ThemeColorSelection"
+      ]
+    },
+    {
+      "path": "src/features/theme/domain/translucentColors.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/application/use-cases/createTheme.ts",
+        "src/internal/resolvers/resolveInteractiveColors.ts",
+        "src/internal/resolvers/resolveSurfaceColor.ts",
+        "src/utils/resolveSwatch.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/theme/public.test.ts",
@@ -2475,11 +2550,13 @@
         "SurfaceColor",
         "SurfaceColorDiagnostics",
         "SurfaceColorSelectionDiagnostic",
+        "SurfaceColorValue",
         "SurfaceContrastDiagnostic",
         "SurfaceEmphasis",
         "SurfaceSemantics",
         "SurfaceTheme",
         "ThemeMode",
+        "ThemeRoleSwatches",
         "ThemeSemantics",
         "ThemeTokens"
       ]
@@ -2501,6 +2578,16 @@
         "ThemeScope",
         "ThemeScopeProps",
         "useTheme"
+      ]
+    },
+    {
+      "path": "src/features/theme/utils/mergeThemeConfig.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/isSwatchReference.ts"
+      ],
+      "exports": [
+        "mergeThemeConfig"
       ]
     },
     {
@@ -2967,6 +3054,7 @@
         "SurfaceColor",
         "SurfaceColorDiagnostics",
         "SurfaceColorSelectionDiagnostic",
+        "SurfaceColorValue",
         "SurfaceContrastDiagnostic",
         "SurfaceEmphasis",
         "SurfaceImageSource",
@@ -2996,6 +3084,7 @@
         "ThemeMode",
         "ThemeProvider",
         "ThemeProviderProps",
+        "ThemeRoleSwatches",
         "ThemeRuntime",
         "ThemeScope",
         "ThemeScopeProps",
@@ -3441,11 +3530,29 @@
       "path": "src/internal/resolvers/resolveSurfaceColor.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/internal/resolvers/resolveSwatchRole.ts",
         "src/types/surfaceColor.ts",
-        "src/types/theme.ts"
+        "src/types/theme.ts",
+        "src/utils/isSwatchReference.ts"
       ],
       "exports": [
         "resolveSurfaceColor"
+      ]
+    },
+    {
+      "path": "src/internal/resolvers/resolveSwatchRole.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/constants.ts",
+        "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "src/features/theme/domain/resolveRoleSemantics.ts",
+        "src/types/theme.ts",
+        "src/utils/resolveEffectiveColor.ts",
+        "src/utils/resolveSwatch.ts",
+        "src/utils/resolveSwatchPaint.ts"
+      ],
+      "exports": [
+        "resolveSwatchRole"
       ]
     },
     {
@@ -3463,7 +3570,9 @@
       "dependencies": [
         "src/internal/resolvers/resolveSurfaceColor.ts",
         "src/types/surfaceColor.ts",
-        "src/types/theme.ts"
+        "src/types/theme.ts",
+        "src/utils/isSwatchReference.ts",
+        "src/utils/resolveSwatchPaint.ts"
       ],
       "exports": [
         "resolveTextColor"
@@ -3789,6 +3898,22 @@
       ]
     },
     {
+      "path": "src/themeColorProps.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "src/features/layout/public.ts",
+        "src/features/theme/application/use-cases/createTheme.ts",
+        "src/features/theme/runtime.ts",
+        "src/features/typography/public.ts",
+        "src/internal/resolvers/resolveInteractiveColors.ts",
+        "src/internal/resolvers/resolveSelectionControlColors.ts",
+        "src/types/font.ts",
+        "src/utils/resolveSwatch.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/toast-provider.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -3959,7 +4084,9 @@
     {
       "path": "src/types/font.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/types/layout.ts"
+      ],
       "exports": [
         "FontProviderProps",
         "FontRuntime",
@@ -3972,6 +4099,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/types/image.ts",
+        "src/types/layout.ts",
         "src/types/theme.ts"
       ],
       "exports": [
@@ -4153,6 +4281,7 @@
       ],
       "exports": [
         "SurfaceColor",
+        "SurfaceColorValue",
         "SurfaceEmphasis",
         "SurfacePaletteColor",
         "SurfaceStatusColor"
@@ -4218,6 +4347,7 @@
         "SurfaceTheme",
         "ThemeMode",
         "ThemeProviderProps",
+        "ThemeRoleSwatches",
         "ThemeRuntime",
         "ThemeScopeProps",
         "ThemeSemantics",
@@ -4299,6 +4429,67 @@
       ]
     },
     {
+      "path": "src/utils/formatPaint.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "formatPaint"
+      ]
+    },
+    {
+      "path": "src/utils/isSwatchReference.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isSwatchReference"
+      ]
+    },
+    {
+      "path": "src/utils/isTranslucentPaint.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isTranslucentPaint"
+      ]
+    },
+    {
+      "path": "src/utils/resolveColorPaint.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/core/responsive/resolve.ts",
+        "src/features/theme/application/use-cases/createTheme.ts",
+        "src/internal/resolvers/resolveTextColor.ts",
+        "src/utils/resolveColorPaint.ts",
+        "src/utils/resolveSwatch.ts",
+        "src/utils/resolveViewStyles.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/utils/resolveColorPaint.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/utils/resolveToken.ts",
+        "src/types/layout.ts",
+        "src/types/theme.ts",
+        "src/utils/isSwatchReference.ts",
+        "src/utils/resolveSwatchPaint.ts"
+      ],
+      "exports": [
+        "resolveColorPaint"
+      ]
+    },
+    {
+      "path": "src/utils/resolveEffectiveColor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/isTranslucentPaint.ts"
+      ],
+      "exports": [
+        "resolveEffectiveColor"
+      ]
+    },
+    {
       "path": "src/utils/resolveSpacing.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -4308,6 +4499,34 @@
       ],
       "exports": [
         "resolveSpacing"
+      ]
+    },
+    {
+      "path": "src/utils/resolveSwatch.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveSwatch"
+      ]
+    },
+    {
+      "path": "src/utils/resolveSwatchPaint.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/formatPaint.ts",
+        "src/utils/resolveSwatch.ts",
+        "src/utils/resolveSwatchStep.ts"
+      ],
+      "exports": [
+        "resolveSwatchPaint"
+      ]
+    },
+    {
+      "path": "src/utils/resolveSwatchStep.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveSwatchStep"
       ]
     },
     {
@@ -4328,6 +4547,7 @@
         "src/features/theme/utils/resolveToken.ts",
         "src/types/layout.ts",
         "src/types/theme.ts",
+        "src/utils/resolveColorPaint.ts",
         "src/utils/resolveSpacing.ts"
       ],
       "exports": [
@@ -4486,6 +4706,7 @@
         "SurfaceColor",
         "SurfaceColorDiagnostics",
         "SurfaceColorSelectionDiagnostic",
+        "SurfaceColorValue",
         "SurfaceContrastDiagnostic",
         "SurfaceEmphasis",
         "SurfaceImageSource",
@@ -4515,6 +4736,7 @@
         "ThemeMode",
         "ThemeProvider",
         "ThemeProviderProps",
+        "ThemeRoleSwatches",
         "ThemeRuntime",
         "ThemeScope",
         "ThemeScopeProps",
@@ -4595,7 +4817,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 24,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -4617,7 +4839,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 95,
+        "line": 97,
         "column": 1
       },
       "exportPaths": [
@@ -9225,7 +9447,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 86,
+        "line": 87,
         "column": 1
       },
       "exportPaths": [
@@ -9939,13 +10161,15 @@
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "SurfaceColorValue"
+      ],
       "signatures": [],
       "members": [
         {
           "name": "color",
           "kind": "property",
-          "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -9991,7 +10215,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 72,
+        "line": 73,
         "column": 1
       },
       "exportPaths": [
@@ -10706,7 +10930,7 @@
       "modulePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -10755,7 +10979,8 @@
         "InteractionPolicy",
         "PressableFeedback",
         "Responsive",
-        "SafeAreaEdge"
+        "SafeAreaEdge",
+        "SurfaceColorValue"
       ],
       "signatures": [],
       "members": [
@@ -10846,7 +11071,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -11258,7 +11483,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 61,
+        "line": 62,
         "column": 1
       },
       "exportPaths": [
@@ -11431,7 +11656,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 104,
+        "line": 106,
         "column": 1
       },
       "exportPaths": [
@@ -11981,7 +12206,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -12041,7 +12266,7 @@
       "modulePath": "src/types/font.ts",
       "sourceLocation": {
         "filePath": "src/types/font.ts",
-        "line": 27,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -12101,7 +12326,7 @@
       "modulePath": "src/types/font.ts",
       "sourceLocation": {
         "filePath": "src/types/font.ts",
-        "line": 6,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -12154,7 +12379,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 136,
+        "line": 137,
         "column": 1
       },
       "exportPaths": [
@@ -12480,7 +12705,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 110,
+        "line": 112,
         "column": 1
       },
       "exportPaths": [
@@ -12994,7 +13219,8 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "HeadingLevel"
+        "HeadingLevel",
+        "SurfaceColorValue"
       ],
       "signatures": [],
       "members": [
@@ -13015,7 +13241,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -13163,7 +13389,8 @@
         "InteractionPolicy",
         "PressableFeedback",
         "Responsive",
-        "SafeAreaEdge"
+        "SafeAreaEdge",
+        "SurfaceColorValue"
       ],
       "signatures": [],
       "members": [
@@ -13254,7 +13481,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -13622,7 +13849,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 53,
+        "line": 54,
         "column": 1
       },
       "exportPaths": [
@@ -13644,7 +13871,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -13666,7 +13893,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -13688,7 +13915,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -14334,7 +14561,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -15431,7 +15658,8 @@
         "InteractionPolicy",
         "PressableFeedback",
         "Responsive",
-        "SafeAreaEdge"
+        "SafeAreaEdge",
+        "SurfaceColorValue"
       ],
       "signatures": [],
       "members": [
@@ -15522,7 +15750,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -15918,7 +16146,7 @@
     {
       "name": "resolveResponsive",
       "title": null,
-      "description": null,
+      "description": "Resolve a responsive value for the active breakpoint.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -15926,7 +16154,7 @@
       "modulePath": "src/core/responsive/resolve.ts",
       "sourceLocation": {
         "filePath": "src/core/responsive/resolve.ts",
-        "line": 8,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -16065,7 +16293,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 31,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -16238,7 +16466,7 @@
       "modulePath": "src/types/font.ts",
       "sourceLocation": {
         "filePath": "src/types/font.ts",
-        "line": 20,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -16247,6 +16475,13 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [
+        {
+          "name": "color",
+          "kind": "property",
+          "type": "ColorValue | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "font",
           "kind": "property",
@@ -16289,7 +16524,7 @@
       "modulePath": "src/types/font.ts",
       "sourceLocation": {
         "filePath": "src/types/font.ts",
-        "line": 14,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -16311,7 +16546,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 23,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -16371,7 +16606,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 119,
+        "line": 121,
         "column": 1
       },
       "exportPaths": [
@@ -17964,7 +18199,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 80,
+        "line": 81,
         "column": 1
       },
       "exportPaths": [
@@ -18240,7 +18475,7 @@
       "modulePath": "src/types/surfaceColor.ts",
       "sourceLocation": {
         "filePath": "src/types/surfaceColor.ts",
-        "line": 10,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -18262,7 +18497,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 126,
+        "line": 127,
         "column": 1
       },
       "exportPaths": [
@@ -18337,7 +18572,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 120,
+        "line": 121,
         "column": 1
       },
       "exportPaths": [
@@ -18364,6 +18599,28 @@
       "structuredRows": []
     },
     {
+      "name": "SurfaceColorValue",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/surfaceColor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/surfaceColor.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "SurfaceContrastDiagnostic",
       "title": null,
       "description": null,
@@ -18374,7 +18631,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 110,
+        "line": 111,
         "column": 1
       },
       "exportPaths": [
@@ -18439,7 +18696,7 @@
       "modulePath": "src/types/surfaceColor.ts",
       "sourceLocation": {
         "filePath": "src/types/surfaceColor.ts",
-        "line": 11,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -18483,7 +18740,7 @@
       "modulePath": "src/types/surfaceColor.ts",
       "sourceLocation": {
         "filePath": "src/types/surfaceColor.ts",
-        "line": 8,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -18918,7 +19175,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 50,
+        "line": 51,
         "column": 1
       },
       "exportPaths": [
@@ -18997,7 +19254,7 @@
       "modulePath": "src/types/surfaceColor.ts",
       "sourceLocation": {
         "filePath": "src/types/surfaceColor.ts",
-        "line": 9,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -19019,7 +19276,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 231,
+        "line": 250,
         "column": 1
       },
       "exportPaths": [
@@ -19028,6 +19285,7 @@
       "relatedSymbols": [
         "FontWeight",
         "SurfaceColorDiagnostics",
+        "ThemeRoleSwatches",
         "ThemeSemantics"
       ],
       "signatures": [],
@@ -19043,6 +19301,13 @@
           "name": "colors",
           "kind": "property",
           "type": "{ [key: string]: string; accent: string; background: string; border: string; error: string; highlight: string; info: string; primary: string; quaternary: string; secondary: string; success: string; surface: string; tertiary: string; text: string; textSecondary: string; warning: string; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "colorSwatches",
+          "kind": "property",
+          "type": "Readonly<Record<string, ColorSwatch>>",
           "required": true,
           "description": null
         },
@@ -19064,6 +19329,13 @@
           "name": "radii",
           "kind": "property",
           "type": "{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roleSwatches",
+          "kind": "property",
+          "type": "ThemeRoleSwatches",
           "required": true,
           "description": null
         },
@@ -19138,7 +19410,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -19160,7 +19432,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -19270,7 +19542,8 @@
         "InteractionPolicy",
         "PressableFeedback",
         "Responsive",
-        "SafeAreaEdge"
+        "SafeAreaEdge",
+        "SurfaceColorValue"
       ],
       "signatures": [],
       "members": [
@@ -19361,7 +19634,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -22174,7 +22447,9 @@
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "SurfaceColorValue"
+      ],
       "signatures": [],
       "members": [
         {
@@ -22194,7 +22469,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -22268,7 +22543,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 236,
+        "line": 255,
         "column": 1
       },
       "exportPaths": [
@@ -22328,7 +22603,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 246,
+        "line": 265,
         "column": 1
       },
       "exportPaths": [
@@ -22364,6 +22639,106 @@
       "structuredRows": []
     },
     {
+      "name": "ThemeRoleSwatches",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/theme.ts",
+      "sourceLocation": {
+        "filePath": "src/types/theme.ts",
+        "line": 141,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "action",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "brand",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "danger",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "info",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "neutral",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "primary",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "quaternary",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "secondary",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "success",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "tertiary",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "warning",
+          "kind": "property",
+          "type": "ColorSwatch",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ThemeRuntime",
       "title": null,
       "description": null,
@@ -22374,7 +22749,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 238,
+        "line": 257,
         "column": 1
       },
       "exportPaths": [
@@ -22435,7 +22810,7 @@
       "modulePath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
-        "line": 13,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -22473,7 +22848,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 252,
+        "line": 271,
         "column": 1
       },
       "exportPaths": [
@@ -22526,7 +22901,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 92,
+        "line": 93,
         "column": 1
       },
       "exportPaths": [
@@ -22662,7 +23037,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 139,
+        "line": 155,
         "column": 1
       },
       "exportPaths": [
@@ -22671,6 +23046,7 @@
       "relatedSymbols": [
         "FontWeight",
         "SurfaceColorDiagnostics",
+        "ThemeRoleSwatches",
         "ThemeSemantics"
       ],
       "signatures": [],
@@ -22690,9 +23066,23 @@
           "description": null
         },
         {
+          "name": "colorSwatches",
+          "kind": "property",
+          "type": "Readonly<Record<string, ColorSwatch>>",
+          "required": true,
+          "description": null
+        },
+        {
           "name": "radii",
           "kind": "property",
           "type": "{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roleSwatches",
+          "kind": "property",
+          "type": "ThemeRoleSwatches",
           "required": true,
           "description": null
         },
@@ -23327,7 +23717,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 77,
+        "line": 79,
         "column": 1
       },
       "exportPaths": [
@@ -27178,7 +27568,7 @@
       "props": [
         {
           "name": "color",
-          "type": "SurfaceColor | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "defaultValue": "'primary'",
           "description": null
@@ -27307,7 +27697,7 @@
         },
         {
           "name": "color",
-          "type": "SurfaceColor | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -28014,7 +28404,7 @@
       "modulePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -28095,7 +28485,7 @@
         },
         {
           "name": "color",
-          "type": "SurfaceColor | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "defaultValue": "'primary'",
           "description": null
@@ -29339,7 +29729,7 @@
         },
         {
           "name": "color",
-          "type": "SurfaceColor | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -29401,7 +29791,7 @@
       "props": [
         {
           "name": "color",
-          "type": "keyof SurfaceTheme['colors'] | string | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -29533,7 +29923,7 @@
         },
         {
           "name": "color",
-          "type": "SurfaceColor | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -32191,7 +32581,7 @@
         },
         {
           "name": "color",
-          "type": "SurfaceColor | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "defaultValue": "'primary'",
           "description": null
@@ -32566,6 +32956,12 @@
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "color",
+          "type": "ColorValue | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "font",
           "type": "RuntimeResolvedMediaAsset",
@@ -34431,7 +34827,7 @@
         },
         {
           "name": "color",
-          "type": "SurfaceColor | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "defaultValue": "'primary'",
           "description": null
@@ -35502,7 +35898,7 @@
         },
         {
           "name": "color",
-          "type": "SurfaceColor | undefined",
+          "type": "SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -36739,7 +37135,7 @@
       "modulePath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
-        "line": 13,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -37291,23 +37687,23 @@
     },
     {
       "name": "isResponsiveRecord",
-      "description": null,
+      "description": "Recognize breakpoint records; swatch reference objects are plain values.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/core/responsive/resolve.ts",
-        "line": 4,
+        "line": 7,
         "column": 1
       }
     },
     {
       "name": "resolveResponsive",
-      "description": null,
+      "description": "Resolve a responsive value for the active breakpoint.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/core/responsive/resolve.ts",
-        "line": 8,
+        "line": 17,
         "column": 1
       }
     },
@@ -38066,7 +38462,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
-        "line": 19,
+        "line": 21,
         "column": 1
       }
     },
@@ -38143,7 +38539,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -38154,7 +38550,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 60,
+        "line": 61,
         "column": 1
       }
     },
@@ -38165,7 +38561,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 109,
+        "line": 110,
         "column": 1
       }
     },
@@ -38176,7 +38572,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 154,
+        "line": 159,
         "column": 1
       }
     },
@@ -38187,7 +38583,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 159,
+        "line": 164,
         "column": 1
       }
     },
@@ -38682,7 +39078,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/utils/useResolvedIconProps.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -38693,7 +39089,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/utils/useResolvedIconProps.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       }
     },
@@ -40112,7 +40508,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
-        "line": 13,
+        "line": 12,
         "column": 1
       }
     },
@@ -40145,7 +40541,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/application/use-cases/createTheme.ts",
-        "line": 37,
+        "line": 40,
         "column": 1
       }
     },
@@ -40156,7 +40552,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/application/use-cases/createTheme.ts",
-        "line": 51,
+        "line": 54,
         "column": 1
       }
     },
@@ -40167,7 +40563,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/application/use-cases/createTheme.ts",
-        "line": 70,
+        "line": 73,
         "column": 1
       }
     },
@@ -40183,13 +40579,57 @@
       }
     },
     {
+      "name": "applyColorSelection",
+      "description": "Layer role selections, then explicit token paints, over the generated tokens.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/applyColorSelection.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "fill",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/applyColorSelection.ts",
+        "line": 14,
+        "column": 9
+      }
+    },
+    {
       "name": "createSurfaceColorDiagnosticCollector",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
-        "line": 20,
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "worstCase",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "line": 121,
+        "column": 11
+      }
+    },
+    {
+      "name": "resolveFills",
+      "description": "List the opaque colors one fill can show, identified by backdrop when it is translucent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "line": 132,
         "column": 1
       }
     },
@@ -40200,7 +40640,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts",
-        "line": 37,
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "createThemeColorSources",
+      "description": "Build the named source swatches from generated, status, and custom color anchors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/createThemeColorSources.ts",
+        "line": 12,
         "column": 1
       }
     },
@@ -40217,12 +40668,34 @@
     },
     {
       "name": "generatePalette",
-      "description": null,
+      "description": "Generate one mode's palette, source swatches, and resolved semantic mappings.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/generatePalette.ts",
-        "line": 15,
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveModeSources",
+      "description": "Build source swatches, apply the mode mapping, and resolve the semantic tokens.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/generatePalette.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFlatColors",
+      "description": "Project role sources and semantics onto the flat color token map.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/generatePalette.ts",
+        "line": 94,
         "column": 1
       }
     },
@@ -40233,7 +40706,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
-        "line": 42,
+        "line": 39,
         "column": 1
       }
     },
@@ -40266,7 +40739,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
-        "line": 147,
+        "line": 146,
         "column": 1
       }
     },
@@ -40277,19 +40750,41 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
-        "line": 160,
+        "line": 164,
         "column": 1
       }
     },
     {
       "name": "projectRole",
-      "description": "Keep opaque and soft role pairs intact while selecting inverse-safe transparent colors.",
+      "description": "Keep self-contained role pairs intact while selecting inverse-safe surface-relative colors.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
-        "line": 197,
+        "line": 190,
         "column": 1
+      }
+    },
+    {
+      "name": "projectTranslucentPairs",
+      "description": "Re-measure translucent fills, whose readability depends on the inverse surfaces below.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
+        "line": 205,
+        "column": 1
+      }
+    },
+    {
+      "name": "onFill",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
+        "line": 207,
+        "column": 9
       }
     },
     {
@@ -40299,7 +40794,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
-        "line": 211,
+        "line": 232,
         "column": 1
       }
     },
@@ -40310,7 +40805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
-        "line": 238,
+        "line": 259,
         "column": 1
       }
     },
@@ -40321,7 +40816,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
-        "line": 259,
+        "line": 281,
         "column": 1
       }
     },
@@ -40332,7 +40827,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/projectInvertedTheme.ts",
-        "line": 282,
+        "line": 305,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveEmphasisStep",
+      "description": "Move one swatch step toward mode emphasis, turning back at either end of the swatch.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/resolveEmphasisStep.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -40365,8 +40871,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/resolveRoleSemantics.ts",
-        "line": 35,
+        "line": 53,
         "column": 1
+      }
+    },
+    {
+      "name": "onFill",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/resolveRoleSemantics.ts",
+        "line": 69,
+        "column": 9
       }
     },
     {
@@ -40376,18 +40893,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/resolveRoleSemantics.ts",
-        "line": 82,
+        "line": 93,
         "column": 1
       }
     },
     {
       "name": "resolveSemanticColors",
-      "description": null,
+      "description": "Resolve every semantic token from its referenced swatch step.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/resolveSemanticColors.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       }
     },
@@ -40398,13 +40915,13 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
-        "line": 51,
+        "line": 49,
         "column": 1
       }
     },
     {
       "name": "createResolutionContext",
-      "description": null,
+      "description": "Apply explicit selections to the semantic tokens before any policy reads them.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -40415,45 +40932,155 @@
     },
     {
       "name": "resolveBorderSemantics",
-      "description": null,
+      "description": "Keep an explicitly mapped border; otherwise select it against both surfaces.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
-        "line": 123,
+        "line": 122,
         "column": 1
       }
     },
     {
       "name": "resolveContentSemantics",
-      "description": null,
+      "description": "Resolve surface-relative content colors.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
-        "line": 149,
+        "line": 152,
         "column": 1
       }
     },
     {
       "name": "resolveRole",
-      "description": null,
+      "description": "Resolve one role from its effective source swatch.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
-        "line": 179,
+        "line": 184,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStatusRoles",
+      "description": "Resolve the status roles from their effective sources.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
+        "line": 221,
         "column": 1
       }
     },
     {
       "name": "resolveSemanticRoles",
-      "description": null,
+      "description": "Resolve every role; action only diverges from brand when it was mapped separately.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
-        "line": 213,
+        "line": 252,
+        "column": 1
+      }
+    },
+    {
+      "name": "withLightRoles",
+      "description": "Apply one manual light mapping while dark stays generated.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveThemeColorMapping",
+      "description": "Translate one mode mapping into role sources and semantic token selections.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRolePaints",
+      "description": "Paint every explicitly selected role source with the alpha of its own reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeneratedRoleSwatches",
+      "description": "Give every semantic role its unmapped generated source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTargetPaint",
+      "description": "Resolve a mapped paint; the contract requires the root backdrop `background` to be opaque.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "line": 109,
+        "column": 1
+      }
+    },
+    {
+      "name": "withRoles",
+      "description": "Apply the same manual mapping to both modes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/translucentColors.test.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "measured",
+      "description": "Find one recorded contrast measurement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/domain/translucentColors.test.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "mergeThemeConfig",
+      "description": "Merge theme overrides while replacing each swatch reference as one indivisible value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/mergeThemeConfig.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "replaceSwatchReferences",
+      "description": "Restore overriding references whole, so omitted alpha is never inherited.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/mergeThemeConfig.ts",
+        "line": 12,
         "column": 1
       }
     },
@@ -40464,7 +41091,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/utils/resolveGlobalTokens.ts",
-        "line": 15,
+        "line": 12,
         "column": 1
       }
     },
@@ -40475,7 +41102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/utils/resolveGlobalTokens.ts",
-        "line": 52,
+        "line": 49,
         "column": 1
       }
     },
@@ -41119,23 +41746,56 @@
     },
     {
       "name": "resolveSurfaceColor",
-      "description": null,
+      "description": "Resolve role semantics for a semantic role name or an exact swatch reference.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveSurfaceColor.ts",
-        "line": 4,
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSwatchRole",
+      "description": "Derive full role semantics for an exact swatch selection against the active surfaces.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "contexts",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "line": 28,
+        "column": 9
+      }
+    },
+    {
+      "name": "surfaceContexts",
+      "description": "Measure against both active surface levels of the rendered theme.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "line": 58,
         "column": 1
       }
     },
     {
       "name": "resolveTextColor",
-      "description": null,
+      "description": "Resolve text paint; a swatch reference is exact and ignores emphasis.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveTextColor.ts",
-        "line": 6,
+        "line": 9,
         "column": 1
       }
     },
@@ -41184,6 +41844,28 @@
       }
     },
     {
+      "name": "webColor",
+      "description": "Express one six-digit hex paint the way React Native Web serializes it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/themeColorProps.test.tsx",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "register",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/themeColorProps.test.tsx",
+        "line": 97,
+        "column": 9
+      }
+    },
+    {
       "name": "accept",
       "description": "Accepts only props that satisfy the Button accessible-name contract.",
       "see": [],
@@ -41206,6 +41888,94 @@
       }
     },
     {
+      "name": "formatPaint",
+      "description": "Serialize one swatch color and alpha, avoiding eight-digit hex rounding and exponent notation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/formatPaint.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSwatchReference",
+      "description": "Distinguish a structured swatch reference from scalar colors and responsive records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/isSwatchReference.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTranslucentPaint",
+      "description": "Recognize a paint that formatPaint serialized with transparency.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/isTranslucentPaint.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "paint",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveColorPaint.test.ts",
+        "line": 25,
+        "column": 9
+      }
+    },
+    {
+      "name": "resolveColorPaint",
+      "description": "Resolve a theme color token, raw color string, or swatch reference into one paint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveColorPaint.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveColorPaint",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveColorPaint.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveColorPaint",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveColorPaint.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveEffectiveColor",
+      "description": "Resolve the opaque color one paint shows over its backdrop, composed by Color Theory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveEffectiveColor.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveSpacing",
       "description": "Resolves a numeric spacing value or a Surface spacing token.",
       "see": [],
@@ -41217,13 +41987,46 @@
       }
     },
     {
+      "name": "resolveSwatch",
+      "description": "Look up one named source swatch without substituting another color for unknown names.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveSwatch.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSwatchPaint",
+      "description": "Resolve one swatch reference into its rendered paint, carrying alpha on that paint only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveSwatchPaint.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSwatchStep",
+      "description": "Read one exact swatch step, rejecting steps outside the canonical swatch.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveSwatchStep.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveViewStyles",
       "description": "Resolves responsive Surface View style props into one React Native view style.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveViewStyles.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -41234,7 +42037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveViewStyles.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -41245,7 +42048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveViewStyles.ts",
-        "line": 54,
+        "line": 55,
         "column": 1
       }
     },
@@ -41256,7 +42059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveViewStyles.ts",
-        "line": 68,
+        "line": 69,
         "column": 1
       }
     },
@@ -41267,7 +42070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveViewStyles.ts",
-        "line": 84,
+        "line": 85,
         "column": 1
       }
     },
@@ -41278,18 +42081,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveViewStyles.ts",
-        "line": 112,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveColor",
-      "description": "Resolves a Surface color token while preserving arbitrary color strings.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/utils/resolveViewStyles.ts",
-        "line": 120,
+        "line": 113,
         "column": 1
       }
     },
@@ -41300,7 +42092,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveViewStyles.ts",
-        "line": 127,
+        "line": 123,
         "column": 1
       }
     },
@@ -41311,7 +42103,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveViewStyles.ts",
-        "line": 138,
+        "line": 134,
         "column": 1
       }
     },
@@ -41609,7 +42401,7 @@
       "name": "resolveResponsive",
       "sourcePath": "src/core/responsive/resolve.ts",
       "symbolName": "resolveResponsive",
-      "description": null,
+      "description": "Resolve a responsive value for the active breakpoint.",
       "isReadme": false
     },
     {
@@ -42522,6 +43314,51 @@
         "sourcePath": "src/theme-scope.ts"
       },
       {
+        "fromPath": "src/themeColorProps.test.tsx",
+        "toPath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromPath": "src/themeColorProps.test.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromPath": "src/themeColorProps.test.tsx",
+        "toPath": "src/features/theme/application/use-cases/createTheme.ts",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromPath": "src/themeColorProps.test.tsx",
+        "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromPath": "src/themeColorProps.test.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromPath": "src/themeColorProps.test.tsx",
+        "toPath": "src/internal/resolvers/resolveInteractiveColors.ts",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromPath": "src/themeColorProps.test.tsx",
+        "toPath": "src/internal/resolvers/resolveSelectionControlColors.ts",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromPath": "src/themeColorProps.test.tsx",
+        "toPath": "src/types/font.ts",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromPath": "src/themeColorProps.test.tsx",
+        "toPath": "src/utils/resolveSwatch.ts",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
         "fromPath": "src/toast-provider.ts",
         "toPath": "src/features/toast/adapters/inbound/ToastProvider.tsx",
         "sourcePath": "src/toast-provider.ts"
@@ -42722,8 +43559,18 @@
         "sourcePath": "src/types/checkbox.ts"
       },
       {
+        "fromPath": "src/types/font.ts",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/types/font.ts"
+      },
+      {
         "fromPath": "src/types/icon.ts",
         "toPath": "src/types/image.ts",
+        "sourcePath": "src/types/icon.ts"
+      },
+      {
+        "fromPath": "src/types/icon.ts",
+        "toPath": "src/types/layout.ts",
         "sourcePath": "src/types/icon.ts"
       },
       {
@@ -42902,6 +43749,66 @@
         "sourcePath": "src/types/typography.ts"
       },
       {
+        "fromPath": "src/utils/resolveColorPaint.test.ts",
+        "toPath": "src/core/responsive/resolve.ts",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.test.ts",
+        "toPath": "src/features/theme/application/use-cases/createTheme.ts",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.test.ts",
+        "toPath": "src/internal/resolvers/resolveTextColor.ts",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.test.ts",
+        "toPath": "src/utils/resolveColorPaint.ts",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.test.ts",
+        "toPath": "src/utils/resolveSwatch.ts",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.test.ts",
+        "toPath": "src/utils/resolveViewStyles.ts",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.ts",
+        "toPath": "src/features/theme/utils/resolveToken.ts",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.ts",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.ts",
+        "toPath": "src/types/theme.ts",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.ts",
+        "toPath": "src/utils/isSwatchReference.ts",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.ts",
+        "toPath": "src/utils/resolveSwatchPaint.ts",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveEffectiveColor.ts",
+        "toPath": "src/utils/isTranslucentPaint.ts",
+        "sourcePath": "src/utils/resolveEffectiveColor.ts"
+      },
+      {
         "fromPath": "src/utils/resolveSpacing.ts",
         "toPath": "src/features/theme/utils/resolveToken.ts",
         "sourcePath": "src/utils/resolveSpacing.ts"
@@ -42915,6 +43822,21 @@
         "fromPath": "src/utils/resolveSpacing.ts",
         "toPath": "src/types/theme.ts",
         "sourcePath": "src/utils/resolveSpacing.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveSwatchPaint.ts",
+        "toPath": "src/utils/formatPaint.ts",
+        "sourcePath": "src/utils/resolveSwatchPaint.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveSwatchPaint.ts",
+        "toPath": "src/utils/resolveSwatch.ts",
+        "sourcePath": "src/utils/resolveSwatchPaint.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveSwatchPaint.ts",
+        "toPath": "src/utils/resolveSwatchStep.ts",
+        "sourcePath": "src/utils/resolveSwatchPaint.ts"
       },
       {
         "fromPath": "src/utils/resolveViewStyles.test.ts",
@@ -42949,6 +43871,11 @@
       {
         "fromPath": "src/utils/resolveViewStyles.ts",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/utils/resolveViewStyles.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveViewStyles.ts",
+        "toPath": "src/utils/resolveColorPaint.ts",
         "sourcePath": "src/utils/resolveViewStyles.ts"
       },
       {
@@ -43010,6 +43937,11 @@
         "fromPath": "src/core/responsive/resolve.test.ts",
         "toPath": "src/core/responsive/resolve.ts",
         "sourcePath": "src/core/responsive/resolve.test.ts"
+      },
+      {
+        "fromPath": "src/core/responsive/resolve.ts",
+        "toPath": "src/utils/isSwatchReference.ts",
+        "sourcePath": "src/core/responsive/resolve.ts"
       },
       {
         "fromPath": "src/core/responsive/resolve.ts",
@@ -43982,6 +44914,51 @@
         "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
       },
       {
+        "fromPath": "src/internal/resolvers/resolveSurfaceColor.ts",
+        "toPath": "src/utils/isSwatchReference.ts",
+        "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveSurfaceColor.ts",
+        "toPath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "toPath": "src/features/theme/constants.ts",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "toPath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "toPath": "src/features/theme/domain/resolveRoleSemantics.ts",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "toPath": "src/types/theme.ts",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "toPath": "src/utils/resolveEffectiveColor.ts",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "toPath": "src/utils/resolveSwatch.ts",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveSwatchRole.ts",
+        "toPath": "src/utils/resolveSwatchPaint.ts",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
         "fromPath": "src/internal/resolvers/resolveTextColor.test.ts",
         "toPath": "src/features/theme/application/use-cases/createTheme.ts",
         "sourcePath": "src/internal/resolvers/resolveTextColor.test.ts"
@@ -43999,6 +44976,16 @@
       {
         "fromPath": "src/internal/resolvers/resolveTextColor.ts",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveTextColor.ts",
+        "toPath": "src/utils/isSwatchReference.ts",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveTextColor.ts",
+        "toPath": "src/utils/resolveSwatchPaint.ts",
         "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
       },
       {
@@ -44149,6 +45136,11 @@
       {
         "fromPath": "src/features/icon/utils/useResolvedIconProps.ts",
         "toPath": "src/types/surfaceColor.ts",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromPath": "src/features/icon/utils/useResolvedIconProps.ts",
+        "toPath": "src/utils/resolveColorPaint.ts",
         "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
       },
       {
@@ -44362,8 +45354,33 @@
         "sourcePath": "src/features/tabs/utils/wrapTabListChildren.tsx"
       },
       {
+        "fromPath": "src/features/theme/domain/applyColorSelection.ts",
+        "toPath": "src/utils/resolveSwatchStep.ts",
+        "sourcePath": "src/features/theme/domain/applyColorSelection.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/applyColorSelection.ts",
+        "toPath": "src/features/theme/domain/resolveEmphasisStep.ts",
+        "sourcePath": "src/features/theme/domain/applyColorSelection.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/applyColorSelection.ts",
+        "toPath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "sourcePath": "src/features/theme/domain/applyColorSelection.ts"
+      },
+      {
         "fromPath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "toPath": "src/utils/isTranslucentPaint.ts",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "toPath": "src/utils/resolveEffectiveColor.ts",
         "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
       },
       {
@@ -44373,8 +45390,18 @@
       },
       {
         "fromPath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts",
+        "toPath": "src/utils/resolveEffectiveColor.ts",
+        "sourcePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts",
         "toPath": "src/features/theme/constants.ts",
         "sourcePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/createThemeColorSources.ts",
+        "toPath": "src/constants/surfaceColor.ts",
+        "sourcePath": "src/features/theme/domain/createThemeColorSources.ts"
       },
       {
         "fromPath": "src/features/theme/domain/generatePalette.test.ts",
@@ -44389,6 +45416,11 @@
       {
         "fromPath": "src/features/theme/domain/generatePalette.ts",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/features/theme/domain/generatePalette.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/generatePalette.ts",
+        "toPath": "src/features/theme/domain/createThemeColorSources.ts",
         "sourcePath": "src/features/theme/domain/generatePalette.ts"
       },
       {
@@ -44402,6 +45434,11 @@
         "sourcePath": "src/features/theme/domain/generatePalette.ts"
       },
       {
+        "fromPath": "src/features/theme/domain/generatePalette.ts",
+        "toPath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "sourcePath": "src/features/theme/domain/generatePalette.ts"
+      },
+      {
         "fromPath": "src/features/theme/domain/inverseSemantics.test.ts",
         "toPath": "src/features/theme/domain/generatePalette.ts",
         "sourcePath": "src/features/theme/domain/inverseSemantics.test.ts"
@@ -44409,6 +45446,11 @@
       {
         "fromPath": "src/features/theme/domain/projectInvertedTheme.ts",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/projectInvertedTheme.ts",
+        "toPath": "src/utils/isTranslucentPaint.ts",
         "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
       },
       {
@@ -44448,12 +45490,27 @@
       },
       {
         "fromPath": "src/features/theme/domain/resolveRoleSemantics.ts",
+        "toPath": "src/utils/resolveSwatchStep.ts",
+        "sourcePath": "src/features/theme/domain/resolveRoleSemantics.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveRoleSemantics.ts",
         "toPath": "src/features/theme/constants.ts",
+        "sourcePath": "src/features/theme/domain/resolveRoleSemantics.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveRoleSemantics.ts",
+        "toPath": "src/features/theme/domain/resolveEmphasisStep.ts",
         "sourcePath": "src/features/theme/domain/resolveRoleSemantics.ts"
       },
       {
         "fromPath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
+        "toPath": "src/features/theme/domain/applyColorSelection.ts",
         "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
       },
       {
@@ -44470,6 +45527,71 @@
         "fromPath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
         "toPath": "src/features/theme/domain/resolveRoleSemantics.ts",
         "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts",
+        "toPath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toPath": "src/internal/resolvers/resolveSurfaceColor.ts",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toPath": "src/utils/resolveSwatch.ts",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toPath": "src/features/theme/application/use-cases/createTheme.ts",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toPath": "src/features/theme/utils/mergeThemeConfig.ts",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "toPath": "src/types/theme.ts",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "toPath": "src/utils/resolveSwatch.ts",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "toPath": "src/utils/resolveSwatchPaint.ts",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/translucentColors.test.ts",
+        "toPath": "src/internal/resolvers/resolveInteractiveColors.ts",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/translucentColors.test.ts",
+        "toPath": "src/internal/resolvers/resolveSurfaceColor.ts",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/translucentColors.test.ts",
+        "toPath": "src/utils/resolveSwatch.ts",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromPath": "src/features/theme/domain/translucentColors.test.ts",
+        "toPath": "src/features/theme/application/use-cases/createTheme.ts",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromPath": "src/features/theme/utils/mergeThemeConfig.ts",
+        "toPath": "src/utils/isSwatchReference.ts",
+        "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
       },
       {
         "fromPath": "src/features/theme/utils/resolveGlobalTokens.ts",
@@ -44683,17 +45805,17 @@
       },
       {
         "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/utils/resolveColorPaint.ts",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
         "toPath": "src/features/image/public.ts",
         "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
       },
       {
         "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
         "toPath": "src/features/theme/runtime.ts",
-        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
-      },
-      {
-        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
-        "toPath": "src/features/theme/utils/resolveToken.ts",
         "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
       },
       {
@@ -44914,6 +46036,16 @@
       {
         "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
         "toPath": "src/types/font.ts",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "toPath": "src/utils/resolveColorPaint.ts",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
+      },
+      {
+        "fromPath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
+        "toPath": "src/features/theme/runtime.ts",
         "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
       },
       {
@@ -45508,6 +46640,11 @@
       },
       {
         "fromPath": "src/features/theme/adapters/inbound/ThemeProvider.tsx",
+        "toPath": "src/features/theme/utils/mergeThemeConfig.ts",
+        "sourcePath": "src/features/theme/adapters/inbound/ThemeProvider.tsx"
+      },
+      {
+        "fromPath": "src/features/theme/adapters/inbound/ThemeProvider.tsx",
         "toPath": "src/features/theme/adapters/inbound/ThemeRuntimeContext.tsx",
         "sourcePath": "src/features/theme/adapters/inbound/ThemeProvider.tsx"
       },
@@ -45559,6 +46696,11 @@
       {
         "fromPath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
         "toPath": "src/features/theme/application/use-cases/createTheme.ts",
+        "sourcePath": "src/features/theme/adapters/inbound/ThemeScope.tsx"
+      },
+      {
+        "fromPath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
+        "toPath": "src/features/theme/utils/mergeThemeConfig.ts",
         "sourcePath": "src/features/theme/adapters/inbound/ThemeScope.tsx"
       },
       {
@@ -46118,6 +47260,66 @@
         "sourcePath": "src/structureOwnership.test.ts"
       },
       {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "resolveSwatch",
+        "callExpression": "resolveSwatch",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "webColor",
+        "callExpression": "webColor",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "resolveButtonColors",
+        "callExpression": "resolveButtonColors",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "resolveSelectionControlColors",
+        "callExpression": "resolveSelectionControlColors",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "createRoot",
+        "callExpression": "createRoot",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/themeColorProps.test.tsx",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/themeColorProps.test.tsx"
+      },
+      {
         "fromSymbol": "src/web.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -46382,10 +47584,142 @@
         "sourcePath": "src/types/surfaceColor.test.ts"
       },
       {
+        "fromSymbol": "isSwatchReference",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/utils/isSwatchReference.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "resolveColorPaint",
+        "callExpression": "resolveColorPaint",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "paint",
+        "toSymbol": "resolveColorPaint",
+        "callExpression": "resolveColorPaint",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "paint",
+        "callExpression": "paint",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "resolveTextColor",
+        "callExpression": "resolveTextColor",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "resolveSwatch",
+        "callExpression": "resolveSwatch",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "resolveResponsive",
+        "callExpression": "resolveResponsive",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "resolveViewStyles",
+        "callExpression": "resolveViewStyles",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "resolveColorPaint",
+        "toSymbol": "isSwatchReference",
+        "callExpression": "isSwatchReference",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
+      },
+      {
+        "fromSymbol": "resolveColorPaint",
+        "toSymbol": "resolveSwatchPaint",
+        "callExpression": "resolveSwatchPaint",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
+      },
+      {
+        "fromSymbol": "resolveColorPaint",
+        "toSymbol": "resolveToken",
+        "callExpression": "resolveToken",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
+      },
+      {
+        "fromSymbol": "resolveEffectiveColor",
+        "toSymbol": "isTranslucentPaint",
+        "callExpression": "isTranslucentPaint",
+        "sourcePath": "src/utils/resolveEffectiveColor.ts"
+      },
+      {
+        "fromSymbol": "resolveEffectiveColor",
+        "toSymbol": "parseHexColorOrThrow",
+        "callExpression": "parseHexColorOrThrow",
+        "sourcePath": "src/utils/resolveEffectiveColor.ts"
+      },
+      {
+        "fromSymbol": "resolveEffectiveColor",
+        "toSymbol": "composeSourceOver",
+        "callExpression": "composeSourceOver",
+        "sourcePath": "src/utils/resolveEffectiveColor.ts"
+      },
+      {
         "fromSymbol": "resolveSpacing",
         "toSymbol": "resolveToken",
         "callExpression": "resolveToken",
         "sourcePath": "src/utils/resolveSpacing.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatch",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/utils/resolveSwatch.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchPaint",
+        "toSymbol": "resolveSwatchStep",
+        "callExpression": "resolveSwatchStep",
+        "sourcePath": "src/utils/resolveSwatchPaint.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchPaint",
+        "toSymbol": "resolveSwatch",
+        "callExpression": "resolveSwatch",
+        "sourcePath": "src/utils/resolveSwatchPaint.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchPaint",
+        "toSymbol": "formatPaint",
+        "callExpression": "formatPaint",
+        "sourcePath": "src/utils/resolveSwatchPaint.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchStep",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/utils/resolveSwatchStep.ts"
       },
       {
         "fromSymbol": "src/utils/resolveViewStyles.test.ts",
@@ -46449,8 +47783,8 @@
       },
       {
         "fromSymbol": "resolveVisualStyles",
-        "toSymbol": "resolveColor",
-        "callExpression": "resolveColor",
+        "toSymbol": "resolveColorPaint",
+        "callExpression": "resolveColorPaint",
         "sourcePath": "src/utils/resolveViewStyles.ts"
       },
       {
@@ -46491,12 +47825,6 @@
       },
       {
         "fromSymbol": "resolveRadius",
-        "toSymbol": "resolveToken",
-        "callExpression": "resolveToken",
-        "sourcePath": "src/utils/resolveViewStyles.ts"
-      },
-      {
-        "fromSymbol": "resolveColor",
         "toSymbol": "resolveToken",
         "callExpression": "resolveToken",
         "sourcePath": "src/utils/resolveViewStyles.ts"
@@ -46560,6 +47888,12 @@
         "toSymbol": "resolveResponsive",
         "callExpression": "resolveResponsive",
         "sourcePath": "src/core/responsive/resolve.test.ts"
+      },
+      {
+        "fromSymbol": "isResponsiveRecord",
+        "toSymbol": "isSwatchReference",
+        "callExpression": "isSwatchReference",
+        "sourcePath": "src/core/responsive/resolve.ts"
       },
       {
         "fromSymbol": "resolveResponsive",
@@ -47516,6 +48850,72 @@
         "sourcePath": "src/internal/resolvers/resolveSurfaceColor.test.ts"
       },
       {
+        "fromSymbol": "resolveSurfaceColor",
+        "toSymbol": "isSwatchReference",
+        "callExpression": "isSwatchReference",
+        "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
+      },
+      {
+        "fromSymbol": "resolveSurfaceColor",
+        "toSymbol": "resolveSwatchRole",
+        "callExpression": "resolveSwatchRole",
+        "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchRole",
+        "toSymbol": "resolveSwatchPaint",
+        "callExpression": "resolveSwatchPaint",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchRole",
+        "toSymbol": "resolveSwatch",
+        "callExpression": "resolveSwatch",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchRole",
+        "toSymbol": "createSurfaceColorDiagnosticCollector",
+        "callExpression": "createSurfaceColorDiagnosticCollector",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromSymbol": "contexts",
+        "toSymbol": "surfaceContexts",
+        "callExpression": "surfaceContexts",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchRole",
+        "toSymbol": "resolveRoleSemantics",
+        "callExpression": "resolveRoleSemantics",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchRole",
+        "toSymbol": "contexts",
+        "callExpression": "contexts",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromSymbol": "resolveSwatchRole",
+        "toSymbol": "selectColor",
+        "callExpression": "collector.selectColor",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromSymbol": "surfaceContexts",
+        "toSymbol": "parseHexColorOrThrow",
+        "callExpression": "parseHexColorOrThrow",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
+        "fromSymbol": "surfaceContexts",
+        "toSymbol": "resolveEffectiveColor",
+        "callExpression": "resolveEffectiveColor",
+        "sourcePath": "src/internal/resolvers/resolveSwatchRole.ts"
+      },
+      {
         "fromSymbol": "src/internal/resolvers/resolveTextColor.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -47544,6 +48944,18 @@
         "toSymbol": "resolveTextColor",
         "callExpression": "resolveTextColor",
         "sourcePath": "src/internal/resolvers/resolveTextColor.test.ts"
+      },
+      {
+        "fromSymbol": "resolveTextColor",
+        "toSymbol": "isSwatchReference",
+        "callExpression": "isSwatchReference",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
+      },
+      {
+        "fromSymbol": "resolveTextColor",
+        "toSymbol": "resolveSwatchPaint",
+        "callExpression": "resolveSwatchPaint",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
       },
       {
         "fromSymbol": "resolveTextColor",
@@ -47711,6 +49123,12 @@
         "fromSymbol": "useResolvedIconProps",
         "toSymbol": "resolveTextColor",
         "callExpression": "resolveTextColor",
+        "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
+      },
+      {
+        "fromSymbol": "useResolvedIconProps",
+        "toSymbol": "resolveColorPaint",
+        "callExpression": "resolveColorPaint",
         "sourcePath": "src/features/icon/utils/useResolvedIconProps.ts"
       },
       {
@@ -48242,6 +49660,36 @@
         "sourcePath": "src/features/tabs/utils/wrapTabListChildren.test.tsx"
       },
       {
+        "fromSymbol": "fill",
+        "toSymbol": "resolveSwatchStep",
+        "callExpression": "resolveSwatchStep",
+        "sourcePath": "src/features/theme/domain/applyColorSelection.ts"
+      },
+      {
+        "fromSymbol": "fill",
+        "toSymbol": "resolveEmphasisStep",
+        "callExpression": "resolveEmphasisStep",
+        "sourcePath": "src/features/theme/domain/applyColorSelection.ts"
+      },
+      {
+        "fromSymbol": "applyColorSelection",
+        "toSymbol": "fill",
+        "callExpression": "fill",
+        "sourcePath": "src/features/theme/domain/applyColorSelection.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "toSymbol": "resolveFills",
+        "callExpression": "resolveFills",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "toSymbol": "resolveEffectiveColor",
+        "callExpression": "resolveEffectiveColor",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
         "fromSymbol": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
         "toSymbol": "getContrastRatio",
         "callExpression": "getContrastRatio",
@@ -48255,8 +49703,50 @@
       },
       {
         "fromSymbol": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "toSymbol": "selectFallbackColor",
+        "callExpression": "this.selectFallbackColor",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromSymbol": "selectFallbackColor",
+        "toSymbol": "selectColorSwatchStep",
+        "callExpression": "selectColorSwatchStep",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromSymbol": "selectFallbackColor",
+        "toSymbol": "selectForeground",
+        "callExpression": "this.selectForeground",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
         "toSymbol": "getReadableForeground",
         "callExpression": "getReadableForeground",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "toSymbol": "worstCase",
+        "callExpression": "worstCase",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts",
+        "toSymbol": "measureForeground",
+        "callExpression": "this.measureForeground",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromSymbol": "resolveFills",
+        "toSymbol": "isTranslucentPaint",
+        "callExpression": "isTranslucentPaint",
+        "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
+      },
+      {
+        "fromSymbol": "resolveFills",
+        "toSymbol": "parseHexColorOrThrow",
+        "callExpression": "parseHexColorOrThrow",
         "sourcePath": "src/features/theme/domain/createSurfaceColorDiagnosticCollector.ts"
       },
       {
@@ -48272,15 +49762,27 @@
         "sourcePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts"
       },
       {
-        "fromSymbol": "measureContent",
+        "fromSymbol": "measureSurfaceSeparation",
+        "toSymbol": "measureSurface",
+        "callExpression": "this.measureSurface",
+        "sourcePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts"
+      },
+      {
+        "fromSymbol": "createSurfaceContexts",
         "toSymbol": "parseHexColorOrThrow",
         "callExpression": "parseHexColorOrThrow",
         "sourcePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts"
       },
       {
-        "fromSymbol": "measureSurfaceSeparation",
-        "toSymbol": "measureSurface",
-        "callExpression": "this.measureSurface",
+        "fromSymbol": "createSurfaceContexts",
+        "toSymbol": "resolveEffectiveColor",
+        "callExpression": "resolveEffectiveColor",
+        "sourcePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts"
+      },
+      {
+        "fromSymbol": "measureSurface",
+        "toSymbol": "parseHexColorOrThrow",
+        "callExpression": "parseHexColorOrThrow",
         "sourcePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts"
       },
       {
@@ -48291,9 +49793,21 @@
       },
       {
         "fromSymbol": "measureSurface",
+        "toSymbol": "resolveEffectiveColor",
+        "callExpression": "resolveEffectiveColor",
+        "sourcePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/createThemeColorSources.ts",
+        "toSymbol": "generateColorSwatch",
+        "callExpression": "generateColorSwatch",
+        "sourcePath": "src/features/theme/domain/createThemeColorSources.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/createThemeColorSources.ts",
         "toSymbol": "parseHexColorOrThrow",
         "callExpression": "parseHexColorOrThrow",
-        "sourcePath": "src/features/theme/domain/createSurfaceSemanticPolicy.ts"
+        "sourcePath": "src/features/theme/domain/createThemeColorSources.ts"
       },
       {
         "fromSymbol": "expectCompleteSemanticValues",
@@ -48357,14 +49871,44 @@
       },
       {
         "fromSymbol": "generatePalette",
-        "toSymbol": "resolveSemanticColors",
-        "callExpression": "resolveSemanticColors",
+        "toSymbol": "resolveModeSources",
+        "callExpression": "resolveModeSources",
         "sourcePath": "src/features/theme/domain/generatePalette.ts"
       },
       {
         "fromSymbol": "generatePalette",
         "toSymbol": "resolveSurfaceSemanticModel",
         "callExpression": "resolveSurfaceSemanticModel",
+        "sourcePath": "src/features/theme/domain/generatePalette.ts"
+      },
+      {
+        "fromSymbol": "generatePalette",
+        "toSymbol": "createFlatColors",
+        "callExpression": "createFlatColors",
+        "sourcePath": "src/features/theme/domain/generatePalette.ts"
+      },
+      {
+        "fromSymbol": "resolveModeSources",
+        "toSymbol": "createThemeColorSources",
+        "callExpression": "createThemeColorSources",
+        "sourcePath": "src/features/theme/domain/generatePalette.ts"
+      },
+      {
+        "fromSymbol": "resolveModeSources",
+        "toSymbol": "createDefaultSemanticStatusSwatches",
+        "callExpression": "createDefaultSemanticStatusSwatches",
+        "sourcePath": "src/features/theme/domain/generatePalette.ts"
+      },
+      {
+        "fromSymbol": "resolveModeSources",
+        "toSymbol": "resolveThemeColorMapping",
+        "callExpression": "resolveThemeColorMapping",
+        "sourcePath": "src/features/theme/domain/generatePalette.ts"
+      },
+      {
+        "fromSymbol": "resolveModeSources",
+        "toSymbol": "resolveSemanticColors",
+        "callExpression": "resolveSemanticColors",
         "sourcePath": "src/features/theme/domain/generatePalette.ts"
       },
       {
@@ -48453,14 +49997,14 @@
       },
       {
         "fromSymbol": "resolveInverseRoles",
-        "toSymbol": "createDefaultSemanticStatusSwatches",
-        "callExpression": "createDefaultSemanticStatusSwatches",
+        "toSymbol": "projectRole",
+        "callExpression": "projectRole",
         "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
       },
       {
-        "fromSymbol": "resolveInverseRoles",
-        "toSymbol": "projectRole",
-        "callExpression": "projectRole",
+        "fromSymbol": "projectRole",
+        "toSymbol": "projectTranslucentPairs",
+        "callExpression": "projectTranslucentPairs",
         "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
       },
       {
@@ -48473,6 +50017,36 @@
         "fromSymbol": "projectRole",
         "toSymbol": "selectOutline",
         "callExpression": "selectOutline",
+        "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
+      },
+      {
+        "fromSymbol": "onFill",
+        "toSymbol": "isTranslucentPaint",
+        "callExpression": "isTranslucentPaint",
+        "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
+      },
+      {
+        "fromSymbol": "onFill",
+        "toSymbol": "selectForeground",
+        "callExpression": "collector.selectForeground",
+        "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
+      },
+      {
+        "fromSymbol": "projectTranslucentPairs",
+        "toSymbol": "isTranslucentPaint",
+        "callExpression": "isTranslucentPaint",
+        "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
+      },
+      {
+        "fromSymbol": "projectTranslucentPairs",
+        "toSymbol": "measureForeground",
+        "callExpression": "collector.measureForeground",
+        "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
+      },
+      {
+        "fromSymbol": "projectTranslucentPairs",
+        "toSymbol": "onFill",
+        "callExpression": "onFill",
         "sourcePath": "src/features/theme/domain/projectInvertedTheme.ts"
       },
       {
@@ -48542,15 +50116,33 @@
         "sourcePath": "src/features/theme/domain/resolveRoleSemantics.ts"
       },
       {
-        "fromSymbol": "resolveRoleSemantics",
+        "fromSymbol": "onFill",
         "toSymbol": "selectForeground",
         "callExpression": "selectForeground",
         "sourcePath": "src/features/theme/domain/resolveRoleSemantics.ts"
       },
       {
         "fromSymbol": "resolveRoleSemantics",
+        "toSymbol": "onFill",
+        "callExpression": "onFill",
+        "sourcePath": "src/features/theme/domain/resolveRoleSemantics.ts"
+      },
+      {
+        "fromSymbol": "resolveRoleSemantics",
         "toSymbol": "measureForeground",
         "callExpression": "measureForeground",
+        "sourcePath": "src/features/theme/domain/resolveRoleSemantics.ts"
+      },
+      {
+        "fromSymbol": "resolveRoleStateColors",
+        "toSymbol": "resolveEmphasisStep",
+        "callExpression": "resolveEmphasisStep",
+        "sourcePath": "src/features/theme/domain/resolveRoleSemantics.ts"
+      },
+      {
+        "fromSymbol": "resolveRoleStateColors",
+        "toSymbol": "resolveSwatchStep",
+        "callExpression": "resolveSwatchStep",
         "sourcePath": "src/features/theme/domain/resolveRoleSemantics.ts"
       },
       {
@@ -48599,6 +50191,12 @@
         "fromSymbol": "resolveSurfaceSemanticModel",
         "toSymbol": "measureSurfaceSeparation",
         "callExpression": "context.policy.measureSurfaceSeparation",
+        "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
+      },
+      {
+        "fromSymbol": "createResolutionContext",
+        "toSymbol": "applyColorSelection",
+        "callExpression": "applyColorSelection",
         "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
       },
       {
@@ -48674,6 +50272,12 @@
         "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
       },
       {
+        "fromSymbol": "resolveStatusRoles",
+        "toSymbol": "resolveRole",
+        "callExpression": "resolveRole",
+        "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
+      },
+      {
         "fromSymbol": "resolveSemanticRoles",
         "toSymbol": "resolveRole",
         "callExpression": "resolveRole",
@@ -48681,9 +50285,219 @@
       },
       {
         "fromSymbol": "resolveSemanticRoles",
+        "toSymbol": "resolveStatusRoles",
+        "callExpression": "resolveStatusRoles",
+        "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
+      },
+      {
+        "fromSymbol": "resolveSemanticRoles",
         "toSymbol": "neutralTarget",
         "callExpression": "context.policy.neutralTarget",
         "sourcePath": "src/features/theme/domain/resolveSurfaceSemanticModel.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "withLightRoles",
+        "callExpression": "withLightRoles",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "generateColorSwatch",
+        "callExpression": "generateColorSwatch",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "parseHexColorOrThrow",
+        "callExpression": "parseHexColorOrThrow",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "resolveSwatch",
+        "callExpression": "resolveSwatch",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "getContrastRatio",
+        "callExpression": "getContrastRatio",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.test.ts",
+        "toSymbol": "mergeThemeConfig",
+        "callExpression": "mergeThemeConfig",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.test.ts"
+      },
+      {
+        "fromSymbol": "resolveThemeColorMapping",
+        "toSymbol": "createGeneratedRoleSwatches",
+        "callExpression": "createGeneratedRoleSwatches",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromSymbol": "resolveThemeColorMapping",
+        "toSymbol": "resolveRolePaints",
+        "callExpression": "resolveRolePaints",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "toSymbol": "resolveSwatch",
+        "callExpression": "resolveSwatch",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "toSymbol": "resolveTargetPaint",
+        "callExpression": "resolveTargetPaint",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/resolveThemeColorMapping.ts",
+        "toSymbol": "resolveSwatchPaint",
+        "callExpression": "resolveSwatchPaint",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRoleSwatches",
+        "toSymbol": "resolveSwatch",
+        "callExpression": "resolveSwatch",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromSymbol": "resolveTargetPaint",
+        "toSymbol": "resolveSwatchPaint",
+        "callExpression": "resolveSwatchPaint",
+        "sourcePath": "src/features/theme/domain/resolveThemeColorMapping.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "withRoles",
+        "callExpression": "withRoles",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "resolveSwatch",
+        "callExpression": "resolveSwatch",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "hex",
+        "callExpression": "hex",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "measured",
+        "callExpression": "measured",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "composeSourceOver",
+        "callExpression": "composeSourceOver",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "resolveButtonColors",
+        "callExpression": "resolveButtonColors",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "getContrastRatio",
+        "callExpression": "getContrastRatio",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/domain/translucentColors.test.ts",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/features/theme/domain/translucentColors.test.ts"
+      },
+      {
+        "fromSymbol": "mergeThemeConfig",
+        "toSymbol": "replaceSwatchReferences",
+        "callExpression": "replaceSwatchReferences",
+        "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
+      },
+      {
+        "fromSymbol": "mergeThemeConfig",
+        "toSymbol": "deepMerge",
+        "callExpression": "deepMerge",
+        "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
+      },
+      {
+        "fromSymbol": "replaceSwatchReferences",
+        "toSymbol": "isSwatchReference",
+        "callExpression": "isSwatchReference",
+        "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
+      },
+      {
+        "fromSymbol": "replaceSwatchReferences",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/utils/mergeThemeConfig.ts",
+        "toSymbol": "isSwatchReference",
+        "callExpression": "isSwatchReference",
+        "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/utils/mergeThemeConfig.ts",
+        "toSymbol": "replaceSwatchReferences",
+        "callExpression": "replaceSwatchReferences",
+        "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
       },
       {
         "fromSymbol": "resolveGlobalTokens",
@@ -48975,8 +50789,8 @@
       },
       {
         "fromSymbol": "renderLayer",
-        "toSymbol": "resolveToken",
-        "callExpression": "resolveToken",
+        "toSymbol": "resolveColorPaint",
+        "callExpression": "resolveColorPaint",
         "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
       },
       {
@@ -48987,8 +50801,8 @@
       },
       {
         "fromSymbol": "resolve",
-        "toSymbol": "resolveToken",
-        "callExpression": "resolveToken",
+        "toSymbol": "resolveColorPaint",
+        "callExpression": "resolveColorPaint",
         "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
       },
       {
@@ -49209,6 +51023,12 @@
       },
       {
         "fromSymbol": "RuntimeFontGlyphContent",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyphContent",
         "toSymbol": "getRuntimeFontIdentity",
         "callExpression": "getRuntimeFontIdentity",
         "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
@@ -49229,6 +51049,12 @@
         "fromSymbol": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx",
         "toSymbol": "setLoadedFontFamily",
         "callExpression": "setLoadedFontFamily",
+        "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyphContent",
+        "toSymbol": "resolveColorPaint",
+        "callExpression": "resolveColorPaint",
         "sourcePath": "src/features/font/adapters/inbound/RuntimeFontGlyphContent.tsx"
       },
       {
@@ -50283,8 +52109,8 @@
       },
       {
         "fromSymbol": "src/features/theme/adapters/inbound/ThemeProvider.tsx",
-        "toSymbol": "deepMerge",
-        "callExpression": "deepMerge",
+        "toSymbol": "mergeThemeConfig",
+        "callExpression": "mergeThemeConfig",
         "sourcePath": "src/features/theme/adapters/inbound/ThemeProvider.tsx"
       },
       {
@@ -50361,8 +52187,8 @@
       },
       {
         "fromSymbol": "src/features/theme/adapters/inbound/ThemeScope.tsx",
-        "toSymbol": "deepMerge",
-        "callExpression": "deepMerge",
+        "toSymbol": "mergeThemeConfig",
+        "callExpression": "mergeThemeConfig",
         "sourcePath": "src/features/theme/adapters/inbound/ThemeScope.tsx"
       },
       {
@@ -50627,6 +52453,12 @@
         "fromSymbol": "renderCheckboxContent",
         "toSymbol": "resolveCheckboxIndicatorStyle",
         "callExpression": "resolveCheckboxIndicatorStyle",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx"
+      },
+      {
+        "fromSymbol": "renderCheckboxContent",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
         "sourcePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx"
       },
       {
@@ -51828,6 +53660,11 @@
         "sourcePath": "src/types/badge.ts"
       },
       {
+        "fromSymbol": "BadgeProps",
+        "toType": "SurfaceColorValue",
+        "sourcePath": "src/types/badge.ts"
+      },
+      {
         "fromSymbol": "Badge",
         "toType": "BadgeProps",
         "sourcePath": "src/features/badge/adapters/inbound/Badge.tsx"
@@ -51905,6 +53742,11 @@
       {
         "fromSymbol": "IconButtonProps",
         "toType": "SpaceValue",
+        "sourcePath": "src/types/button.ts"
+      },
+      {
+        "fromSymbol": "IconButtonProps",
+        "toType": "SurfaceColorValue",
         "sourcePath": "src/types/button.ts"
       },
       {
@@ -52009,6 +53851,11 @@
       },
       {
         "fromSymbol": "RuntimeFontGlyphProps",
+        "toType": "ColorValue",
+        "sourcePath": "src/types/font.ts"
+      },
+      {
+        "fromSymbol": "RuntimeFontGlyphProps",
         "toType": "RuntimeResolvedMediaAsset",
         "sourcePath": "src/types/font.ts"
       },
@@ -52090,6 +53937,11 @@
       {
         "fromSymbol": "CheckboxProps",
         "toType": "SpaceValue",
+        "sourcePath": "src/types/checkbox.ts"
+      },
+      {
+        "fromSymbol": "CheckboxProps",
+        "toType": "SurfaceColorValue",
         "sourcePath": "src/types/checkbox.ts"
       },
       {
@@ -52188,6 +54040,11 @@
         "sourcePath": "src/types/radioButton.ts"
       },
       {
+        "fromSymbol": "RadioButtonProps",
+        "toType": "SurfaceColorValue",
+        "sourcePath": "src/types/radioButton.ts"
+      },
+      {
         "fromSymbol": "RadioButton",
         "toType": "RadioButtonProps",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
@@ -52260,6 +54117,11 @@
       {
         "fromSymbol": "SwitchProps",
         "toType": "SpaceValue",
+        "sourcePath": "src/types/switch.ts"
+      },
+      {
+        "fromSymbol": "SwitchProps",
+        "toType": "SurfaceColorValue",
         "sourcePath": "src/types/switch.ts"
       },
       {
@@ -53459,6 +55321,11 @@
       },
       {
         "fromSymbol": "SurfaceTheme",
+        "toType": "ColorSwatch",
+        "sourcePath": "src/types/theme.ts"
+      },
+      {
+        "fromSymbol": "SurfaceTheme",
         "toType": "ContractsThemeConfig",
         "sourcePath": "src/types/theme.ts"
       },
@@ -53474,12 +55341,27 @@
       },
       {
         "fromSymbol": "SurfaceTheme",
+        "toType": "Readonly",
+        "sourcePath": "src/types/theme.ts"
+      },
+      {
+        "fromSymbol": "SurfaceTheme",
         "toType": "SurfaceColorDiagnostics",
         "sourcePath": "src/types/theme.ts"
       },
       {
         "fromSymbol": "SurfaceTheme",
+        "toType": "ThemeRoleSwatches",
+        "sourcePath": "src/types/theme.ts"
+      },
+      {
+        "fromSymbol": "SurfaceTheme",
         "toType": "ThemeSemantics",
+        "sourcePath": "src/types/theme.ts"
+      },
+      {
+        "fromSymbol": "ThemeRoleSwatches",
+        "toType": "ColorSwatch",
         "sourcePath": "src/types/theme.ts"
       },
       {
@@ -53519,6 +55401,11 @@
       },
       {
         "fromSymbol": "ThemeTokens",
+        "toType": "ColorSwatch",
+        "sourcePath": "src/types/theme.ts"
+      },
+      {
+        "fromSymbol": "ThemeTokens",
         "toType": "FontWeight",
         "sourcePath": "src/types/theme.ts"
       },
@@ -53529,7 +55416,17 @@
       },
       {
         "fromSymbol": "ThemeTokens",
+        "toType": "Readonly",
+        "sourcePath": "src/types/theme.ts"
+      },
+      {
+        "fromSymbol": "ThemeTokens",
         "toType": "SurfaceColorDiagnostics",
+        "sourcePath": "src/types/theme.ts"
+      },
+      {
+        "fromSymbol": "ThemeTokens",
+        "toType": "ThemeRoleSwatches",
         "sourcePath": "src/types/theme.ts"
       },
       {
@@ -53743,6 +55640,11 @@
         "sourcePath": "src/types/typography.ts"
       },
       {
+        "fromSymbol": "HeadingProps",
+        "toType": "SurfaceColorValue",
+        "sourcePath": "src/types/typography.ts"
+      },
+      {
         "fromSymbol": "TextProps",
         "toType": "React",
         "sourcePath": "src/types/typography.ts"
@@ -53750,6 +55652,11 @@
       {
         "fromSymbol": "TextProps",
         "toType": "ReactNode",
+        "sourcePath": "src/types/typography.ts"
+      },
+      {
+        "fromSymbol": "TextProps",
+        "toType": "SurfaceColorValue",
         "sourcePath": "src/types/typography.ts"
       },
       {

@@ -34,13 +34,13 @@ Renders a parent-relative absolute layer for positioned presentation content.
 
 Kind: `unknown`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:24:1`
+Source: `src/types/layout.ts:26:1`
 
 ## AbsoluteViewProps
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:95:1`
+Source: `src/types/layout.ts:97:1`
 
 ### Members
 
@@ -815,7 +815,7 @@ Source: `src/types/accordion.ts:37:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:86:1`
+Source: `src/types/theme.ts:87:1`
 
 ### Members
 
@@ -1007,7 +1007,7 @@ Source: `src/types/badge.ts:7:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `SurfaceColorValue \| undefined` | no |  |
 | content | property | `React.ReactNode` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1017,7 +1017,7 @@ Source: `src/types/badge.ts:7:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:72:1`
+Source: `src/types/theme.ts:73:1`
 
 ### Members
 
@@ -1187,7 +1187,7 @@ Source: `src/types/card.ts:5:1`
 
 Kind: `function`
 Module: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx`
-Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:19:1`
+Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:20:1`
 
 Renders a controlled or uncontrolled accessible checkbox.
 
@@ -1245,7 +1245,7 @@ Source: `src/types/checkbox.ts:7:1`
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | checked | property | `boolean \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `SurfaceColorValue \| undefined` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
@@ -1315,7 +1315,7 @@ Source: `src/types/background.ts:20:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:61:1`
+Source: `src/types/theme.ts:62:1`
 
 ### Members
 
@@ -1375,7 +1375,7 @@ Renders a horizontal or vertical separator using layout tokens.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:104:1`
+Source: `src/types/layout.ts:106:1`
 
 ### Members
 
@@ -1497,7 +1497,7 @@ Source: `src/types/field.ts:3:1`
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:26:1`
+Source: `src/types/icon.ts:27:1`
 
 ## FontProvider
 
@@ -1529,7 +1529,7 @@ Provide loaded-font state and the active font id to Surface theme composition.
 
 Kind: `type`
 Module: `src/types/font.ts`
-Source: `src/types/font.ts:27:1`
+Source: `src/types/font.ts:31:1`
 
 ### Members
 
@@ -1545,7 +1545,7 @@ Source: `src/types/font.ts:27:1`
 
 Kind: `type`
 Module: `src/types/font.ts`
-Source: `src/types/font.ts:6:1`
+Source: `src/types/font.ts:8:1`
 
 ### Members
 
@@ -1560,7 +1560,7 @@ Source: `src/types/font.ts:6:1`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:136:1`
+Source: `src/types/theme.ts:137:1`
 
 ## getBreakpointFromWidth
 
@@ -1674,7 +1674,7 @@ Lays out children in a responsive wrapping grid.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:110:1`
+Source: `src/types/layout.ts:112:1`
 
 ### Members
 
@@ -1791,7 +1791,7 @@ Source: `src/types/typography.ts:12:1`
 | --- | --- | --- | --- | --- |
 | align | property | `"auto" \| "justify" \| "left" \| "right" \| "center" \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `SurfaceColorValue \| undefined` | no |  |
 | emphasis | property | `"default" \| "subtle" \| "muted" \| "inverse" \| undefined` | no |  |
 | i18nKey | property | `string \| undefined` | no |  |
 | level | property | `HeadingLevel \| undefined` | no |  |
@@ -1849,7 +1849,7 @@ Source: `src/types/button.ts:42:1`
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
-| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `SurfaceColorValue \| undefined` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
@@ -1905,25 +1905,25 @@ Source: `src/types/button.ts:42:1`
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:53:1`
+Source: `src/types/icon.ts:54:1`
 
 ## IconProvider
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:19:1`
+Source: `src/types/icon.ts:20:1`
 
 ## IconSource
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:45:1`
+Source: `src/types/icon.ts:46:1`
 
 ## IconVariant
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:22:1`
+Source: `src/types/icon.ts:23:1`
 
 ## Image
 
@@ -2137,7 +2137,7 @@ Source: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts:13
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:15:1`
+Source: `src/types/theme.ts:16:1`
 
 ### Members
 
@@ -2463,7 +2463,7 @@ Source: `src/types/radioButton.ts:7:1`
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | checked | property | `boolean \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `SurfaceColorValue \| undefined` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
@@ -2533,7 +2533,9 @@ Snapshots and hoists React Native Web's stylesheet after the server-rendered Sur
 
 Kind: `function`
 Module: `src/core/responsive/resolve.ts`
-Source: `src/core/responsive/resolve.ts:8:1`
+Source: `src/core/responsive/resolve.ts:17:1`
+
+Resolve a responsive value for the active breakpoint.
 
 ### Signatures
 
@@ -2577,7 +2579,7 @@ Source: `src/core/responsive/types.ts:7:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:31:1`
+Source: `src/types/theme.ts:32:1`
 
 ### Members
 
@@ -2618,7 +2620,7 @@ Renders one selected glyph after the native host has registered its verified Run
 
 Kind: `type`
 Module: `src/types/font.ts`
-Source: `src/types/font.ts:20:1`
+Source: `src/types/font.ts:22:1`
 
 Renders a selected observed glyph only after its verified Runtime font is registered.
 
@@ -2626,6 +2628,7 @@ Renders a selected observed glyph only after its verified Runtime font is regist
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| color | property | `ColorValue \| undefined` | no |  |
 | font | property | `RuntimeResolvedMediaAsset` | yes |  |
 | glyph | property | `string` | yes |  |
 | observation | property | `WebsiteRecognizedFontGlyphObservation` | yes |  |
@@ -2635,7 +2638,7 @@ Renders a selected observed glyph only after its verified Runtime font is regist
 
 Kind: `unknown`
 Module: `src/types/font.ts`
-Source: `src/types/font.ts:14:1`
+Source: `src/types/font.ts:16:1`
 
 Registers one verified Runtime font with the native host under Surface's stable family name.
 
@@ -2643,7 +2646,7 @@ Registers one verified Runtime font with the native host under Surface's stable 
 
 Kind: `unknown`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:23:1`
+Source: `src/types/layout.ts:25:1`
 
 ## ScrollView
 
@@ -2663,7 +2666,7 @@ Renders the token-aware responsive Surface adapter for React Native ScrollView.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:119:1`
+Source: `src/types/layout.ts:121:1`
 
 ### Members
 
@@ -2898,7 +2901,7 @@ Source: `src/types/layout.ts:119:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:80:1`
+Source: `src/types/theme.ts:81:1`
 
 ### Members
 
@@ -2984,13 +2987,13 @@ Source: `src/constants/surfaceColor.ts:9:14`
 
 Kind: `unknown`
 Module: `src/types/surfaceColor.ts`
-Source: `src/types/surfaceColor.ts:10:1`
+Source: `src/types/surfaceColor.ts:12:1`
 
 ## SurfaceColorDiagnostics
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:126:1`
+Source: `src/types/theme.ts:127:1`
 
 ### Members
 
@@ -3008,7 +3011,7 @@ Source: `src/types/theme.ts:126:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:120:1`
+Source: `src/types/theme.ts:121:1`
 
 ### Members
 
@@ -3017,11 +3020,17 @@ Source: `src/types/theme.ts:120:1`
 | id | property | `string` | yes |  |
 | result | property | `ColorSwatchSelectionResult` | yes |  |
 
+## SurfaceColorValue
+
+Kind: `unknown`
+Module: `src/types/surfaceColor.ts`
+Source: `src/types/surfaceColor.ts:14:1`
+
 ## SurfaceContrastDiagnostic
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:110:1`
+Source: `src/types/theme.ts:111:1`
 
 ### Members
 
@@ -3038,7 +3047,7 @@ Source: `src/types/theme.ts:110:1`
 
 Kind: `unknown`
 Module: `src/types/surfaceColor.ts`
-Source: `src/types/surfaceColor.ts:11:1`
+Source: `src/types/surfaceColor.ts:15:1`
 
 ## SurfaceImageSource
 
@@ -3050,7 +3059,7 @@ Source: `src/types/image.ts:11:1`
 
 Kind: `unknown`
 Module: `src/types/surfaceColor.ts`
-Source: `src/types/surfaceColor.ts:8:1`
+Source: `src/types/surfaceColor.ts:10:1`
 
 ## SurfaceProps
 
@@ -3122,7 +3131,7 @@ Source: `src/types/surface.ts:5:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:50:1`
+Source: `src/types/theme.ts:51:1`
 
 ### Members
 
@@ -3141,13 +3150,13 @@ Source: `src/types/theme.ts:50:1`
 
 Kind: `unknown`
 Module: `src/types/surfaceColor.ts`
-Source: `src/types/surfaceColor.ts:9:1`
+Source: `src/types/surfaceColor.ts:11:1`
 
 ## SurfaceTheme
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:231:1`
+Source: `src/types/theme.ts:250:1`
 
 ### Members
 
@@ -3155,9 +3164,11 @@ Source: `src/types/theme.ts:231:1`
 | --- | --- | --- | --- | --- |
 | colorDiagnostics | property | `SurfaceColorDiagnostics` | yes |  |
 | colors | property | `{ [key: string]: string; accent: string; background: string; border: string; error: string; highlight: string; info: string; primary: string; quaternary: string; secondary: string; success: string; surface: string; tertiary: string; text: string; textSecondary: string; warning: string; }` | yes |  |
+| colorSwatches | property | `Readonly<Record<string, ColorSwatch>>` | yes |  |
 | config | property | `ContractsThemeConfig` | yes |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | radii | property | `{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }` | yes |  |
+| roleSwatches | property | `ThemeRoleSwatches` | yes |  |
 | semantics | property | `ThemeSemantics` | yes |  |
 | shadows | property | `{ [key: string]: number; hard: number; medium: number; soft: number; }` | yes |  |
 | spacing | property | `{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }` | yes |  |
@@ -3174,13 +3185,13 @@ Source: `src/types/surface.ts:3:1`
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:24:1`
+Source: `src/types/icon.ts:25:1`
 
 ## SvgIconSource
 
 Kind: `type`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:37:1`
+Source: `src/types/icon.ts:38:1`
 
 ### Members
 
@@ -3254,7 +3265,7 @@ Source: `src/types/switch.ts:7:1`
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | checked | property | `boolean \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `SurfaceColorValue \| undefined` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
@@ -3812,7 +3823,7 @@ Source: `src/types/typography.ts:24:1`
 | --- | --- | --- | --- | --- |
 | align | property | `"auto" \| "justify" \| "left" \| "right" \| "center" \| "end" \| "start" \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `"error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning" \| "neutral" \| "danger" \| undefined` | no |  |
+| color | property | `SurfaceColorValue \| undefined` | no |  |
 | emphasis | property | `"default" \| "subtle" \| "muted" \| "inverse" \| undefined` | no |  |
 | i18nKey | property | `string \| undefined` | no |  |
 | italic | property | `boolean \| undefined` | no |  |
@@ -3826,7 +3837,7 @@ Source: `src/types/typography.ts:24:1`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:236:1`
+Source: `src/types/theme.ts:255:1`
 
 ## ThemeProvider
 
@@ -3854,7 +3865,7 @@ Install the app-level Surface theme together with global responsive and overlay 
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:246:1`
+Source: `src/types/theme.ts:265:1`
 
 ### Members
 
@@ -3864,11 +3875,33 @@ Source: `src/types/theme.ts:246:1`
 | initialConfig | property | `Partial<ContractsThemeConfig> \| undefined` | no |  |
 | initialMode | property | `ThemeMode \| undefined` | no |  |
 
+## ThemeRoleSwatches
+
+Kind: `type`
+Module: `src/types/theme.ts`
+Source: `src/types/theme.ts:141:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| action | property | `ColorSwatch` | yes |  |
+| brand | property | `ColorSwatch` | yes |  |
+| danger | property | `ColorSwatch` | yes |  |
+| info | property | `ColorSwatch` | yes |  |
+| neutral | property | `ColorSwatch` | yes |  |
+| primary | property | `ColorSwatch` | yes |  |
+| quaternary | property | `ColorSwatch` | yes |  |
+| secondary | property | `ColorSwatch` | yes |  |
+| success | property | `ColorSwatch` | yes |  |
+| tertiary | property | `ColorSwatch` | yes |  |
+| warning | property | `ColorSwatch` | yes |  |
+
 ## ThemeRuntime
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:238:1`
+Source: `src/types/theme.ts:257:1`
 
 ### Members
 
@@ -3884,7 +3917,7 @@ Source: `src/types/theme.ts:238:1`
 
 Kind: `function`
 Module: `src/features/theme/adapters/inbound/ThemeScope.tsx`
-Source: `src/features/theme/adapters/inbound/ThemeScope.tsx:13:1`
+Source: `src/features/theme/adapters/inbound/ThemeScope.tsx:12:1`
 
 Apply nested theme, mode, or inherited surface-polarity overrides without remounting providers.
 
@@ -3898,7 +3931,7 @@ Apply nested theme, mode, or inherited surface-polarity overrides without remoun
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:252:1`
+Source: `src/types/theme.ts:271:1`
 
 ### Members
 
@@ -3913,7 +3946,7 @@ Source: `src/types/theme.ts:252:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:92:1`
+Source: `src/types/theme.ts:93:1`
 
 ### Members
 
@@ -3939,7 +3972,7 @@ Source: `src/types/theme.ts:92:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:139:1`
+Source: `src/types/theme.ts:155:1`
 
 ### Members
 
@@ -3947,7 +3980,9 @@ Source: `src/types/theme.ts:139:1`
 | --- | --- | --- | --- | --- |
 | colorDiagnostics | property | `SurfaceColorDiagnostics` | yes |  |
 | colors | property | `{ [key: string]: string; accent: string; background: string; border: string; error: string; highlight: string; info: string; primary: string; quaternary: string; secondary: string; success: string; surface: string; tertiary: string; text: string; textSecondary: string; warning: string; }` | yes |  |
+| colorSwatches | property | `Readonly<Record<string, ColorSwatch>>` | yes |  |
 | radii | property | `{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }` | yes |  |
+| roleSwatches | property | `ThemeRoleSwatches` | yes |  |
 | semantics | property | `ThemeSemantics` | yes |  |
 | shadows | property | `{ [key: string]: number; hard: number; medium: number; soft: number; }` | yes |  |
 | spacing | property | `{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }` | yes |  |
@@ -4176,7 +4211,7 @@ Renders the token-aware responsive Surface adapter for React Native View.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:77:1`
+Source: `src/types/layout.ts:79:1`
 
 ### Members
 

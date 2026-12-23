@@ -48,7 +48,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 24,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -70,7 +70,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 95,
+      "line": 97,
       "column": 1
     },
     "exportPaths": [
@@ -4678,7 +4678,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 86,
+      "line": 87,
       "column": 1
     },
     "exportPaths": [
@@ -5392,13 +5392,15 @@
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "SurfaceColorValue"
+    ],
     "signatures": [],
     "members": [
       {
         "name": "color",
         "kind": "property",
-        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+        "type": "SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -5444,7 +5446,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 72,
+      "line": 73,
       "column": 1
     },
     "exportPaths": [
@@ -6159,7 +6161,7 @@
     "modulePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -6208,7 +6210,8 @@
       "InteractionPolicy",
       "PressableFeedback",
       "Responsive",
-      "SafeAreaEdge"
+      "SafeAreaEdge",
+      "SurfaceColorValue"
     ],
     "signatures": [],
     "members": [
@@ -6299,7 +6302,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+        "type": "SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -6711,7 +6714,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 61,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -6884,7 +6887,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 104,
+      "line": 106,
       "column": 1
     },
     "exportPaths": [
@@ -7434,7 +7437,7 @@
     "modulePath": "src/types/icon.ts",
     "sourceLocation": {
       "filePath": "src/types/icon.ts",
-      "line": 26,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -7494,7 +7497,7 @@
     "modulePath": "src/types/font.ts",
     "sourceLocation": {
       "filePath": "src/types/font.ts",
-      "line": 27,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -7554,7 +7557,7 @@
     "modulePath": "src/types/font.ts",
     "sourceLocation": {
       "filePath": "src/types/font.ts",
-      "line": 6,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -7607,7 +7610,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 136,
+      "line": 137,
       "column": 1
     },
     "exportPaths": [
@@ -7933,7 +7936,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 110,
+      "line": 112,
       "column": 1
     },
     "exportPaths": [
@@ -8447,7 +8450,8 @@
       "src/index.ts"
     ],
     "relatedSymbols": [
-      "HeadingLevel"
+      "HeadingLevel",
+      "SurfaceColorValue"
     ],
     "signatures": [],
     "members": [
@@ -8468,7 +8472,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+        "type": "SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -8616,7 +8620,8 @@
       "InteractionPolicy",
       "PressableFeedback",
       "Responsive",
-      "SafeAreaEdge"
+      "SafeAreaEdge",
+      "SurfaceColorValue"
     ],
     "signatures": [],
     "members": [
@@ -8707,7 +8712,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+        "type": "SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -9075,7 +9080,7 @@
     "modulePath": "src/types/icon.ts",
     "sourceLocation": {
       "filePath": "src/types/icon.ts",
-      "line": 53,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [
@@ -9097,7 +9102,7 @@
     "modulePath": "src/types/icon.ts",
     "sourceLocation": {
       "filePath": "src/types/icon.ts",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -9119,7 +9124,7 @@
     "modulePath": "src/types/icon.ts",
     "sourceLocation": {
       "filePath": "src/types/icon.ts",
-      "line": 45,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -9141,7 +9146,7 @@
     "modulePath": "src/types/icon.ts",
     "sourceLocation": {
       "filePath": "src/types/icon.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -9787,7 +9792,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 15,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -10884,7 +10889,8 @@
       "InteractionPolicy",
       "PressableFeedback",
       "Responsive",
-      "SafeAreaEdge"
+      "SafeAreaEdge",
+      "SurfaceColorValue"
     ],
     "signatures": [],
     "members": [
@@ -10975,7 +10981,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+        "type": "SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -11371,7 +11377,7 @@
   {
     "name": "resolveResponsive",
     "title": null,
-    "description": null,
+    "description": "Resolve a responsive value for the active breakpoint.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -11379,7 +11385,7 @@
     "modulePath": "src/core/responsive/resolve.ts",
     "sourceLocation": {
       "filePath": "src/core/responsive/resolve.ts",
-      "line": 8,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -11518,7 +11524,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 31,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -11691,7 +11697,7 @@
     "modulePath": "src/types/font.ts",
     "sourceLocation": {
       "filePath": "src/types/font.ts",
-      "line": 20,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -11700,6 +11706,13 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "ColorValue | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "font",
         "kind": "property",
@@ -11742,7 +11755,7 @@
     "modulePath": "src/types/font.ts",
     "sourceLocation": {
       "filePath": "src/types/font.ts",
-      "line": 14,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -11764,7 +11777,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 23,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
@@ -11824,7 +11837,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 119,
+      "line": 121,
       "column": 1
     },
     "exportPaths": [
@@ -13417,7 +13430,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 80,
+      "line": 81,
       "column": 1
     },
     "exportPaths": [
@@ -13693,7 +13706,7 @@
     "modulePath": "src/types/surfaceColor.ts",
     "sourceLocation": {
       "filePath": "src/types/surfaceColor.ts",
-      "line": 10,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -13715,7 +13728,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 126,
+      "line": 127,
       "column": 1
     },
     "exportPaths": [
@@ -13790,7 +13803,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 120,
+      "line": 121,
       "column": 1
     },
     "exportPaths": [
@@ -13817,6 +13830,28 @@
     "structuredRows": []
   },
   {
+    "name": "SurfaceColorValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/surfaceColor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/surfaceColor.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "SurfaceContrastDiagnostic",
     "title": null,
     "description": null,
@@ -13827,7 +13862,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 110,
+      "line": 111,
       "column": 1
     },
     "exportPaths": [
@@ -13892,7 +13927,7 @@
     "modulePath": "src/types/surfaceColor.ts",
     "sourceLocation": {
       "filePath": "src/types/surfaceColor.ts",
-      "line": 11,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -13936,7 +13971,7 @@
     "modulePath": "src/types/surfaceColor.ts",
     "sourceLocation": {
       "filePath": "src/types/surfaceColor.ts",
-      "line": 8,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -14371,7 +14406,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 50,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -14450,7 +14485,7 @@
     "modulePath": "src/types/surfaceColor.ts",
     "sourceLocation": {
       "filePath": "src/types/surfaceColor.ts",
-      "line": 9,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -14472,7 +14507,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 231,
+      "line": 250,
       "column": 1
     },
     "exportPaths": [
@@ -14481,6 +14516,7 @@
     "relatedSymbols": [
       "FontWeight",
       "SurfaceColorDiagnostics",
+      "ThemeRoleSwatches",
       "ThemeSemantics"
     ],
     "signatures": [],
@@ -14496,6 +14532,13 @@
         "name": "colors",
         "kind": "property",
         "type": "{ [key: string]: string; accent: string; background: string; border: string; error: string; highlight: string; info: string; primary: string; quaternary: string; secondary: string; success: string; surface: string; tertiary: string; text: string; textSecondary: string; warning: string; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "colorSwatches",
+        "kind": "property",
+        "type": "Readonly<Record<string, ColorSwatch>>",
         "required": true,
         "description": null
       },
@@ -14517,6 +14560,13 @@
         "name": "radii",
         "kind": "property",
         "type": "{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "roleSwatches",
+        "kind": "property",
+        "type": "ThemeRoleSwatches",
         "required": true,
         "description": null
       },
@@ -14591,7 +14641,7 @@
     "modulePath": "src/types/icon.ts",
     "sourceLocation": {
       "filePath": "src/types/icon.ts",
-      "line": 24,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
@@ -14613,7 +14663,7 @@
     "modulePath": "src/types/icon.ts",
     "sourceLocation": {
       "filePath": "src/types/icon.ts",
-      "line": 37,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -14723,7 +14773,8 @@
       "InteractionPolicy",
       "PressableFeedback",
       "Responsive",
-      "SafeAreaEdge"
+      "SafeAreaEdge",
+      "SurfaceColorValue"
     ],
     "signatures": [],
     "members": [
@@ -14814,7 +14865,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+        "type": "SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -17627,7 +17678,9 @@
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "SurfaceColorValue"
+    ],
     "signatures": [],
     "members": [
       {
@@ -17647,7 +17700,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "\"error\" | \"info\" | \"primary\" | \"quaternary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\" | \"neutral\" | \"danger\" | undefined",
+        "type": "SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -17721,7 +17774,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 236,
+      "line": 255,
       "column": 1
     },
     "exportPaths": [
@@ -17781,7 +17834,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 246,
+      "line": 265,
       "column": 1
     },
     "exportPaths": [
@@ -17817,6 +17870,106 @@
     "structuredRows": []
   },
   {
+    "name": "ThemeRoleSwatches",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/theme.ts",
+    "sourceLocation": {
+      "filePath": "src/types/theme.ts",
+      "line": 141,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "action",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "brand",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "danger",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "info",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "neutral",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "primary",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "quaternary",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "secondary",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "success",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tertiary",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "warning",
+        "kind": "property",
+        "type": "ColorSwatch",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ThemeRuntime",
     "title": null,
     "description": null,
@@ -17827,7 +17980,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 238,
+      "line": 257,
       "column": 1
     },
     "exportPaths": [
@@ -17888,7 +18041,7 @@
     "modulePath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
     "sourceLocation": {
       "filePath": "src/features/theme/adapters/inbound/ThemeScope.tsx",
-      "line": 13,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -17926,7 +18079,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 252,
+      "line": 271,
       "column": 1
     },
     "exportPaths": [
@@ -17979,7 +18132,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 92,
+      "line": 93,
       "column": 1
     },
     "exportPaths": [
@@ -18115,7 +18268,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 139,
+      "line": 155,
       "column": 1
     },
     "exportPaths": [
@@ -18124,6 +18277,7 @@
     "relatedSymbols": [
       "FontWeight",
       "SurfaceColorDiagnostics",
+      "ThemeRoleSwatches",
       "ThemeSemantics"
     ],
     "signatures": [],
@@ -18143,9 +18297,23 @@
         "description": null
       },
       {
+        "name": "colorSwatches",
+        "kind": "property",
+        "type": "Readonly<Record<string, ColorSwatch>>",
+        "required": true,
+        "description": null
+      },
+      {
         "name": "radii",
         "kind": "property",
         "type": "{ [key: string]: number; full: number; l: number; m: number; none: 0; s: number; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "roleSwatches",
+        "kind": "property",
+        "type": "ThemeRoleSwatches",
         "required": true,
         "description": null
       },
@@ -18780,7 +18948,7 @@
     "modulePath": "src/types/layout.ts",
     "sourceLocation": {
       "filePath": "src/types/layout.ts",
-      "line": 77,
+      "line": 79,
       "column": 1
     },
     "exportPaths": [

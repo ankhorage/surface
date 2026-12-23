@@ -628,7 +628,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| color | `SurfaceColor \| undefined` | no | `'primary'` |  |
+| color | `SurfaceColorValue \| undefined` | no | `'primary'` |  |
 | content | `React.ReactNode \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | `'s'` |  |
 | testID | `string \| undefined` | no | — |  |
@@ -657,7 +657,7 @@ Export paths: `src/index.ts`
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
-| color | `SurfaceColor \| undefined` | no | — |  |
+| color | `SurfaceColorValue \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
@@ -788,7 +788,7 @@ Export paths: `src/index.ts`
 
 ## Checkbox
 
-Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:19:1`
+Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:20:1`
 
 Renders a controlled or uncontrolled accessible checkbox.
 
@@ -808,7 +808,7 @@ Export paths: `src/index.ts`
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | checked | `boolean \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
-| color | `SurfaceColor \| undefined` | no | `'primary'` |  |
+| color | `SurfaceColorValue \| undefined` | no | `'primary'` |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | defaultChecked | `boolean \| undefined` | no | `false` |  |
 | direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
@@ -1067,7 +1067,7 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | align | `'auto' \| 'center' \| 'justify' \| 'left' \| 'right' \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
-| color | `SurfaceColor \| undefined` | no | — |  |
+| color | `SurfaceColorValue \| undefined` | no | — |  |
 | emphasis | `SurfaceEmphasis \| undefined` | no | `'default'` |  |
 | i18nKey | `string \| undefined` | no | — |  |
 | level | `HeadingLevel \| undefined` | no | `2` |  |
@@ -1085,7 +1085,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| color | `keyof SurfaceTheme['colors'] \| string \| undefined` | no | — |  |
+| color | `ColorValue \| undefined` | no | — |  |
 | name | `FontAwesome5BrandIconName \| undefined` | no | — |  |
 | provider | `'FontAwesome5' \| undefined` | no | — |  |
 | size | `keyof SurfaceTheme['spacing'] \| number \| undefined` | no | — |  |
@@ -1115,7 +1115,7 @@ Export paths: `src/index.ts`
 | borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
-| color | `SurfaceColor \| undefined` | no | — |  |
+| color | `SurfaceColorValue \| undefined` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
@@ -1633,7 +1633,7 @@ Export paths: `src/index.ts`
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | checked | `boolean \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
-| color | `SurfaceColor \| undefined` | no | `'primary'` |  |
+| color | `SurfaceColorValue \| undefined` | no | `'primary'` |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | defaultChecked | `boolean \| undefined` | no | `false` |  |
 | direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
@@ -1716,6 +1716,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| color | `ColorValue \| undefined` | no | — |  |
 | font | `RuntimeResolvedMediaAsset` | yes | — |  |
 | glyph | `string` | yes | — |  |
 | observation | `WebsiteRecognizedFontGlyphObservation` | yes | — |  |
@@ -2068,7 +2069,7 @@ Export paths: `src/index.ts`
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | checked | `boolean \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
-| color | `SurfaceColor \| undefined` | no | `'primary'` |  |
+| color | `SurfaceColorValue \| undefined` | no | `'primary'` |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | defaultChecked | `boolean \| undefined` | no | `false` |  |
 | direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
@@ -2291,7 +2292,7 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | align | `TextStyle['textAlign'] \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
-| color | `SurfaceColor \| undefined` | no | — |  |
+| color | `SurfaceColorValue \| undefined` | no | — |  |
 | emphasis | `SurfaceEmphasis \| undefined` | no | `'default'` |  |
 | i18nKey | `string \| undefined` | no | — |  |
 | italic | `boolean \| undefined` | no | `false` |  |
@@ -2517,7 +2518,7 @@ Export paths: `src/index.ts`
 
 ## ThemeScope
 
-Source: `src/features/theme/adapters/inbound/ThemeScope.tsx:13:1`
+Source: `src/features/theme/adapters/inbound/ThemeScope.tsx:12:1`
 
 Apply nested theme, mode, or inherited surface-polarity overrides without remounting providers.
 
