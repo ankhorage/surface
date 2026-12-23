@@ -142,6 +142,7 @@ export type {
   SurfaceSemantics,
   SurfaceTheme,
   ThemeMode,
+  ThemeRoleSwatches,
   ThemeSemantics,
   ThemeTokens,
 } from './features/theme/public.js';
@@ -167,6 +168,7 @@ export { Heading, Text } from './features/typography/public.js';
 export type { InteractionPolicy, InteractionPolicyProps } from './types/interactionPolicy.js';
 export type {
   SurfaceColor,
+  SurfaceColorValue,
   SurfaceEmphasis,
   SurfacePaletteColor,
   SurfaceStatusColor,

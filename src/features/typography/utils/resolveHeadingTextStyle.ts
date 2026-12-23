@@ -2,7 +2,7 @@ import type { TextStyle } from 'react-native';
 
 import { resolveTextColor } from '../../../internal/resolvers/resolveTextColor.js';
 import { resolveTextStyles } from '../../../internal/resolvers/resolveTextStyles.js';
-import type { SurfaceColor, SurfaceEmphasis } from '../../../types/surfaceColor.js';
+import type { SurfaceColorValue, SurfaceEmphasis } from '../../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../../types/theme.js';
 import type { HeadingLevel, HeadingProps } from '../../../types/typography.js';
 
@@ -12,7 +12,7 @@ export function resolveHeadingTextStyle(
   level: HeadingLevel,
   align?: HeadingProps['align'],
   emphasis: SurfaceEmphasis = 'default',
-  color?: SurfaceColor,
+  color?: SurfaceColorValue,
 ): TextStyle {
   return {
     ...resolveTextStyles(theme, { align, level }),

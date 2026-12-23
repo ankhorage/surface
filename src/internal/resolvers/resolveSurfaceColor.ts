@@ -1,10 +1,16 @@
-import type { SurfaceColor } from '../../types/surfaceColor.js';
+import type { SurfaceColorValue } from '../../types/surfaceColor.js';
 import type { RoleSemantics, SurfaceTheme } from '../../types/theme.js';
+import { isSwatchReference } from '../../utils/isSwatchReference.js';
 
+import { resolveSwatchRole } from './resolveSwatchRole.js';
+
+/*** Resolve role semantics for a semantic role name or an exact swatch reference. */
 export function resolveSurfaceColor(
   theme: SurfaceTheme,
-  color: SurfaceColor = 'primary',
+  color: SurfaceColorValue = 'primary',
 ): RoleSemantics {
+  if (isSwatchReference(color)) return resolveSwatchRole(theme, color);
+
   switch (color) {
     case 'secondary':
       return theme.semantics.secondary;

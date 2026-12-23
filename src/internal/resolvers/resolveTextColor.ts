@@ -1,13 +1,18 @@
-import type { SurfaceColor, SurfaceEmphasis } from '../../types/surfaceColor.js';
+import type { SurfaceColorValue, SurfaceEmphasis } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
+import { isSwatchReference } from '../../utils/isSwatchReference.js';
+import { resolveSwatchPaint } from '../../utils/resolveSwatchPaint.js';
 
 import { resolveSurfaceColor } from './resolveSurfaceColor.js';
 
+/*** Resolve text paint; a swatch reference is exact and ignores emphasis. */
 export function resolveTextColor(
   theme: SurfaceTheme,
   emphasis: SurfaceEmphasis = 'default',
-  color?: SurfaceColor,
+  color?: SurfaceColorValue,
 ): string {
+  if (isSwatchReference(color)) return resolveSwatchPaint(theme.colorSwatches, color);
+
   if (color) {
     if (emphasis === 'inverse') {
       return resolveSurfaceColor(theme, color).onSolidText;

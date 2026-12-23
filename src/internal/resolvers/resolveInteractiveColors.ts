@@ -1,6 +1,6 @@
 import type { ButtonVariant } from '../../types/button.js';
 import type { InteractionState } from '../../types/pressable.js';
-import type { SurfaceColor } from '../../types/surfaceColor.js';
+import type { SurfaceColorValue } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
 
 import type { FieldState } from './resolveFieldState.js';
@@ -20,7 +20,7 @@ export function resolveButtonColors(
     color,
     state,
   }: {
-    color: SurfaceColor;
+    color: SurfaceColorValue;
     state: InteractionState;
     variant: ButtonVariant;
   },

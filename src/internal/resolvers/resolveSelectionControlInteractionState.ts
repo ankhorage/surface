@@ -1,6 +1,6 @@
 import type { ControlSize } from '../../types/control.js';
 import type { InteractionState } from '../../types/pressable.js';
-import type { SurfaceColor } from '../../types/surfaceColor.js';
+import type { SurfaceColorValue } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
 
 import { resolveFieldState } from './resolveFieldState.js';
@@ -9,7 +9,7 @@ import { resolveSelectionControlColors } from './resolveSelectionControlColors.j
 
 interface ResolveSelectionControlInteractionStateInput {
   checked: boolean;
-  color: SurfaceColor;
+  color: SurfaceColorValue;
   disabled: boolean;
   interactionState: InteractionState;
   invalid: boolean;

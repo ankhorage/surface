@@ -14,6 +14,7 @@ import type { MaterialDesignIconsIconName } from '@react-native-vector-icons/mat
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 
 import type { SurfaceImageSource } from './image.js';
+import type { ColorValue } from './layout.js';
 import type { SurfaceTheme } from './theme.js';
 
 export type IconProvider =
@@ -45,7 +46,7 @@ export interface SvgIconSource {
 export type IconSource = FontIconSource | SvgIconSource;
 
 interface IconPresentationProps {
-  color?: keyof SurfaceTheme['colors'] | string;
+  color?: ColorValue;
   size?: keyof SurfaceTheme['spacing'] | number;
   testID?: string;
 }

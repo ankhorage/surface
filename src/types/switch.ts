@@ -2,7 +2,7 @@ import type React from 'react';
 
 import type { ControlSize } from './control.js';
 import type { PressableProps } from './pressable.js';
-import type { SurfaceColor } from './surfaceColor.js';
+import type { SurfaceColorValue } from './surfaceColor.js';
 
 export interface SwitchProps extends Omit<
   PressableProps,
@@ -10,7 +10,7 @@ export interface SwitchProps extends Omit<
 > {
   checked?: boolean;
   children?: React.ReactNode;
-  color?: SurfaceColor;
+  color?: SurfaceColorValue;
   defaultChecked?: boolean;
   invalid?: boolean;
   onCheckedChange?: ((checked: boolean) => void) | undefined;

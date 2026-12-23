@@ -1,4 +1,4 @@
-import type { SurfaceColor } from '../../types/surfaceColor.js';
+import type { SurfaceColorValue } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
 
 import type { FieldState } from './resolveFieldState.js';
@@ -25,7 +25,7 @@ export function resolveSelectionControlColors(
   }: {
     checked: boolean;
     fieldState: FieldState;
-    color?: SurfaceColor;
+    color?: SurfaceColorValue;
     hovered?: boolean;
     pressed?: boolean;
   },

@@ -5,11 +5,7 @@ import type {
   ColorSwatchTiePolicy,
   HexColor,
 } from '@ankhorage/color-theory';
-import {
-  createDefaultSemanticStatusSwatches,
-  parseHexColorOrThrow,
-  selectColorSwatchStep,
-} from '@ankhorage/color-theory';
+import { parseHexColorOrThrow, selectColorSwatchStep } from '@ankhorage/color-theory';
 
 import type {
   BorderSemantics,
@@ -20,6 +16,7 @@ import type {
   SurfaceTheme,
   ThemeSemantics,
 } from '../../../types/theme.js';
+import { isTranslucentPaint } from '../../../utils/isTranslucentPaint.js';
 import { SURFACE_COLOR_POLICY } from '../constants.js';
 
 import { createSurfaceColorDiagnosticCollector } from './createSurfaceColorDiagnosticCollector.js';
@@ -40,15 +37,18 @@ interface InverseSelection {
 
 /*** Project normal canonical theme semantics onto the opposite surface polarity. */
 export function projectInvertedTheme(theme: SurfaceTheme): SurfaceTheme {
-  const collector = createSurfaceColorDiagnosticCollector();
+  const manual = theme.config.colors?.mapping[theme.colorDiagnostics.mode].strategy === 'manual';
+  const collector = createSurfaceColorDiagnosticCollector(
+    manual ? theme.roleSwatches.neutral : undefined,
+  );
   const lightSurface = theme.colorDiagnostics.mode === 'dark';
-  const { neutral } = theme.swatches;
+  const { neutral } = theme.roleSwatches;
   const { surface, surfaceSeparation } = resolveInverseSurface(theme, lightSurface, collector);
   const selection = createInverseSelection(collector, surface, neutral, lightSurface);
   const content = resolveInverseContent(theme, selection);
   const border = resolveInverseBorder(theme, selection);
   const roles = resolveInverseRoles(theme, selection);
-  const { neutralAction, ...semanticRoles } = roles;
+  const { action, neutralAction, ...semanticRoles } = roles;
   const semantics: ThemeSemantics = {
     ...theme.semantics,
     neutral: resolveInverseNeutral(theme, surface, content, border, neutral, lightSurface),
@@ -62,7 +62,7 @@ export function projectInvertedTheme(theme: SurfaceTheme): SurfaceTheme {
       content: roles.brand.onSoftText,
       border: border.focus,
     },
-    action: { primary: roles.brand, neutral: neutralAction, danger: roles.danger },
+    action: { primary: action, neutral: neutralAction, danger: roles.danger },
   };
 
   return {
@@ -123,8 +123,7 @@ function createInverseSelection(
 
 /*** Resolve all surface-relative content colors against inverse backgrounds. */
 function resolveInverseContent(theme: SurfaceTheme, selection: InverseSelection): ContentSemantics {
-  const { neutral, primary } = theme.swatches;
-  const secondary = theme.swatches.secondary ?? primary;
+  const { neutral, primary, secondary } = theme.roleSwatches;
   return {
     default: selectText('content.default', neutral, selection.textTarget, selection),
     muted: selectText('content.muted', neutral, selection.mutedTarget, selection),
@@ -145,55 +144,49 @@ function resolveInverseContent(theme: SurfaceTheme, selection: InverseSelection)
 
 /*** Resolve separators and focus chrome against inverse backgrounds. */
 function resolveInverseBorder(theme: SurfaceTheme, selection: InverseSelection): BorderSemantics {
-  const { neutral } = theme.swatches;
+  const { neutral } = theme.roleSwatches;
   const outline = selection.borderTarget;
   return {
     default: selectOutline('border.default', neutral, outline, selection),
     subtle: selectOutline('border.subtle', neutral, outline, selection),
     strong: selectOutline('border.strong', neutral, outline, selection),
     divider: selectOutline('border.divider', neutral, outline, selection),
-    focus: selectOutline('border.focus', theme.swatches.primary, selection.textTarget, selection),
+    focus: selectOutline(
+      'border.focus',
+      theme.roleSwatches.primary,
+      selection.textTarget,
+      selection,
+    ),
   };
 }
 
 /*** Project only surface-relative role fields and preserve self-owned color pairs. */
 function resolveInverseRoles(theme: SurfaceTheme, selection: InverseSelection) {
-  const status = createDefaultSemanticStatusSwatches().swatches;
-  const { semantics } = theme;
+  const { roleSwatches, semantics } = theme;
+  const brand = projectRole('brand', semantics.brand, roleSwatches.brand, selection);
   return {
-    brand: projectRole('brand', semantics.brand, theme.swatches.primary, selection),
-    secondary: projectRole(
-      'secondary',
-      semantics.secondary,
-      theme.swatches.secondary ?? theme.swatches.primary,
-      selection,
-    ),
-    accent: projectRole(
-      'accent',
-      semantics.accent,
-      theme.swatches.tertiary ?? theme.swatches.primary,
-      selection,
-    ),
-    highlight: projectRole(
-      'highlight',
-      semantics.highlight,
-      theme.swatches.quaternary ?? theme.swatches.primary,
-      selection,
-    ),
-    danger: projectRole('danger', semantics.danger, status.danger, selection),
-    success: projectRole('success', semantics.success, status.success, selection),
-    warning: projectRole('warning', semantics.warning, status.warning, selection),
-    info: projectRole('info', semantics.info, status.info, selection),
+    brand,
+    action:
+      semantics.action.primary === semantics.brand
+        ? brand
+        : projectRole('action', semantics.action.primary, roleSwatches.action, selection),
+    secondary: projectRole('secondary', semantics.secondary, roleSwatches.secondary, selection),
+    accent: projectRole('accent', semantics.accent, roleSwatches.tertiary, selection),
+    highlight: projectRole('highlight', semantics.highlight, roleSwatches.quaternary, selection),
+    danger: projectRole('danger', semantics.danger, roleSwatches.danger, selection),
+    success: projectRole('success', semantics.success, roleSwatches.success, selection),
+    warning: projectRole('warning', semantics.warning, roleSwatches.warning, selection),
+    info: projectRole('info', semantics.info, roleSwatches.info, selection),
     neutralAction: projectRole(
       'neutral',
       semantics.action.neutral,
-      theme.swatches.neutral,
+      roleSwatches.neutral,
       selection,
     ),
   };
 }
 
-/*** Keep opaque and soft role pairs intact while selecting inverse-safe transparent colors. */
+/*** Keep self-contained role pairs intact while selecting inverse-safe surface-relative colors. */
 function projectRole(
   id: string,
   role: RoleSemantics,
@@ -202,8 +195,36 @@ function projectRole(
 ): RoleSemantics {
   return {
     ...role,
+    ...projectTranslucentPairs(id, role, selection),
     onSurfaceText: selectText(`${id}.onSurfaceText`, swatch, selection.textTarget, selection),
     outline: selectOutline(`${id}.outline`, swatch, selection.borderTarget, selection),
+  };
+}
+
+/*** Re-measure translucent fills, whose readability depends on the inverse surfaces below. */
+function projectTranslucentPairs(id: string, role: RoleSemantics, selection: InverseSelection) {
+  const { collector, contexts } = selection;
+  const onFill = (state: string, fill: string, current: string) =>
+    isTranslucentPaint(fill)
+      ? collector.selectForeground(
+          `inverse.${id}.${state}`,
+          fill,
+          SURFACE_COLOR_POLICY.textContrast,
+          contexts,
+        )
+      : current;
+  if (isTranslucentPaint(role.disabledBg) || isTranslucentPaint(role.onDisabledText)) {
+    collector.measureForeground(
+      `inverse.${id}.disabled`,
+      role.onDisabledText,
+      role.disabledBg,
+      SURFACE_COLOR_POLICY.disabledContrast,
+      contexts,
+    );
+  }
+  return {
+    onSolidText: onFill('base', role.base, role.onSolidText),
+    onHoverText: onFill('hover', role.hover, role.onHoverText),
   };
 }
 
@@ -250,6 +271,7 @@ function selectText(
       color,
       context.against,
       minimumContrast,
+      contexts,
     );
   }
   return color;
@@ -273,6 +295,7 @@ function selectOutline(
       color,
       context.against,
       SURFACE_COLOR_POLICY.uiContrast,
+      contexts,
     );
   }
   return color;

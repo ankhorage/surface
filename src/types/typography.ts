@@ -1,7 +1,7 @@
 import type React from 'react';
 import type { TextStyle } from 'react-native';
 
-import type { SurfaceColor, SurfaceEmphasis } from './surfaceColor.js';
+import type { SurfaceColorValue, SurfaceEmphasis } from './surfaceColor.js';
 import type { FontWeight, SurfaceTheme } from './theme.js';
 
 export type TextVariant = 'body' | 'bodySmall' | 'caption' | 'label' | 'mono';
@@ -12,7 +12,7 @@ export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export interface HeadingProps {
   align?: 'auto' | 'center' | 'justify' | 'left' | 'right';
   children?: React.ReactNode;
-  color?: SurfaceColor;
+  color?: SurfaceColorValue;
   emphasis?: SurfaceEmphasis;
   i18nKey?: string;
   level?: HeadingLevel;
@@ -24,7 +24,7 @@ export interface HeadingProps {
 export interface TextProps {
   align?: TextStyle['textAlign'];
   children?: React.ReactNode;
-  color?: SurfaceColor;
+  color?: SurfaceColorValue;
   emphasis?: SurfaceEmphasis;
   i18nKey?: string;
   italic?: boolean;

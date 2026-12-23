@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 
 import type { ThemeConfig } from '@ankhorage/contracts';
-import { deepMerge } from '@ankhorage/utility/object';
 
 import { ResponsiveProvider } from '../../../../core/responsive/ResponsiveProvider.js';
 import { OverlayProvider } from '../../../../internal/overlay/OverlayProvider.js';
 import type { ThemeProviderProps, ThemeRuntime } from '../../../../types/theme.js';
 import { useFontRuntime } from '../../../font/adapters/inbound/useFontRuntime.js';
 import { createTheme } from '../../application/use-cases/createTheme.js';
+import { mergeThemeConfig } from '../../utils/mergeThemeConfig.js';
 
 import { ThemeRuntimeContext } from './ThemeRuntimeContext.js';
 
@@ -19,7 +19,7 @@ export function ThemeProvider({
 }: ThemeProviderProps) {
   const defaultTheme = useMemo(() => createTheme(), []);
   const [config, setConfig] = useState<ThemeConfig>(() =>
-    initialConfig ? deepMerge(defaultTheme.config, initialConfig) : defaultTheme.config,
+    initialConfig ? mergeThemeConfig(defaultTheme.config, initialConfig) : defaultTheme.config,
   );
   const [mode, setMode] = useState(initialMode);
   const { activeFontId } = useFontRuntime();
@@ -33,7 +33,8 @@ export function ThemeProvider({
       theme,
       mode,
       inverted: false,
-      setThemeConfig: (nextConfig) => setConfig((previous) => deepMerge(previous, nextConfig)),
+      setThemeConfig: (nextConfig) =>
+        setConfig((previous) => mergeThemeConfig(previous, nextConfig)),
       setMode,
     }),
     [mode, theme],

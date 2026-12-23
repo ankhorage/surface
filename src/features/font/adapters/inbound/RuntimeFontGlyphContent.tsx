@@ -2,6 +2,8 @@ import React from 'react';
 import { Text } from 'react-native';
 
 import type { RuntimeFontGlyphProps } from '../../../../types/font.js';
+import { resolveColorPaint } from '../../../../utils/resolveColorPaint.js';
+import { useTheme } from '../../../theme/runtime.js';
 import { getRuntimeFontGlyphPresentation } from '../../utils/getRuntimeFontGlyphPresentation.js';
 import { getRuntimeFontIdentity } from '../../utils/getRuntimeFontIdentity.js';
 
@@ -20,6 +22,7 @@ export function RuntimeFontGlyphContent({
   props,
   registerRuntimeFontAsync,
 }: RuntimeFontGlyphContentProps) {
+  const { theme } = useTheme();
   const fontFamily = getRuntimeFontIdentity(props.font);
   const presentation = getRuntimeFontGlyphPresentation(props);
   const [loadedFontFamily, setLoadedFontFamily] = React.useState<null | string>(null);
@@ -45,7 +48,7 @@ export function RuntimeFontGlyphContent({
   return (
     <Text
       style={{
-        color: presentation.color,
+        color: resolveColorPaint(theme, props.color) ?? presentation.color,
         fontFamily: presentation.fontFamily,
         fontSize: presentation.fontSize,
         fontStyle: presentation.fontStyle,

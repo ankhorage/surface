@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import type { WebsiteRecognizedFontGlyphObservation } from '@ankhorage/contracts';
 import type { RuntimeResolvedMediaAsset } from '@ankhorage/runtime';
 
+import type { ColorValue } from './layout.js';
+
 export interface FontRuntime {
   activeFontId: null | string;
   fontsLoaded: boolean;
@@ -21,6 +23,8 @@ export interface RuntimeFontGlyphProps {
   readonly font: RuntimeResolvedMediaAsset;
   readonly glyph: string;
   readonly observation: WebsiteRecognizedFontGlyphObservation;
+  /** Overrides the painted color without changing the recognition observation. */
+  readonly color?: ColorValue;
   readonly testID?: string;
 }
 

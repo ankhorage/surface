@@ -11,9 +11,9 @@ import type {
 } from '../../../../types/background.js';
 import type { ColorValue } from '../../../../types/layout.js';
 import type { SurfaceTheme } from '../../../../types/theme.js';
+import { resolveColorPaint } from '../../../../utils/resolveColorPaint.js';
 import { Image } from '../../../image/public.js';
 import { useTheme } from '../../../theme/runtime.js';
-import { resolveToken } from '../../../theme/utils/resolveToken.js';
 import { resolveBackgroundLayerKey } from '../../utils/resolveBackgroundLayerKey.js';
 
 import { GradientRendererContext } from './GradientRendererContext.js';
@@ -54,7 +54,7 @@ function renderLayer(
       return (
         <ReactNativeView
           key={key}
-          style={[styles.fill, { backgroundColor: resolveToken(theme.colors, layer.color) }]}
+          style={[styles.fill, { backgroundColor: resolveColorPaint(theme, layer.color) }]}
         />
       );
     case 'image':
@@ -83,7 +83,7 @@ function resolveGradientProps(
   theme: SurfaceTheme,
 ): Omit<GradientRendererProps, 'style'> {
   const [first, second, ...rest] = layer.colors;
-  const resolve = (color: ColorValue) => resolveToken(theme.colors, color);
+  const resolve = (color: ColorValue) => resolveColorPaint(theme, color);
   return {
     colors: [resolve(first), resolve(second), ...rest.map(resolve)],
     locations: layer.locations,

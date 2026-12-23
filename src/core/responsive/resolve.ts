@@ -1,10 +1,19 @@
+import { isSwatchReference } from '../../utils/isSwatchReference.js';
+
 import { BREAKPOINT_ORDER } from './breakpoints.js';
 import type { Breakpoint, Responsive } from './types.js';
 
+/*** Recognize breakpoint records; swatch reference objects are plain values. */
 function isResponsiveRecord<T>(value: Responsive<T>): value is Partial<Record<Breakpoint, T>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    !Array.isArray(value) &&
+    !isSwatchReference(value)
+  );
 }
 
+/*** Resolve a responsive value for the active breakpoint. */
 export function resolveResponsive<T>(
   value: Responsive<T> | undefined,
   breakpoint: Breakpoint,
