@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/surface",
-  "version": "15.0.0",
+  "version": "15.0.1",
   "description": "Stable UI foundation for React Native and React Native Web.",
   "keywords": [
     "accessibility",
@@ -550,7 +550,7 @@
   },
   "dependencies": {
     "@ankhorage/color-theory": "^0.5.0",
-    "@ankhorage/contracts": "^30.1.0",
+    "@ankhorage/contracts": "^30.2.0",
     "@ankhorage/runtime": "^6.8.6",
     "@ankhorage/utility": "^1.14.0",
     "@gorhom/bottom-sheet": "^5.2.14"
