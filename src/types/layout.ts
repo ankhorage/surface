@@ -29,8 +29,8 @@ export type AbsoluteViewPlacement =
 export interface ViewStyleProps {
   align?: Responsive<'baseline' | 'center' | 'flex-end' | 'flex-start' | 'stretch'>;
   alignSelf?: Responsive<ViewStyle['alignSelf']>;
-  bg?: Responsive<ColorValue>;
-  borderColor?: Responsive<ColorValue>;
+  bg?: ColorValue;
+  borderColor?: ColorValue;
   borderWidth?: Responsive<number>;
   bottom?: Responsive<number>;
   columnGap?: Responsive<SpaceValue>;

@@ -47,12 +47,10 @@ test('resolves a recipe color reference at the text boundary', () => {
   );
 });
 
-test('treats a swatch reference as a value, both directly and per breakpoint', () => {
+test('treats a swatch reference as a value, both responsively and as a view color', () => {
   const reference = { color: 'primary', step: 300 } as const;
 
   expect(resolveResponsive(reference, 'lg')).toBe(reference);
   expect(resolveViewStyles(theme, 'lg', { bg: reference }).backgroundColor).toBe(step);
-  expect(
-    resolveViewStyles(theme, 'lg', { borderColor: { base: 'border', md: reference } }).borderColor,
-  ).toBe(step);
+  expect(resolveViewStyles(theme, 'lg', { borderColor: reference }).borderColor).toBe(step);
 });
