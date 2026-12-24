@@ -9740,22 +9740,39 @@
   {
     "name": "Modal",
     "title": null,
-    "description": "Exposes the native React Native Modal without Surface-owned presentation behavior.",
+    "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
     "isReadme": false,
     "see": [],
     "security": [],
-    "kind": "value",
+    "kind": "function",
     "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
     "sourceLocation": {
       "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-      "line": 4,
-      "column": 14
+      "line": 13,
+      "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
-    "signatures": [],
+    "relatedSymbols": [
+      "ModalProps",
+      "ViewProps"
+    ],
+    "signatures": [
+      {
+        "label": "({\n  backdropColor,\n  ...props\n}: Omit<import(\"react-native\").ModalProps, \"backdropColor\"> & { backdropColor?: import(\"react-native\").ModalProps[\"backdropColor\"] | import(\"@ankhorage/contracts\").ThemeColorSwatchReference; } & Pick<Omit<Readonly<{ ref?: React.Ref<import(\"react-native\").ModalInstance> | undefined; }>, keyof import(\"react-native\").ViewProps | keyof import(\"react-native\").ModalPropsIOS | keyof import(\"react-native\").ModalPropsAndroid | keyof import(\"react-native\").ModalBaseProps> & Omit<import(\"react-native\").ModalProps, never>, \"ref\">) => import(\"react\").JSX.Element",
+        "parameters": [
+          {
+            "name": "{\n  backdropColor,\n  ...props\n}",
+            "type": "Omit<import(\"react-native\").ModalProps, \"backdropColor\"> & { backdropColor?: import(\"react-native\").ModalProps[\"backdropColor\"] | import(\"@ankhorage/contracts\").ThemeColorSwatchReference; } & Pick<Omit<Readonly<{ ref?: React.Ref<import(\"react-native\").ModalInstance> | undefined; }>, keyof import(\"react-native\").ViewProps | keyof import(\"react-native\").ModalPropsIOS | keyof import(\"react-native\").ModalPropsAndroid | keyof import(\"react-native\").ModalBaseProps> & Omit<import(\"react-native\").ModalProps, never>, \"ref\">",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "import(\"react\").JSX.Element",
+        "returnDescription": null
+      }
+    ],
     "members": [],
     "structuredRows": []
   },
@@ -9767,10 +9784,10 @@
     "see": [],
     "security": [],
     "kind": "unknown",
-    "modulePath": "node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts",
+    "modulePath": "src/types/modal.ts",
     "sourceLocation": {
-      "filePath": "node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts",
-      "line": 134,
+      "filePath": "src/types/modal.ts",
+      "line": 6,
       "column": 1
     },
     "exportPaths": [

@@ -2121,17 +2121,30 @@ Source: `src/types/list.ts:5:1`
 
 ## Modal
 
-Kind: `value`
+Kind: `function`
 Module: `src/features/modal/adapters/inbound/Modal.tsx`
-Source: `src/features/modal/adapters/inbound/Modal.tsx:4:14`
+Source: `src/features/modal/adapters/inbound/Modal.tsx:13:1`
 
-Exposes the native React Native Modal without Surface-owned presentation behavior.
+React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.
+Every other prop, including `ref`, reaches React Native unchanged.
+
+### Signatures
+
+- `({
+  backdropColor,
+  ...props
+}: Omit<import("react-native").ModalProps, "backdropColor"> & { backdropColor?: import("react-native").ModalProps["backdropColor"] | import("@ankhorage/contracts").ThemeColorSwatchReference; } & Pick<Omit<Readonly<{ ref?: React.Ref<import("react-native").ModalInstance> | undefined; }>, keyof import("react-native").ViewProps | keyof import("react-native").ModalPropsIOS | keyof import("react-native").ModalPropsAndroid | keyof import("react-native").ModalBaseProps> & Omit<import("react-native").ModalProps, never>, "ref">) => import("react").JSX.Element`
+  - {
+  backdropColor,
+  ...props
+}: `Omit<import("react-native").ModalProps, "backdropColor"> & { backdropColor?: import("react-native").ModalProps["backdropColor"] | import("@ankhorage/contracts").ThemeColorSwatchReference; } & Pick<Omit<Readonly<{ ref?: React.Ref<import("react-native").ModalInstance> | undefined; }>, keyof import("react-native").ViewProps | keyof import("react-native").ModalPropsIOS | keyof import("react-native").ModalPropsAndroid | keyof import("react-native").ModalBaseProps> & Omit<import("react-native").ModalProps, never>, "ref">`
+  - returns: `import("react").JSX.Element`
 
 ## ModalProps
 
 Kind: `unknown`
-Module: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts`
-Source: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts:134:1`
+Module: `src/types/modal.ts`
+Source: `src/types/modal.ts:6:1`
 
 ## NeutralSemantics
 

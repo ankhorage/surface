@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v15.0.1",
+      "value": "v16.0.0",
       "color": "cb3837"
     },
     {
@@ -408,7 +408,7 @@
       "dependencies": [
         "src/core/responsive/breakpoints.ts",
         "src/core/responsive/types.ts",
-        "src/utils/isSwatchReference.ts"
+        "src/utils/hasSwatchReferenceShape.ts"
       ],
       "exports": [
         "resolveResponsive"
@@ -1795,7 +1795,8 @@
       "path": "src/features/modal/adapters/inbound/Modal.test.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/modal/adapters/inbound/Modal.tsx",
+        "src/features/theme/application/use-cases/createTheme.ts",
+        "src/features/theme/runtime.ts",
         "src/types/modal.ts"
       ],
       "exports": []
@@ -1803,7 +1804,12 @@
     {
       "path": "src/features/modal/adapters/inbound/Modal.tsx",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/theme/adapters/inbound/useTheme.ts",
+        "src/types/modal.ts",
+        "src/utils/hasSwatchReferenceShape.ts",
+        "src/utils/resolveSwatchPaint.ts"
+      ],
       "exports": [
         "Modal"
       ]
@@ -2542,6 +2548,7 @@
         "ContentSemantics",
         "createTheme",
         "FontWeight",
+        "isSwatchReference",
         "NeutralSemantics",
         "resolveSurfaceColor",
         "resolveTextColor",
@@ -2584,7 +2591,7 @@
       "path": "src/features/theme/utils/mergeThemeConfig.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/utils/isSwatchReference.ts"
+        "src/utils/hasSwatchReferenceShape.ts"
       ],
       "exports": [
         "mergeThemeConfig"
@@ -3533,7 +3540,7 @@
         "src/internal/resolvers/resolveSwatchRole.ts",
         "src/types/surfaceColor.ts",
         "src/types/theme.ts",
-        "src/utils/isSwatchReference.ts"
+        "src/utils/hasSwatchReferenceShape.ts"
       ],
       "exports": [
         "resolveSurfaceColor"
@@ -3571,7 +3578,7 @@
         "src/internal/resolvers/resolveSurfaceColor.ts",
         "src/types/surfaceColor.ts",
         "src/types/theme.ts",
-        "src/utils/isSwatchReference.ts",
+        "src/utils/hasSwatchReferenceShape.ts",
         "src/utils/resolveSwatchPaint.ts"
       ],
       "exports": [
@@ -4437,9 +4444,28 @@
       ]
     },
     {
-      "path": "src/utils/isSwatchReference.ts",
+      "path": "src/utils/hasSwatchReferenceShape.ts",
       "isEntrypoint": false,
       "dependencies": [],
+      "exports": [
+        "hasSwatchReferenceShape"
+      ]
+    },
+    {
+      "path": "src/utils/isSwatchReference.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/public.ts",
+        "src/types/surfaceColor.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/utils/isSwatchReference.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/hasSwatchReferenceShape.ts"
+      ],
       "exports": [
         "isSwatchReference"
       ]
@@ -4472,7 +4498,7 @@
         "src/features/theme/utils/resolveToken.ts",
         "src/types/layout.ts",
         "src/types/theme.ts",
-        "src/utils/isSwatchReference.ts",
+        "src/utils/hasSwatchReferenceShape.ts",
         "src/utils/resolveSwatchPaint.ts"
       ],
       "exports": [
@@ -14509,22 +14535,39 @@
     {
       "name": "Modal",
       "title": null,
-      "description": "Exposes the native React Native Modal without Surface-owned presentation behavior.",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
       "isReadme": false,
       "see": [],
       "security": [],
-      "kind": "value",
+      "kind": "function",
       "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 4,
-        "column": 14
+        "line": 13,
+        "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
-      "signatures": [],
+      "relatedSymbols": [
+        "ModalProps",
+        "ViewProps"
+      ],
+      "signatures": [
+        {
+          "label": "({\n  backdropColor,\n  ...props\n}: Omit<import(\"react-native\").ModalProps, \"backdropColor\"> & { backdropColor?: import(\"react-native\").ModalProps[\"backdropColor\"] | import(\"@ankhorage/contracts\").ThemeColorSwatchReference; } & Pick<Omit<Readonly<{ ref?: React.Ref<import(\"react-native\").ModalInstance> | undefined; }>, keyof import(\"react-native\").ViewProps | keyof import(\"react-native\").ModalPropsIOS | keyof import(\"react-native\").ModalPropsAndroid | keyof import(\"react-native\").ModalBaseProps> & Omit<import(\"react-native\").ModalProps, never>, \"ref\">) => import(\"react\").JSX.Element",
+          "parameters": [
+            {
+              "name": "{\n  backdropColor,\n  ...props\n}",
+              "type": "Omit<import(\"react-native\").ModalProps, \"backdropColor\"> & { backdropColor?: import(\"react-native\").ModalProps[\"backdropColor\"] | import(\"@ankhorage/contracts\").ThemeColorSwatchReference; } & Pick<Omit<Readonly<{ ref?: React.Ref<import(\"react-native\").ModalInstance> | undefined; }>, keyof import(\"react-native\").ViewProps | keyof import(\"react-native\").ModalPropsIOS | keyof import(\"react-native\").ModalPropsAndroid | keyof import(\"react-native\").ModalBaseProps> & Omit<import(\"react-native\").ModalProps, never>, \"ref\">",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "import(\"react\").JSX.Element",
+          "returnDescription": null
+        }
+      ],
       "members": [],
       "structuredRows": []
     },
@@ -14536,10 +14579,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts",
+      "modulePath": "src/types/modal.ts",
       "sourceLocation": {
-        "filePath": "node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts",
-        "line": 134,
+        "filePath": "src/types/modal.ts",
+        "line": 6,
         "column": 1
       },
       "exportPaths": [
@@ -31174,15 +31217,15 @@
     },
     {
       "name": "Modal",
-      "description": "Exposes the native React Native Modal without Surface-owned presentation behavior.",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 4,
-        "column": 14
+        "line": 13,
+        "column": 1
       },
       "exportPaths": [
         "src/index.ts"
@@ -31190,7 +31233,7 @@
       "props": [
         {
           "name": "accessibilityActions",
-          "type": "readonly Readonly<{ name: AccessibilityActionName | string; label?: string | undefined; }>[] | undefined",
+          "type": "ReadonlyArray<AccessibilityActionInfo> | undefined",
           "required": false,
           "description": null
         },
@@ -31220,7 +31263,7 @@
         },
         {
           "name": "accessibilityLabelledBy",
-          "type": "string | string[] | undefined",
+          "type": "(string | undefined) | (Array<string> | undefined) | undefined",
           "required": false,
           "description": null
         },
@@ -31238,7 +31281,7 @@
         },
         {
           "name": "accessibilityLiveRegion",
-          "type": "\"none\" | \"polite\" | \"assertive\" | undefined",
+          "type": "(\"none\" | \"polite\" | \"assertive\") | undefined",
           "required": false,
           "description": null
         },
@@ -31250,7 +31293,7 @@
         },
         {
           "name": "accessibilityRole",
-          "type": "string | undefined",
+          "type": "AccessibilityRole | undefined",
           "required": false,
           "description": null
         },
@@ -31268,7 +31311,7 @@
         },
         {
           "name": "accessibilityValue",
-          "type": "Readonly<{ min?: number | undefined; max?: number | undefined; now?: number | undefined; text?: string | undefined; }> | undefined",
+          "type": "AccessibilityValue | undefined",
           "required": false,
           "description": null
         },
@@ -31292,7 +31335,7 @@
         },
         {
           "name": "animationType",
-          "type": "\"none\" | \"slide\" | \"fade\" | undefined",
+          "type": "(\"none\" | \"slide\" | \"fade\") | undefined",
           "required": false,
           "description": null
         },
@@ -31304,7 +31347,7 @@
         },
         {
           "name": "aria-checked",
-          "type": "boolean | \"mixed\" | undefined",
+          "type": "(boolean | undefined) | \"mixed\" | undefined",
           "required": false,
           "description": null
         },
@@ -31340,7 +31383,7 @@
         },
         {
           "name": "aria-live",
-          "type": "\"polite\" | \"assertive\" | \"off\" | undefined",
+          "type": "(\"polite\" | \"assertive\" | \"off\") | undefined",
           "required": false,
           "description": null
         },
@@ -31358,37 +31401,37 @@
         },
         {
           "name": "aria-valuemax",
-          "type": "number | undefined",
+          "type": "AccessibilityValue[\"max\"] | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "aria-valuemin",
-          "type": "number | undefined",
+          "type": "AccessibilityValue[\"min\"] | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "aria-valuenow",
-          "type": "number | undefined",
+          "type": "AccessibilityValue[\"now\"] | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "aria-valuetext",
-          "type": "string | undefined",
+          "type": "AccessibilityValue[\"text\"] | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "backdropColor",
-          "type": "import(\"../StyleSheet/StyleSheetTypes\").____ColorValue_Internal | undefined",
+          "type": "ReactNativeModalProps['backdropColor'] | ThemeColorSwatchReference | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "children",
-          "type": "React.ReactNode",
+          "type": "React.ReactNode | undefined",
           "required": false,
           "description": null
         },
@@ -31406,7 +31449,7 @@
         },
         {
           "name": "experimental_accessibilityOrder",
-          "type": "string[] | undefined",
+          "type": "Array<string> | undefined",
           "required": false,
           "description": null
         },
@@ -31430,7 +31473,7 @@
         },
         {
           "name": "hitSlop",
-          "type": "import(\"../../StyleSheet/Rect\").RectOrSize | undefined",
+          "type": "EdgeInsetsOrSizeProp | undefined",
           "required": false,
           "description": null
         },
@@ -31442,13 +31485,13 @@
         },
         {
           "name": "importantForAccessibility",
-          "type": "\"auto\" | \"yes\" | \"no\" | \"no-hide-descendants\" | undefined",
+          "type": "(\"auto\" | \"yes\" | \"no\" | \"no-hide-descendants\") | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "modalRef",
-          "type": "React.Ref<import(\"../../src/private/webapis/dom/nodes/ReactNativeElement\").default> | undefined",
+          "type": "React.Ref<ModalInstance> | undefined",
           "required": false,
           "description": null
         },
@@ -31658,7 +31701,7 @@
         },
         {
           "name": "onOrientationChange",
-          "type": "DirectEventHandler<Readonly<{ orientation: \"portrait\" | \"landscape\"; }>> | undefined",
+          "type": "DirectEventHandler<OrientationChangeEvent> | undefined",
           "required": false,
           "description": null
         },
@@ -31880,19 +31923,19 @@
         },
         {
           "name": "pointerEvents",
-          "type": "\"none\" | \"auto\" | \"box-none\" | \"box-only\" | undefined",
+          "type": "(\"auto\" | \"box-none\" | \"box-only\" | \"none\") | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "presentationStyle",
-          "type": "\"fullScreen\" | \"pageSheet\" | \"formSheet\" | \"overFullScreen\" | undefined",
+          "type": "(\"fullScreen\" | \"pageSheet\" | \"formSheet\" | \"overFullScreen\") | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "ref",
-          "type": "React.Ref<import(\"../../src/private/webapis/dom/nodes/ReactNativeElement\").default> | undefined",
+          "type": "React.Ref<ModalInstance> | undefined",
           "required": false,
           "description": null
         },
@@ -31934,13 +31977,13 @@
         },
         {
           "name": "style",
-          "type": "import(\"../../StyleSheet/StyleSheetTypes\").____ViewStyleProp_Internal | undefined",
+          "type": "ViewStyleProp | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "supportedOrientations",
-          "type": "readonly (\"portrait\" | \"portrait-upside-down\" | \"landscape\" | \"landscape-left\" | \"landscape-right\")[] | undefined",
+          "type": "ReadonlyArray<\"portrait\" | \"portrait-upside-down\" | \"landscape\" | \"landscape-left\" | \"landscape-right\"> | undefined",
           "required": false,
           "description": null
         },
@@ -39787,6 +39830,61 @@
       }
     },
     {
+      "name": "RecordingModal",
+      "description": "Record the props React Native Modal receives.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderModal",
+      "description": "Render one Modal and return the props it delegated.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "onOrientationChange",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "line": 53,
+        "column": 9
+      }
+    },
+    {
+      "name": "paint",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "line": 88,
+        "column": 9
+      }
+    },
+    {
+      "name": "Modal",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
       "name": "PopoverMenu",
       "description": "Presents an anchored action menu using the shared Popover capability.",
       "see": [],
@@ -41899,13 +41997,24 @@
       }
     },
     {
+      "name": "hasSwatchReferenceShape",
+      "description": "Decide whether a color input is structured as a swatch reference rather than a scalar color or a\nresponsive record. It selects the resolution path only, so that an invalid step or alpha reaches\nthe paint resolver and fails there instead of being read as something else.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/hasSwatchReferenceShape.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
       "name": "isSwatchReference",
-      "description": "Distinguish a structured swatch reference from scalar colors and responsive records.",
+      "description": "Check whether a value is a well-formed theme swatch reference: a color name, a canonical swatch\nstep and an optional alpha from 0 through 1. Whether the active theme defines the named swatch is\ndecided when the reference is resolved.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/isSwatchReference.ts",
-        "line": 5,
+        "line": 11,
         "column": 1
       }
     },
@@ -42354,6 +42463,14 @@
       "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx",
       "symbolName": "ListItem",
       "description": "Renders a static or interactive list item with shared row geometry and interaction states.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "Modal",
+      "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx",
+      "symbolName": "Modal",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
       "isReadme": false
     },
     {
@@ -43749,6 +43866,21 @@
         "sourcePath": "src/types/typography.ts"
       },
       {
+        "fromPath": "src/utils/isSwatchReference.test.ts",
+        "toPath": "src/features/theme/public.ts",
+        "sourcePath": "src/utils/isSwatchReference.test.ts"
+      },
+      {
+        "fromPath": "src/utils/isSwatchReference.test.ts",
+        "toPath": "src/types/surfaceColor.ts",
+        "sourcePath": "src/utils/isSwatchReference.test.ts"
+      },
+      {
+        "fromPath": "src/utils/isSwatchReference.ts",
+        "toPath": "src/utils/hasSwatchReferenceShape.ts",
+        "sourcePath": "src/utils/isSwatchReference.ts"
+      },
+      {
         "fromPath": "src/utils/resolveColorPaint.test.ts",
         "toPath": "src/core/responsive/resolve.ts",
         "sourcePath": "src/utils/resolveColorPaint.test.ts"
@@ -43795,7 +43927,7 @@
       },
       {
         "fromPath": "src/utils/resolveColorPaint.ts",
-        "toPath": "src/utils/isSwatchReference.ts",
+        "toPath": "src/utils/hasSwatchReferenceShape.ts",
         "sourcePath": "src/utils/resolveColorPaint.ts"
       },
       {
@@ -43940,7 +44072,7 @@
       },
       {
         "fromPath": "src/core/responsive/resolve.ts",
-        "toPath": "src/utils/isSwatchReference.ts",
+        "toPath": "src/utils/hasSwatchReferenceShape.ts",
         "sourcePath": "src/core/responsive/resolve.ts"
       },
       {
@@ -44440,6 +44572,11 @@
       },
       {
         "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/utils/isSwatchReference.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
         "toPath": "src/features/theme/application/use-cases/createTheme.ts",
         "sourcePath": "src/features/theme/public.ts"
       },
@@ -44915,7 +45052,7 @@
       },
       {
         "fromPath": "src/internal/resolvers/resolveSurfaceColor.ts",
-        "toPath": "src/utils/isSwatchReference.ts",
+        "toPath": "src/utils/hasSwatchReferenceShape.ts",
         "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
       },
       {
@@ -44980,7 +45117,7 @@
       },
       {
         "fromPath": "src/internal/resolvers/resolveTextColor.ts",
-        "toPath": "src/utils/isSwatchReference.ts",
+        "toPath": "src/utils/hasSwatchReferenceShape.ts",
         "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
       },
       {
@@ -45590,7 +45727,7 @@
       },
       {
         "fromPath": "src/features/theme/utils/mergeThemeConfig.ts",
-        "toPath": "src/utils/isSwatchReference.ts",
+        "toPath": "src/utils/hasSwatchReferenceShape.ts",
         "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
       },
       {
@@ -46375,8 +46512,33 @@
       },
       {
         "fromPath": "src/features/modal/adapters/inbound/Modal.test.tsx",
-        "toPath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "toPath": "src/features/theme/application/use-cases/createTheme.ts",
         "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
+      },
+      {
+        "fromPath": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
+      },
+      {
+        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "toPath": "src/types/modal.ts",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "toPath": "src/utils/hasSwatchReferenceShape.ts",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "toPath": "src/utils/resolveSwatchPaint.ts",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "toPath": "src/features/theme/adapters/inbound/useTheme.ts",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
       },
       {
         "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
@@ -47584,9 +47746,57 @@
         "sourcePath": "src/types/surfaceColor.test.ts"
       },
       {
-        "fromSymbol": "isSwatchReference",
+        "fromSymbol": "hasSwatchReferenceShape",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
+        "sourcePath": "src/utils/hasSwatchReferenceShape.ts"
+      },
+      {
+        "fromSymbol": "src/utils/isSwatchReference.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/utils/isSwatchReference.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/isSwatchReference.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/utils/isSwatchReference.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/isSwatchReference.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/utils/isSwatchReference.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/isSwatchReference.test.ts",
+        "toSymbol": "isSwatchReference",
+        "callExpression": "isSwatchReference",
+        "sourcePath": "src/utils/isSwatchReference.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/isSwatchReference.test.ts",
+        "toSymbol": "resolveTextColor",
+        "callExpression": "resolveTextColor",
+        "sourcePath": "src/utils/isSwatchReference.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/isSwatchReference.test.ts",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/utils/isSwatchReference.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/isSwatchReference.test.ts",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/utils/isSwatchReference.test.ts"
+      },
+      {
+        "fromSymbol": "isSwatchReference",
+        "toSymbol": "hasSwatchReferenceShape",
+        "callExpression": "hasSwatchReferenceShape",
         "sourcePath": "src/utils/isSwatchReference.ts"
       },
       {
@@ -47651,8 +47861,8 @@
       },
       {
         "fromSymbol": "resolveColorPaint",
-        "toSymbol": "isSwatchReference",
-        "callExpression": "isSwatchReference",
+        "toSymbol": "hasSwatchReferenceShape",
+        "callExpression": "hasSwatchReferenceShape",
         "sourcePath": "src/utils/resolveColorPaint.ts"
       },
       {
@@ -47891,8 +48101,8 @@
       },
       {
         "fromSymbol": "isResponsiveRecord",
-        "toSymbol": "isSwatchReference",
-        "callExpression": "isSwatchReference",
+        "toSymbol": "hasSwatchReferenceShape",
+        "callExpression": "hasSwatchReferenceShape",
         "sourcePath": "src/core/responsive/resolve.ts"
       },
       {
@@ -48139,6 +48349,12 @@
         "fromSymbol": "src/features/theme/public.test.ts",
         "toSymbol": "resolveTextColor",
         "callExpression": "resolveTextColor",
+        "sourcePath": "src/features/theme/public.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/public.test.ts",
+        "toSymbol": "isSwatchReference",
+        "callExpression": "isSwatchReference",
         "sourcePath": "src/features/theme/public.test.ts"
       },
       {
@@ -48851,8 +49067,8 @@
       },
       {
         "fromSymbol": "resolveSurfaceColor",
-        "toSymbol": "isSwatchReference",
-        "callExpression": "isSwatchReference",
+        "toSymbol": "hasSwatchReferenceShape",
+        "callExpression": "hasSwatchReferenceShape",
         "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
       },
       {
@@ -48947,8 +49163,8 @@
       },
       {
         "fromSymbol": "resolveTextColor",
-        "toSymbol": "isSwatchReference",
-        "callExpression": "isSwatchReference",
+        "toSymbol": "hasSwatchReferenceShape",
+        "callExpression": "hasSwatchReferenceShape",
         "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
       },
       {
@@ -50477,8 +50693,8 @@
       },
       {
         "fromSymbol": "replaceSwatchReferences",
-        "toSymbol": "isSwatchReference",
-        "callExpression": "isSwatchReference",
+        "toSymbol": "hasSwatchReferenceShape",
+        "callExpression": "hasSwatchReferenceShape",
         "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
       },
       {
@@ -50489,8 +50705,8 @@
       },
       {
         "fromSymbol": "src/features/theme/utils/mergeThemeConfig.ts",
-        "toSymbol": "isSwatchReference",
-        "callExpression": "isSwatchReference",
+        "toSymbol": "hasSwatchReferenceShape",
+        "callExpression": "hasSwatchReferenceShape",
         "sourcePath": "src/features/theme/utils/mergeThemeConfig.ts"
       },
       {
@@ -51611,6 +51827,18 @@
       },
       {
         "fromSymbol": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "toSymbol": "afterAll",
+        "callExpression": "afterAll",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
+      },
+      {
+        "fromSymbol": "renderModal",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/modal/adapters/inbound/Modal.test.tsx",
         "toSymbol": "test",
         "callExpression": "test",
         "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
@@ -51620,6 +51848,48 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "toSymbol": "renderModal",
+        "callExpression": "renderModal",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
+      },
+      {
+        "fromSymbol": "paint",
+        "toSymbol": "renderModal",
+        "callExpression": "renderModal",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/modal/adapters/inbound/Modal.test.tsx",
+        "toSymbol": "paint",
+        "callExpression": "paint",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.test.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toSymbol": "hasSwatchReferenceShape",
+        "callExpression": "hasSwatchReferenceShape",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toSymbol": "resolveSwatchPaint",
+        "callExpression": "resolveSwatchPaint",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
       },
       {
         "fromSymbol": "Popover",
@@ -54880,6 +55150,66 @@
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
       },
       {
+        "fromSymbol": "Modal",
+        "toType": "ModalBaseProps",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "ModalInstance",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "ModalProps",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "ModalPropsAndroid",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "ModalPropsIOS",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "Omit",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "Pick",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "React",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "Readonly",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "Ref",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "ThemeColorSwatchReference",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
+        "toType": "ViewProps",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
         "fromSymbol": "PopoverMenuAction",
         "toType": "PopoverMenuActionIntent",
         "sourcePath": "src/types/popoverMenu.ts"
@@ -55960,6 +56290,12 @@
         "toComponent": "View",
         "jsxElement": "<View testID={testID}>",
         "sourcePath": "src/features/list/adapters/inbound/List.tsx"
+      },
+      {
+        "fromComponent": "Modal",
+        "toComponent": "ReactNativeModal",
+        "jsxElement": "<ReactNativeModal {...props} {...(paint === undefined ? {} : { backdropColor: paint })} />",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
       },
       {
         "fromComponent": "Popover",

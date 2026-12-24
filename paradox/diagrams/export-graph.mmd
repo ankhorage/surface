@@ -387,6 +387,8 @@ graph LR
   module_src_use_theme_ts["src/use-theme.ts"]
   module_src_use_toast_ts["src/use-toast.ts"]
   module_src_utils_formatPaint_ts["src/utils/formatPaint.ts"]
+  module_src_utils_hasSwatchReferenceShape_ts["src/utils/hasSwatchReferenceShape.ts"]
+  module_src_utils_isSwatchReference_test_ts["src/utils/isSwatchReference.test.ts"]
   module_src_utils_isSwatchReference_ts["src/utils/isSwatchReference.ts"]
   module_src_utils_isTranslucentPaint_ts["src/utils/isTranslucentPaint.ts"]
   module_src_utils_resolveColorPaint_test_ts["src/utils/resolveColorPaint.test.ts"]
@@ -636,8 +638,10 @@ graph LR
   module_src_types_list_ts --> export_ListProps
   export_Modal["Modal"]
   module_src_features_modal_adapters_inbound_Modal_tsx --> export_Modal
+  export_Modal -.-> export_ModalProps
+  export_Modal -.-> export_ViewProps
   export_ModalProps["ModalProps"]
-  module_node_modules_react_native_types_generated_Libraries_Modal_Modal_d_ts --> export_ModalProps
+  module_src_types_modal_ts --> export_ModalProps
   export_NeutralSemantics["NeutralSemantics"]
   module_src_types_theme_ts --> export_NeutralSemantics
   export_Popover["Popover"]

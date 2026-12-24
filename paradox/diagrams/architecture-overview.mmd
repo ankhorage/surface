@@ -81,7 +81,7 @@ graph TD
   package__ankhorage_surface -.-> module_src_core_responsive_resolve_ts
   module_src_core_responsive_resolve_ts --> module_src_core_responsive_breakpoints_ts
   module_src_core_responsive_resolve_ts --> module_src_core_responsive_types_ts
-  module_src_core_responsive_resolve_ts --> module_src_utils_isSwatchReference_ts
+  module_src_core_responsive_resolve_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_core_responsive_ResponsiveContext_ts["src/core/responsive/ResponsiveContext.ts"]
   package__ankhorage_surface -.-> module_src_core_responsive_ResponsiveContext_ts
   module_src_core_responsive_ResponsiveContext_ts --> module_src_core_responsive_types_ts
@@ -572,10 +572,15 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_list_public_ts
   module_src_features_modal_adapters_inbound_Modal_test_tsx["src/features/modal/adapters/inbound/Modal.test.tsx"]
   package__ankhorage_surface -.-> module_src_features_modal_adapters_inbound_Modal_test_tsx
-  module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_features_modal_adapters_inbound_Modal_tsx
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_features_theme_runtime_ts
   module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_types_modal_ts
   module_src_features_modal_adapters_inbound_Modal_tsx["src/features/modal/adapters/inbound/Modal.tsx"]
   package__ankhorage_surface -.-> module_src_features_modal_adapters_inbound_Modal_tsx
+  module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_features_theme_adapters_inbound_useTheme_ts
+  module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_types_modal_ts
+  module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_utils_hasSwatchReferenceShape_ts
+  module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_utils_resolveSwatchPaint_ts
   module_src_features_modal_public_ts["src/features/modal/public.ts"]
   package__ankhorage_surface -.-> module_src_features_modal_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx["src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"]
@@ -868,7 +873,7 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_theme_runtime_ts
   module_src_features_theme_utils_mergeThemeConfig_ts["src/features/theme/utils/mergeThemeConfig.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_utils_mergeThemeConfig_ts
-  module_src_features_theme_utils_mergeThemeConfig_ts --> module_src_utils_isSwatchReference_ts
+  module_src_features_theme_utils_mergeThemeConfig_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_features_theme_utils_resolveGlobalTokens_ts["src/features/theme/utils/resolveGlobalTokens.ts"]
   package__ankhorage_surface -.-> module_src_features_theme_utils_resolveGlobalTokens_ts
   module_src_features_theme_utils_resolveGlobalTokens_ts --> module_src_features_theme_constants_ts
@@ -1125,7 +1130,7 @@ graph TD
   module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_internal_resolvers_resolveSwatchRole_ts
   module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_types_surfaceColor_ts
   module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_types_theme_ts
-  module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_utils_isSwatchReference_ts
+  module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_internal_resolvers_resolveSwatchRole_ts["src/internal/resolvers/resolveSwatchRole.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveSwatchRole_ts
   module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_features_theme_constants_ts
@@ -1144,7 +1149,7 @@ graph TD
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_types_surfaceColor_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_types_theme_ts
-  module_src_internal_resolvers_resolveTextColor_ts --> module_src_utils_isSwatchReference_ts
+  module_src_internal_resolvers_resolveTextColor_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_utils_resolveSwatchPaint_ts
   module_src_internal_resolvers_resolveTextStyles_test_ts["src/internal/resolvers/resolveTextStyles.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveTextStyles_test_ts
@@ -1377,8 +1382,15 @@ graph TD
   package__ankhorage_surface -.-> module_src_use_toast_ts
   module_src_utils_formatPaint_ts["src/utils/formatPaint.ts"]
   package__ankhorage_surface -.-> module_src_utils_formatPaint_ts
+  module_src_utils_hasSwatchReferenceShape_ts["src/utils/hasSwatchReferenceShape.ts"]
+  package__ankhorage_surface -.-> module_src_utils_hasSwatchReferenceShape_ts
+  module_src_utils_isSwatchReference_test_ts["src/utils/isSwatchReference.test.ts"]
+  package__ankhorage_surface -.-> module_src_utils_isSwatchReference_test_ts
+  module_src_utils_isSwatchReference_test_ts --> module_src_features_theme_public_ts
+  module_src_utils_isSwatchReference_test_ts --> module_src_types_surfaceColor_ts
   module_src_utils_isSwatchReference_ts["src/utils/isSwatchReference.ts"]
   package__ankhorage_surface -.-> module_src_utils_isSwatchReference_ts
+  module_src_utils_isSwatchReference_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_utils_isTranslucentPaint_ts["src/utils/isTranslucentPaint.ts"]
   package__ankhorage_surface -.-> module_src_utils_isTranslucentPaint_ts
   module_src_utils_resolveColorPaint_test_ts["src/utils/resolveColorPaint.test.ts"]
@@ -1394,7 +1406,7 @@ graph TD
   module_src_utils_resolveColorPaint_ts --> module_src_features_theme_utils_resolveToken_ts
   module_src_utils_resolveColorPaint_ts --> module_src_types_layout_ts
   module_src_utils_resolveColorPaint_ts --> module_src_types_theme_ts
-  module_src_utils_resolveColorPaint_ts --> module_src_utils_isSwatchReference_ts
+  module_src_utils_resolveColorPaint_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_utils_resolveColorPaint_ts --> module_src_utils_resolveSwatchPaint_ts
   module_src_utils_resolveEffectiveColor_ts["src/utils/resolveEffectiveColor.ts"]
   package__ankhorage_surface -.-> module_src_utils_resolveEffectiveColor_ts

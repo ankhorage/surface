@@ -1360,58 +1360,59 @@ Export paths: `src/index.ts`
 
 ## Modal
 
-Source: `src/features/modal/adapters/inbound/Modal.tsx:4:14`
+Source: `src/features/modal/adapters/inbound/Modal.tsx:13:1`
 
-Exposes the native React Native Modal without Surface-owned presentation behavior.
+React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.
+Every other prop, including `ref`, reaches React Native unchanged.
 
 Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| accessibilityActions | `readonly Readonly<{ name: AccessibilityActionName \| string; label?: string \| undefined; }>[] \| undefined` | no | — |  |
+| accessibilityActions | `ReadonlyArray<AccessibilityActionInfo> \| undefined` | no | — |  |
 | accessibilityElementsHidden | `boolean \| undefined` | no | — |  |
 | accessibilityHint | `string \| undefined` | no | — |  |
 | accessibilityIgnoresInvertColors | `boolean \| undefined` | no | — |  |
 | accessibilityLabel | `string \| undefined` | no | — |  |
-| accessibilityLabelledBy | `string \| string[] \| undefined` | no | — |  |
+| accessibilityLabelledBy | `(string \| undefined) \| (Array<string> \| undefined) \| undefined` | no | — |  |
 | accessibilityLanguage | `string \| undefined` | no | — |  |
 | accessibilityLargeContentTitle | `string \| undefined` | no | — |  |
-| accessibilityLiveRegion | `"none" \| "polite" \| "assertive" \| undefined` | no | — |  |
+| accessibilityLiveRegion | `("none" \| "polite" \| "assertive") \| undefined` | no | — |  |
 | accessibilityRespondsToUserInteraction | `boolean \| undefined` | no | — |  |
-| accessibilityRole | `string \| undefined` | no | — |  |
+| accessibilityRole | `AccessibilityRole \| undefined` | no | — |  |
 | accessibilityShowsLargeContentViewer | `boolean \| undefined` | no | — |  |
 | accessibilityState | `AccessibilityState \| undefined` | no | — |  |
-| accessibilityValue | `Readonly<{ min?: number \| undefined; max?: number \| undefined; now?: number \| undefined; text?: string \| undefined; }> \| undefined` | no | — |  |
+| accessibilityValue | `AccessibilityValue \| undefined` | no | — |  |
 | accessibilityViewIsModal | `boolean \| undefined` | no | — |  |
 | accessible | `boolean \| undefined` | no | — |  |
 | allowSwipeDismissal | `boolean \| undefined` | no | — |  |
-| animationType | `"none" \| "slide" \| "fade" \| undefined` | no | — |  |
+| animationType | `("none" \| "slide" \| "fade") \| undefined` | no | — |  |
 | aria-busy | `boolean \| undefined` | no | — |  |
-| aria-checked | `boolean \| "mixed" \| undefined` | no | — |  |
+| aria-checked | `(boolean \| undefined) \| "mixed" \| undefined` | no | — |  |
 | aria-disabled | `boolean \| undefined` | no | — |  |
 | aria-expanded | `boolean \| undefined` | no | — |  |
 | aria-hidden | `boolean \| undefined` | no | — |  |
 | aria-label | `string \| undefined` | no | — |  |
 | aria-labelledby | `string \| undefined` | no | — |  |
-| aria-live | `"polite" \| "assertive" \| "off" \| undefined` | no | — |  |
+| aria-live | `("polite" \| "assertive" \| "off") \| undefined` | no | — |  |
 | aria-modal | `boolean \| undefined` | no | — |  |
 | aria-selected | `boolean \| undefined` | no | — |  |
-| aria-valuemax | `number \| undefined` | no | — |  |
-| aria-valuemin | `number \| undefined` | no | — |  |
-| aria-valuenow | `number \| undefined` | no | — |  |
-| aria-valuetext | `string \| undefined` | no | — |  |
-| backdropColor | `import("../StyleSheet/StyleSheetTypes").____ColorValue_Internal \| undefined` | no | — |  |
-| children | `React.ReactNode` | no | — |  |
+| aria-valuemax | `AccessibilityValue["max"] \| undefined` | no | — |  |
+| aria-valuemin | `AccessibilityValue["min"] \| undefined` | no | — |  |
+| aria-valuenow | `AccessibilityValue["now"] \| undefined` | no | — |  |
+| aria-valuetext | `AccessibilityValue["text"] \| undefined` | no | — |  |
+| backdropColor | `ReactNativeModalProps['backdropColor'] \| ThemeColorSwatchReference \| undefined` | no | — |  |
+| children | `React.ReactNode \| undefined` | no | — |  |
 | collapsable | `boolean \| undefined` | no | — |  |
 | collapsableChildren | `boolean \| undefined` | no | — |  |
-| experimental_accessibilityOrder | `string[] \| undefined` | no | — |  |
+| experimental_accessibilityOrder | `Array<string> \| undefined` | no | — |  |
 | focusable | `boolean \| undefined` | no | — |  |
 | hardwareAccelerated | `boolean \| undefined` | no | — |  |
 | hasTVPreferredFocus | `boolean \| undefined` | no | — |  |
-| hitSlop | `import("../../StyleSheet/Rect").RectOrSize \| undefined` | no | — |  |
+| hitSlop | `EdgeInsetsOrSizeProp \| undefined` | no | — |  |
 | id | `string \| undefined` | no | — |  |
-| importantForAccessibility | `"auto" \| "yes" \| "no" \| "no-hide-descendants" \| undefined` | no | — |  |
-| modalRef | `React.Ref<import("../../src/private/webapis/dom/nodes/ReactNativeElement").default> \| undefined` | no | — |  |
+| importantForAccessibility | `("auto" \| "yes" \| "no" \| "no-hide-descendants") \| undefined` | no | — |  |
+| modalRef | `React.Ref<ModalInstance> \| undefined` | no | — |  |
 | nativeBackgroundAndroid | `AndroidDrawable \| undefined` | no | — |  |
 | nativeForegroundAndroid | `AndroidDrawable \| undefined` | no | — |  |
 | nativeID | `string \| undefined` | no | — |  |
@@ -1446,7 +1447,7 @@ Export paths: `src/index.ts`
 | onMouseLeave | `((event: MouseEvent) => void) \| undefined` | no | — |  |
 | onMoveShouldSetResponder | `((e: GestureResponderEvent) => boolean) \| undefined` | no | — |  |
 | onMoveShouldSetResponderCapture | `((e: GestureResponderEvent) => boolean) \| undefined` | no | — |  |
-| onOrientationChange | `DirectEventHandler<Readonly<{ orientation: "portrait" \| "landscape"; }>> \| undefined` | no | — |  |
+| onOrientationChange | `DirectEventHandler<OrientationChangeEvent> \| undefined` | no | — |  |
 | onPointerCancel | `((e: PointerEvent) => void) \| undefined` | no | — |  |
 | onPointerCancelCapture | `((e: PointerEvent) => void) \| undefined` | no | — |  |
 | onPointerDown | `((e: PointerEvent) => void) \| undefined` | no | — |  |
@@ -1483,17 +1484,17 @@ Export paths: `src/index.ts`
 | onTouchMoveCapture | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
 | onTouchStart | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
 | onTouchStartCapture | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
-| pointerEvents | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no | — |  |
-| presentationStyle | `"fullScreen" \| "pageSheet" \| "formSheet" \| "overFullScreen" \| undefined` | no | — |  |
-| ref | `React.Ref<import("../../src/private/webapis/dom/nodes/ReactNativeElement").default> \| undefined` | no | — |  |
+| pointerEvents | `("auto" \| "box-none" \| "box-only" \| "none") \| undefined` | no | — |  |
+| presentationStyle | `("fullScreen" \| "pageSheet" \| "formSheet" \| "overFullScreen") \| undefined` | no | — |  |
+| ref | `React.Ref<ModalInstance> \| undefined` | no | — |  |
 | removeClippedSubviews | `boolean \| undefined` | no | — |  |
 | renderToHardwareTextureAndroid | `boolean \| undefined` | no | — |  |
 | role | `Role \| undefined` | no | — |  |
 | screenReaderFocusable | `boolean \| undefined` | no | — |  |
 | shouldRasterizeIOS | `boolean \| undefined` | no | — |  |
 | statusBarTranslucent | `boolean \| undefined` | no | — |  |
-| style | `import("../../StyleSheet/StyleSheetTypes").____ViewStyleProp_Internal \| undefined` | no | — |  |
-| supportedOrientations | `readonly ("portrait" \| "portrait-upside-down" \| "landscape" \| "landscape-left" \| "landscape-right")[] \| undefined` | no | — |  |
+| style | `ViewStyleProp \| undefined` | no | — |  |
+| supportedOrientations | `ReadonlyArray<"portrait" \| "portrait-upside-down" \| "landscape" \| "landscape-left" \| "landscape-right"> \| undefined` | no | — |  |
 | tabIndex | `0 \| -1 \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | transparent | `boolean \| undefined` | no | — |  |

@@ -1,7 +1,7 @@
 sequenceDiagram
+  participant participant_hasSwatchReferenceShape as hasSwatchReferenceShape
   participant participant_isRecord as isRecord
   participant participant_isResponsiveRecord as isResponsiveRecord
-  participant participant_isSwatchReference as isSwatchReference
   participant participant_resolveResponsive as resolveResponsive
   participant participant_Show as Show
   participant participant_use as use
@@ -12,9 +12,9 @@ sequenceDiagram
   participant_useResponsiveRuntime-->>participant_Show: return
   participant_Show->>participant_resolveResponsive: resolveResponsive()
   participant_resolveResponsive->>participant_isResponsiveRecord: isResponsiveRecord()
-  participant_isResponsiveRecord->>participant_isSwatchReference: isSwatchReference()
-  participant_isSwatchReference->>participant_isRecord: isRecord()
-  participant_isRecord-->>participant_isSwatchReference: return
-  participant_isSwatchReference-->>participant_isResponsiveRecord: return
+  participant_isResponsiveRecord->>participant_hasSwatchReferenceShape: hasSwatchReferenceShape()
+  participant_hasSwatchReferenceShape->>participant_isRecord: isRecord()
+  participant_isRecord-->>participant_hasSwatchReferenceShape: return
+  participant_hasSwatchReferenceShape-->>participant_isResponsiveRecord: return
   participant_isResponsiveRecord-->>participant_resolveResponsive: return
   participant_resolveResponsive-->>participant_Show: return
