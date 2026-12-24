@@ -7,7 +7,7 @@ import {
   resolveSelectionControlNextChecked,
 } from '../../../../../internal/resolvers/index.js';
 import { useControllableState } from '../../../../../internal/useControllableState.js';
-import type { InteractionState } from '../../../../../types/pressable.js';
+import type { InteractionState } from '../../../../../types/interaction.js';
 import type { SwitchProps } from '../../../../../types/switch.js';
 import { View } from '../../../../layout/public.js';
 import { Pressable } from '../../../../pressable/public.js';

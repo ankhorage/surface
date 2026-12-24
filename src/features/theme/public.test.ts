@@ -11,6 +11,24 @@ import {
   type SurfaceTheme,
 } from './public';
 
+describe('public theme module graph', () => {
+  test('keeps React Native out of the public type and runtime graph', () => {
+    const visited = new Set<string>();
+    const specifiers = new Set<string>();
+    const visit = (url: URL): void => {
+      if (visited.has(url.href)) return;
+      visited.add(url.href);
+      for (const [, specifier = ''] of readFileSync(url, 'utf8').matchAll(/from '([^']+)'/g)) {
+        if (specifier.startsWith('.')) visit(new URL(specifier.replace(/(\.js)?$/, '.ts'), url));
+        else specifiers.add(specifier);
+      }
+    };
+    visit(new URL('./public.ts', import.meta.url));
+
+    expect([...specifiers].filter((name) => name.startsWith('react-native'))).toEqual([]);
+  });
+});
+
 describe('public theme subpath', () => {
   test('resolves a complete theme through the pure owner entrypoint', () => {
     const theme: SurfaceTheme = createTheme();

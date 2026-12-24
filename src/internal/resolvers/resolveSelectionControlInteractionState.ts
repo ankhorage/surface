@@ -1,5 +1,5 @@
 import type { ControlSize } from '../../types/control.js';
-import type { InteractionState } from '../../types/pressable.js';
+import type { InteractionState } from '../../types/interaction.js';
 import type { SurfaceColorValue } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
 

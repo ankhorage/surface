@@ -1,4 +1,4 @@
-import type { InteractionState } from '../../types/pressable.js';
+import type { InteractionState } from '../../types/interaction.js';
 
 export function resolveInteractiveState(input: Partial<InteractionState>): InteractionState {
   return {
