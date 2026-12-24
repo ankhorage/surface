@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 16.1.0
+
+### Minor Changes
+
+- aee1f7d: `@ankhorage/surface/theme` now exports `resolveButtonColors`, the resolver Surface buttons use, together with the `ButtonVariant`, `InteractionState` and `ResolvedInteractiveColors` types.
+
 ## 16.0.1
 
 ### Patch Changes

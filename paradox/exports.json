@@ -5608,7 +5608,7 @@
     "modulePath": "src/types/button.ts",
     "sourceLocation": {
       "filePath": "src/types/button.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -5630,7 +5630,7 @@
     "modulePath": "src/types/button.ts",
     "sourceLocation": {
       "filePath": "src/types/button.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -10341,7 +10341,7 @@
     "modulePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
     "sourceLocation": {
       "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -10379,7 +10379,7 @@
     "modulePath": "src/types/pressable.ts",
     "sourceLocation": {
       "filePath": "src/types/pressable.ts",
-      "line": 15,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -10401,7 +10401,7 @@
     "modulePath": "src/types/pressable.ts",
     "sourceLocation": {
       "filePath": "src/types/pressable.ts",
-      "line": 17,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [

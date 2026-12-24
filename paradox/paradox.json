@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v16.0.1",
+      "value": "v16.1.0",
       "color": "cb3837"
     },
     {
@@ -974,6 +974,7 @@
         "src/internal/resolvers/index.ts",
         "src/types/button.ts",
         "src/types/icon.ts",
+        "src/types/interaction.ts",
         "src/types/pressable.ts"
       ],
       "exports": [
@@ -1163,7 +1164,7 @@
         "src/internal/resolvers/index.ts",
         "src/internal/useControllableState.ts",
         "src/types/checkbox.ts",
-        "src/types/pressable.ts",
+        "src/types/interaction.ts",
         "src/types/theme.ts"
       ],
       "exports": [
@@ -1226,7 +1227,7 @@
         "src/features/typography/public.ts",
         "src/internal/resolvers/index.ts",
         "src/internal/useControllableState.ts",
-        "src/types/pressable.ts",
+        "src/types/interaction.ts",
         "src/types/radioButton.ts",
         "src/types/theme.ts"
       ],
@@ -1261,7 +1262,7 @@
         "src/features/typography/public.ts",
         "src/internal/resolvers/index.ts",
         "src/internal/useControllableState.ts",
-        "src/types/pressable.ts",
+        "src/types/interaction.ts",
         "src/types/switch.ts"
       ],
       "exports": [
@@ -1996,6 +1997,7 @@
         "src/features/pressable/domain/resolvePressableFeedback.ts",
         "src/features/theme/runtime.ts",
         "src/internal/resolvers/index.ts",
+        "src/types/interaction.ts",
         "src/types/pressable.ts",
         "src/utils/resolveViewStyles.ts"
       ],
@@ -2545,11 +2547,15 @@
       "exports": [
         "ActionSemantics",
         "BorderSemantics",
+        "ButtonVariant",
         "ContentSemantics",
         "createTheme",
         "FontWeight",
+        "InteractionState",
         "isSwatchReference",
         "NeutralSemantics",
+        "resolveButtonColors",
+        "ResolvedInteractiveColors",
         "resolveSurfaceColor",
         "resolveTextColor",
         "RoleSemantics",
@@ -2567,6 +2573,15 @@
         "ThemeSemantics",
         "ThemeTokens"
       ]
+    },
+    {
+      "path": "src/features/theme/publicButtonColors.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/public.ts",
+        "src/internal/resolvers/resolveInteractiveColors.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/theme/runtime.test.ts",
@@ -3393,8 +3408,8 @@
       "dependencies": [
         "src/internal/resolvers/resolveFieldState.ts",
         "src/internal/resolvers/resolveSurfaceColor.ts",
-        "src/types/button.ts",
-        "src/types/pressable.ts",
+        "src/types/buttonVariant.ts",
+        "src/types/interaction.ts",
         "src/types/surfaceColor.ts",
         "src/types/theme.ts"
       ],
@@ -3416,7 +3431,7 @@
       "path": "src/internal/resolvers/resolveInteractiveState.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/pressable.ts"
+        "src/types/interaction.ts"
       ],
       "exports": [
         "resolveInteractiveState"
@@ -3516,7 +3531,7 @@
         "src/internal/resolvers/resolveIndicatorSize.ts",
         "src/internal/resolvers/resolveSelectionControlColors.ts",
         "src/types/control.ts",
-        "src/types/pressable.ts",
+        "src/types/interaction.ts",
         "src/types/surfaceColor.ts",
         "src/types/theme.ts"
       ],
@@ -4004,7 +4019,7 @@
       "path": "src/types/badge.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/button.ts",
+        "src/types/buttonVariant.ts",
         "src/types/control.ts",
         "src/types/surfaceColor.ts"
       ],
@@ -4034,6 +4049,7 @@
       "path": "src/types/button.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/types/buttonVariant.ts",
         "src/types/control.ts",
         "src/types/icon.ts",
         "src/types/pressable.ts",
@@ -4046,8 +4062,15 @@
         "ButtonLabelWeight",
         "ButtonOrientation",
         "ButtonProps",
-        "ButtonVariant",
         "IconButtonProps"
+      ]
+    },
+    {
+      "path": "src/types/buttonVariant.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ButtonVariant"
       ]
     },
     {
@@ -4129,6 +4152,14 @@
         "ImageFit",
         "ImageProps",
         "SurfaceImageSource"
+      ]
+    },
+    {
+      "path": "src/types/interaction.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "InteractionState"
       ]
     },
     {
@@ -4229,11 +4260,11 @@
       "path": "src/types/pressable.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/types/interaction.ts",
         "src/types/interactionPolicy.ts",
         "src/types/layout.ts"
       ],
       "exports": [
-        "InteractionState",
         "PressableFeedback",
         "PressableProps"
       ]
@@ -10403,7 +10434,7 @@
       "modulePath": "src/types/button.ts",
       "sourceLocation": {
         "filePath": "src/types/button.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -10425,7 +10456,7 @@
       "modulePath": "src/types/button.ts",
       "sourceLocation": {
         "filePath": "src/types/button.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -15136,7 +15167,7 @@
       "modulePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -15174,7 +15205,7 @@
       "modulePath": "src/types/pressable.ts",
       "sourceLocation": {
         "filePath": "src/types/pressable.ts",
-        "line": 15,
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -15196,7 +15227,7 @@
       "modulePath": "src/types/pressable.ts",
       "sourceLocation": {
         "filePath": "src/types/pressable.ts",
-        "line": 17,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -32156,7 +32187,7 @@
       "modulePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -38285,7 +38316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -38296,7 +38327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 42,
+        "line": 43,
         "column": 1
       }
     },
@@ -38307,7 +38338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 60,
+        "line": 61,
         "column": 1
       }
     },
@@ -38318,7 +38349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 68,
+        "line": 69,
         "column": 9
       }
     },
@@ -38329,7 +38360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 106,
+        "line": 107,
         "column": 1
       }
     },
@@ -38340,7 +38371,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 111,
+        "line": 112,
         "column": 1
       }
     },
@@ -38351,7 +38382,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 122,
+        "line": 123,
         "column": 1
       }
     },
@@ -38362,7 +38393,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 127,
+        "line": 128,
         "column": 1
       }
     },
@@ -38373,7 +38404,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 147,
+        "line": 148,
         "column": 1
       }
     },
@@ -40221,7 +40252,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -40232,7 +40263,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 70,
+        "line": 71,
         "column": 1
       }
     },
@@ -40243,7 +40274,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 102,
+        "line": 103,
         "column": 1
       }
     },
@@ -40254,7 +40285,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 117,
+        "line": 118,
         "column": 1
       }
     },
@@ -40265,7 +40296,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 128,
+        "line": 129,
         "column": 1
       }
     },
@@ -40276,7 +40307,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 135,
+        "line": 136,
         "column": 9
       }
     },
@@ -40287,7 +40318,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 144,
+        "line": 145,
         "column": 1
       }
     },
@@ -40298,7 +40329,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 157,
+        "line": 158,
         "column": 1
       }
     },
@@ -40309,7 +40340,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 167,
+        "line": 168,
         "column": 1
       }
     },
@@ -40320,7 +40351,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 197,
+        "line": 198,
         "column": 1
       }
     },
@@ -41161,6 +41192,83 @@
       }
     },
     {
+      "name": "visit",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/public.test.ts",
+        "line": 18,
+        "column": 11
+      }
+    },
+    {
+      "name": "paint",
+      "description": "Paint triple of one button state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/publicButtonColors.test.ts",
+        "line": 29,
+        "column": 7
+      }
+    },
+    {
+      "name": "expectedFilledColors",
+      "description": "List the expected idle, hovered and pressed paints of the filled variants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/publicButtonColors.test.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectedTransparentColors",
+      "description": "List the expected idle, hovered and pressed paints of a transparent variant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/publicButtonColors.test.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectButtonColors",
+      "description": "Assert every variant and interaction state of one theme and color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/publicButtonColors.test.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolve",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/publicButtonColors.test.ts",
+        "line": 75,
+        "column": 11
+      }
+    },
+    {
+      "name": "solid",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/publicButtonColors.test.ts",
+        "line": 106,
+        "column": 11
+      }
+    },
+    {
       "name": "mergeThemeConfig",
       "description": "Merge theme overrides while replacing each swatch reference as one indivisible value.",
       "see": [],
@@ -41745,12 +41853,12 @@
     },
     {
       "name": "resolveButtonColors",
-      "description": null,
+      "description": "Resolve the background, border and content colors of a button for a role, variant and state.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveInteractiveColors.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -41761,7 +41869,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveInteractiveColors.ts",
-        "line": 92,
+        "line": 93,
         "column": 1
       }
     },
@@ -41772,7 +41880,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveInteractiveColors.ts",
-        "line": 101,
+        "line": 102,
         "column": 1
       }
     },
@@ -43612,7 +43720,7 @@
       },
       {
         "fromPath": "src/types/badge.ts",
-        "toPath": "src/types/button.ts",
+        "toPath": "src/types/buttonVariant.ts",
         "sourcePath": "src/types/badge.ts"
       },
       {
@@ -43629,6 +43737,11 @@
         "fromPath": "src/types/button.test.ts",
         "toPath": "src/types/button.ts",
         "sourcePath": "src/types/button.test.ts"
+      },
+      {
+        "fromPath": "src/types/button.ts",
+        "toPath": "src/types/buttonVariant.ts",
+        "sourcePath": "src/types/button.ts"
       },
       {
         "fromPath": "src/types/button.ts",
@@ -43754,6 +43867,11 @@
         "fromPath": "src/types/popoverMenu.ts",
         "toPath": "src/types/popover.ts",
         "sourcePath": "src/types/popoverMenu.ts"
+      },
+      {
+        "fromPath": "src/types/pressable.ts",
+        "toPath": "src/types/interaction.ts",
+        "sourcePath": "src/types/pressable.ts"
       },
       {
         "fromPath": "src/types/pressable.ts",
@@ -44552,12 +44670,27 @@
       },
       {
         "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/internal/resolvers/resolveInteractiveColors.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
         "toPath": "src/internal/resolvers/resolveSurfaceColor.ts",
         "sourcePath": "src/features/theme/public.ts"
       },
       {
         "fromPath": "src/features/theme/public.ts",
         "toPath": "src/internal/resolvers/resolveTextColor.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/types/buttonVariant.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/types/interaction.ts",
         "sourcePath": "src/features/theme/public.ts"
       },
       {
@@ -44579,6 +44712,16 @@
         "fromPath": "src/features/theme/public.ts",
         "toPath": "src/features/theme/application/use-cases/createTheme.ts",
         "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/publicButtonColors.test.ts",
+        "toPath": "src/internal/resolvers/resolveInteractiveColors.ts",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromPath": "src/features/theme/publicButtonColors.test.ts",
+        "toPath": "src/features/theme/public.ts",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
       },
       {
         "fromPath": "src/features/theme/runtime.ts",
@@ -44892,12 +45035,12 @@
       },
       {
         "fromPath": "src/internal/resolvers/resolveInteractiveColors.ts",
-        "toPath": "src/types/button.ts",
+        "toPath": "src/types/buttonVariant.ts",
         "sourcePath": "src/internal/resolvers/resolveInteractiveColors.ts"
       },
       {
         "fromPath": "src/internal/resolvers/resolveInteractiveColors.ts",
-        "toPath": "src/types/pressable.ts",
+        "toPath": "src/types/interaction.ts",
         "sourcePath": "src/internal/resolvers/resolveInteractiveColors.ts"
       },
       {
@@ -44927,7 +45070,7 @@
       },
       {
         "fromPath": "src/internal/resolvers/resolveInteractiveState.ts",
-        "toPath": "src/types/pressable.ts",
+        "toPath": "src/types/interaction.ts",
         "sourcePath": "src/internal/resolvers/resolveInteractiveState.ts"
       },
       {
@@ -45002,7 +45145,7 @@
       },
       {
         "fromPath": "src/internal/resolvers/resolveSelectionControlInteractionState.ts",
-        "toPath": "src/types/pressable.ts",
+        "toPath": "src/types/interaction.ts",
         "sourcePath": "src/internal/resolvers/resolveSelectionControlInteractionState.ts"
       },
       {
@@ -46052,6 +46195,11 @@
       },
       {
         "fromPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "toPath": "src/types/interaction.ts",
+        "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
         "toPath": "src/types/pressable.ts",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
@@ -46642,6 +46790,11 @@
       },
       {
         "fromPath": "src/features/pressable/adapters/inbound/Pressable.tsx",
+        "toPath": "src/types/interaction.ts",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
+      },
+      {
+        "fromPath": "src/features/pressable/adapters/inbound/Pressable.tsx",
         "toPath": "src/types/pressable.ts",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
@@ -47082,7 +47235,7 @@
       },
       {
         "fromPath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "toPath": "src/types/pressable.ts",
+        "toPath": "src/types/interaction.ts",
         "sourcePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx"
       },
       {
@@ -47147,7 +47300,7 @@
       },
       {
         "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
-        "toPath": "src/types/pressable.ts",
+        "toPath": "src/types/interaction.ts",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
@@ -47197,7 +47350,7 @@
       },
       {
         "fromPath": "src/features/form/switch/adapters/inbound/Switch.tsx",
-        "toPath": "src/types/pressable.ts",
+        "toPath": "src/types/interaction.ts",
         "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
       },
       {
@@ -48328,15 +48481,33 @@
         "sourcePath": "src/features/theme/public.test.ts"
       },
       {
+        "fromSymbol": "visit",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "src/features/theme/public.test.ts"
+      },
+      {
+        "fromSymbol": "visit",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/theme/public.test.ts"
+      },
+      {
         "fromSymbol": "src/features/theme/public.test.ts",
-        "toSymbol": "createTheme",
-        "callExpression": "createTheme",
+        "toSymbol": "visit",
+        "callExpression": "visit",
         "sourcePath": "src/features/theme/public.test.ts"
       },
       {
         "fromSymbol": "src/features/theme/public.test.ts",
         "toSymbol": "expect",
         "callExpression": "expect",
+        "sourcePath": "src/features/theme/public.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/public.test.ts",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
         "sourcePath": "src/features/theme/public.test.ts"
       },
       {
@@ -48362,6 +48533,102 @@
         "toSymbol": "readFileSync",
         "callExpression": "readFileSync",
         "sourcePath": "src/features/theme/public.test.ts"
+      },
+      {
+        "fromSymbol": "expectedFilledColors",
+        "toSymbol": "paint",
+        "callExpression": "paint",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "expectedTransparentColors",
+        "toSymbol": "paint",
+        "callExpression": "paint",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "expectButtonColors",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "expectButtonColors",
+        "toSymbol": "expectedFilledColors",
+        "callExpression": "expectedFilledColors",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "expectButtonColors",
+        "toSymbol": "expectedTransparentColors",
+        "callExpression": "expectedTransparentColors",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "resolveButtonColors",
+        "callExpression": "resolveButtonColors",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "expectButtonColors",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "expectButtonColors",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "expectButtonColors",
+        "toSymbol": "paint",
+        "callExpression": "paint",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/publicButtonColors.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/publicButtonColors.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/publicButtonColors.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/publicButtonColors.test.ts",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/publicButtonColors.test.ts",
+        "toSymbol": "expectButtonColors",
+        "callExpression": "expectButtonColors",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "solid",
+        "toSymbol": "resolveButtonColors",
+        "callExpression": "resolveButtonColors",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/publicButtonColors.test.ts",
+        "toSymbol": "solid",
+        "callExpression": "solid",
+        "sourcePath": "src/features/theme/publicButtonColors.test.ts"
       },
       {
         "fromSymbol": "src/features/theme/runtime.test.ts",

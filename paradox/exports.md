@@ -1065,13 +1065,13 @@ Renders the primary Surface action control with semantic visual states.
 
 Kind: `unknown`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:9:1`
+Source: `src/types/button.ts:10:1`
 
 ## ButtonLabelWeight
 
 Kind: `unknown`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:10:1`
+Source: `src/types/button.ts:11:1`
 
 ## ButtonOrientation
 
@@ -2300,7 +2300,7 @@ Source: `src/types/popover.ts:14:1`
 
 Kind: `function`
 Module: `src/features/pressable/adapters/inbound/Pressable.tsx`
-Source: `src/features/pressable/adapters/inbound/Pressable.tsx:19:1`
+Source: `src/features/pressable/adapters/inbound/Pressable.tsx:20:1`
 
 Renders the token-aware Surface adapter for React Native Pressable.
 
@@ -2340,13 +2340,13 @@ Renders the token-aware Surface adapter for React Native Pressable.
 
 Kind: `unknown`
 Module: `src/types/pressable.ts`
-Source: `src/types/pressable.ts:15:1`
+Source: `src/types/pressable.ts:9:1`
 
 ## PressableProps
 
 Kind: `type`
 Module: `src/types/pressable.ts`
-Source: `src/types/pressable.ts:17:1`
+Source: `src/types/pressable.ts:11:1`
 
 ### Members
 

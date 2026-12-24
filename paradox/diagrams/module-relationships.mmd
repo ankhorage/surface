@@ -230,6 +230,7 @@ graph LR
   module_src_features_theme_domain_translucentColors_test_ts["src/features/theme/domain/translucentColors.test.ts"]
   module_src_features_theme_public_test_ts["src/features/theme/public.test.ts"]
   module_src_features_theme_public_ts["src/features/theme/public.ts"]
+  module_src_features_theme_publicButtonColors_test_ts["src/features/theme/publicButtonColors.test.ts"]
   module_src_features_theme_runtime_test_ts["src/features/theme/runtime.test.ts"]
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
   module_src_features_theme_utils_mergeThemeConfig_ts["src/features/theme/utils/mergeThemeConfig.ts"]
@@ -354,6 +355,7 @@ graph LR
   module_src_types_bottomSheet_ts["src/types/bottomSheet.ts"]
   module_src_types_button_test_ts["src/types/button.test.ts"]
   module_src_types_button_ts["src/types/button.ts"]
+  module_src_types_buttonVariant_ts["src/types/buttonVariant.ts"]
   module_src_types_card_ts["src/types/card.ts"]
   module_src_types_checkbox_ts["src/types/checkbox.ts"]
   module_src_types_control_ts["src/types/control.ts"]
@@ -361,6 +363,7 @@ graph LR
   module_src_types_font_ts["src/types/font.ts"]
   module_src_types_icon_ts["src/types/icon.ts"]
   module_src_types_image_ts["src/types/image.ts"]
+  module_src_types_interaction_ts["src/types/interaction.ts"]
   module_src_types_interactionPolicy_test_ts["src/types/interactionPolicy.test.ts"]
   module_src_types_interactionPolicy_ts["src/types/interactionPolicy.ts"]
   module_src_types_keyboard_avoiding_view_ts["src/types/keyboard-avoiding-view.ts"]
@@ -493,6 +496,7 @@ graph LR
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_internal_resolvers_index_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_types_button_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_types_icon_ts
+  module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_types_interaction_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_types_pressable_ts
   module_src_features_button_adapters_inbound_IconButton_tsx --> module_src_features_button_adapters_inbound_ButtonPresentation_tsx
   module_src_features_button_adapters_inbound_IconButton_tsx --> module_src_features_icon_public_ts
@@ -532,7 +536,7 @@ graph LR
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_internal_resolvers_index_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_internal_useControllableState_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_types_checkbox_ts
-  module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_types_pressable_ts
+  module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_types_interaction_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_types_theme_ts
   module_src_features_form_field_adapters_inbound_Field_tsx --> module_src_features_layout_public_ts
   module_src_features_form_field_adapters_inbound_Field_tsx --> module_src_features_typography_public_ts
@@ -546,7 +550,7 @@ graph LR
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_features_typography_public_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_internal_resolvers_index_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_internal_useControllableState_ts
-  module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_types_pressable_ts
+  module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_types_interaction_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_types_radioButton_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_types_theme_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_features_layout_public_ts
@@ -555,7 +559,7 @@ graph LR
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_features_typography_public_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_internal_resolvers_index_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_internal_useControllableState_ts
-  module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_types_pressable_ts
+  module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_types_interaction_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_types_switch_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_form_text_input_utils_resolveTextInputPresentation_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_theme_runtime_ts
@@ -689,6 +693,7 @@ graph LR
   module_src_features_pressable_adapters_inbound_Pressable_tsx --> module_src_features_pressable_domain_resolvePressableFeedback_ts
   module_src_features_pressable_adapters_inbound_Pressable_tsx --> module_src_features_theme_runtime_ts
   module_src_features_pressable_adapters_inbound_Pressable_tsx --> module_src_internal_resolvers_index_ts
+  module_src_features_pressable_adapters_inbound_Pressable_tsx --> module_src_types_interaction_ts
   module_src_features_pressable_adapters_inbound_Pressable_tsx --> module_src_types_pressable_ts
   module_src_features_pressable_adapters_inbound_Pressable_tsx --> module_src_utils_resolveViewStyles_ts
   module_src_features_pressable_domain_resolvePressableFeedback_test_ts --> module_src_features_pressable_domain_resolvePressableFeedback_ts
@@ -807,6 +812,8 @@ graph LR
   module_src_features_theme_domain_translucentColors_test_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
   module_src_features_theme_domain_translucentColors_test_ts --> module_src_utils_resolveSwatch_ts
   module_src_features_theme_public_test_ts --> module_src_features_theme_public_ts
+  module_src_features_theme_publicButtonColors_test_ts --> module_src_features_theme_public_ts
+  module_src_features_theme_publicButtonColors_test_ts --> module_src_internal_resolvers_resolveInteractiveColors_ts
   module_src_features_theme_utils_mergeThemeConfig_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_features_theme_utils_resolveGlobalTokens_ts --> module_src_features_theme_constants_ts
   module_src_features_theme_utils_resolveGlobalTokens_ts --> module_src_features_theme_utils_resolveHeadingTokenOverrides_ts
@@ -890,12 +897,12 @@ graph LR
   module_src_internal_resolvers_resolveInteractiveColors_test_ts --> module_src_internal_resolvers_resolveInteractiveColors_ts
   module_src_internal_resolvers_resolveInteractiveColors_ts --> module_src_internal_resolvers_resolveFieldState_ts
   module_src_internal_resolvers_resolveInteractiveColors_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
-  module_src_internal_resolvers_resolveInteractiveColors_ts --> module_src_types_button_ts
-  module_src_internal_resolvers_resolveInteractiveColors_ts --> module_src_types_pressable_ts
+  module_src_internal_resolvers_resolveInteractiveColors_ts --> module_src_types_buttonVariant_ts
+  module_src_internal_resolvers_resolveInteractiveColors_ts --> module_src_types_interaction_ts
   module_src_internal_resolvers_resolveInteractiveColors_ts --> module_src_types_surfaceColor_ts
   module_src_internal_resolvers_resolveInteractiveColors_ts --> module_src_types_theme_ts
   module_src_internal_resolvers_resolveInteractiveState_test_ts --> module_src_internal_resolvers_resolveInteractiveState_ts
-  module_src_internal_resolvers_resolveInteractiveState_ts --> module_src_types_pressable_ts
+  module_src_internal_resolvers_resolveInteractiveState_ts --> module_src_types_interaction_ts
   module_src_internal_resolvers_resolveOverlayAnimation_test_ts --> module_src_internal_resolvers_resolveOverlayAnimation_ts
   module_src_internal_resolvers_resolveOverlayAnimation_ts --> module_src_internal_resolvers_resolveOverlayZIndex_ts
   module_src_internal_resolvers_resolveOverlayZIndex_test_ts --> module_src_internal_resolvers_resolveOverlayZIndex_ts
@@ -913,7 +920,7 @@ graph LR
   module_src_internal_resolvers_resolveSelectionControlInteractionState_ts --> module_src_internal_resolvers_resolveIndicatorSize_ts
   module_src_internal_resolvers_resolveSelectionControlInteractionState_ts --> module_src_internal_resolvers_resolveSelectionControlColors_ts
   module_src_internal_resolvers_resolveSelectionControlInteractionState_ts --> module_src_types_control_ts
-  module_src_internal_resolvers_resolveSelectionControlInteractionState_ts --> module_src_types_pressable_ts
+  module_src_internal_resolvers_resolveSelectionControlInteractionState_ts --> module_src_types_interaction_ts
   module_src_internal_resolvers_resolveSelectionControlInteractionState_ts --> module_src_types_surfaceColor_ts
   module_src_internal_resolvers_resolveSelectionControlInteractionState_ts --> module_src_types_theme_ts
   module_src_internal_resolvers_resolveSurfaceColor_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
@@ -958,10 +965,11 @@ graph LR
   module_src_types_app_bar_ts --> module_src_types_layout_ts
   module_src_types_background_ts --> module_src_types_image_ts
   module_src_types_background_ts --> module_src_types_layout_ts
-  module_src_types_badge_ts --> module_src_types_button_ts
+  module_src_types_badge_ts --> module_src_types_buttonVariant_ts
   module_src_types_badge_ts --> module_src_types_control_ts
   module_src_types_badge_ts --> module_src_types_surfaceColor_ts
   module_src_types_button_test_ts --> module_src_types_button_ts
+  module_src_types_button_ts --> module_src_types_buttonVariant_ts
   module_src_types_button_ts --> module_src_types_control_ts
   module_src_types_button_ts --> module_src_types_icon_ts
   module_src_types_button_ts --> module_src_types_pressable_ts
@@ -987,6 +995,7 @@ graph LR
   module_src_types_popover_ts --> module_src_types_interactionPolicy_ts
   module_src_types_popoverMenu_ts --> module_src_types_interactionPolicy_ts
   module_src_types_popoverMenu_ts --> module_src_types_popover_ts
+  module_src_types_pressable_ts --> module_src_types_interaction_ts
   module_src_types_pressable_ts --> module_src_types_interactionPolicy_ts
   module_src_types_pressable_ts --> module_src_types_layout_ts
   module_src_types_radioButton_ts --> module_src_types_control_ts
