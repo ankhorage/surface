@@ -1,5 +1,6 @@
 import type React from 'react';
 
+import type { ButtonVariant } from './buttonVariant.js';
 import type { ControlSize } from './control.js';
 import type { IconSource } from './icon.js';
 import type { PressableProps } from './pressable.js';
@@ -8,7 +9,6 @@ import type { TextWeight } from './typography.js';
 
 export type ButtonIconSpec = IconSource;
 export type ButtonLabelWeight = Extract<TextWeight, 'bold' | 'semiBold'>;
-export type ButtonVariant = 'ghost' | 'outline' | 'soft' | 'solid';
 export type ButtonOrientation = 'horizontal' | 'vertical';
 
 /*** Shared Button props before the accessible-name contract is applied. */

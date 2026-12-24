@@ -6,7 +6,7 @@ import {
   resolveSelectionControlNextChecked,
 } from '../../../../../internal/resolvers/index.js';
 import { useControllableState } from '../../../../../internal/useControllableState.js';
-import type { InteractionState } from '../../../../../types/pressable.js';
+import type { InteractionState } from '../../../../../types/interaction.js';
 import type { RadioButtonProps } from '../../../../../types/radioButton.js';
 import type { SurfaceTheme } from '../../../../../types/theme.js';
 import { View } from '../../../../layout/public.js';

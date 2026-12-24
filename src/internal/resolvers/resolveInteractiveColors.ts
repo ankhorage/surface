@@ -1,5 +1,5 @@
-import type { ButtonVariant } from '../../types/button.js';
-import type { InteractionState } from '../../types/pressable.js';
+import type { ButtonVariant } from '../../types/buttonVariant.js';
+import type { InteractionState } from '../../types/interaction.js';
 import type { SurfaceColorValue } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
 
@@ -13,6 +13,7 @@ export interface ResolvedInteractiveColors {
   opacity?: number;
 }
 
+/*** Resolve the background, border and content colors of a button for a role, variant and state. */
 export function resolveButtonColors(
   theme: SurfaceTheme,
   {

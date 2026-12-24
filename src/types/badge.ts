@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import type { ButtonVariant } from './button.js';
+import type { ButtonVariant } from './buttonVariant.js';
 import type { ControlSize } from './control.js';
 import type { SurfaceColorValue } from './surfaceColor.js';
 

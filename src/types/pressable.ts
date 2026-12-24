@@ -1,15 +1,9 @@
 import type React from 'react';
 import type { AccessibilityRole, AccessibilityState, GestureResponderEvent } from 'react-native';
 
+import type { InteractionState } from './interaction.js';
 import type { InteractionPolicyProps } from './interactionPolicy.js';
 import type { ViewProps } from './layout.js';
-
-export interface InteractionState {
-  disabled: boolean;
-  focused: boolean;
-  hovered: boolean;
-  pressed: boolean;
-}
 
 /** Controls the visual response while the existing Pressable is pressed. */
 export type PressableFeedback = 'auto' | 'highlight' | 'none' | 'opacity' | 'ripple';

@@ -13,7 +13,8 @@ import {
 } from '../../../../internal/resolvers/index.js';
 import type { ButtonBaseProps } from '../../../../types/button.js';
 import type { IconProps } from '../../../../types/icon.js';
-import type { InteractionState, PressableProps } from '../../../../types/pressable.js';
+import type { InteractionState } from '../../../../types/interaction.js';
+import type { PressableProps } from '../../../../types/pressable.js';
 import { View } from '../../../layout/public.js';
 import { Pressable } from '../../../pressable/public.js';
 import { useTheme } from '../../../theme/runtime.js';
