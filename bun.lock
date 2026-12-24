@@ -7,7 +7,7 @@
       "dependencies": {
         "@ankhorage/color-theory": "^0.5.0",
         "@ankhorage/contracts": "^30.2.0",
-        "@ankhorage/runtime": "^6.8.6",
+        "@ankhorage/runtime": "^6.8.9",
         "@ankhorage/utility": "^1.14.0",
         "@gorhom/bottom-sheet": "^5.2.14",
       },
@@ -2964,8 +2964,6 @@
 
     "@ankhorage/zora/expo/@expo/cli/@react-native/js-polyfills": ["@react-native/js-polyfills@0.88.2", "", {}, "sha512-qdmrWtqwbywTUUUkIOGNYWQm/ZAGdpMEQVCjY4oBlvPdaF8SLxKhvqTX8jpPUTcJ2C6WIhDkmLEn66J0aaeBBA=="],
 
-    "@ankhorage/zora/expo/@expo/cli/expo-router": ["expo-router@58.1.1", "", { "dependencies": { "@expo/log-box": "^58.0.16", "@expo/metro-runtime": "^58.0.19", "@expo/schema-utils": "^58.0.3", "@radix-ui/react-slot": "^1.2.0", "@radix-ui/react-tabs": "^1.1.12", "@react-native/normalize-colors": "0.88.2", "client-only": "^0.0.1", "expo-glass-effect": "^58.0.6", "expo-server": "^58.1.2", "expo-status-bar": "^58.0.6", "nanoid": "^3.3.18", "react-fast-compare": "^3.2.2", "react-is": "^19.1.0", "react-native-drawer-layout": "^4.2.12", "react-native-screens": "^4.30.1 || ^5.0.0-beta.2", "server-only": "^0.0.1", "sf-symbols-typescript": "^2.1.0", "standard-navigation": "^0.0.5" }, "peerDependencies": { "@expo/ui": "^58.2.0", "@react-native-masked-view/masked-view": "^0.3.2", "@testing-library/react-native": ">= 14.0.0", "expo": "*", "expo-constants": "^58.0.16", "expo-linking": "^58.0.17", "expo-symbols": "^58.0.5", "react": "*", "react-dom": "*", "react-native": "*", "react-native-gesture-handler": "*", "react-native-reanimated": "*", "react-native-safe-area-context": ">= 5.4.0", "react-native-web": "*", "react-native-worklets": "*", "react-server-dom-webpack": "~19.0.4 || ~19.1.5 || ~19.2.4 || ~19.3.0" }, "optionalPeers": ["@expo/ui", "@react-native-masked-view/masked-view", "@testing-library/react-native", "expo-symbols", "react-dom", "react-native-gesture-handler", "react-native-reanimated", "react-native-web", "react-native-worklets", "react-server-dom-webpack"] }, "sha512-qYfvk1XHFqcMFcSXg7WrAKTowuJAhjptG7PfTdda+Xn5HbzF0UWocCOrDXhxyi+wg4aVhZFpFzolwwblS7Czeg=="],
-
     "@ankhorage/zora/expo/@expo/cli/expo-server": ["expo-server@58.1.2", "", {}, "sha512-scpiqNAaRtWYfLIgRPECPg5qsclbLZrdGyVCZH7yFZPZBA1jEwxswyOqo6cNUlr0kfjL/4RpENldrvxYqvrJIg=="],
 
     "@ankhorage/zora/expo/@expo/config/@expo/config-types": ["@expo/config-types@58.0.3", "", {}, "sha512-wyfrwkTT/hQHzwyqkXkngKxoOa8L6ovsTP4h/UukS1mTmssee5et6HOPoN5RtawdJPnm5JO28f//C/wXlpka8Q=="],
@@ -3075,16 +3073,6 @@
     "@ankhorage/zora/expo/@expo/cli/@expo/prebuild-config/@expo/config-types": ["@expo/config-types@58.0.3", "", {}, "sha512-wyfrwkTT/hQHzwyqkXkngKxoOa8L6ovsTP4h/UukS1mTmssee5et6HOPoN5RtawdJPnm5JO28f//C/wXlpka8Q=="],
 
     "@ankhorage/zora/expo/@expo/cli/@expo/prebuild-config/@react-native/normalize-colors": ["@react-native/normalize-colors@0.88.1", "", {}, "sha512-2SAKiLyZRf+peBLkhhJWGY5vC26w1Uj9QBgUZvjAnOxjgeEKUGBE5riPS0R7+YoqSrRL0w8ucwZB4M+vvy9HMg=="],
-
-    "@ankhorage/zora/expo/@expo/cli/expo-router/@expo/metro-runtime": ["@expo/metro-runtime@58.0.19", "", { "dependencies": { "@expo/log-box": "^58.0.16", "anser": "^1.4.9", "pretty-format": "^29.7.0", "stacktrace-parser": "^0.1.10", "whatwg-fetch": "^3.0.0" }, "peerDependencies": { "expo": "*", "react": "*", "react-dom": "*", "react-native": "*" }, "optionalPeers": ["react-dom"] }, "sha512-79sGaqzMJMXGoMg0wMlv3VyE+6ZgTVgRr0mQyb/XvDuu1RsfAiQUqOV++RBdcu0bTQUO2J35/PA9fFWH3VBLbg=="],
-
-    "@ankhorage/zora/expo/@expo/cli/expo-router/expo-glass-effect": ["expo-glass-effect@58.0.6", "", { "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" } }, "sha512-2lkGh1LucDm9rG6jjXf1ZoqIqfsrVaSBYPyL5PT+MDmyZIp0iFxNb3kt6rxJRH8zsSoOvre2+yHoUbD/hxxAgg=="],
-
-    "@ankhorage/zora/expo/@expo/cli/expo-router/expo-status-bar": ["expo-status-bar@58.0.6", "", { "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" } }, "sha512-gIIWZtPJlLmVBpsEfNxVZ+w0K0vahcVUxtqEt+JyaZ62hONFljnNVf4OCGUPu6dEaR+Tur9/EkkfYf+Gwynuag=="],
-
-    "@ankhorage/zora/expo/@expo/cli/expo-router/react-is": ["react-is@19.3.1", "", {}, "sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q=="],
-
-    "@ankhorage/zora/expo/@expo/cli/expo-router/standard-navigation": ["standard-navigation@0.0.5", "", {}, "sha512-YAmzwAiiQVocZxO/VGPFiQHcu5pKiz09QIGC0MK6aRMoa3E0QkoTQgcqJr7ZZ3OMiNhu4DkaGElFI5htjOIDbw=="],
 
     "@ankhorage/zora/expo/@expo/config-plugins/@expo/plist/@xmldom/xmldom": ["@xmldom/xmldom@0.8.15", "", {}, "sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA=="],
 
