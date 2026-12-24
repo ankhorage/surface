@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 16.0.1
+
+### Patch Changes
+
+- e82c319: Update dependencies: `@ankhorage/contracts`.
+
 ## 16.0.0
 
 ### Major Changes
