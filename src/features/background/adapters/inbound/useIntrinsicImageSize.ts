@@ -28,7 +28,7 @@ export function useIntrinsicImageSize(
   }, [uri]);
 
   if (declared !== null) return declared;
-  return measured !== null && measured.uri === uri
+  return measured?.uri === uri
     ? { height: measured.height, width: measured.width }
     : null;
 }
