@@ -51,17 +51,17 @@ function resolveSpacingStyles(
   };
 }
 
-/*** Resolves background, radius, and border styles. */
+/*** Resolves scalar background and border colors with responsive radius and border width. */
 function resolveVisualStyles(
   theme: SurfaceTheme,
   breakpoint: Breakpoint,
   props: ViewStyleProps,
 ): ViewStyle {
   return {
-    backgroundColor: resolveColorPaint(theme, resolveResponsive(props.bg, breakpoint)),
+    backgroundColor: resolveColorPaint(theme, props.bg),
     borderRadius: resolveRadius(theme, resolveResponsive(props.radius, breakpoint)),
     borderWidth: resolveResponsive(props.borderWidth, breakpoint),
-    borderColor: resolveColorPaint(theme, resolveResponsive(props.borderColor, breakpoint)),
+    borderColor: resolveColorPaint(theme, props.borderColor),
   };
 }
 

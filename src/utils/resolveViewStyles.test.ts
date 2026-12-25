@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { ViewStyleProps } from '../types/layout';
 import type { SurfaceTheme } from '../types/theme';
 
 import { resolveViewStyles } from './resolveViewStyles';
@@ -86,5 +87,46 @@ describe('resolveViewStyles visual and dimension styles', () => {
     const styles = resolveViewStyles(mockTheme, 'base', {});
     expect(styles.padding).toBeUndefined();
     expect(styles.margin).toBeUndefined();
+  });
+});
+
+describe('resolveViewStyles color contract', () => {
+  test('resolves scalar colors identically at every breakpoint', () => {
+    for (const breakpoint of ['base', 'sm', 'md', 'lg', 'xl'] as const) {
+      const styles = resolveViewStyles(mockTheme, breakpoint, {
+        bg: 'primary',
+        borderColor: '#12345678',
+      });
+      expect(styles.backgroundColor).toBe('#007AFF');
+      expect(styles.borderColor).toBe('#12345678');
+    }
+  });
+
+  test('keeps radius and border width responsive beside scalar colors', () => {
+    const props = {
+      bg: 'surface',
+      borderWidth: { base: 1, lg: 2 },
+      radius: { base: 0, lg: 'm' },
+    } as const;
+
+    expect(resolveViewStyles(mockTheme, 'base', props)).toMatchObject({
+      backgroundColor: '#FFFFFF',
+      borderRadius: 0,
+      borderWidth: 1,
+    });
+    expect(resolveViewStyles(mockTheme, 'lg', props)).toMatchObject({
+      backgroundColor: '#FFFFFF',
+      borderRadius: 8,
+      borderWidth: 2,
+    });
+  });
+
+  test('rejects breakpoint color records at the type boundary', () => {
+    // @ts-expect-error bg accepts scalar colors and swatch references only
+    const bg: ViewStyleProps['bg'] = { base: 'primary' };
+    // @ts-expect-error borderColor accepts scalar colors and swatch references only
+    const borderColor: ViewStyleProps['borderColor'] = { md: 'surface' };
+
+    expect([bg, borderColor]).toHaveLength(2);
   });
 });

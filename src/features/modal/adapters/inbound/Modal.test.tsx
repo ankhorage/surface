@@ -82,6 +82,23 @@ test.each([
   expect(renderModal(<Modal backdropColor={backdropColor} />).backdropColor).toBe(backdropColor);
 });
 
+test.each([
+  {},
+  { base: 'red' },
+  { sm: 'red' },
+  { md: 'red' },
+  { lg: 'red' },
+  { xl: 'red' },
+  { base: 'red', md: 'blue' },
+  { base: { color: 'primary', step: 500 } },
+  { lg: { semantic: ['systemBackground'] } },
+] as unknown as ColorValue[])('rejects the breakpoint record %p', (backdropColor) => {
+  delegated.length = 0;
+
+  expect(() => renderModal(<Modal backdropColor={backdropColor} />)).toThrow(TypeError);
+  expect(delegated).toHaveLength(0);
+});
+
 test('resolves a swatch reference with its alpha against the default theme', () => {
   const hex = createTheme().colorSwatches.primary?.[700] ?? '';
   const channels = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)).join(', ');

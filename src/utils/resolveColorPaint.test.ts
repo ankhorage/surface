@@ -4,6 +4,8 @@ import type { ThemeRecipeOverrideValue } from '@ankhorage/contracts';
 
 import { resolveResponsive } from '../core/responsive/resolve.js';
 import { createTheme } from '../features/theme/application/use-cases/createTheme.js';
+import { resolveButtonColors } from '../internal/resolvers/resolveInteractiveColors.js';
+import { resolveSurfaceColor } from '../internal/resolvers/resolveSurfaceColor.js';
 import { resolveTextColor } from '../internal/resolvers/resolveTextColor.js';
 
 import { resolveColorPaint } from './resolveColorPaint.js';
@@ -47,12 +49,54 @@ test('resolves a recipe color reference at the text boundary', () => {
   );
 });
 
-test('treats a swatch reference as a value, both directly and per breakpoint', () => {
+test('treats a swatch reference as a value, both responsively and as a view color', () => {
   const reference = { color: 'primary', step: 300 } as const;
 
   expect(resolveResponsive(reference, 'lg')).toBe(reference);
   expect(resolveViewStyles(theme, 'lg', { bg: reference }).backgroundColor).toBe(step);
-  expect(
-    resolveViewStyles(theme, 'lg', { borderColor: { base: 'border', md: reference } }).borderColor,
-  ).toBe(step);
+  expect(resolveViewStyles(theme, 'lg', { borderColor: reference }).borderColor).toBe(step);
+});
+
+test('rejects color inputs that are neither strings nor swatch references', () => {
+  const invalid: unknown[] = [
+    { base: 'primary' },
+    { sm: 'primary' },
+    { md: 'primary' },
+    { lg: 'primary' },
+    { xl: 'primary' },
+    { base: { color: 'primary', step: 300 } },
+    {},
+    { color: 'primary' },
+    { step: 300 },
+    { color: 'primary', step: '300' },
+    ['primary'],
+    null,
+    0,
+    false,
+  ];
+  const state = { disabled: false, focused: false, hovered: false, pressed: false };
+
+  for (const value of invalid) {
+    const color = value as never;
+    for (const resolve of [
+      () => resolveColorPaint(theme, color),
+      () => resolveViewStyles(theme, 'lg', { bg: color }),
+      () => resolveViewStyles(theme, 'lg', { borderColor: color }),
+      () => resolveSurfaceColor(theme, color),
+      () => resolveTextColor(theme, 'muted', color),
+      () => resolveButtonColors(theme, { color, state, variant: 'solid' }),
+    ]) {
+      expect(resolve).toThrow(TypeError);
+    }
+  }
+});
+
+test('fails on a swatch reference with an invalid step or alpha instead of painting it', () => {
+  for (const reference of [
+    { color: 'primary', step: 550 },
+    { alpha: 2, color: 'primary', step: 300 },
+    { alpha: '0.5', color: 'primary', step: 300 },
+  ]) {
+    expect(() => resolveColorPaint(theme, reference as never)).toThrow('[surface]');
+  }
 });

@@ -1,5 +1,6 @@
 import type { SurfaceColorValue, SurfaceEmphasis } from '../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../types/theme.js';
+import { assertColorInput } from '../../utils/assertColorInput.js';
 import { hasSwatchReferenceShape } from '../../utils/hasSwatchReferenceShape.js';
 import { resolveSwatchPaint } from '../../utils/resolveSwatchPaint.js';
 
@@ -11,6 +12,7 @@ export function resolveTextColor(
   emphasis: SurfaceEmphasis = 'default',
   color?: SurfaceColorValue,
 ): string {
+  assertColorInput(color);
   if (hasSwatchReferenceShape(color)) return resolveSwatchPaint(theme.colorSwatches, color);
 
   if (color) {
