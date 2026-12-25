@@ -193,6 +193,12 @@ describe('portable icon runtime rejection', () => {
     );
   });
 
+  test('rejects an unknown provider icon name instead of forwarding it as a typed glyph', () => {
+    expect(() =>
+      renderToStaticMarkup(<Icon color="#123456" name="not-a-real-icon" size={18} />),
+    ).toThrow('Unsupported Ionicons icon name: not-a-real-icon');
+  });
+
   test('throws for an invalid runtime FontAwesome5 variant', () => {
     const props = {
       color: '#123456',

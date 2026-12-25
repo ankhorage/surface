@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type { ComponentPropsWithRef } from 'react';
 import { Modal as ReactNativeModal } from 'react-native';
 
 import { isRecord } from '@ankhorage/utility/object';
@@ -17,7 +17,7 @@ import { useTheme } from '../../../theme/adapters/inbound/useTheme.js';
 export function Modal({
   backdropColor,
   ...props
-}: ModalProps & Pick<ComponentProps<typeof ReactNativeModal>, 'ref'>) {
+}: ModalProps & Pick<ComponentPropsWithRef<typeof ReactNativeModal>, 'ref'>) {
   const { theme } = useTheme();
   if (isBreakpointRecord(backdropColor)) {
     throw new TypeError('[surface] Modal backdropColor does not accept a breakpoint record.');

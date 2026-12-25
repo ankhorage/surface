@@ -3,7 +3,7 @@ import { afterAll, expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as ReactNative from 'react-native';
-import type { ColorValue, ModalProps as ReactNativeModalProps } from 'react-native';
+import type { ColorValue, ModalInstance, ModalProps as ReactNativeModalProps } from 'react-native';
 
 import type { ModalProps } from '../../../../types/modal.js';
 import { createTheme } from '../../../theme/application/use-cases/createTheme.js';
@@ -48,8 +48,8 @@ function renderModal(element: React.ReactElement): Record<string, unknown> {
   return props;
 }
 
-test('delegates every React Native prop and the ref unchanged without a ThemeProvider', () => {
-  const ref = React.createRef<React.ComponentRef<typeof ReactNative.View>>();
+test('delegates every React Native prop and the native Modal ref unchanged without a ThemeProvider', () => {
+  const ref = React.createRef<ModalInstance>();
   const onOrientationChange = () => undefined;
   const input = {
     ...reactNativeModalProps,
