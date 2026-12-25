@@ -60,8 +60,12 @@ graph LR
   module_src_features_background_adapters_inbound_BackgroundLayers_tsx["src/features/background/adapters/inbound/BackgroundLayers.tsx"]
   module_src_features_background_adapters_inbound_GradientRendererContext_ts["src/features/background/adapters/inbound/GradientRendererContext.ts"]
   module_src_features_background_adapters_inbound_GradientRendererProvider_tsx["src/features/background/adapters/inbound/GradientRendererProvider.tsx"]
+  module_src_features_background_adapters_inbound_IntrinsicImageLayer_test_tsx["src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"]
+  module_src_features_background_adapters_inbound_IntrinsicImageLayer_tsx["src/features/background/adapters/inbound/IntrinsicImageLayer.tsx"]
+  module_src_features_background_adapters_inbound_useIntrinsicImageSize_ts["src/features/background/adapters/inbound/useIntrinsicImageSize.ts"]
   module_src_features_background_public_ts["src/features/background/public.ts"]
   module_src_features_background_utils_resolveBackgroundLayerKey_ts["src/features/background/utils/resolveBackgroundLayerKey.ts"]
+  module_src_features_background_utils_resolveIntrinsicImageStyle_ts["src/features/background/utils/resolveIntrinsicImageStyle.ts"]
   module_src_features_badge_adapters_inbound_Badge_tsx["src/features/badge/adapters/inbound/Badge.tsx"]
   module_src_features_badge_public_ts["src/features/badge/public.ts"]
   module_src_features_bottom_sheet_BottomSheetContext_ts["src/features/bottom-sheet/BottomSheetContext.ts"]
@@ -466,6 +470,8 @@ graph LR
   module_src_types_background_ts --> export_BackgroundGradientLocations
   export_BackgroundGradientPoint["BackgroundGradientPoint"]
   module_src_types_background_ts --> export_BackgroundGradientPoint
+  export_BackgroundImagePosition["BackgroundImagePosition"]
+  module_src_types_background_ts --> export_BackgroundImagePosition
   export_BackgroundLayer["BackgroundLayer"]
   module_src_types_background_ts --> export_BackgroundLayer
   export_Badge["Badge"]
@@ -611,6 +617,7 @@ graph LR
   export_Image -.-> export_ImageProps
   export_ImageBackgroundLayer["ImageBackgroundLayer"]
   module_src_types_background_ts --> export_ImageBackgroundLayer
+  export_ImageBackgroundLayer -.-> export_BackgroundImagePosition
   export_ImageBackgroundLayer -.-> export_SurfaceImageSource
   export_ImageFit["ImageFit"]
   module_src_types_image_ts --> export_ImageFit

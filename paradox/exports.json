@@ -5223,7 +5223,7 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 72,
+      "line": 84,
       "column": 1
     },
     "exportPaths": [
@@ -5245,7 +5245,7 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 14,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -5267,7 +5267,7 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 17,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -5316,6 +5316,43 @@
     "structuredRows": []
   },
   {
+    "name": "BackgroundImagePosition",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/background.ts",
+    "sourceLocation": {
+      "filePath": "src/types/background.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "x",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "y",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "BackgroundLayer",
     "title": null,
     "description": null,
@@ -5326,7 +5363,7 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 45,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -6677,7 +6714,7 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 20,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -7668,7 +7705,7 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 34,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -7730,7 +7767,7 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 58,
+      "line": 70,
       "column": 1
     },
     "exportPaths": [
@@ -7752,7 +7789,7 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 48,
+      "line": 60,
       "column": 1
     },
     "exportPaths": [
@@ -7859,7 +7896,7 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 60,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -9206,13 +9243,14 @@
     "modulePath": "src/types/background.ts",
     "sourceLocation": {
       "filePath": "src/types/background.ts",
-      "line": 26,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "BackgroundImagePosition",
       "SurfaceImageSource"
     ],
     "signatures": [],
@@ -9220,7 +9258,14 @@
       {
         "name": "fit",
         "kind": "property",
-        "type": "\"center\" | \"stretch\" | \"contain\" | \"cover\" | undefined",
+        "type": "\"none\" | \"center\" | \"stretch\" | \"contain\" | \"cover\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "position",
+        "kind": "property",
+        "type": "BackgroundImagePosition | undefined",
         "required": false,
         "description": null
       },

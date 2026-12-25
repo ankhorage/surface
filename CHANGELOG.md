@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.1.0
+
+### Minor Changes
+
+- e4df6e5: Image background layers can keep their intrinsic size with `fit: 'none'` and be placed with `position`.
+
 ## 17.0.3
 
 ### Patch Changes

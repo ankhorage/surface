@@ -938,19 +938,19 @@ Source: `src/types/app-bar.ts:6:1`
 
 Kind: `unknown`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:72:1`
+Source: `src/types/background.ts:84:1`
 
 ## BackgroundGradientColors
 
 Kind: `unknown`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:14:1`
+Source: `src/types/background.ts:24:1`
 
 ## BackgroundGradientLocations
 
 Kind: `unknown`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:17:1`
+Source: `src/types/background.ts:27:1`
 
 ## BackgroundGradientPoint
 
@@ -965,11 +965,24 @@ Source: `src/types/background.ts:8:1`
 | x | property | `number` | yes |  |
 | y | property | `number` | yes |  |
 
+## BackgroundImagePosition
+
+Kind: `type`
+Module: `src/types/background.ts`
+Source: `src/types/background.ts:18:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| x | property | `number` | yes |  |
+| y | property | `number` | yes |  |
+
 ## BackgroundLayer
 
 Kind: `unknown`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:45:1`
+Source: `src/types/background.ts:57:1`
 
 ## Badge
 
@@ -1302,7 +1315,7 @@ Source: `src/types/checkbox.ts:7:1`
 
 Kind: `type`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:20:1`
+Source: `src/types/background.ts:30:1`
 
 ### Members
 
@@ -1578,7 +1591,7 @@ Source: `src/core/responsive/getBreakpointFromWidth.ts:4:1`
 
 Kind: `type`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:34:1`
+Source: `src/types/background.ts:46:1`
 
 ### Members
 
@@ -1594,13 +1607,13 @@ Source: `src/types/background.ts:34:1`
 
 Kind: `unknown`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:58:1`
+Source: `src/types/background.ts:70:1`
 
 ## GradientRendererProps
 
 Kind: `type`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:48:1`
+Source: `src/types/background.ts:60:1`
 
 ### Members
 
@@ -1631,7 +1644,7 @@ Supplies the host gradient renderer; Surface never renders gradients itself.
 
 Kind: `type`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:60:1`
+Source: `src/types/background.ts:72:1`
 
 ### Members
 
@@ -1971,13 +1984,14 @@ Renders a token-aware accessible image with optional fallback source.
 
 Kind: `type`
 Module: `src/types/background.ts`
-Source: `src/types/background.ts:26:1`
+Source: `src/types/background.ts:36:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| fit | property | `"center" \| "stretch" \| "contain" \| "cover" \| undefined` | no |  |
+| fit | property | `"none" \| "center" \| "stretch" \| "contain" \| "cover" \| undefined` | no |  |
+| position | property | `BackgroundImagePosition \| undefined` | no |  |
 | source | property | `SurfaceImageSource` | yes |  |
 | type | property | `"image"` | yes |  |
 

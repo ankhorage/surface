@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.0.3",
+      "value": "v17.1.0",
       "color": "cb3837"
     },
     {
@@ -669,6 +669,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/background/adapters/inbound/GradientRendererContext.ts",
+        "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx",
         "src/features/background/utils/resolveBackgroundLayerKey.ts",
         "src/features/image/public.ts",
         "src/features/theme/runtime.ts",
@@ -704,6 +705,39 @@
       ]
     },
     {
+      "path": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/background/utils/resolveIntrinsicImageStyle.ts",
+        "src/features/layout/public.ts",
+        "src/features/theme/runtime.ts",
+        "src/types/background.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/background/adapters/inbound/useIntrinsicImageSize.ts",
+        "src/features/background/utils/resolveIntrinsicImageStyle.ts",
+        "src/features/image/public.ts",
+        "src/features/image/utils/normalizeSource.ts",
+        "src/types/background.ts"
+      ],
+      "exports": [
+        "IntrinsicImageLayer"
+      ]
+    },
+    {
+      "path": "src/features/background/adapters/inbound/useIntrinsicImageSize.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "useIntrinsicImageSize"
+      ]
+    },
+    {
       "path": "src/features/background/public.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -712,6 +746,7 @@
         "BackgroundGradientColors",
         "BackgroundGradientLocations",
         "BackgroundGradientPoint",
+        "BackgroundImagePosition",
         "BackgroundLayer",
         "ColorBackgroundLayer",
         "GradientBackgroundLayer",
@@ -730,6 +765,16 @@
       ],
       "exports": [
         "resolveBackgroundLayerKey"
+      ]
+    },
+    {
+      "path": "src/features/background/utils/resolveIntrinsicImageStyle.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/background.ts"
+      ],
+      "exports": [
+        "resolveIntrinsicImageStyle"
       ]
     },
     {
@@ -2979,6 +3024,7 @@
         "BackgroundGradientColors",
         "BackgroundGradientLocations",
         "BackgroundGradientPoint",
+        "BackgroundImagePosition",
         "BackgroundLayer",
         "Badge",
         "BadgeProps",
@@ -4009,6 +4055,7 @@
         "BackgroundGradientColors",
         "BackgroundGradientLocations",
         "BackgroundGradientPoint",
+        "BackgroundImagePosition",
         "BackgroundLayer",
         "BackgroundLayersProps",
         "ColorBackgroundLayer",
@@ -4673,6 +4720,7 @@
         "BackgroundGradientColors",
         "BackgroundGradientLocations",
         "BackgroundGradientPoint",
+        "BackgroundImagePosition",
         "BackgroundLayer",
         "Badge",
         "BadgeProps",
@@ -10067,7 +10115,7 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 72,
+        "line": 84,
         "column": 1
       },
       "exportPaths": [
@@ -10089,7 +10137,7 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 14,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -10111,7 +10159,7 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 17,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -10160,6 +10208,43 @@
       "structuredRows": []
     },
     {
+      "name": "BackgroundImagePosition",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/background.ts",
+      "sourceLocation": {
+        "filePath": "src/types/background.ts",
+        "line": 18,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "x",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "y",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "BackgroundLayer",
       "title": null,
       "description": null,
@@ -10170,7 +10255,7 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 45,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -11521,7 +11606,7 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 20,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -12512,7 +12597,7 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 34,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -12574,7 +12659,7 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 58,
+        "line": 70,
         "column": 1
       },
       "exportPaths": [
@@ -12596,7 +12681,7 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 48,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -12703,7 +12788,7 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 60,
+        "line": 72,
         "column": 1
       },
       "exportPaths": [
@@ -14050,13 +14135,14 @@
       "modulePath": "src/types/background.ts",
       "sourceLocation": {
         "filePath": "src/types/background.ts",
-        "line": 26,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BackgroundImagePosition",
         "SurfaceImageSource"
       ],
       "signatures": [],
@@ -14064,7 +14150,14 @@
         {
           "name": "fit",
           "kind": "property",
-          "type": "\"center\" | \"stretch\" | \"contain\" | \"cover\" | undefined",
+          "type": "\"none\" | \"center\" | \"stretch\" | \"contain\" | \"cover\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "position",
+          "kind": "property",
+          "type": "BackgroundImagePosition | undefined",
           "required": false,
           "description": null
         },
@@ -38081,7 +38174,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -38092,7 +38185,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
-        "line": 45,
+        "line": 46,
         "column": 1
       }
     },
@@ -38103,7 +38196,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
-        "line": 81,
+        "line": 83,
         "column": 1
       }
     },
@@ -38114,7 +38207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
-        "line": 86,
+        "line": 88,
         "column": 9
       }
     },
@@ -38130,6 +38223,61 @@
       }
     },
     {
+      "name": "render",
+      "description": "Renders a View with one image layer under the production theme.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "IntrinsicImageLayer",
+      "description": "Paints one unscaled, unrepeated image at its position once its intrinsic size is known.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "useIntrinsicImageSize",
+      "description": "Resolves the intrinsic size of one image source, or null while it is unknown.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/useIntrinsicImageSize.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDeclaredSize",
+      "description": "Reads the size a bundled asset or an explicit source object already states.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/useIntrinsicImageSize.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "readUri",
+      "description": "Reads the address of a single remote or local URI source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/adapters/inbound/useIntrinsicImageSize.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveBackgroundLayerKey",
       "description": "Builds a stable key for a layer; position is part of identity because order is meaningful.",
       "see": [],
@@ -38137,6 +38285,17 @@
       "sourceLocation": {
         "filePath": "src/features/background/utils/resolveBackgroundLayerKey.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveIntrinsicImageStyle",
+      "description": "Places an intrinsically sized image like CSS `background-position` percentages on every host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/utils/resolveIntrinsicImageStyle.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -45432,6 +45591,11 @@
         "sourcePath": "src/features/background/utils/resolveBackgroundLayerKey.ts"
       },
       {
+        "fromPath": "src/features/background/utils/resolveIntrinsicImageStyle.ts",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/utils/resolveIntrinsicImageStyle.ts"
+      },
+      {
         "fromPath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts",
         "toPath": "src/types/font.ts",
         "sourcePath": "src/features/font/utils/getRuntimeFontGlyphPresentation.test.ts"
@@ -46217,6 +46381,11 @@
         "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
       },
       {
+        "fromPath": "src/features/background/adapters/inbound/BackgroundLayers.tsx",
+        "toPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx",
+        "sourcePath": "src/features/background/adapters/inbound/BackgroundLayers.tsx"
+      },
+      {
         "fromPath": "src/features/background/adapters/inbound/GradientRendererContext.ts",
         "toPath": "src/types/background.ts",
         "sourcePath": "src/features/background/adapters/inbound/GradientRendererContext.ts"
@@ -46230,6 +46399,51 @@
         "fromPath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
         "toPath": "src/features/background/adapters/inbound/GradientRendererContext.ts",
         "sourcePath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+        "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+        "toPath": "src/features/background/utils/resolveIntrinsicImageStyle.ts",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx",
+        "toPath": "src/features/image/public.ts",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx",
+        "toPath": "src/features/image/utils/normalizeSource.ts",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx",
+        "toPath": "src/features/background/utils/resolveIntrinsicImageStyle.ts",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx"
+      },
+      {
+        "fromPath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx",
+        "toPath": "src/features/background/adapters/inbound/useIntrinsicImageSize.ts",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx"
       },
       {
         "fromPath": "src/features/badge/adapters/inbound/Badge.tsx",
@@ -51455,6 +51669,72 @@
         "sourcePath": "src/features/background/adapters/inbound/GradientRendererContext.ts"
       },
       {
+        "fromSymbol": "render",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx",
+        "toSymbol": "resolveIntrinsicImageStyle",
+        "callExpression": "resolveIntrinsicImageStyle",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.test.tsx"
+      },
+      {
+        "fromSymbol": "IntrinsicImageLayer",
+        "toSymbol": "useIntrinsicImageSize",
+        "callExpression": "useIntrinsicImageSize",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx"
+      },
+      {
+        "fromSymbol": "IntrinsicImageLayer",
+        "toSymbol": "normalizeSource",
+        "callExpression": "normalizeSource",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx"
+      },
+      {
+        "fromSymbol": "IntrinsicImageLayer",
+        "toSymbol": "resolveIntrinsicImageStyle",
+        "callExpression": "resolveIntrinsicImageStyle",
+        "sourcePath": "src/features/background/adapters/inbound/IntrinsicImageLayer.tsx"
+      },
+      {
+        "fromSymbol": "useIntrinsicImageSize",
+        "toSymbol": "readDeclaredSize",
+        "callExpression": "readDeclaredSize",
+        "sourcePath": "src/features/background/adapters/inbound/useIntrinsicImageSize.ts"
+      },
+      {
+        "fromSymbol": "useIntrinsicImageSize",
+        "toSymbol": "readUri",
+        "callExpression": "readUri",
+        "sourcePath": "src/features/background/adapters/inbound/useIntrinsicImageSize.ts"
+      },
+      {
+        "fromSymbol": "src/features/background/adapters/inbound/useIntrinsicImageSize.ts",
+        "toSymbol": "setMeasured",
+        "callExpression": "setMeasured",
+        "sourcePath": "src/features/background/adapters/inbound/useIntrinsicImageSize.ts"
+      },
+      {
         "fromSymbol": "Badge",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -54366,6 +54646,11 @@
       {
         "fromSymbol": "GradientRendererProviderProps",
         "toType": "ReactNode",
+        "sourcePath": "src/types/background.ts"
+      },
+      {
+        "fromSymbol": "ImageBackgroundLayer",
+        "toType": "BackgroundImagePosition",
         "sourcePath": "src/types/background.ts"
       },
       {
