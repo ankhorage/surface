@@ -561,8 +561,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
@@ -652,8 +652,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
@@ -802,8 +802,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | checked | `boolean \| undefined` | no | — |  |
@@ -881,7 +881,7 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
@@ -1000,8 +1000,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
@@ -1111,8 +1111,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | color | `SurfaceColorValue \| undefined` | no | — |  |
@@ -1360,10 +1360,11 @@ Export paths: `src/index.ts`
 
 ## Modal
 
-Source: `src/features/modal/adapters/inbound/Modal.tsx:13:1`
+Source: `src/features/modal/adapters/inbound/Modal.tsx:17:1`
 
 React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.
-Every other prop, including `ref`, reaches React Native unchanged.
+Every other prop, including `ref`, and every React Native color value reaches React Native
+unchanged. A breakpoint record is rejected with a `TypeError`.
 
 Export paths: `src/index.ts`
 
@@ -1556,8 +1557,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `((state: InteractionState) => React.ReactNode) \| React.ReactNode \| undefined` | no | — |  |
@@ -1628,8 +1629,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | checked | `boolean \| undefined` | no | — |  |
@@ -1770,8 +1771,8 @@ Export paths: `src/index.ts`
 | automaticallyAdjustContentInsets | `boolean \| undefined` | no | — |  |
 | automaticallyAdjustKeyboardInsets | `boolean \| undefined` | no | — |  |
 | automaticallyAdjustsScrollIndicatorInsets | `boolean \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | bounces | `boolean \| undefined` | no | — |  |
@@ -2064,8 +2065,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | checked | `boolean \| undefined` | no | — |  |
@@ -2168,8 +2169,8 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
@@ -2229,8 +2230,8 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
@@ -2597,8 +2598,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |

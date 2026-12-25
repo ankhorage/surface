@@ -4834,14 +4834,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -6260,14 +6260,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -6959,7 +6959,7 @@
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -8008,14 +8008,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -8684,14 +8684,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -9740,7 +9740,7 @@
   {
     "name": "Modal",
     "title": null,
-    "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+    "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -9748,7 +9748,7 @@
     "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
     "sourceLocation": {
       "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-      "line": 13,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -10475,14 +10475,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -10956,14 +10956,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -12127,14 +12127,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -14840,14 +14840,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -15443,14 +15443,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -15910,14 +15910,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -19037,14 +19037,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },

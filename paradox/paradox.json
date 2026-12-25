@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v16.1.0",
+      "value": "v17.0.0",
       "color": "cb3837"
     },
     {
@@ -1806,6 +1806,7 @@
       "path": "src/features/modal/adapters/inbound/Modal.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/responsive/breakpoints.ts",
         "src/features/theme/adapters/inbound/useTheme.ts",
         "src/types/modal.ts",
         "src/utils/hasSwatchReferenceShape.ts",
@@ -3555,6 +3556,7 @@
         "src/internal/resolvers/resolveSwatchRole.ts",
         "src/types/surfaceColor.ts",
         "src/types/theme.ts",
+        "src/utils/assertColorInput.ts",
         "src/utils/hasSwatchReferenceShape.ts"
       ],
       "exports": [
@@ -3593,6 +3595,7 @@
         "src/internal/resolvers/resolveSurfaceColor.ts",
         "src/types/surfaceColor.ts",
         "src/types/theme.ts",
+        "src/utils/assertColorInput.ts",
         "src/utils/hasSwatchReferenceShape.ts",
         "src/utils/resolveSwatchPaint.ts"
       ],
@@ -4467,6 +4470,16 @@
       ]
     },
     {
+      "path": "src/utils/assertColorInput.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/hasSwatchReferenceShape.ts"
+      ],
+      "exports": [
+        "assertColorInput"
+      ]
+    },
+    {
       "path": "src/utils/formatPaint.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -4515,6 +4528,8 @@
       "dependencies": [
         "src/core/responsive/resolve.ts",
         "src/features/theme/application/use-cases/createTheme.ts",
+        "src/internal/resolvers/resolveInteractiveColors.ts",
+        "src/internal/resolvers/resolveSurfaceColor.ts",
         "src/internal/resolvers/resolveTextColor.ts",
         "src/utils/resolveColorPaint.ts",
         "src/utils/resolveSwatch.ts",
@@ -4529,6 +4544,7 @@
         "src/features/theme/utils/resolveToken.ts",
         "src/types/layout.ts",
         "src/types/theme.ts",
+        "src/utils/assertColorInput.ts",
         "src/utils/hasSwatchReferenceShape.ts",
         "src/utils/resolveSwatchPaint.ts"
       ],
@@ -4590,6 +4606,7 @@
       "path": "src/utils/resolveViewStyles.test.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/types/layout.ts",
         "src/types/theme.ts",
         "src/utils/resolveViewStyles.ts"
       ],
@@ -9660,14 +9677,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -11086,14 +11103,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -11785,7 +11802,7 @@
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -12834,14 +12851,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -13510,14 +13527,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -14566,7 +14583,7 @@
     {
       "name": "Modal",
       "title": null,
-      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -14574,7 +14591,7 @@
       "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 13,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -15301,14 +15318,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -15782,14 +15799,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -16953,14 +16970,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -19666,14 +19683,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -20269,14 +20286,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -20736,14 +20753,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -23863,14 +23880,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -27298,13 +27315,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -27741,13 +27758,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -28523,13 +28540,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -28943,7 +28960,7 @@
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -29460,13 +29477,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -29973,13 +29990,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -31248,14 +31265,14 @@
     },
     {
       "name": "Modal",
-      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 13,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -32245,13 +32262,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -32619,13 +32636,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -33302,13 +33319,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -34865,13 +34882,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -35342,13 +35359,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -35648,13 +35665,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -37452,13 +37469,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -39900,18 +39917,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.test.tsx",
-        "line": 88,
+        "line": 105,
         "column": 9
       }
     },
     {
       "name": "Modal",
-      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 13,
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBreakpointRecord",
+      "description": "Recognize an untyped breakpoint record, including an empty one. React Native's opaque color\nobjects carry no breakpoint key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "line": 36,
         "column": 1
       }
     },
@@ -41957,7 +41985,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveSurfaceColor.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       }
     },
@@ -42001,7 +42029,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveTextColor.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -42094,6 +42122,17 @@
       }
     },
     {
+      "name": "assertColorInput",
+      "description": "Reject every color input other than a string, a swatch reference or an omitted color, so that an\nuntyped or dynamically bound value such as a breakpoint record is neither painted nor replaced by\nanother color. Step and alpha of a swatch reference are checked when its paint is resolved.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/assertColorInput.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
       "name": "formatPaint",
       "description": "Serialize one swatch color and alpha, avoiding eight-digit hex rounding and exponent notation.",
       "see": [],
@@ -42144,24 +42183,13 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveColorPaint.test.ts",
-        "line": 25,
+        "line": 27,
         "column": 9
       }
     },
     {
       "name": "resolveColorPaint",
       "description": "Resolve a theme color token, raw color string, or swatch reference into one paint.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/utils/resolveColorPaint.ts",
-        "line": 9,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveColorPaint",
-      "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -42177,7 +42205,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/utils/resolveColorPaint.ts",
-        "line": 14,
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveColorPaint",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/resolveColorPaint.ts",
+        "line": 15,
         "column": 1
       }
     },
@@ -42260,7 +42299,7 @@
     },
     {
       "name": "resolveVisualStyles",
-      "description": "Resolves background, radius, and border styles.",
+      "description": "Resolves scalar background and border colors with responsive radius and border width.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -42578,7 +42617,7 @@
       "name": "Modal",
       "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "symbolName": "Modal",
-      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
       "isReadme": false
     },
     {
@@ -43984,6 +44023,11 @@
         "sourcePath": "src/types/typography.ts"
       },
       {
+        "fromPath": "src/utils/assertColorInput.ts",
+        "toPath": "src/utils/hasSwatchReferenceShape.ts",
+        "sourcePath": "src/utils/assertColorInput.ts"
+      },
+      {
         "fromPath": "src/utils/isSwatchReference.test.ts",
         "toPath": "src/features/theme/public.ts",
         "sourcePath": "src/utils/isSwatchReference.test.ts"
@@ -44006,6 +44050,16 @@
       {
         "fromPath": "src/utils/resolveColorPaint.test.ts",
         "toPath": "src/features/theme/application/use-cases/createTheme.ts",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.test.ts",
+        "toPath": "src/internal/resolvers/resolveInteractiveColors.ts",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.test.ts",
+        "toPath": "src/internal/resolvers/resolveSurfaceColor.ts",
         "sourcePath": "src/utils/resolveColorPaint.test.ts"
       },
       {
@@ -44041,6 +44095,11 @@
       {
         "fromPath": "src/utils/resolveColorPaint.ts",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveColorPaint.ts",
+        "toPath": "src/utils/assertColorInput.ts",
         "sourcePath": "src/utils/resolveColorPaint.ts"
       },
       {
@@ -44087,6 +44146,11 @@
         "fromPath": "src/utils/resolveSwatchPaint.ts",
         "toPath": "src/utils/resolveSwatchStep.ts",
         "sourcePath": "src/utils/resolveSwatchPaint.ts"
+      },
+      {
+        "fromPath": "src/utils/resolveViewStyles.test.ts",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/utils/resolveViewStyles.test.ts"
       },
       {
         "fromPath": "src/utils/resolveViewStyles.test.ts",
@@ -45195,6 +45259,11 @@
       },
       {
         "fromPath": "src/internal/resolvers/resolveSurfaceColor.ts",
+        "toPath": "src/utils/assertColorInput.ts",
+        "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveSurfaceColor.ts",
         "toPath": "src/utils/hasSwatchReferenceShape.ts",
         "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
       },
@@ -45256,6 +45325,11 @@
       {
         "fromPath": "src/internal/resolvers/resolveTextColor.ts",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveTextColor.ts",
+        "toPath": "src/utils/assertColorInput.ts",
         "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
       },
       {
@@ -46670,6 +46744,11 @@
       },
       {
         "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "toPath": "src/core/responsive/breakpoints.ts",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
         "toPath": "src/types/modal.ts",
         "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
       },
@@ -47899,6 +47978,12 @@
         "sourcePath": "src/types/surfaceColor.test.ts"
       },
       {
+        "fromSymbol": "assertColorInput",
+        "toSymbol": "hasSwatchReferenceShape",
+        "callExpression": "hasSwatchReferenceShape",
+        "sourcePath": "src/utils/assertColorInput.ts"
+      },
+      {
         "fromSymbol": "hasSwatchReferenceShape",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
@@ -48011,6 +48096,24 @@
         "toSymbol": "resolveViewStyles",
         "callExpression": "resolveViewStyles",
         "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "src/utils/resolveColorPaint.test.ts",
+        "toSymbol": "resolveButtonColors",
+        "callExpression": "resolveButtonColors",
+        "sourcePath": "src/utils/resolveColorPaint.test.ts"
+      },
+      {
+        "fromSymbol": "resolveColorPaint",
+        "toSymbol": "assertColorInput",
+        "callExpression": "assertColorInput",
+        "sourcePath": "src/utils/resolveColorPaint.ts"
       },
       {
         "fromSymbol": "resolveColorPaint",
@@ -48152,14 +48255,14 @@
       },
       {
         "fromSymbol": "resolveVisualStyles",
-        "toSymbol": "resolveResponsive",
-        "callExpression": "resolveResponsive",
+        "toSymbol": "resolveRadius",
+        "callExpression": "resolveRadius",
         "sourcePath": "src/utils/resolveViewStyles.ts"
       },
       {
         "fromSymbol": "resolveVisualStyles",
-        "toSymbol": "resolveRadius",
-        "callExpression": "resolveRadius",
+        "toSymbol": "resolveResponsive",
+        "callExpression": "resolveResponsive",
         "sourcePath": "src/utils/resolveViewStyles.ts"
       },
       {
@@ -49334,6 +49437,12 @@
       },
       {
         "fromSymbol": "resolveSurfaceColor",
+        "toSymbol": "assertColorInput",
+        "callExpression": "assertColorInput",
+        "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
+      },
+      {
+        "fromSymbol": "resolveSurfaceColor",
         "toSymbol": "hasSwatchReferenceShape",
         "callExpression": "hasSwatchReferenceShape",
         "sourcePath": "src/internal/resolvers/resolveSurfaceColor.ts"
@@ -49427,6 +49536,12 @@
         "toSymbol": "resolveTextColor",
         "callExpression": "resolveTextColor",
         "sourcePath": "src/internal/resolvers/resolveTextColor.test.ts"
+      },
+      {
+        "fromSymbol": "resolveTextColor",
+        "toSymbol": "assertColorInput",
+        "callExpression": "assertColorInput",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.ts"
       },
       {
         "fromSymbol": "resolveTextColor",
@@ -52148,6 +52263,12 @@
       },
       {
         "fromSymbol": "Modal",
+        "toSymbol": "isBreakpointRecord",
+        "callExpression": "isBreakpointRecord",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
         "toSymbol": "hasSwatchReferenceShape",
         "callExpression": "hasSwatchReferenceShape",
         "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
@@ -52156,6 +52277,12 @@
         "fromSymbol": "Modal",
         "toSymbol": "resolveSwatchPaint",
         "callExpression": "resolveSwatchPaint",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "isBreakpointRecord",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
         "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
       },
       {

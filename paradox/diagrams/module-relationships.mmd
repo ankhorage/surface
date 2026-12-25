@@ -389,6 +389,7 @@ graph LR
   module_src_use_responsive_runtime_ts["src/use-responsive-runtime.ts"]
   module_src_use_theme_ts["src/use-theme.ts"]
   module_src_use_toast_ts["src/use-toast.ts"]
+  module_src_utils_assertColorInput_ts["src/utils/assertColorInput.ts"]
   module_src_utils_formatPaint_ts["src/utils/formatPaint.ts"]
   module_src_utils_hasSwatchReferenceShape_ts["src/utils/hasSwatchReferenceShape.ts"]
   module_src_utils_isSwatchReference_test_ts["src/utils/isSwatchReference.test.ts"]
@@ -657,6 +658,7 @@ graph LR
   module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_features_theme_application_use_cases_createTheme_ts
   module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_features_theme_runtime_ts
   module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_types_modal_ts
+  module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_core_responsive_breakpoints_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_features_theme_adapters_inbound_useTheme_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_types_modal_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_utils_hasSwatchReferenceShape_ts
@@ -928,6 +930,7 @@ graph LR
   module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_internal_resolvers_resolveSwatchRole_ts
   module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_types_surfaceColor_ts
   module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_types_theme_ts
+  module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_utils_assertColorInput_ts
   module_src_internal_resolvers_resolveSurfaceColor_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_features_theme_constants_ts
   module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_features_theme_domain_createSurfaceColorDiagnosticCollector_ts
@@ -941,6 +944,7 @@ graph LR
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_types_surfaceColor_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_types_theme_ts
+  module_src_internal_resolvers_resolveTextColor_ts --> module_src_utils_assertColorInput_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_utils_resolveSwatchPaint_ts
   module_src_internal_resolvers_resolveTextStyles_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
@@ -1018,11 +1022,14 @@ graph LR
   module_src_types_tooltip_ts --> module_src_types_interactionPolicy_ts
   module_src_types_typography_ts --> module_src_types_surfaceColor_ts
   module_src_types_typography_ts --> module_src_types_theme_ts
+  module_src_utils_assertColorInput_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_utils_isSwatchReference_test_ts --> module_src_features_theme_public_ts
   module_src_utils_isSwatchReference_test_ts --> module_src_types_surfaceColor_ts
   module_src_utils_isSwatchReference_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_utils_resolveColorPaint_test_ts --> module_src_core_responsive_resolve_ts
   module_src_utils_resolveColorPaint_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_utils_resolveColorPaint_test_ts --> module_src_internal_resolvers_resolveInteractiveColors_ts
+  module_src_utils_resolveColorPaint_test_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
   module_src_utils_resolveColorPaint_test_ts --> module_src_internal_resolvers_resolveTextColor_ts
   module_src_utils_resolveColorPaint_test_ts --> module_src_utils_resolveColorPaint_ts
   module_src_utils_resolveColorPaint_test_ts --> module_src_utils_resolveSwatch_ts
@@ -1030,6 +1037,7 @@ graph LR
   module_src_utils_resolveColorPaint_ts --> module_src_features_theme_utils_resolveToken_ts
   module_src_utils_resolveColorPaint_ts --> module_src_types_layout_ts
   module_src_utils_resolveColorPaint_ts --> module_src_types_theme_ts
+  module_src_utils_resolveColorPaint_ts --> module_src_utils_assertColorInput_ts
   module_src_utils_resolveColorPaint_ts --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_utils_resolveColorPaint_ts --> module_src_utils_resolveSwatchPaint_ts
   module_src_utils_resolveEffectiveColor_ts --> module_src_utils_isTranslucentPaint_ts
@@ -1039,6 +1047,7 @@ graph LR
   module_src_utils_resolveSwatchPaint_ts --> module_src_utils_formatPaint_ts
   module_src_utils_resolveSwatchPaint_ts --> module_src_utils_resolveSwatch_ts
   module_src_utils_resolveSwatchPaint_ts --> module_src_utils_resolveSwatchStep_ts
+  module_src_utils_resolveViewStyles_test_ts --> module_src_types_layout_ts
   module_src_utils_resolveViewStyles_test_ts --> module_src_types_theme_ts
   module_src_utils_resolveViewStyles_test_ts --> module_src_utils_resolveViewStyles_ts
   module_src_utils_resolveViewStyles_ts --> module_src_core_responsive_resolve_ts
