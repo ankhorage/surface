@@ -15,33 +15,51 @@ const { TabList } = await import('./TabList');
 const { TabPanel } = await import('./TabPanel');
 const { Tabs } = await import('./Tabs');
 
-test('opens the selected tab into its panel while retaining inactive separators', () => {
+test.each([
+  ['light', false],
+  ['light', true],
+  ['dark', false],
+  ['dark', true],
+] as const)('%s line tabs mark only the selected tab (inverted=%p)', (mode, inverted) => {
   const markup = renderToStaticMarkup(
-    <ThemeProvider>
-      <Tabs defaultValue="export">
-        <TabList>
-          <Tab testID="tree-tab" value="tree">
-            Tree
-          </Tab>
-          <Tab testID="export-tab" value="export">
-            Export
-          </Tab>
-        </TabList>
-      </Tabs>
+    <ThemeProvider initialMode={mode}>
+      <ThemeScope inverted={inverted}>
+        <Tabs defaultValue="export">
+          <TabList>
+            <Tab testID="tree-tab" value="tree">
+              Tree
+            </Tab>
+            <Tab testID="export-tab" value="export">
+              Export
+            </Tab>
+            <Tab disabled testID="locked-tab" value="locked">
+              Locked
+            </Tab>
+          </TabList>
+        </Tabs>
+      </ThemeScope>
     </ThemeProvider>,
   );
 
   const browserWindow = new Window();
   browserWindow.document.body.innerHTML = markup;
-  const inactive = browserWindow.document.querySelector('[data-testid="tree-tab"] > div');
-  const active = browserWindow.document.querySelector('[data-testid="export-tab"] > div');
-  const inactiveStyle = inactive?.getAttribute('style') ?? '';
-  const activeStyle = active?.getAttribute('style') ?? '';
+  const query = (selector: string) => browserWindow.document.querySelector(selector);
+  const styleOf = (testID: string) =>
+    query(`[data-testid="${testID}"] > div`)?.getAttribute('style') ?? '';
+  const labelColor = /(?:^|;)color:([^;]+)/u.exec(
+    query('[data-testid="export-tab"] > div > div')?.getAttribute('style') ?? '',
+  )?.[1];
+  const transparent = /border-bottom-color:(?:transparent|rgba\(0,0,0,0(?:\.0+)?\))/u;
 
-  expect(inactiveStyle).toContain('border-bottom-width:2px');
-  expect(inactiveStyle).not.toContain('border-bottom-color:transparent');
-  expect(activeStyle).toContain('border-bottom-width:2px');
-  expect(activeStyle).toMatch(/border-bottom-color:(?:transparent|rgba\(0,0,0,0(?:\.0+)?\))/u);
+  expect(labelColor).toBeTruthy();
+  expect(styleOf('export-tab')).toContain(`border-bottom-color:${labelColor}`);
+  expect(styleOf('export-tab')).not.toMatch(transparent);
+  for (const testID of ['tree-tab', 'locked-tab']) {
+    expect(styleOf(testID)).toContain('border-bottom-width:2px');
+    expect(styleOf(testID)).toMatch(transparent);
+  }
+  expect(styleOf('locked-tab')).toContain('opacity:0.64');
+  expect(query('[data-testid="locked-tab"]')?.getAttribute('aria-disabled')).toBe('true');
   browserWindow.close();
 });
 
