@@ -3,6 +3,7 @@ export type {
   BackgroundGradientColors,
   BackgroundGradientLocations,
   BackgroundGradientPoint,
+  BackgroundImagePosition,
   BackgroundLayer,
   ColorBackgroundLayer,
   GradientBackgroundLayer,

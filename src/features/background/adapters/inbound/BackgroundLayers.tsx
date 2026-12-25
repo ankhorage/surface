@@ -17,6 +17,7 @@ import { useTheme } from '../../../theme/runtime.js';
 import { resolveBackgroundLayerKey } from '../../utils/resolveBackgroundLayerKey.js';
 
 import { GradientRendererContext } from './GradientRendererContext.js';
+import { IntrinsicImageLayer } from './IntrinsicImageLayer.js';
 
 const styles = StyleSheet.create({
   fill: { bottom: 0, left: 0, overflow: 'hidden', position: 'absolute', right: 0, top: 0 },
@@ -58,6 +59,7 @@ function renderLayer(
         />
       );
     case 'image':
+      if (layer.fit === 'none') return <IntrinsicImageLayer key={key} layer={layer} />;
       return (
         <Image
           alt=""

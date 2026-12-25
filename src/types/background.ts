@@ -10,6 +10,16 @@ export interface BackgroundGradientPoint {
   y: number;
 }
 
+/**
+ * Normalized image placement with the semantics of CSS `background-position` percentages: the point
+ * at this fraction of the image lies on the point at the same fraction of the View, so `{ x: 1, y: 0 }`
+ * is the top-right corner.
+ */
+export interface BackgroundImagePosition {
+  x: number;
+  y: number;
+}
+
 /** Two-or-more color tuple shared by layers and the host renderer. */
 export type BackgroundGradientColors<T> = readonly [T, T, ...T[]];
 
@@ -26,8 +36,10 @@ export interface ColorBackgroundLayer {
 export interface ImageBackgroundLayer {
   source: SurfaceImageSource;
   type: 'image';
-  /** Defaults to `cover`. */
-  fit?: 'center' | 'contain' | 'cover' | 'stretch';
+  /** Defaults to `cover`. `none` keeps the intrinsic image size and never repeats the image. */
+  fit?: 'center' | 'contain' | 'cover' | 'none' | 'stretch';
+  /** Placement of a `fit: 'none'` image. Defaults to the center; other fits stay centered. */
+  position?: BackgroundImagePosition;
 }
 
 /** Gradient layer painted by the host-supplied gradient renderer. */
