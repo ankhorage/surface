@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.0.2
+
+### Patch Changes
+
+- a625f57: Restore the public Modal ref contract and keep Vector Icon declaration details out of consumer type resolution.
+
 ## 17.0.1
 
 ### Patch Changes

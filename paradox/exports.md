@@ -1497,7 +1497,7 @@ Source: `src/types/field.ts:3:1`
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:27:1`
+Source: `src/types/icon.ts:14:1`
 
 ## FontProvider
 
@@ -1905,25 +1905,25 @@ Source: `src/types/button.ts:42:1`
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:54:1`
+Source: `src/types/icon.ts:41:1`
 
 ## IconProvider
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:20:1`
+Source: `src/types/icon.ts:7:1`
 
 ## IconSource
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:46:1`
+Source: `src/types/icon.ts:33:1`
 
 ## IconVariant
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:23:1`
+Source: `src/types/icon.ts:10:1`
 
 ## Image
 
@@ -3199,13 +3199,13 @@ Source: `src/types/surface.ts:3:1`
 
 Kind: `unknown`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:25:1`
+Source: `src/types/icon.ts:12:1`
 
 ## SvgIconSource
 
 Kind: `type`
 Module: `src/types/icon.ts`
-Source: `src/types/icon.ts:38:1`
+Source: `src/types/icon.ts:25:1`
 
 ### Members
 

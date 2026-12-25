@@ -375,7 +375,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/icon/adapters/inbound/PortableIcon.tsx">
       src/features/icon/adapters/inbound/PortableIcon.tsx
-      <small>9 functions</small>
+      <small>10 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/icon/adapters/inbound/PortableIcon.web.test.ts">
@@ -11071,7 +11071,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
               <article class="item" id="symbol-fonticonsource" data-search="FontIconSource  unknown src/types/icon.ts ">
     <h4>FontIconSource</h4>
     
-    <p class="muted">unknown • <code>src/types/icon.ts:27:1</code></p>
+    <p class="muted">unknown • <code>src/types/icon.ts:14:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -11081,7 +11081,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   </article><article class="item" id="symbol-iconprops" data-search="IconProps  unknown src/types/icon.ts ">
     <h4>IconProps</h4>
     
-    <p class="muted">unknown • <code>src/types/icon.ts:54:1</code></p>
+    <p class="muted">unknown • <code>src/types/icon.ts:41:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -11091,7 +11091,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   </article><article class="item" id="symbol-iconprovider" data-search="IconProvider  unknown src/types/icon.ts ">
     <h4>IconProvider</h4>
     
-    <p class="muted">unknown • <code>src/types/icon.ts:20:1</code></p>
+    <p class="muted">unknown • <code>src/types/icon.ts:7:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -11101,7 +11101,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   </article><article class="item" id="symbol-iconsource" data-search="IconSource  unknown src/types/icon.ts ">
     <h4>IconSource</h4>
     
-    <p class="muted">unknown • <code>src/types/icon.ts:46:1</code></p>
+    <p class="muted">unknown • <code>src/types/icon.ts:33:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -11111,7 +11111,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   </article><article class="item" id="symbol-iconvariant" data-search="IconVariant  unknown src/types/icon.ts ">
     <h4>IconVariant</h4>
     
-    <p class="muted">unknown • <code>src/types/icon.ts:23:1</code></p>
+    <p class="muted">unknown • <code>src/types/icon.ts:10:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -11121,7 +11121,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   </article><article class="item" id="symbol-svgiconcolormode" data-search="SvgIconColorMode  unknown src/types/icon.ts ">
     <h4>SvgIconColorMode</h4>
     
-    <p class="muted">unknown • <code>src/types/icon.ts:25:1</code></p>
+    <p class="muted">unknown • <code>src/types/icon.ts:12:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -11131,7 +11131,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   </article><article class="item" id="symbol-svgiconsource" data-search="SvgIconSource  type src/types/icon.ts  SurfaceImageSource SvgIconColorMode">
     <h4>SvgIconSource</h4>
     
-    <p class="muted">type • <code>src/types/icon.ts:38:1</code></p>
+    <p class="muted">type • <code>src/types/icon.ts:25:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23841,7 +23841,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
             </tr>
       </tbody>
     </table>
-  </article><article class="item" id="component-icon" data-search="Icon src/features/icon/adapters/inbound/Icon.tsx Renders a theme-aware font or SVG icon through the portable icon adapter. color ColorValue | undefined name FontAwesome5BrandIconName | undefined provider &#39;FontAwesome5&#39; | undefined size keyof SurfaceTheme[&#39;spacing&#39;] | number | undefined style StyleProp&lt;TextStyle&gt; | undefined testID string | undefined variant &#39;brand&#39; | undefined">
+  </article><article class="item" id="component-icon" data-search="Icon src/features/icon/adapters/inbound/Icon.tsx Renders a theme-aware font or SVG icon through the portable icon adapter. color ColorValue | undefined name string | undefined provider &#39;FontAwesome5&#39; | undefined size keyof SurfaceTheme[&#39;spacing&#39;] | number | undefined style StyleProp&lt;TextStyle&gt; | undefined testID string | undefined variant &#39;brand&#39; | undefined">
     <h3>Icon</h3>
     <p class="muted"><code>src/features/icon/adapters/inbound/Icon.tsx:7:1</code></p>
     <p>Renders a theme-aware font or SVG icon through the portable icon adapter.</p>
@@ -23857,7 +23857,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
               <td></td>
             </tr><tr>
               <td><code>name</code></td>
-              <td><code>FontAwesome5BrandIconName | undefined</code></td>
+              <td><code>string | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
@@ -38853,39 +38853,43 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
       <h2>src/features/icon/adapters/inbound/PortableIcon.tsx</h2>
       <article class="item" data-search="PortableIcon src/features/icon/adapters/inbound/PortableIcon.tsx Renders a resolved portable icon using the configured font or SVG runtime.">
     <h3>PortableIcon</h3>
-    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:22:1</code></p>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:36:1</code></p>
     <p>Renders a resolved portable icon using the configured font or SVG runtime.</p>
 </article><article class="item" data-search="resolveSvgIconUri src/features/icon/adapters/inbound/PortableIcon.tsx Resolves an SVG URI directly or through React Native&#39;s bundled-asset API.">
     <h3>resolveSvgIconUri</h3>
-    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:66:1</code></p>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:83:1</code></p>
     <p>Resolves an SVG URI directly or through React Native&#39;s bundled-asset API.</p>
 </article><article class="item" data-search="isImageUriSource src/features/icon/adapters/inbound/PortableIcon.tsx Narrows a React Native image source to one URI-bearing source object.">
     <h3>isImageUriSource</h3>
-    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:74:1</code></p>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:91:1</code></p>
     <p>Narrows a React Native image source to one URI-bearing source object.</p>
 </article><article class="item" data-search="renderSvgIcon src/features/icon/adapters/inbound/PortableIcon.tsx Renders URI-backed SVGs and bundled SVG image assets.">
     <h3>renderSvgIcon</h3>
-    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:79:1</code></p>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:96:1</code></p>
     <p>Renders URI-backed SVGs and bundled SVG image assets.</p>
 </article><article class="item" data-search="svgColorProps src/features/icon/adapters/inbound/PortableIcon.tsx Uses the resolved theme color only when the SVG source requests tinting.">
     <h3>svgColorProps</h3>
-    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:103:1</code></p>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:120:1</code></p>
     <p>Uses the resolved theme color only when the SVG source requests tinting.</p>
 </article><article class="item" data-search="svgTintProps src/features/icon/adapters/inbound/PortableIcon.tsx Avoids React Native Image tinting when an SVG owns its own colors.">
     <h3>svgTintProps</h3>
-    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:108:1</code></p>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:125:1</code></p>
     <p>Avoids React Native Image tinting when an SVG owns its own colors.</p>
 </article><article class="item" data-search="assertNever src/features/icon/adapters/inbound/PortableIcon.tsx Rejects unsupported icon configuration at runtime.">
     <h3>assertNever</h3>
-    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:113:1</code></p>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:130:1</code></p>
     <p>Rejects unsupported icon configuration at runtime.</p>
+</article><article class="item" data-search="assertKnownIconName src/features/icon/adapters/inbound/PortableIcon.tsx Verifies that a public string name exists in the selected icon provider&#39;s bundled glyph map.">
+    <h3>assertKnownIconName</h3>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:135:1</code></p>
+    <p>Verifies that a public string name exists in the selected icon provider&#39;s bundled glyph map.</p>
 </article><article class="item" data-search="renderFontAwesome5 src/features/icon/adapters/inbound/PortableIcon.tsx Renders one FontAwesome5 variant.">
     <h3>renderFontAwesome5</h3>
-    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:118:1</code></p>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:144:1</code></p>
     <p>Renders one FontAwesome5 variant.</p>
 </article><article class="item" data-search="renderFontAwesome6 src/features/icon/adapters/inbound/PortableIcon.tsx Renders one FontAwesome6 variant.">
     <h3>renderFontAwesome6</h3>
-    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:137:1</code></p>
+    <p class="muted"><code>src/features/icon/adapters/inbound/PortableIcon.tsx:166:1</code></p>
     <p>Renders one FontAwesome6 variant.</p>
 </article>
     </section>

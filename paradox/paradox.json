@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.0.1",
+      "value": "v17.0.2",
       "color": "cb3837"
     },
     {
@@ -12281,7 +12281,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 27,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -13924,7 +13924,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 54,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -13946,7 +13946,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 20,
+        "line": 7,
         "column": 1
       },
       "exportPaths": [
@@ -13968,7 +13968,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 46,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -13990,7 +13990,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 23,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -19502,7 +19502,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 25,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -19524,7 +19524,7 @@
       "modulePath": "src/types/icon.ts",
       "sourceLocation": {
         "filePath": "src/types/icon.ts",
-        "line": 38,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -29889,7 +29889,7 @@
         },
         {
           "name": "name",
-          "type": "FontAwesome5BrandIconName | undefined",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -38961,7 +38961,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "line": 22,
+        "line": 36,
         "column": 1
       }
     },
@@ -38972,7 +38972,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "line": 66,
+        "line": 83,
         "column": 1
       }
     },
@@ -38983,7 +38983,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "line": 74,
+        "line": 91,
         "column": 1
       }
     },
@@ -38994,7 +38994,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "line": 79,
+        "line": 96,
         "column": 1
       }
     },
@@ -39005,7 +39005,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "line": 103,
+        "line": 120,
         "column": 1
       }
     },
@@ -39016,7 +39016,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "line": 108,
+        "line": 125,
         "column": 1
       }
     },
@@ -39027,7 +39027,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "line": 113,
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertKnownIconName",
+      "description": "Verifies that a public string name exists in the selected icon provider's bundled glyph map.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
+        "line": 135,
         "column": 1
       }
     },
@@ -39038,7 +39049,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "line": 118,
+        "line": 144,
         "column": 1
       }
     },
@@ -39049,7 +39060,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/icon/adapters/inbound/PortableIcon.tsx",
-        "line": 137,
+        "line": 166,
         "column": 1
       }
     },
@@ -51787,6 +51798,12 @@
       },
       {
         "fromSymbol": "PortableIcon",
+        "toSymbol": "assertKnownIconName",
+        "callExpression": "assertKnownIconName",
+        "sourcePath": "src/features/icon/adapters/inbound/PortableIcon.tsx"
+      },
+      {
+        "fromSymbol": "PortableIcon",
         "toSymbol": "renderFontAwesome5",
         "callExpression": "renderFontAwesome5",
         "sourcePath": "src/features/icon/adapters/inbound/PortableIcon.tsx"
@@ -51829,8 +51846,20 @@
       },
       {
         "fromSymbol": "renderFontAwesome5",
+        "toSymbol": "assertKnownIconName",
+        "callExpression": "assertKnownIconName",
+        "sourcePath": "src/features/icon/adapters/inbound/PortableIcon.tsx"
+      },
+      {
+        "fromSymbol": "renderFontAwesome5",
         "toSymbol": "assertNever",
         "callExpression": "assertNever",
+        "sourcePath": "src/features/icon/adapters/inbound/PortableIcon.tsx"
+      },
+      {
+        "fromSymbol": "renderFontAwesome6",
+        "toSymbol": "assertKnownIconName",
+        "callExpression": "assertKnownIconName",
         "sourcePath": "src/features/icon/adapters/inbound/PortableIcon.tsx"
       },
       {

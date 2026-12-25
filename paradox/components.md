@@ -1086,7 +1086,7 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | color | `ColorValue \| undefined` | no | — |  |
-| name | `FontAwesome5BrandIconName \| undefined` | no | — |  |
+| name | `string \| undefined` | no | — |  |
 | provider | `'FontAwesome5' \| undefined` | no | — |  |
 | size | `keyof SurfaceTheme['spacing'] \| number \| undefined` | no | — |  |
 | style | `StyleProp<TextStyle> \| undefined` | no | — |  |
