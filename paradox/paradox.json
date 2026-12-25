@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.0.0",
+      "value": "v17.0.1",
       "color": "cb3837"
     },
     {
@@ -2065,6 +2065,7 @@
         "src/features/tabs/composition/useTabsContext.ts",
         "src/features/theme/runtime.ts",
         "src/features/typography/public.ts",
+        "src/internal/resolvers/index.ts",
         "src/types/tabs.ts"
       ],
       "exports": [
@@ -20100,7 +20101,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/Tab.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -35245,7 +35246,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/Tab.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -40478,7 +40479,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -40489,7 +40490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 61,
+        "line": 62,
         "column": 1
       }
     },
@@ -40500,7 +40501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 81,
+        "line": 82,
         "column": 1
       }
     },
@@ -40538,13 +40539,35 @@
       }
     },
     {
+      "name": "query",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx",
+        "line": 46,
+        "column": 9
+      }
+    },
+    {
+      "name": "styleOf",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx",
+        "line": 47,
+        "column": 9
+      }
+    },
+    {
       "name": "renderAttachedStyles",
       "description": "Render attached tabs and return their observable web presentation styles.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx",
-        "line": 77,
+        "line": 95,
         "column": 1
       }
     },
@@ -46909,6 +46932,11 @@
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/Tab.tsx",
+        "toPath": "src/internal/resolvers/index.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/Tab.tsx",
         "toPath": "src/types/tabs.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
       },
@@ -52617,6 +52645,12 @@
       },
       {
         "fromSymbol": "Tab",
+        "toSymbol": "resolveTextColor",
+        "callExpression": "resolveTextColor",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
+      },
+      {
+        "fromSymbol": "Tab",
         "toSymbol": "renderTabContent",
         "callExpression": "renderTabContent",
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
@@ -52719,20 +52753,32 @@
       },
       {
         "fromSymbol": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx",
-        "toSymbol": "test",
-        "callExpression": "test",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx"
+      },
+      {
+        "fromSymbol": "styleOf",
+        "toSymbol": "query",
+        "callExpression": "query",
         "sourcePath": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx"
       },
       {
         "fromSymbol": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx",
-        "toSymbol": "renderToStaticMarkup",
-        "callExpression": "renderToStaticMarkup",
+        "toSymbol": "query",
+        "callExpression": "query",
         "sourcePath": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx"
       },
       {
         "fromSymbol": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx",
         "toSymbol": "expect",
         "callExpression": "expect",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx",
+        "toSymbol": "styleOf",
+        "callExpression": "styleOf",
         "sourcePath": "src/features/tabs/adapters/inbound/Tabs.presentation.test.tsx"
       },
       {
@@ -56766,7 +56812,7 @@
       {
         "fromComponent": "Tab",
         "toComponent": "View",
-        "jsxElement": "<View\n        px=\"m\"\n        py=\"s\"\n        style={resolveTabStyle({\n          activeBackground: theme.semantics.surface.subtle,\n          borderColor: selected ? 'transparent' : theme.semantics.border.default,\n          disabled,\n          radius: theme.radii.s,\n          selected,\n          variant,\n        })}\n      >",
+        "jsxElement": "<View\n        px=\"m\"\n        py=\"s\"\n        style={resolveTabStyle({\n          activeBackground: theme.semantics.surface.subtle,\n          indicatorColor: resolveTextColor(theme, 'default', 'primary'),\n          disabled,\n          radius: theme.radii.s,\n          selected,\n          variant,\n        })}\n      >",
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
       },
       {

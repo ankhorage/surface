@@ -2128,7 +2128,7 @@ Export paths: `src/index.ts`
 
 ## Tab
 
-Source: `src/features/tabs/adapters/inbound/Tab.tsx:12:1`
+Source: `src/features/tabs/adapters/inbound/Tab.tsx:13:1`
 
 Renders one accessible selectable tab inside a Tabs context.
 

@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.0.1
+
+### Patch Changes
+
+- eb5a71c: Show the line tab indicator on the selected tab instead of on the inactive tabs.
+
 ## 17.0.0
 
 ### Major Changes
