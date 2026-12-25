@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, type ViewStyle } from 'react-native';
 
+import { resolveTextColor } from '../../../../internal/resolvers/index.js';
 import type { TabProps } from '../../../../types/tabs.js';
 import { View } from '../../../layout/public.js';
 import { useTheme } from '../../../theme/runtime.js';
@@ -44,7 +45,7 @@ export function Tab({
         py="s"
         style={resolveTabStyle({
           activeBackground: theme.semantics.surface.subtle,
-          borderColor: selected ? 'transparent' : theme.semantics.border.default,
+          indicatorColor: resolveTextColor(theme, 'default', 'primary'),
           disabled,
           radius: theme.radii.s,
           selected,
@@ -80,15 +81,15 @@ function renderTabContent(
 /*** Resolves active and disabled visual state without inline JSX styles. */
 function resolveTabStyle({
   activeBackground,
-  borderColor,
   disabled,
+  indicatorColor,
   radius,
   selected,
   variant,
 }: {
   activeBackground: string;
-  borderColor: string;
   disabled: boolean;
+  indicatorColor: string;
   radius: number;
   selected: boolean;
   variant: 'attached' | 'line';
@@ -102,5 +103,9 @@ function resolveTabStyle({
     };
   }
 
-  return { borderBottomColor: borderColor, borderBottomWidth: 2, opacity: disabled ? 0.64 : 1 };
+  return {
+    borderBottomColor: selected ? indicatorColor : 'transparent',
+    borderBottomWidth: 2,
+    opacity: disabled ? 0.64 : 1,
+  };
 }
