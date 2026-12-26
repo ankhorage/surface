@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.1.11
+
+### Patch Changes
+
+- dafead9: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`.
+
 ## 17.1.10
 
 ### Patch Changes
