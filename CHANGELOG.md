@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.1.13
+
+### Patch Changes
+
+- 80c244c: Update dependencies: `@ankhorage/utility`.
+
 ## 17.1.12
 
 ### Patch Changes
