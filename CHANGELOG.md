@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.1.14
+
+### Patch Changes
+
+- fedf1b0: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`.
+
 ## 17.1.13
 
 ### Patch Changes
