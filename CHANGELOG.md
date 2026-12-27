@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.1.16
+
+### Patch Changes
+
+- 2d16e06: Update dependencies: `@ankhorage/contracts`.
+
 ## 17.1.15
 
 ### Patch Changes
