@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.1.21
+
+### Patch Changes
+
+- ae30795: Keep raised surfaces visibly bounded while preserving their semantic elevation.
+
 ## 17.1.20
 
 ### Patch Changes

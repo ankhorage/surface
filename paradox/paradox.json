@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.1.20",
+      "value": "v17.1.21",
       "color": "cb3837"
     },
     {
@@ -2078,6 +2078,15 @@
         "PressableFeedback",
         "PressableProps"
       ]
+    },
+    {
+      "path": "src/features/surface/adapters/inbound/Surface.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/surface/adapters/inbound/Surface.tsx",
+        "src/features/theme/runtime.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/surface/adapters/inbound/Surface.tsx",
@@ -47141,6 +47150,16 @@
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
+        "fromPath": "src/features/surface/adapters/inbound/Surface.test.tsx",
+        "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/features/surface/adapters/inbound/Surface.test.tsx"
+      },
+      {
+        "fromPath": "src/features/surface/adapters/inbound/Surface.test.tsx",
+        "toPath": "src/features/surface/adapters/inbound/Surface.tsx",
+        "sourcePath": "src/features/surface/adapters/inbound/Surface.test.tsx"
+      },
+      {
         "fromPath": "src/features/surface/adapters/inbound/Surface.tsx",
         "toPath": "src/types/surface.ts",
         "sourcePath": "src/features/surface/adapters/inbound/Surface.tsx"
@@ -52891,6 +52910,24 @@
         "toSymbol": "resolveInteractiveState",
         "callExpression": "resolveInteractiveState",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
+      },
+      {
+        "fromSymbol": "src/features/surface/adapters/inbound/Surface.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/surface/adapters/inbound/Surface.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/surface/adapters/inbound/Surface.test.tsx",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/surface/adapters/inbound/Surface.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/surface/adapters/inbound/Surface.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/surface/adapters/inbound/Surface.test.tsx"
       },
       {
         "fromSymbol": "Surface",
