@@ -37,8 +37,8 @@ function resolveSurfaceVariantStyles(
     case 'raised':
       return {
         backgroundColor,
-        borderColor: 'transparent',
-        borderWidth: 0,
+        borderColor,
+        borderWidth: 1,
         elevation: 2,
         shadowColor: '#000000',
         shadowOpacity: 0.08,
