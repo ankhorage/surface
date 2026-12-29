@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.1.35
+
+### Patch Changes
+
+- ff9e89d: Update dependencies: `@ankhorage/runtime`.
+
 ## 17.1.34
 
 ### Patch Changes
