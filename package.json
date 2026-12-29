@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/surface",
-  "version": "17.1.32",
+  "version": "17.1.33",
   "description": "Stable UI foundation for React Native and React Native Web.",
   "keywords": [
     "accessibility",

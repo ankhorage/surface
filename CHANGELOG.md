@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.1.33
+
+### Patch Changes
+
+- 190c407: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`.
+
 ## 17.1.32
 
 ### Patch Changes
