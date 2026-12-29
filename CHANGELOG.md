@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.1.39
+
+### Patch Changes
+
+- c600c50: Update dependencies: `@ankhorage/runtime`.
+
 ## 17.1.38
 
 ### Patch Changes
