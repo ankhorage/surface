@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.2.2
+
+### Patch Changes
+
+- 643c629: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`.
+
 ## 17.2.1
 
 ### Patch Changes
