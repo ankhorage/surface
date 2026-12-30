@@ -16902,6 +16902,13 @@
         "description": null
       },
       {
+        "name": "leadingAccessoryWidth",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": "Reserves a fixed-width leading slot, even while no leading accessory is rendered."
+      },
+      {
         "name": "lineBreakModeIOS",
         "kind": "property",
         "type": "\"wordWrapping\" | \"char\" | \"clip\" | \"head\" | \"middle\" | \"tail\" | undefined",
@@ -17705,6 +17712,13 @@
         "type": "React.ReactNode",
         "required": false,
         "description": null
+      },
+      {
+        "name": "trailingAccessoryWidth",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": "Reserves a fixed-width trailing slot, even while no trailing accessory is rendered."
       },
       {
         "name": "underlineColorAndroid",

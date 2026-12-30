@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.1.41",
+      "value": "v17.2.0",
       "color": "cb3837"
     },
     {
@@ -1344,6 +1344,15 @@
         "TextInput",
         "TextInputProps"
       ]
+    },
+    {
+      "path": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
+        "src/features/theme/application/use-cases/createTheme.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
@@ -21803,6 +21812,13 @@
           "description": null
         },
         {
+          "name": "leadingAccessoryWidth",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Reserves a fixed-width leading slot, even while no leading accessory is rendered."
+        },
+        {
           "name": "lineBreakModeIOS",
           "kind": "property",
           "type": "\"wordWrapping\" | \"char\" | \"clip\" | \"head\" | \"middle\" | \"tail\" | undefined",
@@ -22606,6 +22622,13 @@
           "type": "React.ReactNode",
           "required": false,
           "description": null
+        },
+        {
+          "name": "trailingAccessoryWidth",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Reserves a fixed-width trailing slot, even while no trailing accessory is rendered."
         },
         {
           "name": "underlineColorAndroid",
@@ -36580,6 +36603,12 @@
           "description": null
         },
         {
+          "name": "leadingAccessoryWidth",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Reserves a fixed-width leading slot, even while no leading accessory is rendered."
+        },
+        {
           "name": "lineBreakModeIOS",
           "type": "(\"wordWrapping\" | \"char\" | \"clip\" | \"head\" | \"middle\" | \"tail\") | undefined",
           "required": false,
@@ -37268,6 +37297,12 @@
           "type": "React.ReactNode | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "trailingAccessoryWidth",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Reserves a fixed-width trailing slot, even while no trailing accessory is rendered."
         },
         {
           "name": "underlineColorAndroid",
@@ -39030,29 +39065,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 67,
+        "line": 69,
         "column": 1
       }
     },
     {
       "name": "renderAccessory",
-      "description": "Renders one optional TextInput accessory with directional spacing.",
+      "description": "Renders one TextInput accessory slot; a reserved empty slot holds space only.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 76,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveAccessoryStyle",
-      "description": "Resolves spacing around a leading or trailing TextInput accessory.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 86,
+        "line": 78,
         "column": 1
       }
     },
@@ -39063,8 +39087,30 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
+      }
+    },
+    {
+      "name": "resolveAccessoryStyles",
+      "description": "Resolves both accessory slots; null means the slot takes no space. A slot spans the control's\nvertical padding, so an accessory gets the full control height without resizing the control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSlot",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
+        "line": 83,
+        "column": 9
       }
     },
     {
@@ -39074,7 +39120,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "line": 64,
+        "line": 103,
         "column": 1
       }
     },
@@ -46685,6 +46731,16 @@
         "sourcePath": "src/features/font/adapters/inbound/useFontRuntime.ts"
       },
       {
+        "fromPath": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts",
+        "toPath": "src/features/theme/application/use-cases/createTheme.ts",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts"
+      },
+      {
+        "fromPath": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts",
+        "toPath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts"
+      },
+      {
         "fromPath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
         "toPath": "src/internal/resolvers/index.ts",
         "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts"
@@ -52000,6 +52056,36 @@
         "sourcePath": "src/features/font/adapters/inbound/useFontRuntime.ts"
       },
       {
+        "fromSymbol": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts",
+        "toSymbol": "resolveTextInputPresentation",
+        "callExpression": "resolveTextInputPresentation",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.test.ts"
+      },
+      {
         "fromSymbol": "resolveTextInputPresentation",
         "toSymbol": "resolveControlSize",
         "callExpression": "resolveControlSize",
@@ -52027,6 +52113,18 @@
         "fromSymbol": "resolveTextInputPresentation",
         "toSymbol": "resolveTextInputHeights",
         "callExpression": "resolveTextInputHeights",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveTextInputPresentation",
+        "toSymbol": "resolveAccessoryStyles",
+        "callExpression": "resolveAccessoryStyles",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveAccessoryStyles",
+        "toSymbol": "resolveSlot",
+        "callExpression": "resolveSlot",
         "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts"
       },
       {
@@ -53767,12 +53865,6 @@
         "fromSymbol": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
         "toSymbol": "onChangeText",
         "callExpression": "nativeProps.onChangeText",
-        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
-      },
-      {
-        "fromSymbol": "renderAccessory",
-        "toSymbol": "resolveAccessoryStyle",
-        "callExpression": "resolveAccessoryStyle",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {

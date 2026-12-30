@@ -2383,6 +2383,7 @@ Export paths: `src/index.ts`
 | keyboardAppearance | `("default" \| "light" \| "dark") \| undefined` | no | — |  |
 | keyboardType | `KeyboardTypeOptions \| undefined` | no | — |  |
 | leadingAccessory | `React.ReactNode \| undefined` | no | — |  |
+| leadingAccessoryWidth | `number \| undefined` | no | — | Reserves a fixed-width leading slot, even while no leading accessory is rendered. |
 | lineBreakModeIOS | `("wordWrapping" \| "char" \| "clip" \| "head" \| "middle" \| "tail") \| undefined` | no | — |  |
 | lineBreakStrategyIOS | `("none" \| "standard" \| "hangul-word" \| "push-out") \| undefined` | no | — |  |
 | maxFontSizeMultiplier | `number \| undefined` | no | — |  |
@@ -2501,6 +2502,7 @@ Export paths: `src/index.ts`
 | textBreakStrategy | `("simple" \| "highQuality" \| "balanced") \| undefined` | no | — |  |
 | textContentType | `TextContentType \| undefined` | no | — |  |
 | trailingAccessory | `React.ReactNode \| undefined` | no | — |  |
+| trailingAccessoryWidth | `number \| undefined` | no | — | Reserves a fixed-width trailing slot, even while no trailing accessory is rendered. |
 | underlineColorAndroid | `ColorValue \| undefined` | no | — |  |
 | value | `string \| undefined` | no | — |  |
 

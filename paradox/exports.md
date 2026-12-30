@@ -3721,6 +3721,7 @@ Source: `src/types/text-input.ts:11:1`
 | keyboardAppearance | property | `"default" \| "light" \| "dark" \| undefined` | no |  |
 | keyboardType | property | `KeyboardTypeOptions \| undefined` | no |  |
 | leadingAccessory | property | `React.ReactNode` | no |  |
+| leadingAccessoryWidth | property | `number \| undefined` | no | Reserves a fixed-width leading slot, even while no leading accessory is rendered. |
 | lineBreakModeIOS | property | `"wordWrapping" \| "char" \| "clip" \| "head" \| "middle" \| "tail" \| undefined` | no |  |
 | lineBreakStrategyIOS | property | `"none" \| "standard" \| "hangul-word" \| "push-out" \| undefined` | no |  |
 | maxFontSizeMultiplier | property | `number \| undefined` | no |  |
@@ -3836,6 +3837,7 @@ Source: `src/types/text-input.ts:11:1`
 | textBreakStrategy | property | `"simple" \| "highQuality" \| "balanced" \| undefined` | no |  |
 | textContentType | property | `TextContentType \| undefined` | no |  |
 | trailingAccessory | property | `React.ReactNode` | no |  |
+| trailingAccessoryWidth | property | `number \| undefined` | no | Reserves a fixed-width trailing slot, even while no trailing accessory is rendered. |
 | underlineColorAndroid | property | `import("../../StyleSheet/StyleSheetTypes").____ColorValue_Internal \| undefined` | no |  |
 | value | property | `string \| undefined` | no |  |
 

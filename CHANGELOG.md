@@ -1,5 +1,15 @@
 # @ankhorage/surface
 
+## 17.2.0
+
+### Minor Changes
+
+- 3971695: Keep TextInput geometry stable when accessories appear or disappear, and add `leadingAccessoryWidth` and `trailingAccessoryWidth` to reserve accessory space.
+
+### Patch Changes
+
+- 7f56342: Update dependencies: `@ankhorage/runtime`.
+
 ## 17.1.41
 
 ### Patch Changes
