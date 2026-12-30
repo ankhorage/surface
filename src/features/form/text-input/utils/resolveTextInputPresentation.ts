@@ -1,3 +1,4 @@
+import type React from 'react';
 import type { TextStyle, ViewStyle } from 'react-native';
 
 import {
@@ -34,7 +35,7 @@ export function resolveTextInputPresentation(
   );
 
   return {
-    accessorySpacing: theme.spacing.s,
+    ...resolveAccessoryStyles(theme, props, controlSize.paddingVertical, heights.input),
     containerStyle: {
       alignItems: props.multiline ? 'flex-start' : 'center',
       backgroundColor: colors.backgroundColor,
@@ -43,6 +44,7 @@ export function resolveTextInputPresentation(
       borderWidth: 1,
       flexDirection: 'row',
       minHeight: heights.container,
+      minWidth: 0,
       opacity: colors.opacity,
       paddingHorizontal: controlSize.paddingHorizontal,
       paddingVertical: controlSize.paddingVertical,
@@ -52,11 +54,48 @@ export function resolveTextInputPresentation(
       color: colors.contentColor,
       flex: 1,
       minHeight: heights.input,
+      minWidth: 0,
       padding: 0,
       textAlignVertical: props.multiline ? 'top' : 'center',
     },
     numberOfLines: props.multiline ? props.numberOfLines : 1,
     placeholderColor: colors.placeholderColor,
+  };
+}
+
+/***
+ * Resolves both accessory slots; null means the slot takes no space. A slot spans the control's
+ * vertical padding, so an accessory gets the full control height without resizing the control.
+ */
+function resolveAccessoryStyles(
+  theme: SurfaceTheme,
+  props: TextInputProps,
+  paddingVertical: number,
+  inputHeight: number,
+) {
+  const slotStyle: ViewStyle = {
+    alignItems: 'center',
+    flexShrink: 0,
+    height: inputHeight + paddingVertical * 2,
+    justifyContent: 'center',
+    marginVertical: -paddingVertical,
+  };
+  const resolveSlot = (
+    accessory: React.ReactNode,
+    width: number | undefined,
+    spacingStyle: ViewStyle,
+  ): null | ViewStyle => {
+    if (width !== undefined) return { ...slotStyle, ...spacingStyle, width };
+    return accessory ? { ...slotStyle, ...spacingStyle } : null;
+  };
+
+  return {
+    leadingAccessoryStyle: resolveSlot(props.leadingAccessory, props.leadingAccessoryWidth, {
+      marginRight: theme.spacing.s,
+    }),
+    trailingAccessoryStyle: resolveSlot(props.trailingAccessory, props.trailingAccessoryWidth, {
+      marginLeft: theme.spacing.s,
+    }),
   };
 }
 
@@ -82,10 +121,11 @@ function resolveTextInputHeights(
 }
 
 interface TextInputPresentation {
-  accessorySpacing: number;
   containerStyle: ViewStyle;
   editable: boolean;
   inputStyle: TextStyle;
+  leadingAccessoryStyle: null | ViewStyle;
   numberOfLines: number | undefined;
   placeholderColor: string;
+  trailingAccessoryStyle: null | ViewStyle;
 }

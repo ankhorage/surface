@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'bun:test';
+
+import { createTheme } from '../../../theme/application/use-cases/createTheme';
+
+import { resolveTextInputPresentation } from './resolveTextInputPresentation';
+
+const theme = createTheme();
+
+describe('resolveTextInputPresentation accessory geometry', () => {
+  it('takes no space for an absent, unreserved accessory', () => {
+    const presentation = resolveTextInputPresentation(theme, {}, false);
+
+    expect(presentation.leadingAccessoryStyle).toBeNull();
+    expect(presentation.trailingAccessoryStyle).toBeNull();
+  });
+
+  it('keeps a reserved slot identical across accessory transitions', () => {
+    const props = { leadingAccessoryWidth: 20, trailingAccessoryWidth: 32 };
+    const empty = resolveTextInputPresentation(theme, props, false);
+    const filled = resolveTextInputPresentation(
+      theme,
+      { ...props, leadingAccessory: 'a', trailingAccessory: 'b', value: 'text' },
+      false,
+    );
+
+    expect(filled.leadingAccessoryStyle).toEqual(empty.leadingAccessoryStyle);
+    expect(filled.trailingAccessoryStyle).toEqual(empty.trailingAccessoryStyle);
+    expect(filled.containerStyle).toEqual(empty.containerStyle);
+    expect(empty.leadingAccessoryStyle?.width).toBe(20);
+    expect(empty.trailingAccessoryStyle?.width).toBe(32);
+  });
+
+  it('gives accessories the control height without adding layout height', () => {
+    for (const size of ['s', 'm', 'l'] as const) {
+      const presentation = resolveTextInputPresentation(
+        theme,
+        { size, trailingAccessory: 'x' },
+        false,
+      );
+      const slot = presentation.trailingAccessoryStyle;
+
+      expect(slot?.height).toBe(presentation.containerStyle.minHeight);
+      expect(Number(slot?.height) + Number(slot?.marginVertical) * 2).toBe(
+        Number(presentation.inputStyle.minHeight),
+      );
+    }
+  });
+
+  it('lets the field and its text shrink inside flex parents', () => {
+    const presentation = resolveTextInputPresentation(theme, {}, false);
+
+    expect(presentation.containerStyle.minWidth).toBe(0);
+    expect(presentation.inputStyle.minWidth).toBe(0);
+  });
+});

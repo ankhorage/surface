@@ -23,6 +23,8 @@ export interface TextInputProps extends Omit<
   interactionPolicy?: InteractionPolicy;
   invalid?: boolean;
   leadingAccessory?: React.ReactNode;
+  /*** Reserves a fixed-width leading slot, even while no leading accessory is rendered. */
+  leadingAccessoryWidth?: number;
   onChangeText?: ((text: string) => void) | undefined;
   placeholder?: string;
   readOnly?: boolean;
@@ -30,5 +32,7 @@ export interface TextInputProps extends Omit<
   style?: StyleProp<TextStyle>;
   testID?: string;
   trailingAccessory?: React.ReactNode;
+  /*** Reserves a fixed-width trailing slot, even while no trailing accessory is rendered. */
+  trailingAccessoryWidth?: number;
   value?: string;
 }
