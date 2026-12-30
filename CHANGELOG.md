@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.2.1
+
+### Patch Changes
+
+- b7301e8: Update dependencies: `@ankhorage/contracts`.
+
 ## 17.2.0
 
 ### Minor Changes
