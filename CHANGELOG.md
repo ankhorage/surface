@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.2.4
+
+### Patch Changes
+
+- 0138476: Update dependencies: `@ankhorage/utility`.
+
 ## 17.2.3
 
 ### Patch Changes
