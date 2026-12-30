@@ -22,9 +22,11 @@ export function TextInput(props: TextInputProps) {
     interactionPolicy = 'enabled',
     invalid: _invalid,
     leadingAccessory,
+    leadingAccessoryWidth: _leadingAccessoryWidth,
     readOnly = false,
     size: _size,
     trailingAccessory,
+    trailingAccessoryWidth: _trailingAccessoryWidth,
     ...nativeProps
   } = props;
   const presentation = resolveTextInputPresentation(theme, props, focused);
@@ -36,7 +38,7 @@ export function TextInput(props: TextInputProps) {
         resolveFocusRingStyles(theme.semantics.border.focus, focused, Platform.OS === 'web'),
       ]}
     >
-      {renderAccessory(leadingAccessory, presentation.accessorySpacing, 'leading')}
+      {renderAccessory(leadingAccessory, presentation.leadingAccessoryStyle)}
       <ReactNativeTextInput
         {...nativeProps}
         editable={presentation.editable}
@@ -56,7 +58,7 @@ export function TextInput(props: TextInputProps) {
           nativeProps.onFocus?.(event);
         }}
       />
-      {renderAccessory(trailingAccessory, presentation.accessorySpacing, 'trailing')}
+      {renderAccessory(trailingAccessory, presentation.trailingAccessoryStyle)}
     </View>
   );
 }
@@ -72,17 +74,7 @@ function resolveInputStyle(
   return [presentationStyle, multiline ? multilineInputStyle : undefined, style];
 }
 
-/*** Renders one optional TextInput accessory with directional spacing. */
-function renderAccessory(
-  accessory: React.ReactNode,
-  spacing: number,
-  position: 'leading' | 'trailing',
-) {
-  if (!accessory) return null;
-  return <View style={resolveAccessoryStyle(spacing, position)}>{accessory}</View>;
-}
-
-/*** Resolves spacing around a leading or trailing TextInput accessory. */
-function resolveAccessoryStyle(spacing: number, position: 'leading' | 'trailing'): ViewStyle {
-  return position === 'leading' ? { marginRight: spacing } : { marginLeft: spacing };
+/*** Renders one TextInput accessory slot; a reserved empty slot holds space only. */
+function renderAccessory(accessory: React.ReactNode, style: null | ViewStyle) {
+  return style ? <View style={style}>{accessory}</View> : null;
 }
