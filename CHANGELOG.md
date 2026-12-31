@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.3.1
+
+### Patch Changes
+
+- 7425c74: Update dependencies: `@ankhorage/runtime`.
+
 ## 17.3.0
 
 ### Minor Changes
