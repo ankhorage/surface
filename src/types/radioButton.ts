@@ -12,6 +12,8 @@ export interface RadioButtonProps extends Omit<
   children?: React.ReactNode;
   color?: SurfaceColorValue;
   defaultChecked?: boolean;
+  /** Places the existing indicator before or after structured content. */
+  indicatorPlacement?: 'leading' | 'trailing';
   invalid?: boolean;
   onCheckedChange?: ((checked: boolean) => void) | undefined;
   readOnly?: boolean;

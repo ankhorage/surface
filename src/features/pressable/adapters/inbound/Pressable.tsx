@@ -17,54 +17,89 @@ import { useTheme } from '../../../theme/runtime.js';
 import { resolvePressableFeedback } from '../../domain/resolvePressableFeedback.js';
 
 /*** Renders the token-aware Surface adapter for React Native Pressable. */
-export function Pressable({
-  children,
-  disabled = false,
-  feedback: configuredFeedback = 'auto',
-  interactionPolicy = 'enabled',
-  onPress,
-  onLongPress,
-  accessibilityLabel,
-  accessibilityRole = 'button',
-  accessibilityState,
-  style,
-  testID,
-  ...props
-}: PressableProps) {
-  const { theme } = useTheme();
-  const { breakpoint } = useResponsiveRuntime();
-  const [hovered, setHovered] = React.useState(false);
-  const [focused, setFocused] = React.useState(false);
-  const isWeb = Platform.OS === 'web';
-  const feedback = interactionPolicy === 'passive' ? 'none' : configuredFeedback;
-  const resolvedViewStyles = resolveViewStyles(theme, breakpoint, props);
-  const pressHandlers = resolvePressHandlers(interactionPolicy, onPress, onLongPress);
+export const Pressable: React.ForwardRefExoticComponent<
+  PressableProps & React.RefAttributes<React.ElementRef<typeof ReactNativePressable>>
+> = React.forwardRef<React.ElementRef<typeof ReactNativePressable>, PressableProps>(
+  function Pressable(
+    {
+      children,
+      disabled = false,
+      feedback: configuredFeedback = 'auto',
+      interactionPolicy = 'enabled',
+      onPress,
+      onLongPress,
+      onBlur,
+      onFocus,
+      onKeyDown,
+      accessibilityLabel,
+      accessibilityRole = 'button',
+      accessibilityState,
+      style,
+      testID,
+      ...props
+    },
+    ref,
+  ) {
+    const { theme } = useTheme();
+    const { breakpoint } = useResponsiveRuntime();
+    const [hovered, setHovered] = React.useState(false);
+    const [focused, setFocused] = React.useState(false);
+    const nativeProps = resolveConfiguredPressableProps({
+      ...{ accessibilityLabel, accessibilityRole, accessibilityState },
+      breakpoint,
+      configuredFeedback,
+      disabled,
+      focused,
+      hovered,
+      interactionPolicy,
+      isWeb: Platform.OS === 'web',
+      ...{ onBlur, onFocus, onKeyDown },
+      ...{ onLongPress, onPress },
+      props,
+      setFocused,
+      setHovered,
+      style,
+      testID,
+      theme,
+    });
+    const content = resolvePressableChildren(children, hovered, focused, disabled);
+    return (
+      <ReactNativePressable {...nativeProps} ref={ref}>
+        {content}
+      </ReactNativePressable>
+    );
+  },
+);
+
+/*** Resolves theme, feedback and native handlers for the single Pressable target. */
+function resolveConfiguredPressableProps(input: ConfiguredPressableInput) {
+  const feedback = input.interactionPolicy === 'passive' ? 'none' : input.configuredFeedback;
+  const pressHandlers = resolvePressHandlers(
+    input.interactionPolicy,
+    input.onPress,
+    input.onLongPress,
+  );
   const pressableStyle = resolvePressableStyle({
-    disabled,
+    disabled: input.disabled,
     feedback,
-    focusColor: theme.semantics.border.focus,
-    focused,
-    highlightColor: theme.semantics.highlight.softActive,
-    hovered,
-    isWeb,
-    resolvedViewStyles,
-    style,
+    focusColor: input.theme.semantics.border.focus,
+    focused: input.focused,
+    highlightColor: input.theme.semantics.highlight.softActive,
+    hovered: input.hovered,
+    isWeb: input.isWeb,
+    resolvedViewStyles: resolveViewStyles(input.theme, input.breakpoint, input.props),
+    style: input.style,
   });
-  const nativeProps = resolveNativePressableProps({
-    accessibilityLabel,
-    accessibilityRole,
-    accessibilityState,
-    androidRipple: resolveAndroidRipple(disabled, feedback, theme.semantics.highlight.softActive),
-    disabled,
-    isWeb,
+  return resolveNativePressableProps({
+    ...input,
+    androidRipple: resolveAndroidRipple(
+      input.disabled,
+      feedback,
+      input.theme.semantics.highlight.softActive,
+    ),
     pressHandlers,
     pressableStyle,
-    setFocused,
-    setHovered,
-    testID,
   });
-  const pressableChildren = resolvePressableChildren(children, hovered, focused, disabled);
-  return <ReactNativePressable {...nativeProps}>{pressableChildren}</ReactNativePressable>;
 }
 
 /*** Collects native Pressable props without changing Surface interaction semantics. */
@@ -75,6 +110,9 @@ function resolveNativePressableProps({
   androidRipple,
   disabled,
   isWeb,
+  onBlur,
+  onFocus,
+  onKeyDown,
   pressHandlers,
   pressableStyle,
   setFocused,
@@ -89,11 +127,18 @@ function resolveNativePressableProps({
     android_ripple: androidRipple,
     'aria-checked': accessibilityState?.checked,
     disabled,
-    onBlur: () => setFocused(false),
-    onFocus: resolveFocusHandler(isWeb, setFocused),
+    onBlur: (event: Parameters<NonNullable<PressableProps['onBlur']>>[0]) => {
+      setFocused(false);
+      onBlur?.(event);
+    },
+    onFocus: (event: Parameters<NonNullable<PressableProps['onFocus']>>[0]) => {
+      if (isWeb) setFocused(true);
+      onFocus?.(event);
+    },
     onHoverIn: isWeb ? () => setHovered(true) : undefined,
     onHoverOut: isWeb ? () => setHovered(false) : undefined,
-    onKeyDown: resolveCheckboxSpaceKeyHandler(accessibilityRole, isWeb, pressHandlers.onPress),
+    onKeyDown:
+      onKeyDown ?? resolveCheckboxSpaceKeyHandler(accessibilityRole, isWeb, pressHandlers.onPress),
     style: pressableStyle,
     testID,
   };
@@ -151,16 +196,6 @@ function resolvePressableChildren(
   return (pressableState: PressableStateCallbackType) => {
     const state = resolveInteractionState(pressableState, hovered, focused, disabled);
     return typeof children === 'function' ? children(state) : children;
-  };
-}
-
-/*** Resolves a web-only focus handler while preserving native focus behavior. */
-function resolveFocusHandler(
-  isWeb: boolean,
-  setFocused: React.Dispatch<React.SetStateAction<boolean>>,
-) {
-  return () => {
-    if (isWeb) setFocused(true);
   };
 }
 
@@ -228,11 +263,30 @@ interface PressableNativePropsInput {
   androidRipple: React.ComponentProps<typeof ReactNativePressable>['android_ripple'];
   disabled: boolean;
   isWeb: boolean;
+  onBlur: PressableProps['onBlur'];
+  onFocus: PressableProps['onFocus'];
+  onKeyDown: PressableProps['onKeyDown'];
   pressableStyle: ReturnType<typeof resolvePressableStyle>;
   pressHandlers: ReturnType<typeof resolvePressHandlers>;
   setFocused: React.Dispatch<React.SetStateAction<boolean>>;
   setHovered: React.Dispatch<React.SetStateAction<boolean>>;
   testID: PressableProps['testID'];
+}
+
+interface ConfiguredPressableInput extends Omit<
+  PressableNativePropsInput,
+  'androidRipple' | 'pressableStyle' | 'pressHandlers'
+> {
+  breakpoint: Parameters<typeof resolveViewStyles>[1];
+  configuredFeedback: NonNullable<PressableProps['feedback']>;
+  focused: boolean;
+  hovered: boolean;
+  interactionPolicy: NonNullable<PressableProps['interactionPolicy']>;
+  onLongPress: PressableProps['onLongPress'];
+  onPress: PressableProps['onPress'];
+  props: Parameters<typeof resolveViewStyles>[2];
+  style: PressableProps['style'];
+  theme: ReturnType<typeof useTheme>['theme'];
 }
 
 type PressableKeyDownHandler = NonNullable<
