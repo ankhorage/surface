@@ -439,6 +439,9 @@ graph TD
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_internal_resolvers_index_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_types_text_input_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_types_theme_ts
+  module_src_features_geometry_public_test_ts["src/features/geometry/public.test.ts"]
+  package__ankhorage_surface -.-> module_src_features_geometry_public_test_ts
+  module_src_features_geometry_public_test_ts --> module_src_features_geometry_public_ts
   module_src_features_geometry_public_ts["src/features/geometry/public.ts"]
   package__ankhorage_surface -.-> module_src_features_geometry_public_ts
   module_src_features_icon_adapters_inbound_Icon_tsx["src/features/icon/adapters/inbound/Icon.tsx"]
@@ -1030,6 +1033,13 @@ graph TD
   package__ankhorage_surface -.-> module_src_field_ts
   module_src_font_provider_ts["src/font-provider.ts"]
   package__ankhorage_surface -.-> module_src_font_provider_ts
+  module_src_geometry_hooks_test_ts["src/geometry-hooks.test.ts"]
+  package__ankhorage_surface -.-> module_src_geometry_hooks_test_ts
+  module_src_geometry_hooks_test_ts --> module_src_core_interaction_useInteractionTarget_ts
+  module_src_geometry_hooks_test_ts --> module_src_core_responsive_useContainerBreakpoint_ts
+  module_src_geometry_hooks_test_ts --> module_src_geometry_hooks_ts
+  module_src_geometry_hooks_ts["src/geometry-hooks.ts"]
+  package__ankhorage_surface -.-> module_src_geometry_hooks_ts
   module_src_gradient_renderer_provider_ts["src/gradient-renderer-provider.ts"]
   package__ankhorage_surface -.-> module_src_gradient_renderer_provider_ts
   module_src_grid_ts["src/grid.ts"]

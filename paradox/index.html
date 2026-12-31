@@ -393,6 +393,11 @@
       <small>5 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/geometry/public.test.ts">
+      src/features/geometry/public.test.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/icon/adapters/inbound/Icon.tsx">
       src/features/icon/adapters/inbound/Icon.tsx
       <small>1 function</small>
@@ -1119,7 +1124,7 @@
       <div class="summary">
         <div><strong>186</strong><span class="muted">public exports</span></div>
         <div><strong>46</strong><span class="muted">components</span></div>
-        <div><strong>426</strong><span class="muted">modules</span></div>
+        <div><strong>429</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1781,11 +1786,16 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/internal/resolvers/index.ts</code>, <code>src/types/text-input.ts</code>, <code>src/types/theme.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveTextInputPresentation</code></p>
-  </article><article class="item" data-search="src/features/geometry/public.ts ControlContent ControlSize Density DensityRecipe InputModality InteractionTarget resolveControlSize ResolvedControlSize resolveDensityRecipe resolveIconSize resolveInteractionTarget resolvePageGutter useInteractionTarget">
+  </article><article class="item" data-search="src/features/geometry/public.test.ts src/features/geometry/public.ts">
+    <h3>src/features/geometry/public.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/geometry/public.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/geometry/public.ts ControlContent ControlSize Density DensityRecipe InputModality InteractionTarget resolveControlSize ResolvedControlSize resolveDensityRecipe resolveIconSize resolveInteractionTarget resolvePageGutter">
     <h3>src/features/geometry/public.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>ControlContent</code>, <code>ControlSize</code>, <code>Density</code>, <code>DensityRecipe</code>, <code>InputModality</code>, <code>InteractionTarget</code>, <code>resolveControlSize</code>, <code>ResolvedControlSize</code>, <code>resolveDensityRecipe</code>, <code>resolveIconSize</code>, <code>resolveInteractionTarget</code>, <code>resolvePageGutter</code>, <code>useInteractionTarget</code></p>
+    <p><strong>Exports:</strong> <code>ControlContent</code>, <code>ControlSize</code>, <code>Density</code>, <code>DensityRecipe</code>, <code>InputModality</code>, <code>InteractionTarget</code>, <code>resolveControlSize</code>, <code>ResolvedControlSize</code>, <code>resolveDensityRecipe</code>, <code>resolveIconSize</code>, <code>resolveInteractionTarget</code>, <code>resolvePageGutter</code></p>
   </article><article class="item" data-search="src/features/icon/adapters/inbound/Icon.tsx src/features/icon/adapters/inbound/PortableIcon.tsx src/features/icon/utils/useResolvedIconProps.ts src/types/icon.ts Icon">
     <h3>src/features/icon/adapters/inbound/Icon.tsx</h3>
     <p class="muted">Referenced module</p>
@@ -2501,6 +2511,16 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>FontProvider</code>, <code>FontProviderProps</code>, <code>FontRuntime</code>, <code>RuntimeFontGlyphProps</code>, <code>RuntimeFontRegistration</code></p>
+  </article><article class="item" data-search="src/geometry-hooks.test.ts src/core/interaction/useInteractionTarget.ts src/core/responsive/useContainerBreakpoint.ts src/geometry-hooks.ts">
+    <h3>src/geometry-hooks.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/core/interaction/useInteractionTarget.ts</code>, <code>src/core/responsive/useContainerBreakpoint.ts</code>, <code>src/geometry-hooks.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/geometry-hooks.ts useContainerBreakpoint useInteractionTarget">
+    <h3>src/geometry-hooks.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>useContainerBreakpoint</code>, <code>useInteractionTarget</code></p>
   </article><article class="item" data-search="src/gradient-renderer-provider.ts GradientRenderer GradientRendererProps GradientRendererProvider GradientRendererProviderProps">
     <h3>src/gradient-renderer-provider.ts</h3>
     <p class="muted">Referenced module</p>
@@ -31466,6 +31486,9 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_internal_resolvers_index_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_types_text_input_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_types_theme_ts
+  module_src_features_geometry_public_test_ts[&quot;src/features/geometry/public.test.ts&quot;]
+  package__ankhorage_surface -.-&gt; module_src_features_geometry_public_test_ts
+  module_src_features_geometry_public_test_ts --&gt; module_src_features_geometry_public_ts
   module_src_features_geometry_public_ts[&quot;src/features/geometry/public.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_features_geometry_public_ts
   module_src_features_icon_adapters_inbound_Icon_tsx[&quot;src/features/icon/adapters/inbound/Icon.tsx&quot;]
@@ -32057,6 +32080,13 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   package__ankhorage_surface -.-&gt; module_src_field_ts
   module_src_font_provider_ts[&quot;src/font-provider.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_font_provider_ts
+  module_src_geometry_hooks_test_ts[&quot;src/geometry-hooks.test.ts&quot;]
+  package__ankhorage_surface -.-&gt; module_src_geometry_hooks_test_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_core_interaction_useInteractionTarget_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_core_responsive_useContainerBreakpoint_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_geometry_hooks_ts
+  module_src_geometry_hooks_ts[&quot;src/geometry-hooks.ts&quot;]
+  package__ankhorage_surface -.-&gt; module_src_geometry_hooks_ts
   module_src_gradient_renderer_provider_ts[&quot;src/gradient-renderer-provider.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_gradient_renderer_provider_ts
   module_src_grid_ts[&quot;src/grid.ts&quot;]
@@ -33025,6 +33055,9 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_internal_resolvers_index_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_types_text_input_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_types_theme_ts
+  module_src_features_geometry_public_test_ts[&quot;src/features/geometry/public.test.ts&quot;]
+  package__ankhorage_surface -.-&gt; module_src_features_geometry_public_test_ts
+  module_src_features_geometry_public_test_ts --&gt; module_src_features_geometry_public_ts
   module_src_features_geometry_public_ts[&quot;src/features/geometry/public.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_features_geometry_public_ts
   module_src_features_icon_adapters_inbound_Icon_tsx[&quot;src/features/icon/adapters/inbound/Icon.tsx&quot;]
@@ -33616,6 +33649,13 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   package__ankhorage_surface -.-&gt; module_src_field_ts
   module_src_font_provider_ts[&quot;src/font-provider.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_font_provider_ts
+  module_src_geometry_hooks_test_ts[&quot;src/geometry-hooks.test.ts&quot;]
+  package__ankhorage_surface -.-&gt; module_src_geometry_hooks_test_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_core_interaction_useInteractionTarget_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_core_responsive_useContainerBreakpoint_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_geometry_hooks_ts
+  module_src_geometry_hooks_ts[&quot;src/geometry-hooks.ts&quot;]
+  package__ankhorage_surface -.-&gt; module_src_geometry_hooks_ts
   module_src_gradient_renderer_provider_ts[&quot;src/gradient-renderer-provider.ts&quot;]
   package__ankhorage_surface -.-&gt; module_src_gradient_renderer_provider_ts
   module_src_grid_ts[&quot;src/grid.ts&quot;]
@@ -34272,6 +34312,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_form_text_input_public_ts[&quot;src/features/form/text-input/public.ts&quot;]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_test_ts[&quot;src/features/form/text-input/utils/resolveTextInputPresentation.test.ts&quot;]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts[&quot;src/features/form/text-input/utils/resolveTextInputPresentation.ts&quot;]
+  module_src_features_geometry_public_test_ts[&quot;src/features/geometry/public.test.ts&quot;]
   module_src_features_geometry_public_ts[&quot;src/features/geometry/public.ts&quot;]
   module_src_features_icon_adapters_inbound_Icon_tsx[&quot;src/features/icon/adapters/inbound/Icon.tsx&quot;]
   module_src_features_icon_adapters_inbound_Icon_web_tsx[&quot;src/features/icon/adapters/inbound/Icon.web.tsx&quot;]
@@ -34416,6 +34457,8 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_typography_utils_resolveHeadingTextStyle_ts[&quot;src/features/typography/utils/resolveHeadingTextStyle.ts&quot;]
   module_src_field_ts[&quot;src/field.ts&quot;]
   module_src_font_provider_ts[&quot;src/font-provider.ts&quot;]
+  module_src_geometry_hooks_test_ts[&quot;src/geometry-hooks.test.ts&quot;]
+  module_src_geometry_hooks_ts[&quot;src/geometry-hooks.ts&quot;]
   module_src_gradient_renderer_provider_ts[&quot;src/gradient-renderer-provider.ts&quot;]
   module_src_grid_ts[&quot;src/grid.ts&quot;]
   module_src_heading_ts[&quot;src/heading.ts&quot;]
@@ -34757,6 +34800,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_internal_resolvers_index_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_types_text_input_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_types_theme_ts
+  module_src_features_geometry_public_test_ts --&gt; module_src_features_geometry_public_ts
   module_src_features_icon_adapters_inbound_Icon_tsx --&gt; module_src_features_icon_adapters_inbound_PortableIcon_tsx
   module_src_features_icon_adapters_inbound_Icon_tsx --&gt; module_src_features_icon_utils_useResolvedIconProps_ts
   module_src_features_icon_adapters_inbound_Icon_tsx --&gt; module_src_types_icon_ts
@@ -35060,6 +35104,9 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_typography_utils_resolveHeadingTextStyle_ts --&gt; module_src_types_surfaceColor_ts
   module_src_features_typography_utils_resolveHeadingTextStyle_ts --&gt; module_src_types_theme_ts
   module_src_features_typography_utils_resolveHeadingTextStyle_ts --&gt; module_src_types_typography_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_core_interaction_useInteractionTarget_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_core_responsive_useContainerBreakpoint_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_geometry_hooks_ts
   module_src_index_test_ts --&gt; module_src_features_theme_public_ts
   module_src_internal_focus_FocusScope_tsx --&gt; module_src_internal_focus_useFocusManager_ts
   module_src_internal_focus_FocusScope_tsx --&gt; module_src_internal_overlay_useOverlayStack_ts
@@ -35403,6 +35450,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_form_text_input_public_ts[&quot;src/features/form/text-input/public.ts&quot;]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_test_ts[&quot;src/features/form/text-input/utils/resolveTextInputPresentation.test.ts&quot;]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts[&quot;src/features/form/text-input/utils/resolveTextInputPresentation.ts&quot;]
+  module_src_features_geometry_public_test_ts[&quot;src/features/geometry/public.test.ts&quot;]
   module_src_features_geometry_public_ts[&quot;src/features/geometry/public.ts&quot;]
   module_src_features_icon_adapters_inbound_Icon_tsx[&quot;src/features/icon/adapters/inbound/Icon.tsx&quot;]
   module_src_features_icon_adapters_inbound_Icon_web_tsx[&quot;src/features/icon/adapters/inbound/Icon.web.tsx&quot;]
@@ -35547,6 +35595,8 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_typography_utils_resolveHeadingTextStyle_ts[&quot;src/features/typography/utils/resolveHeadingTextStyle.ts&quot;]
   module_src_field_ts[&quot;src/field.ts&quot;]
   module_src_font_provider_ts[&quot;src/font-provider.ts&quot;]
+  module_src_geometry_hooks_test_ts[&quot;src/geometry-hooks.test.ts&quot;]
+  module_src_geometry_hooks_ts[&quot;src/geometry-hooks.ts&quot;]
   module_src_gradient_renderer_provider_ts[&quot;src/gradient-renderer-provider.ts&quot;]
   module_src_grid_ts[&quot;src/grid.ts&quot;]
   module_src_heading_ts[&quot;src/heading.ts&quot;]
@@ -35888,6 +35938,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_internal_resolvers_index_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_types_text_input_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --&gt; module_src_types_theme_ts
+  module_src_features_geometry_public_test_ts --&gt; module_src_features_geometry_public_ts
   module_src_features_icon_adapters_inbound_Icon_tsx --&gt; module_src_features_icon_adapters_inbound_PortableIcon_tsx
   module_src_features_icon_adapters_inbound_Icon_tsx --&gt; module_src_features_icon_utils_useResolvedIconProps_ts
   module_src_features_icon_adapters_inbound_Icon_tsx --&gt; module_src_types_icon_ts
@@ -36191,6 +36242,9 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_typography_utils_resolveHeadingTextStyle_ts --&gt; module_src_types_surfaceColor_ts
   module_src_features_typography_utils_resolveHeadingTextStyle_ts --&gt; module_src_types_theme_ts
   module_src_features_typography_utils_resolveHeadingTextStyle_ts --&gt; module_src_types_typography_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_core_interaction_useInteractionTarget_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_core_responsive_useContainerBreakpoint_ts
+  module_src_geometry_hooks_test_ts --&gt; module_src_geometry_hooks_ts
   module_src_index_test_ts --&gt; module_src_features_theme_public_ts
   module_src_internal_focus_FocusScope_tsx --&gt; module_src_internal_focus_useFocusManager_ts
   module_src_internal_focus_FocusScope_tsx --&gt; module_src_internal_overlay_useOverlayStack_ts
@@ -36536,6 +36590,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_form_text_input_public_ts[&quot;src/features/form/text-input/public.ts&quot;]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_test_ts[&quot;src/features/form/text-input/utils/resolveTextInputPresentation.test.ts&quot;]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts[&quot;src/features/form/text-input/utils/resolveTextInputPresentation.ts&quot;]
+  module_src_features_geometry_public_test_ts[&quot;src/features/geometry/public.test.ts&quot;]
   module_src_features_geometry_public_ts[&quot;src/features/geometry/public.ts&quot;]
   module_src_features_icon_adapters_inbound_Icon_tsx[&quot;src/features/icon/adapters/inbound/Icon.tsx&quot;]
   module_src_features_icon_adapters_inbound_Icon_web_tsx[&quot;src/features/icon/adapters/inbound/Icon.web.tsx&quot;]
@@ -36680,6 +36735,8 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_typography_utils_resolveHeadingTextStyle_ts[&quot;src/features/typography/utils/resolveHeadingTextStyle.ts&quot;]
   module_src_field_ts[&quot;src/field.ts&quot;]
   module_src_font_provider_ts[&quot;src/font-provider.ts&quot;]
+  module_src_geometry_hooks_test_ts[&quot;src/geometry-hooks.test.ts&quot;]
+  module_src_geometry_hooks_ts[&quot;src/geometry-hooks.ts&quot;]
   module_src_gradient_renderer_provider_ts[&quot;src/gradient-renderer-provider.ts&quot;]
   module_src_grid_ts[&quot;src/grid.ts&quot;]
   module_src_heading_ts[&quot;src/heading.ts&quot;]
@@ -37527,6 +37584,7 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_form_text_input_public_ts[&quot;src/features/form/text-input/public.ts&quot;]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_test_ts[&quot;src/features/form/text-input/utils/resolveTextInputPresentation.test.ts&quot;]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts[&quot;src/features/form/text-input/utils/resolveTextInputPresentation.ts&quot;]
+  module_src_features_geometry_public_test_ts[&quot;src/features/geometry/public.test.ts&quot;]
   module_src_features_geometry_public_ts[&quot;src/features/geometry/public.ts&quot;]
   module_src_features_icon_adapters_inbound_Icon_tsx[&quot;src/features/icon/adapters/inbound/Icon.tsx&quot;]
   module_src_features_icon_adapters_inbound_Icon_web_tsx[&quot;src/features/icon/adapters/inbound/Icon.web.tsx&quot;]
@@ -37671,6 +37729,8 @@ unchanged. A breakpoint record is rejected with a `TypeError`.</p>
   module_src_features_typography_utils_resolveHeadingTextStyle_ts[&quot;src/features/typography/utils/resolveHeadingTextStyle.ts&quot;]
   module_src_field_ts[&quot;src/field.ts&quot;]
   module_src_font_provider_ts[&quot;src/font-provider.ts&quot;]
+  module_src_geometry_hooks_test_ts[&quot;src/geometry-hooks.test.ts&quot;]
+  module_src_geometry_hooks_ts[&quot;src/geometry-hooks.ts&quot;]
   module_src_gradient_renderer_provider_ts[&quot;src/gradient-renderer-provider.ts&quot;]
   module_src_grid_ts[&quot;src/grid.ts&quot;]
   module_src_heading_ts[&quot;src/heading.ts&quot;]
@@ -40253,6 +40313,15 @@ vertical padding, so an accessory gets the full control height without resizing 
     <h3>resolveTextInputHeights</h3>
     <p class="muted"><code>src/features/form/text-input/utils/resolveTextInputPresentation.ts:118:1</code></p>
     <p>Resolves input and container heights from control typography and multiline state.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-geometry-public-test-ts" class="view" data-view="src/features/geometry/public.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/geometry/public.test.ts</h2>
+      <article class="item" data-search="visit src/features/geometry/public.test.ts ">
+    <h3>visit</h3>
+    <p class="muted"><code>src/features/geometry/public.test.ts:11:11</code></p>
+    <p class="empty">No description available.</p>
 </article>
     </section>
   </section><section id="view-src-features-icon-adapters-inbound-icon-tsx" class="view" data-view="src/features/icon/adapters/inbound/Icon.tsx" hidden>

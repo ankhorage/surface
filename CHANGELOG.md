@@ -1,5 +1,13 @@
 # @ankhorage/surface
 
+## 17.4.0
+
+### Minor Changes
+
+- b8183d5: Expose the existing geometry resolvers through the React-free `@ankhorage/surface/geometry` subpath,
+  and `useInteractionTarget` and `useContainerBreakpoint` through
+  `@ankhorage/surface/geometry-hooks`.
+
 ## 17.3.2
 
 ### Patch Changes

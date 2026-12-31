@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.3.2",
+      "value": "v17.4.0",
       "color": "cb3837"
     },
     {
@@ -1422,6 +1422,14 @@
       ]
     },
     {
+      "path": "src/features/geometry/public.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/geometry/public.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/geometry/public.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1437,8 +1445,7 @@
         "resolveDensityRecipe",
         "resolveIconSize",
         "resolveInteractionTarget",
-        "resolvePageGutter",
-        "useInteractionTarget"
+        "resolvePageGutter"
       ]
     },
     {
@@ -3017,6 +3024,25 @@
         "FontRuntime",
         "RuntimeFontGlyphProps",
         "RuntimeFontRegistration"
+      ]
+    },
+    {
+      "path": "src/geometry-hooks.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/core/interaction/useInteractionTarget.ts",
+        "src/core/responsive/useContainerBreakpoint.ts",
+        "src/geometry-hooks.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/geometry-hooks.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "useContainerBreakpoint",
+        "useInteractionTarget"
       ]
     },
     {
@@ -40080,6 +40106,17 @@
       }
     },
     {
+      "name": "visit",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geometry/public.test.ts",
+        "line": 11,
+        "column": 11
+      }
+    },
+    {
       "name": "Icon",
       "description": "Renders a theme-aware font or SVG icon through the portable icon adapter.",
       "see": [],
@@ -44394,6 +44431,31 @@
         "sourcePath": "src/font-provider.ts"
       },
       {
+        "fromPath": "src/geometry-hooks.test.ts",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/geometry-hooks.test.ts"
+      },
+      {
+        "fromPath": "src/geometry-hooks.test.ts",
+        "toPath": "src/core/responsive/useContainerBreakpoint.ts",
+        "sourcePath": "src/geometry-hooks.test.ts"
+      },
+      {
+        "fromPath": "src/geometry-hooks.test.ts",
+        "toPath": "src/geometry-hooks.ts",
+        "sourcePath": "src/geometry-hooks.test.ts"
+      },
+      {
+        "fromPath": "src/geometry-hooks.ts",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/geometry-hooks.ts"
+      },
+      {
+        "fromPath": "src/geometry-hooks.ts",
+        "toPath": "src/core/responsive/useContainerBreakpoint.ts",
+        "sourcePath": "src/geometry-hooks.ts"
+      },
+      {
         "fromPath": "src/gradient-renderer-provider.ts",
         "toPath": "src/features/background/adapters/inbound/GradientRendererProvider.tsx",
         "sourcePath": "src/gradient-renderer-provider.ts"
@@ -44481,6 +44543,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/constants/surfaceColor.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -45929,9 +45996,9 @@
         "sourcePath": "src/features/font/public.ts"
       },
       {
-        "fromPath": "src/features/geometry/public.ts",
-        "toPath": "src/core/interaction/useInteractionTarget.ts",
-        "sourcePath": "src/features/geometry/public.ts"
+        "fromPath": "src/features/geometry/public.test.ts",
+        "toPath": "src/features/geometry/public.ts",
+        "sourcePath": "src/features/geometry/public.test.ts"
       },
       {
         "fromPath": "src/features/geometry/public.ts",
@@ -49169,6 +49236,24 @@
         "sourcePath": "src/componentEntrypoints.test.ts"
       },
       {
+        "fromSymbol": "src/geometry-hooks.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/geometry-hooks.test.ts"
+      },
+      {
+        "fromSymbol": "src/geometry-hooks.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/geometry-hooks.test.ts"
+      },
+      {
+        "fromSymbol": "src/geometry-hooks.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/geometry-hooks.test.ts"
+      },
+      {
         "fromSymbol": "src/index.test.ts",
         "toSymbol": "readFileSync",
         "callExpression": "readFileSync",
@@ -50241,6 +50326,42 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/features/bottom-sheet/webAdapters.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/geometry/public.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/geometry/public.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/public.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/geometry/public.test.ts"
+      },
+      {
+        "fromSymbol": "visit",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "src/features/geometry/public.test.ts"
+      },
+      {
+        "fromSymbol": "visit",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/geometry/public.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/public.test.ts",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/geometry/public.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/geometry/public.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/geometry/public.test.ts"
       },
       {
         "fromSymbol": "src/features/list/public.test.ts",
@@ -55651,6 +55772,11 @@
     ],
     "typeReferences": [
       {
+        "fromSymbol": "useInteractionTarget",
+        "toType": "InteractionTarget",
+        "sourcePath": "src/core/interaction/useInteractionTarget.ts"
+      },
+      {
         "fromSymbol": "AccordionContentProps",
         "toType": "AccessibilityActionEvent",
         "sourcePath": "src/types/accordion.ts"
@@ -57169,11 +57295,6 @@
         "fromSymbol": "resolvePageGutter",
         "toType": "SurfaceTheme",
         "sourcePath": "src/internal/resolvers/resolvePageGutter.ts"
-      },
-      {
-        "fromSymbol": "useInteractionTarget",
-        "toType": "InteractionTarget",
-        "sourcePath": "src/core/interaction/useInteractionTarget.ts"
       },
       {
         "fromSymbol": "SvgIconSource",
