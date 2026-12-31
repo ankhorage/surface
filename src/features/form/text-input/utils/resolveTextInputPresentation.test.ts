@@ -19,7 +19,7 @@ describe('resolveTextInputPresentation accessory geometry', () => {
     const empty = resolveTextInputPresentation(theme, props, false);
     const filled = resolveTextInputPresentation(
       theme,
-      { ...props, leadingAccessory: 'a', trailingAccessory: 'b', value: 'text' },
+      { ...props, leadingAccessory: 'a', trailingAccessory: 'b' },
       false,
     );
 
@@ -70,5 +70,20 @@ describe('resolveTextInputPresentation control geometry', () => {
           (Number(containerStyle.paddingVertical) + Number(containerStyle.borderWidth)) * 2,
       ).toBe(height);
     }
+  });
+});
+
+describe('shared field frame presentation', () => {
+  it('resolves focus, invalid, disabled and read-only through the same frame', () => {
+    const normal = resolveTextInputPresentation(theme, {}, false);
+    const focused = resolveTextInputPresentation(theme, {}, true);
+    const invalid = resolveTextInputPresentation(theme, { invalid: true }, true);
+    const disabled = resolveTextInputPresentation(theme, { disabled: true }, true);
+    const readOnly = resolveTextInputPresentation(theme, { readOnly: true }, false);
+
+    expect(focused.containerStyle.borderColor).not.toBe(normal.containerStyle.borderColor);
+    expect(invalid.containerStyle.borderColor).not.toBe(focused.containerStyle.borderColor);
+    expect(disabled.containerStyle.backgroundColor).not.toBe(normal.containerStyle.backgroundColor);
+    expect(readOnly.containerStyle.backgroundColor).not.toBe(normal.containerStyle.backgroundColor);
   });
 });
