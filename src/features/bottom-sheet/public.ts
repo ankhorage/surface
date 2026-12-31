@@ -1,8 +1,10 @@
 export type {
   BottomSheetContentMode,
   BottomSheetController,
+  BottomSheetEmbeddedProps,
   BottomSheetPresentOptions,
 } from '../../types/bottomSheet.js';
+export { BottomSheetEmbedded } from './BottomSheetEmbedded.js';
 export { BottomSheetFlatList } from './BottomSheetFlatList.js';
 export { BottomSheetProvider } from './BottomSheetProvider.js';
 export { BottomSheetScrollView } from './BottomSheetScrollView.js';

@@ -6,6 +6,7 @@ await mock.module('react-native', () => ReactNativeWeb);
 
 const [
   { BottomSheetFlatList },
+  { BottomSheetEmbedded },
   { BottomSheetProvider },
   { BottomSheetScrollView },
   { BottomSheetSectionList },
@@ -13,6 +14,7 @@ const [
   { BottomSheetVirtualizedList },
 ] = await Promise.all([
   import('./BottomSheetFlatList.web'),
+  import('./BottomSheetEmbedded.web'),
   import('./BottomSheetProvider.web'),
   import('./BottomSheetScrollView.web'),
   import('./BottomSheetSectionList.web'),
@@ -23,6 +25,7 @@ const [
 test('web bottom-sheet adapters load without Gorhom runtime components', () => {
   for (const component of [
     BottomSheetFlatList,
+    BottomSheetEmbedded,
     BottomSheetProvider,
     BottomSheetScrollView,
     BottomSheetSectionList,

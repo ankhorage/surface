@@ -1,4 +1,5 @@
 import type React from 'react';
+import type { StyleProp, ViewStyle } from 'react-native';
 
 export type BottomSheetContentMode = 'direct' | 'view';
 
@@ -20,4 +21,13 @@ export interface BottomSheetPresentOptions {
 export interface BottomSheetController {
   dismiss: () => void;
   present: (options: BottomSheetPresentOptions) => void;
+}
+
+/** Props for a sheet that remains inside its parent layout. */
+export interface BottomSheetEmbeddedProps extends Omit<
+  BottomSheetPresentOptions,
+  'content' | 'dismissOnBackdropPress' | 'onDismiss'
+> {
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
 }
