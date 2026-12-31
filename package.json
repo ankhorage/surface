@@ -550,7 +550,7 @@
   },
   "dependencies": {
     "@ankhorage/color-theory": "^0.5.0",
-    "@ankhorage/contracts": "^31.16.1",
+    "@ankhorage/contracts": "^31.17.0",
     "@ankhorage/runtime": "^6.15.4",
     "@ankhorage/utility": "^1.15.2",
     "@gorhom/bottom-sheet": "^5.2.14"
