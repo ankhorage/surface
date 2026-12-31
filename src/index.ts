@@ -4,6 +4,7 @@ export {
   SURFACE_PALETTE_COLORS,
   SURFACE_STATUS_COLORS,
 } from './constants/surfaceColor.js';
+export { useInteractionTarget } from './core/interaction/useInteractionTarget.js';
 export * from './core/responsive/index.js';
 export type {
   AccordionContentProps,
@@ -82,7 +83,6 @@ export {
   resolveIconSize,
   resolveInteractionTarget,
   resolvePageGutter,
-  useInteractionTarget,
 } from './features/geometry/public.js';
 export type {
   FontIconSource,

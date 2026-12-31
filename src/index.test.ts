@@ -241,9 +241,16 @@ describe('design geometry public API', () => {
       'resolveIconSize',
       'resolveInteractionTarget',
       'resolvePageGutter',
-      'useInteractionTarget',
     ]) {
       expect(source).toContain(name);
     }
+  });
+
+  it('keeps the interaction target hook on the root barrel', async () => {
+    const source = await Bun.file(new URL('./index.ts', import.meta.url)).text();
+
+    expect(source).toContain(
+      "export { useInteractionTarget } from './core/interaction/useInteractionTarget.js';",
+    );
   });
 });

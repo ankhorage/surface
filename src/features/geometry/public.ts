@@ -1,4 +1,3 @@
-export { useInteractionTarget } from '../../core/interaction/useInteractionTarget.js';
 export type { ResolvedControlSize } from '../../internal/resolvers/resolveControlSize.js';
 export { resolveControlSize } from '../../internal/resolvers/resolveControlSize.js';
 export { resolveDensityRecipe } from '../../internal/resolvers/resolveDensityRecipe.js';

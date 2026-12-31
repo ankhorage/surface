@@ -10,6 +10,8 @@ export default createKnipConfig({
     'src/features/layout/adapters/inbound/useSafeAreaPadding.web.ts',
     'src/constants/surfaceColor.ts',
     'src/features/theme/public.ts',
+    'src/features/geometry/public.ts',
+    'src/geometry-hooks.ts',
     'src/accordion.ts',
     'src/accordion-content.ts',
     'src/accordion-item.ts',
