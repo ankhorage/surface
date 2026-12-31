@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, type ViewStyle } from 'react-native';
 
+import { useInteractionTarget } from '../../../../core/interaction/useInteractionTarget.js';
 import type { SurfaceColor } from '../../../../types/surfaceColor.js';
 import type { SurfaceTheme } from '../../../../types/theme.js';
 import type { ToastProps } from '../../../../types/toast.js';
@@ -22,6 +23,7 @@ export function Toast({
   const statusColor = resolveToastStatusColor(theme, status);
   const statusTextColor = resolveToastStatusTextColor(status);
   const passive = interactionPolicy === 'passive';
+  const target = useInteractionTarget();
   const statusStyle = React.useMemo<ViewStyle>(
     () => ({ borderLeftColor: statusColor }),
     [statusColor],
@@ -42,6 +44,7 @@ export function Toast({
           <Pressable
             accessibilityLabel="Dismiss notification"
             accessibilityRole="button"
+            style={[styles.dismiss, { minHeight: target.size, minWidth: target.size }]}
             testID={testID ? `${testID}-dismiss` : undefined}
             onPress={passive ? undefined : onDismiss}
           >
@@ -86,6 +89,7 @@ function resolveToastStatusTextColor(status: ToastProps['status']): SurfaceColor
 }
 
 const styles = StyleSheet.create({
+  dismiss: { alignItems: 'center', justifyContent: 'center' },
   root: {
     borderLeftWidth: 3,
     minWidth: 280,

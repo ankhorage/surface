@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { useInteractionTarget } from '../../../../core/interaction/useInteractionTarget.js';
 import type { ListItemProps } from '../../../../types/list.js';
 import type { SurfaceTheme } from '../../../../types/theme.js';
 import { View } from '../../../layout/public.js';
@@ -10,8 +11,9 @@ import { Text } from '../../../typography/public.js';
 /*** Renders a static or interactive list item with shared row geometry and interaction states. */
 export function ListItem(props: ListItemProps) {
   const { theme } = useTheme();
+  const target = useInteractionTarget();
   if (!props.onPress) return renderStaticListItem(props, theme);
-  return renderInteractiveListItem({ ...props, onPress: props.onPress }, theme);
+  return renderInteractiveListItem({ ...props, onPress: props.onPress }, theme, target.size);
 }
 
 /*** Renders a non-pressable list item. */
@@ -28,6 +30,7 @@ function renderStaticListItem(props: ListItemProps, theme: SurfaceTheme) {
 function renderInteractiveListItem(
   props: ListItemProps & { onPress: NonNullable<ListItemProps['onPress']> },
   theme: SurfaceTheme,
+  targetSize: number,
 ) {
   return (
     <Pressable
@@ -36,6 +39,8 @@ function renderInteractiveListItem(
       accessibilityState={{ disabled: props.disabled ?? false, selected: props.selected ?? false }}
       disabled={props.disabled ?? false}
       interactionPolicy={props.interactionPolicy}
+      justify="center"
+      minHeight={targetSize}
       testID={props.testID}
       onPress={props.onPress}
     >

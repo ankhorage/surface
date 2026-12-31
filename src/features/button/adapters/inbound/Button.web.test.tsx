@@ -84,3 +84,25 @@ test('renders a compact icon-only Button with glyph, accessible name and no labe
   expect(html).not.toContain('font-weight');
   expect(html).toContain('min-width:');
 });
+
+test('reserves the unknown-pointer target around the unchanged small control', () => {
+  const html = render(<Button size="s">Go</Button>);
+
+  expect(html).toContain('min-height:48px');
+  expect(html).toContain('min-height:32px');
+  expect(html).toContain('border-top-width:1px');
+});
+
+test('keeps label and glyph geometry while loading', () => {
+  const labelled = render(<Button loading>Save</Button>);
+  const iconLeading = render(
+    <Button loading leadingIcon={{ name: 'home' }}>
+      Save
+    </Button>,
+  );
+
+  expect(labelled).toContain('>Save<');
+  expect(labelled).toContain('opacity:0');
+  expect(iconLeading).toContain('width:18px');
+  expect(iconLeading).toContain('>Save<');
+});

@@ -1,7 +1,7 @@
 import React from 'react';
 import type { ViewStyle } from 'react-native';
 
-import { resolveButtonColors, resolveControlSize } from '../../../../internal/resolvers/index.js';
+import { resolveButtonColors } from '../../../../internal/resolvers/index.js';
 import type { BadgeProps } from '../../../../types/badge.js';
 import { View } from '../../../layout/public.js';
 import { useTheme } from '../../../theme/runtime.js';
@@ -16,7 +16,6 @@ export function Badge({
   testID,
 }: BadgeProps) {
   const { theme } = useTheme();
-  const controlSize = resolveControlSize(theme, size);
   const colors = resolveButtonColors(theme, {
     variant,
     color,
@@ -25,9 +24,9 @@ export function Badge({
 
   return (
     <View
-      px={Math.max(theme.spacing.xs, controlSize.paddingHorizontal - 4)}
-      py={Math.max(4, controlSize.paddingVertical - 2)}
-      radius={controlSize.borderRadius}
+      px={size === 's' ? 'xs' : size === 'm' ? 's' : 'sm'}
+      py={size === 's' ? 'xxs' : 'xs'}
+      radius="s"
       style={resolveBadgeStyle(colors.backgroundColor, colors.borderColor, variant)}
       testID={testID}
     >

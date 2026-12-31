@@ -68,6 +68,23 @@ export { Switch } from './features/form/switch/public.js';
 export type { TextInputProps } from './features/form/text-input/public.js';
 export { TextInput } from './features/form/text-input/public.js';
 export type {
+  ControlContent,
+  ControlSize,
+  Density,
+  DensityRecipe,
+  InputModality,
+  InteractionTarget,
+  ResolvedControlSize,
+} from './features/geometry/public.js';
+export {
+  resolveControlSize,
+  resolveDensityRecipe,
+  resolveIconSize,
+  resolveInteractionTarget,
+  resolvePageGutter,
+  useInteractionTarget,
+} from './features/geometry/public.js';
+export type {
   FontIconSource,
   IconProps,
   IconProvider,

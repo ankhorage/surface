@@ -1,6 +1,8 @@
 import React from 'react';
 
+import { useReservedTarget } from '../../../../../core/interaction/useReservedTarget.js';
 import {
+  resolveControlSize,
   resolveFieldState,
   resolveIndicatorSize,
   resolveSelectionControlColors,
@@ -41,9 +43,11 @@ export function Switch({
     kind: 'switch',
     readOnly,
   });
+  const reservation = useReservedTarget(Boolean(children));
 
   return (
     <Pressable
+      {...reservation}
       {...props}
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="switch"
@@ -114,7 +118,7 @@ function renderSwitchContent(input: SwitchContentInput, interactionState: Intera
         />
       </View>
       {input.children ? (
-        <View ml="s">
+        <View flexShrink={1} ml={resolveControlSize(input.theme, input.size).iconGap}>
           <Text emphasis={labelEmphasis}>{input.children}</Text>
         </View>
       ) : null}

@@ -9,7 +9,7 @@ import type { ViewProps } from './layout.js';
 export type PressableFeedback = 'auto' | 'highlight' | 'none' | 'opacity' | 'ripple';
 
 export interface PressableProps
-  extends Omit<ViewProps, 'children' | 'pointerEvents'>, InteractionPolicyProps {
+  extends Omit<ViewProps, 'children' | 'onLayout' | 'pointerEvents'>, InteractionPolicyProps {
   accessibilityLabel?: string;
   accessibilityRole?: AccessibilityRole;
   accessibilityState?: AccessibilityState;

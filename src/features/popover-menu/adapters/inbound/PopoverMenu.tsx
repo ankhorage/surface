@@ -1,8 +1,10 @@
 import React from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, type ViewStyle } from 'react-native';
 
+import { useInteractionTarget } from '../../../../core/interaction/useInteractionTarget.js';
 import { FocusScope } from '../../../../internal/focus/FocusScope.js';
 import { useFocusManager } from '../../../../internal/focus/useFocusManager.js';
+import { resolveControlSize } from '../../../../internal/resolvers/resolveControlSize.js';
 import type { PopoverMenuAction, PopoverMenuProps } from '../../../../types/popoverMenu.js';
 import { View } from '../../../layout/public.js';
 import { Popover } from '../../../popover/public.js';
@@ -140,26 +142,36 @@ function PopoverMenuItem({
 }) {
   const { theme } = useTheme();
   const selected = action.selected ?? active;
+  const target = useInteractionTarget();
+  const controlSize = resolveControlSize(theme, 'm');
 
   return (
     <Pressable
       accessibilityRole="menuitem"
       accessibilityState={{ disabled: action.disabled, selected }}
       disabled={action.disabled}
+      style={resolveMenuItemStyle(target.size)}
       testID={testID ? `${testID}-item-${action.id}` : undefined}
       onPress={passive ? undefined : () => activateAction(action)}
     >
       <View
         bg={selected ? theme.semantics.action.neutral.softBg : 'transparent'}
+        justify="center"
+        minHeight={controlSize.minHeight}
         opacity={action.disabled ? 0.56 : 1}
         px="m"
         py="s"
-        radius="s"
+        radius={controlSize.borderRadius}
       >
         <PopoverMenuItemContent action={action} active={active} />
       </View>
     </Pressable>
   );
+}
+
+/*** Reserves the effective target around one contiguous menu row. */
+function resolveMenuItemStyle(minHeight: number): ViewStyle {
+  return { justifyContent: 'center', minHeight };
 }
 
 /*** Renders the leading, textual, and trailing content of one menu action. */

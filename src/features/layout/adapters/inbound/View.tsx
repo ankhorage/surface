@@ -47,10 +47,9 @@ export function View(props: ViewProps) {
     accessibilityState: props.accessibilityState,
     backgroundLayers: props.backgroundLayers,
     children: props.children,
-    nativeID: props.nativeID,
+    host: { nativeID: props.nativeID, onLayout: props.onLayout, testID: props.testID },
     pointerEvents: resolvedPointerEvents,
     selectionResponder,
-    testID: props.testID,
     viewStyle,
   });
   return (
@@ -67,10 +66,9 @@ function renderViewContent({
   accessibilityState,
   backgroundLayers,
   children,
-  nativeID,
+  host,
   pointerEvents,
   selectionResponder,
-  testID,
   viewStyle,
 }: Pick<
   ViewProps,
@@ -81,9 +79,8 @@ function renderViewContent({
   | 'accessible'
   | 'backgroundLayers'
   | 'children'
-  | 'nativeID'
-  | 'testID'
 > & {
+  host: Pick<ViewProps, 'nativeID' | 'onLayout' | 'testID'>;
   pointerEvents: null | ReturnType<typeof resolvePointerEvents>;
   selectionResponder: ReturnType<typeof resolveSelectionResponder>;
   viewStyle: StyleProp<ViewStyle>;
@@ -96,9 +93,8 @@ function renderViewContent({
       accessibilityRole={accessibilityRole}
       accessibilityState={accessibilityState}
       accessible={accessible}
-      nativeID={nativeID}
+      {...host}
       style={viewStyle}
-      testID={testID}
       onResponderRelease={selectionResponder.onResponderRelease}
       onResponderTerminationRequest={selectionResponder.onResponderTerminationRequest}
       onStartShouldSetResponder={selectionResponder.onStartShouldSetResponder}
