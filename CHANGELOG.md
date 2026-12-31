@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.4.1
+
+### Patch Changes
+
+- 2dc1893: Update dependencies: `@ankhorage/utility`.
+
 ## 17.4.0
 
 ### Minor Changes
