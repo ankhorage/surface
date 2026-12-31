@@ -25,9 +25,12 @@ graph LR
   module_src_card_ts["src/card.ts"]
   module_src_checkbox_ts["src/checkbox.ts"]
   module_src_componentEntrypoints_test_ts["src/componentEntrypoints.test.ts"]
+  module_src_constants_geometry_ts["src/constants/geometry.ts"]
   module_src_constants_surfaceColor_public_test_ts["src/constants/surfaceColor.public.test.ts"]
   module_src_constants_surfaceColor_test_ts["src/constants/surfaceColor.test.ts"]
   module_src_constants_surfaceColor_ts["src/constants/surfaceColor.ts"]
+  module_src_core_interaction_useInteractionTarget_ts["src/core/interaction/useInteractionTarget.ts"]
+  module_src_core_interaction_useReservedTarget_ts["src/core/interaction/useReservedTarget.ts"]
   module_src_core_responsive_breakpoints_ts["src/core/responsive/breakpoints.ts"]
   module_src_core_responsive_getBreakpointFromWidth_test_ts["src/core/responsive/getBreakpointFromWidth.test.ts"]
   module_src_core_responsive_getBreakpointFromWidth_ts["src/core/responsive/getBreakpointFromWidth.ts"]
@@ -39,6 +42,7 @@ graph LR
   module_src_core_responsive_Show_tsx["src/core/responsive/Show.tsx"]
   module_src_core_responsive_types_ts["src/core/responsive/types.ts"]
   module_src_core_responsive_useBreakpoint_ts["src/core/responsive/useBreakpoint.ts"]
+  module_src_core_responsive_useContainerBreakpoint_ts["src/core/responsive/useContainerBreakpoint.ts"]
   module_src_core_responsive_useResponsiveWidth_ts["src/core/responsive/useResponsiveWidth.ts"]
   module_src_divider_ts["src/divider.ts"]
   module_src_features_accordion_adapters_inbound_Accordion_tsx["src/features/accordion/adapters/inbound/Accordion.tsx"]
@@ -121,6 +125,7 @@ graph LR
   module_src_features_form_text_input_public_ts["src/features/form/text-input/public.ts"]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_test_ts["src/features/form/text-input/utils/resolveTextInputPresentation.test.ts"]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts["src/features/form/text-input/utils/resolveTextInputPresentation.ts"]
+  module_src_features_geometry_public_ts["src/features/geometry/public.ts"]
   module_src_features_icon_adapters_inbound_Icon_tsx["src/features/icon/adapters/inbound/Icon.tsx"]
   module_src_features_icon_adapters_inbound_Icon_web_tsx["src/features/icon/adapters/inbound/Icon.web.tsx"]
   module_src_features_icon_adapters_inbound_PortableIcon_test_tsx["src/features/icon/adapters/inbound/PortableIcon.test.tsx"]
@@ -145,6 +150,7 @@ graph LR
   module_src_features_layout_adapters_inbound_AbsoluteView_test_ts["src/features/layout/adapters/inbound/AbsoluteView.test.ts"]
   module_src_features_layout_adapters_inbound_AbsoluteView_tsx["src/features/layout/adapters/inbound/AbsoluteView.tsx"]
   module_src_features_layout_adapters_inbound_Divider_tsx["src/features/layout/adapters/inbound/Divider.tsx"]
+  module_src_features_layout_adapters_inbound_Grid_test_tsx["src/features/layout/adapters/inbound/Grid.test.tsx"]
   module_src_features_layout_adapters_inbound_Grid_tsx["src/features/layout/adapters/inbound/Grid.tsx"]
   module_src_features_layout_adapters_inbound_ReactNativeWebStyleSheet_tsx["src/features/layout/adapters/inbound/ReactNativeWebStyleSheet.tsx"]
   module_src_features_layout_adapters_inbound_SafeAreaEdgesContext_ts["src/features/layout/adapters/inbound/SafeAreaEdgesContext.ts"]
@@ -285,9 +291,11 @@ graph LR
   module_src_internal_overlay_useOverlayStackRuntime_ts["src/internal/overlay/useOverlayStackRuntime.ts"]
   module_src_internal_resolvePointerEvents_test_ts["src/internal/resolvePointerEvents.test.ts"]
   module_src_internal_resolvePointerEvents_ts["src/internal/resolvePointerEvents.ts"]
+  module_src_internal_resolvers_designGeometry_test_ts["src/internal/resolvers/designGeometry.test.ts"]
   module_src_internal_resolvers_index_ts["src/internal/resolvers/index.ts"]
   module_src_internal_resolvers_resolveControlSize_test_ts["src/internal/resolvers/resolveControlSize.test.ts"]
   module_src_internal_resolvers_resolveControlSize_ts["src/internal/resolvers/resolveControlSize.ts"]
+  module_src_internal_resolvers_resolveDensityRecipe_ts["src/internal/resolvers/resolveDensityRecipe.ts"]
   module_src_internal_resolvers_resolveFieldPresentation_test_ts["src/internal/resolvers/resolveFieldPresentation.test.ts"]
   module_src_internal_resolvers_resolveFieldPresentation_ts["src/internal/resolvers/resolveFieldPresentation.ts"]
   module_src_internal_resolvers_resolveFieldState_test_ts["src/internal/resolvers/resolveFieldState.test.ts"]
@@ -296,6 +304,7 @@ graph LR
   module_src_internal_resolvers_resolveIconSize_ts["src/internal/resolvers/resolveIconSize.ts"]
   module_src_internal_resolvers_resolveIndicatorSize_test_ts["src/internal/resolvers/resolveIndicatorSize.test.ts"]
   module_src_internal_resolvers_resolveIndicatorSize_ts["src/internal/resolvers/resolveIndicatorSize.ts"]
+  module_src_internal_resolvers_resolveInteractionTarget_ts["src/internal/resolvers/resolveInteractionTarget.ts"]
   module_src_internal_resolvers_resolveInteractiveColors_test_ts["src/internal/resolvers/resolveInteractiveColors.test.ts"]
   module_src_internal_resolvers_resolveInteractiveColors_ts["src/internal/resolvers/resolveInteractiveColors.ts"]
   module_src_internal_resolvers_resolveInteractiveState_test_ts["src/internal/resolvers/resolveInteractiveState.test.ts"]
@@ -304,6 +313,7 @@ graph LR
   module_src_internal_resolvers_resolveOverlayAnimation_ts["src/internal/resolvers/resolveOverlayAnimation.ts"]
   module_src_internal_resolvers_resolveOverlayZIndex_test_ts["src/internal/resolvers/resolveOverlayZIndex.test.ts"]
   module_src_internal_resolvers_resolveOverlayZIndex_ts["src/internal/resolvers/resolveOverlayZIndex.ts"]
+  module_src_internal_resolvers_resolvePageGutter_ts["src/internal/resolvers/resolvePageGutter.ts"]
   module_src_internal_resolvers_resolveSelectionControlBehavior_test_ts["src/internal/resolvers/resolveSelectionControlBehavior.test.ts"]
   module_src_internal_resolvers_resolveSelectionControlBehavior_ts["src/internal/resolvers/resolveSelectionControlBehavior.ts"]
   module_src_internal_resolvers_resolveSelectionControlColors_test_ts["src/internal/resolvers/resolveSelectionControlColors.test.ts"]
@@ -367,6 +377,7 @@ graph LR
   module_src_types_control_ts["src/types/control.ts"]
   module_src_types_field_ts["src/types/field.ts"]
   module_src_types_font_ts["src/types/font.ts"]
+  module_src_types_geometry_ts["src/types/geometry.ts"]
   module_src_types_icon_ts["src/types/icon.ts"]
   module_src_types_image_ts["src/types/image.ts"]
   module_src_types_interaction_ts["src/types/interaction.ts"]
@@ -417,6 +428,9 @@ graph LR
   module_src_capabilities_index_test_ts --> module_src_capabilities_index_ts
   module_src_constants_surfaceColor_public_test_ts --> module_src_constants_surfaceColor_ts
   module_src_constants_surfaceColor_test_ts --> module_src_constants_surfaceColor_ts
+  module_src_core_interaction_useInteractionTarget_ts --> module_src_internal_resolvers_resolveInteractionTarget_ts
+  module_src_core_interaction_useInteractionTarget_ts --> module_src_types_geometry_ts
+  module_src_core_interaction_useReservedTarget_ts --> module_src_core_interaction_useInteractionTarget_ts
   module_src_core_responsive_getBreakpointFromWidth_test_ts --> module_src_core_responsive_getBreakpointFromWidth_ts
   module_src_core_responsive_getBreakpointFromWidth_ts --> module_src_core_responsive_breakpoints_ts
   module_src_core_responsive_getBreakpointFromWidth_ts --> module_src_core_responsive_types_ts
@@ -436,6 +450,9 @@ graph LR
   module_src_core_responsive_useBreakpoint_ts --> module_src_core_responsive_getBreakpointFromWidth_ts
   module_src_core_responsive_useBreakpoint_ts --> module_src_core_responsive_types_ts
   module_src_core_responsive_useBreakpoint_ts --> module_src_core_responsive_useResponsiveWidth_ts
+  module_src_core_responsive_useContainerBreakpoint_ts --> module_src_core_responsive_getBreakpointFromWidth_ts
+  module_src_core_responsive_useContainerBreakpoint_ts --> module_src_core_responsive_types_ts
+  module_src_core_responsive_useContainerBreakpoint_ts --> module_src_core_responsive_useBreakpoint_ts
   module_src_features_accordion_adapters_inbound_Accordion_tsx --> module_src_features_accordion_adapters_inbound_AccordionContext_ts
   module_src_features_accordion_adapters_inbound_Accordion_tsx --> module_src_features_accordion_utils_resolveAccordionToggle_ts
   module_src_features_accordion_adapters_inbound_Accordion_tsx --> module_src_types_accordion_ts
@@ -446,6 +463,7 @@ graph LR
   module_src_features_accordion_adapters_inbound_AccordionItem_tsx --> module_src_features_accordion_adapters_inbound_AccordionItemContext_ts
   module_src_features_accordion_adapters_inbound_AccordionItem_tsx --> module_src_types_accordion_ts
   module_src_features_accordion_adapters_inbound_AccordionItemContext_ts --> module_src_types_accordion_ts
+  module_src_features_accordion_adapters_inbound_AccordionTrigger_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_accordion_adapters_inbound_AccordionTrigger_tsx --> module_src_features_accordion_adapters_inbound_AccordionItemContext_ts
   module_src_features_accordion_adapters_inbound_AccordionTrigger_tsx --> module_src_types_accordion_ts
   module_src_features_accordion_utils_resolveAccordionToggle_test_ts --> module_src_features_accordion_utils_resolveAccordionToggle_ts
@@ -507,6 +525,7 @@ graph LR
   module_src_features_button_adapters_inbound_Button_web_tsx --> module_src_features_button_adapters_inbound_ButtonPresentation_tsx
   module_src_features_button_adapters_inbound_Button_web_tsx --> module_src_features_icon_adapters_inbound_Icon_web_tsx
   module_src_features_button_adapters_inbound_Button_web_tsx --> module_src_types_button_ts
+  module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_features_layout_public_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_features_pressable_public_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_features_theme_runtime_ts
@@ -547,6 +566,7 @@ graph LR
   module_src_features_font_utils_getRuntimeFontGlyphPresentation_test_ts --> module_src_types_font_ts
   module_src_features_font_utils_getRuntimeFontGlyphPresentation_ts --> module_src_features_font_utils_getRuntimeFontIdentity_ts
   module_src_features_font_utils_getRuntimeFontGlyphPresentation_ts --> module_src_types_font_ts
+  module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_core_interaction_useReservedTarget_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_layout_public_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_pressable_public_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_theme_runtime_ts
@@ -561,6 +581,7 @@ graph LR
   module_src_features_form_field_adapters_inbound_Field_tsx --> module_src_internal_resolvers_index_ts
   module_src_features_form_field_adapters_inbound_Field_tsx --> module_src_types_field_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_test_ts --> module_src_features_form_radio_utils_isRadioTextContent_ts
+  module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_core_interaction_useReservedTarget_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_features_form_radio_utils_isRadioTextContent_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_features_layout_public_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_features_pressable_public_ts
@@ -571,6 +592,7 @@ graph LR
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_types_interaction_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_types_radioButton_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_types_theme_ts
+  module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_core_interaction_useReservedTarget_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_features_layout_public_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_features_pressable_public_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_features_theme_runtime_ts
@@ -635,7 +657,8 @@ graph LR
   module_src_features_layout_adapters_inbound_AbsoluteView_tsx --> module_src_types_layout_ts
   module_src_features_layout_adapters_inbound_Divider_tsx --> module_src_features_layout_adapters_inbound_View_tsx
   module_src_features_layout_adapters_inbound_Divider_tsx --> module_src_types_layout_ts
-  module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_core_responsive_index_ts
+  module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_core_responsive_resolve_ts
+  module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_core_responsive_useContainerBreakpoint_ts
   module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_features_layout_adapters_inbound_View_tsx
   module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_features_theme_runtime_ts
   module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_types_layout_ts
@@ -668,6 +691,7 @@ graph LR
   module_src_features_layout_utils_resolveSafeAreaInsets_web_ts --> module_src_types_layout_ts
   module_src_features_list_adapters_inbound_List_tsx --> module_src_features_layout_public_ts
   module_src_features_list_adapters_inbound_List_tsx --> module_src_types_list_ts
+  module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_layout_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_pressable_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_theme_runtime_ts
@@ -682,6 +706,7 @@ graph LR
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_types_modal_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_utils_resolveSwatchPaint_ts
+  module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_layout_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_popover_menu_composition_usePopoverMenuController_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_popover_menu_utils_resolveNextMenuIndex_ts
@@ -691,6 +716,7 @@ graph LR
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_typography_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_internal_focus_FocusScope_tsx
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_internal_focus_useFocusManager_ts
+  module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_internal_resolvers_resolveControlSize_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_types_popoverMenu_ts
   module_src_features_popover_menu_composition_usePopoverMenuController_ts --> module_src_types_popoverMenu_ts
   module_src_features_popover_menu_utils_resolveNextMenuIndex_test_ts --> module_src_features_popover_menu_utils_resolveNextMenuIndex_ts
@@ -724,6 +750,7 @@ graph LR
   module_src_features_surface_adapters_inbound_Surface_tsx --> module_src_features_layout_public_ts
   module_src_features_surface_adapters_inbound_Surface_tsx --> module_src_features_theme_runtime_ts
   module_src_features_surface_adapters_inbound_Surface_tsx --> module_src_types_surface_ts
+  module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_features_layout_public_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_features_tabs_composition_useTabRegistration_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_features_tabs_composition_useTabsContext_ts
@@ -731,6 +758,7 @@ graph LR
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_features_typography_public_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_internal_resolvers_index_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_types_tabs_ts
+  module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_types_theme_ts
   module_src_features_tabs_adapters_inbound_TabList_tsx --> module_src_features_layout_public_ts
   module_src_features_tabs_adapters_inbound_TabList_tsx --> module_src_features_tabs_composition_useTabsContext_ts
   module_src_features_tabs_adapters_inbound_TabList_tsx --> module_src_features_tabs_utils_resolveNextTabValue_ts
@@ -846,6 +874,7 @@ graph LR
   module_src_features_theme_utils_resolveGlobalTokens_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveHeadingTokenOverrides_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveWeightTokenOverrides_ts --> module_src_types_theme_ts
+  module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_features_layout_public_ts
   module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_features_surface_public_ts
   module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_features_theme_runtime_ts
@@ -902,10 +931,22 @@ graph LR
   module_src_internal_overlay_useOverlayStack_ts --> module_src_internal_resolvers_resolveOverlayZIndex_ts
   module_src_internal_overlay_useOverlayStackRuntime_ts --> module_src_internal_overlay_useOverlayStack_ts
   module_src_internal_resolvePointerEvents_test_ts --> module_src_internal_resolvePointerEvents_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_internal_resolvers_resolveDensityRecipe_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_internal_resolvers_resolveInteractionTarget_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_internal_resolvers_resolvePageGutter_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_internal_resolvers_resolveTextStyles_ts
   module_src_internal_resolvers_resolveControlSize_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
   module_src_internal_resolvers_resolveControlSize_test_ts --> module_src_internal_resolvers_resolveControlSize_ts
+  module_src_internal_resolvers_resolveControlSize_test_ts --> module_src_internal_resolvers_resolveTextStyles_ts
+  module_src_internal_resolvers_resolveControlSize_test_ts --> module_src_types_control_ts
+  module_src_internal_resolvers_resolveControlSize_ts --> module_src_constants_geometry_ts
+  module_src_internal_resolvers_resolveControlSize_ts --> module_src_internal_resolvers_resolveTextStyles_ts
   module_src_internal_resolvers_resolveControlSize_ts --> module_src_types_control_ts
+  module_src_internal_resolvers_resolveControlSize_ts --> module_src_types_geometry_ts
   module_src_internal_resolvers_resolveControlSize_ts --> module_src_types_theme_ts
+  module_src_internal_resolvers_resolveDensityRecipe_ts --> module_src_types_geometry_ts
+  module_src_internal_resolvers_resolveDensityRecipe_ts --> module_src_types_theme_ts
   module_src_internal_resolvers_resolveFieldPresentation_test_ts --> module_src_internal_resolvers_resolveFieldPresentation_ts
   module_src_internal_resolvers_resolveFieldPresentation_test_ts --> module_src_internal_resolvers_resolveFieldState_ts
   module_src_internal_resolvers_resolveFieldPresentation_ts --> module_src_internal_resolvers_resolveFieldState_ts
@@ -916,6 +957,8 @@ graph LR
   module_src_internal_resolvers_resolveIconSize_ts --> module_src_types_theme_ts
   module_src_internal_resolvers_resolveIndicatorSize_test_ts --> module_src_internal_resolvers_resolveIndicatorSize_ts
   module_src_internal_resolvers_resolveIndicatorSize_ts --> module_src_types_control_ts
+  module_src_internal_resolvers_resolveInteractionTarget_ts --> module_src_constants_geometry_ts
+  module_src_internal_resolvers_resolveInteractionTarget_ts --> module_src_types_geometry_ts
   module_src_internal_resolvers_resolveInteractiveColors_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
   module_src_internal_resolvers_resolveInteractiveColors_test_ts --> module_src_internal_resolvers_resolveFieldState_ts
   module_src_internal_resolvers_resolveInteractiveColors_test_ts --> module_src_internal_resolvers_resolveInteractiveColors_ts
@@ -930,6 +973,8 @@ graph LR
   module_src_internal_resolvers_resolveOverlayAnimation_test_ts --> module_src_internal_resolvers_resolveOverlayAnimation_ts
   module_src_internal_resolvers_resolveOverlayAnimation_ts --> module_src_internal_resolvers_resolveOverlayZIndex_ts
   module_src_internal_resolvers_resolveOverlayZIndex_test_ts --> module_src_internal_resolvers_resolveOverlayZIndex_ts
+  module_src_internal_resolvers_resolvePageGutter_ts --> module_src_core_responsive_getBreakpointFromWidth_ts
+  module_src_internal_resolvers_resolvePageGutter_ts --> module_src_types_theme_ts
   module_src_internal_resolvers_resolveSelectionControlBehavior_test_ts --> module_src_internal_resolvers_resolveSelectionControlBehavior_ts
   module_src_internal_resolvers_resolveSelectionControlColors_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
   module_src_internal_resolvers_resolveSelectionControlColors_test_ts --> module_src_internal_resolvers_resolveFieldState_ts
@@ -1006,6 +1051,7 @@ graph LR
   module_src_types_checkbox_ts --> module_src_types_pressable_ts
   module_src_types_checkbox_ts --> module_src_types_surfaceColor_ts
   module_src_types_font_ts --> module_src_types_layout_ts
+  module_src_types_geometry_ts --> module_src_types_control_ts
   module_src_types_icon_ts --> module_src_types_image_ts
   module_src_types_icon_ts --> module_src_types_layout_ts
   module_src_types_icon_ts --> module_src_types_theme_ts

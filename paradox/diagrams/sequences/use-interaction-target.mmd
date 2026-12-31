@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_resolveInteractionTarget as resolveInteractionTarget
+  participant participant_useInteractionTarget as useInteractionTarget
+  participant participant_useSyncExternalStore as useSyncExternalStore
+  participant_useInteractionTarget->>participant_useSyncExternalStore: useSyncExternalStore()
+  participant_useSyncExternalStore-->>participant_useInteractionTarget: return
+  participant_useInteractionTarget->>participant_resolveInteractionTarget: resolveInteractionTarget()
+  participant_resolveInteractionTarget-->>participant_useInteractionTarget: return

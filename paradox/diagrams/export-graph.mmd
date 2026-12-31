@@ -25,9 +25,12 @@ graph LR
   module_src_card_ts["src/card.ts"]
   module_src_checkbox_ts["src/checkbox.ts"]
   module_src_componentEntrypoints_test_ts["src/componentEntrypoints.test.ts"]
+  module_src_constants_geometry_ts["src/constants/geometry.ts"]
   module_src_constants_surfaceColor_public_test_ts["src/constants/surfaceColor.public.test.ts"]
   module_src_constants_surfaceColor_test_ts["src/constants/surfaceColor.test.ts"]
   module_src_constants_surfaceColor_ts["src/constants/surfaceColor.ts"]
+  module_src_core_interaction_useInteractionTarget_ts["src/core/interaction/useInteractionTarget.ts"]
+  module_src_core_interaction_useReservedTarget_ts["src/core/interaction/useReservedTarget.ts"]
   module_src_core_responsive_breakpoints_ts["src/core/responsive/breakpoints.ts"]
   module_src_core_responsive_getBreakpointFromWidth_test_ts["src/core/responsive/getBreakpointFromWidth.test.ts"]
   module_src_core_responsive_getBreakpointFromWidth_ts["src/core/responsive/getBreakpointFromWidth.ts"]
@@ -39,6 +42,7 @@ graph LR
   module_src_core_responsive_Show_tsx["src/core/responsive/Show.tsx"]
   module_src_core_responsive_types_ts["src/core/responsive/types.ts"]
   module_src_core_responsive_useBreakpoint_ts["src/core/responsive/useBreakpoint.ts"]
+  module_src_core_responsive_useContainerBreakpoint_ts["src/core/responsive/useContainerBreakpoint.ts"]
   module_src_core_responsive_useResponsiveWidth_ts["src/core/responsive/useResponsiveWidth.ts"]
   module_src_divider_ts["src/divider.ts"]
   module_src_features_accordion_adapters_inbound_Accordion_tsx["src/features/accordion/adapters/inbound/Accordion.tsx"]
@@ -121,6 +125,7 @@ graph LR
   module_src_features_form_text_input_public_ts["src/features/form/text-input/public.ts"]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_test_ts["src/features/form/text-input/utils/resolveTextInputPresentation.test.ts"]
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts["src/features/form/text-input/utils/resolveTextInputPresentation.ts"]
+  module_src_features_geometry_public_ts["src/features/geometry/public.ts"]
   module_src_features_icon_adapters_inbound_Icon_tsx["src/features/icon/adapters/inbound/Icon.tsx"]
   module_src_features_icon_adapters_inbound_Icon_web_tsx["src/features/icon/adapters/inbound/Icon.web.tsx"]
   module_src_features_icon_adapters_inbound_PortableIcon_test_tsx["src/features/icon/adapters/inbound/PortableIcon.test.tsx"]
@@ -145,6 +150,7 @@ graph LR
   module_src_features_layout_adapters_inbound_AbsoluteView_test_ts["src/features/layout/adapters/inbound/AbsoluteView.test.ts"]
   module_src_features_layout_adapters_inbound_AbsoluteView_tsx["src/features/layout/adapters/inbound/AbsoluteView.tsx"]
   module_src_features_layout_adapters_inbound_Divider_tsx["src/features/layout/adapters/inbound/Divider.tsx"]
+  module_src_features_layout_adapters_inbound_Grid_test_tsx["src/features/layout/adapters/inbound/Grid.test.tsx"]
   module_src_features_layout_adapters_inbound_Grid_tsx["src/features/layout/adapters/inbound/Grid.tsx"]
   module_src_features_layout_adapters_inbound_ReactNativeWebStyleSheet_tsx["src/features/layout/adapters/inbound/ReactNativeWebStyleSheet.tsx"]
   module_src_features_layout_adapters_inbound_SafeAreaEdgesContext_ts["src/features/layout/adapters/inbound/SafeAreaEdgesContext.ts"]
@@ -285,9 +291,11 @@ graph LR
   module_src_internal_overlay_useOverlayStackRuntime_ts["src/internal/overlay/useOverlayStackRuntime.ts"]
   module_src_internal_resolvePointerEvents_test_ts["src/internal/resolvePointerEvents.test.ts"]
   module_src_internal_resolvePointerEvents_ts["src/internal/resolvePointerEvents.ts"]
+  module_src_internal_resolvers_designGeometry_test_ts["src/internal/resolvers/designGeometry.test.ts"]
   module_src_internal_resolvers_index_ts["src/internal/resolvers/index.ts"]
   module_src_internal_resolvers_resolveControlSize_test_ts["src/internal/resolvers/resolveControlSize.test.ts"]
   module_src_internal_resolvers_resolveControlSize_ts["src/internal/resolvers/resolveControlSize.ts"]
+  module_src_internal_resolvers_resolveDensityRecipe_ts["src/internal/resolvers/resolveDensityRecipe.ts"]
   module_src_internal_resolvers_resolveFieldPresentation_test_ts["src/internal/resolvers/resolveFieldPresentation.test.ts"]
   module_src_internal_resolvers_resolveFieldPresentation_ts["src/internal/resolvers/resolveFieldPresentation.ts"]
   module_src_internal_resolvers_resolveFieldState_test_ts["src/internal/resolvers/resolveFieldState.test.ts"]
@@ -296,6 +304,7 @@ graph LR
   module_src_internal_resolvers_resolveIconSize_ts["src/internal/resolvers/resolveIconSize.ts"]
   module_src_internal_resolvers_resolveIndicatorSize_test_ts["src/internal/resolvers/resolveIndicatorSize.test.ts"]
   module_src_internal_resolvers_resolveIndicatorSize_ts["src/internal/resolvers/resolveIndicatorSize.ts"]
+  module_src_internal_resolvers_resolveInteractionTarget_ts["src/internal/resolvers/resolveInteractionTarget.ts"]
   module_src_internal_resolvers_resolveInteractiveColors_test_ts["src/internal/resolvers/resolveInteractiveColors.test.ts"]
   module_src_internal_resolvers_resolveInteractiveColors_ts["src/internal/resolvers/resolveInteractiveColors.ts"]
   module_src_internal_resolvers_resolveInteractiveState_test_ts["src/internal/resolvers/resolveInteractiveState.test.ts"]
@@ -304,6 +313,7 @@ graph LR
   module_src_internal_resolvers_resolveOverlayAnimation_ts["src/internal/resolvers/resolveOverlayAnimation.ts"]
   module_src_internal_resolvers_resolveOverlayZIndex_test_ts["src/internal/resolvers/resolveOverlayZIndex.test.ts"]
   module_src_internal_resolvers_resolveOverlayZIndex_ts["src/internal/resolvers/resolveOverlayZIndex.ts"]
+  module_src_internal_resolvers_resolvePageGutter_ts["src/internal/resolvers/resolvePageGutter.ts"]
   module_src_internal_resolvers_resolveSelectionControlBehavior_test_ts["src/internal/resolvers/resolveSelectionControlBehavior.test.ts"]
   module_src_internal_resolvers_resolveSelectionControlBehavior_ts["src/internal/resolvers/resolveSelectionControlBehavior.ts"]
   module_src_internal_resolvers_resolveSelectionControlColors_test_ts["src/internal/resolvers/resolveSelectionControlColors.test.ts"]
@@ -367,6 +377,7 @@ graph LR
   module_src_types_control_ts["src/types/control.ts"]
   module_src_types_field_ts["src/types/field.ts"]
   module_src_types_font_ts["src/types/font.ts"]
+  module_src_types_geometry_ts["src/types/geometry.ts"]
   module_src_types_icon_ts["src/types/icon.ts"]
   module_src_types_image_ts["src/types/image.ts"]
   module_src_types_interaction_ts["src/types/interaction.ts"]
@@ -481,6 +492,7 @@ graph LR
   export_Badge -.-> export_BadgeProps
   export_BadgeProps["BadgeProps"]
   module_src_types_badge_ts --> export_BadgeProps
+  export_BadgeProps -.-> export_ControlSize
   export_BadgeProps -.-> export_SurfaceColorValue
   export_BorderSemantics["BorderSemantics"]
   module_src_types_theme_ts --> export_BorderSemantics
@@ -516,6 +528,7 @@ graph LR
   export_CheckboxProps["CheckboxProps"]
   module_src_types_checkbox_ts --> export_CheckboxProps
   export_CheckboxProps -.-> export_BackgroundLayer
+  export_CheckboxProps -.-> export_ControlSize
   export_CheckboxProps -.-> export_InteractionPolicy
   export_CheckboxProps -.-> export_PressableFeedback
   export_CheckboxProps -.-> export_Responsive
@@ -525,9 +538,18 @@ graph LR
   module_src_types_background_ts --> export_ColorBackgroundLayer
   export_ContentSemantics["ContentSemantics"]
   module_src_types_theme_ts --> export_ContentSemantics
+  export_ControlContent["ControlContent"]
+  module_src_types_geometry_ts --> export_ControlContent
+  export_ControlSize["ControlSize"]
+  module_src_types_control_ts --> export_ControlSize
   export_createTheme["createTheme"]
   module_src_features_theme_application_use_cases_createTheme_ts --> export_createTheme
   export_createTheme -.-> export_SurfaceTheme
+  export_Density["Density"]
+  module_src_types_geometry_ts --> export_Density
+  export_DensityRecipe["DensityRecipe"]
+  module_src_types_geometry_ts --> export_DensityRecipe
+  export_DensityRecipe -.-> export_ControlSize
   export_Divider["Divider"]
   module_src_features_layout_adapters_inbound_Divider_tsx --> export_Divider
   export_Divider -.-> export_DividerProps
@@ -600,6 +622,7 @@ graph LR
   export_IconButtonProps["IconButtonProps"]
   module_src_types_button_ts --> export_IconButtonProps
   export_IconButtonProps -.-> export_BackgroundLayer
+  export_IconButtonProps -.-> export_ControlSize
   export_IconButtonProps -.-> export_IconSource
   export_IconButtonProps -.-> export_InteractionPolicy
   export_IconButtonProps -.-> export_PressableFeedback
@@ -626,11 +649,16 @@ graph LR
   export_ImageProps["ImageProps"]
   module_src_types_image_ts --> export_ImageProps
   export_ImageProps -.-> export_SurfaceImageSource
+  export_InputModality["InputModality"]
+  module_src_types_geometry_ts --> export_InputModality
   export_InteractionPolicy["InteractionPolicy"]
   module_src_types_interactionPolicy_ts --> export_InteractionPolicy
   export_InteractionPolicyProps["InteractionPolicyProps"]
   module_src_types_interactionPolicy_ts --> export_InteractionPolicyProps
   export_InteractionPolicyProps -.-> export_InteractionPolicy
+  export_InteractionTarget["InteractionTarget"]
+  module_src_types_geometry_ts --> export_InteractionTarget
+  export_InteractionTarget -.-> export_InputModality
   export_KeyboardAvoidingView["KeyboardAvoidingView"]
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --> export_KeyboardAvoidingView
   export_KeyboardAvoidingView -.-> export_KeyboardAvoidingViewProps
@@ -700,6 +728,7 @@ graph LR
   export_RadioButtonProps["RadioButtonProps"]
   module_src_types_radioButton_ts --> export_RadioButtonProps
   export_RadioButtonProps -.-> export_BackgroundLayer
+  export_RadioButtonProps -.-> export_ControlSize
   export_RadioButtonProps -.-> export_InteractionPolicy
   export_RadioButtonProps -.-> export_PressableFeedback
   export_RadioButtonProps -.-> export_Responsive
@@ -707,6 +736,30 @@ graph LR
   export_RadioButtonProps -.-> export_SurfaceColorValue
   export_ReactNativeWebStyleSheet["ReactNativeWebStyleSheet"]
   module_src_features_layout_adapters_inbound_ReactNativeWebStyleSheet_tsx --> export_ReactNativeWebStyleSheet
+  export_resolveControlSize["resolveControlSize"]
+  module_src_internal_resolvers_resolveControlSize_ts --> export_resolveControlSize
+  export_resolveControlSize -.-> export_ControlContent
+  export_resolveControlSize -.-> export_ControlSize
+  export_resolveControlSize -.-> export_ResolvedControlSize
+  export_resolveControlSize -.-> export_SurfaceTheme
+  export_ResolvedControlSize["ResolvedControlSize"]
+  module_src_internal_resolvers_resolveControlSize_ts --> export_ResolvedControlSize
+  export_resolveDensityRecipe["resolveDensityRecipe"]
+  module_src_internal_resolvers_resolveDensityRecipe_ts --> export_resolveDensityRecipe
+  export_resolveDensityRecipe -.-> export_Density
+  export_resolveDensityRecipe -.-> export_DensityRecipe
+  export_resolveDensityRecipe -.-> export_SurfaceTheme
+  export_resolveIconSize["resolveIconSize"]
+  module_src_internal_resolvers_resolveIconSize_ts --> export_resolveIconSize
+  export_resolveIconSize -.-> export_ControlSize
+  export_resolveIconSize -.-> export_SurfaceTheme
+  export_resolveInteractionTarget["resolveInteractionTarget"]
+  module_src_internal_resolvers_resolveInteractionTarget_ts --> export_resolveInteractionTarget
+  export_resolveInteractionTarget -.-> export_InputModality
+  export_resolveInteractionTarget -.-> export_InteractionTarget
+  export_resolvePageGutter["resolvePageGutter"]
+  module_src_internal_resolvers_resolvePageGutter_ts --> export_resolvePageGutter
+  export_resolvePageGutter -.-> export_SurfaceTheme
   export_resolveResponsive["resolveResponsive"]
   module_src_core_responsive_resolve_ts --> export_resolveResponsive
   export_resolveResponsive -.-> export_Responsive
@@ -802,6 +855,7 @@ graph LR
   export_SwitchProps["SwitchProps"]
   module_src_types_switch_ts --> export_SwitchProps
   export_SwitchProps -.-> export_BackgroundLayer
+  export_SwitchProps -.-> export_ControlSize
   export_SwitchProps -.-> export_InteractionPolicy
   export_SwitchProps -.-> export_PressableFeedback
   export_SwitchProps -.-> export_Responsive
@@ -841,6 +895,7 @@ graph LR
   export_TextInput -.-> export_TextInputProps
   export_TextInputProps["TextInputProps"]
   module_src_types_text_input_ts --> export_TextInputProps
+  export_TextInputProps -.-> export_ControlSize
   export_TextInputProps -.-> export_InteractionPolicy
   export_TextProps["TextProps"]
   module_src_types_typography_ts --> export_TextProps
@@ -909,6 +964,11 @@ graph LR
   export_TooltipProps -.-> export_InteractionPolicy
   export_useBreakpoint["useBreakpoint"]
   module_src_core_responsive_useBreakpoint_ts --> export_useBreakpoint
+  export_useContainerBreakpoint["useContainerBreakpoint"]
+  module_src_core_responsive_useContainerBreakpoint_ts --> export_useContainerBreakpoint
+  export_useInteractionTarget["useInteractionTarget"]
+  module_src_core_interaction_useInteractionTarget_ts --> export_useInteractionTarget
+  export_useInteractionTarget -.-> export_InteractionTarget
   export_useResponsiveRuntime["useResponsiveRuntime"]
   module_src_core_responsive_ResponsiveProvider_tsx --> export_useResponsiveRuntime
   export_useResponsiveRuntime -.-> export_ResponsiveRuntime

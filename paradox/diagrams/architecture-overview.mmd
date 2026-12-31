@@ -55,6 +55,8 @@ graph TD
   package__ankhorage_surface -.-> module_src_checkbox_ts
   module_src_componentEntrypoints_test_ts["src/componentEntrypoints.test.ts"]
   package__ankhorage_surface -.-> module_src_componentEntrypoints_test_ts
+  module_src_constants_geometry_ts["src/constants/geometry.ts"]
+  package__ankhorage_surface -.-> module_src_constants_geometry_ts
   module_src_constants_surfaceColor_public_test_ts["src/constants/surfaceColor.public.test.ts"]
   package__ankhorage_surface -.-> module_src_constants_surfaceColor_public_test_ts
   module_src_constants_surfaceColor_public_test_ts --> module_src_constants_surfaceColor_ts
@@ -63,6 +65,13 @@ graph TD
   module_src_constants_surfaceColor_test_ts --> module_src_constants_surfaceColor_ts
   module_src_constants_surfaceColor_ts["src/constants/surfaceColor.ts"]
   package__ankhorage_surface -.-> module_src_constants_surfaceColor_ts
+  module_src_core_interaction_useInteractionTarget_ts["src/core/interaction/useInteractionTarget.ts"]
+  package__ankhorage_surface -.-> module_src_core_interaction_useInteractionTarget_ts
+  module_src_core_interaction_useInteractionTarget_ts --> module_src_internal_resolvers_resolveInteractionTarget_ts
+  module_src_core_interaction_useInteractionTarget_ts --> module_src_types_geometry_ts
+  module_src_core_interaction_useReservedTarget_ts["src/core/interaction/useReservedTarget.ts"]
+  package__ankhorage_surface -.-> module_src_core_interaction_useReservedTarget_ts
+  module_src_core_interaction_useReservedTarget_ts --> module_src_core_interaction_useInteractionTarget_ts
   module_src_core_responsive_breakpoints_ts["src/core/responsive/breakpoints.ts"]
   package__ankhorage_surface -.-> module_src_core_responsive_breakpoints_ts
   module_src_core_responsive_getBreakpointFromWidth_test_ts["src/core/responsive/getBreakpointFromWidth.test.ts"]
@@ -104,6 +113,11 @@ graph TD
   module_src_core_responsive_useBreakpoint_ts --> module_src_core_responsive_getBreakpointFromWidth_ts
   module_src_core_responsive_useBreakpoint_ts --> module_src_core_responsive_types_ts
   module_src_core_responsive_useBreakpoint_ts --> module_src_core_responsive_useResponsiveWidth_ts
+  module_src_core_responsive_useContainerBreakpoint_ts["src/core/responsive/useContainerBreakpoint.ts"]
+  package__ankhorage_surface -.-> module_src_core_responsive_useContainerBreakpoint_ts
+  module_src_core_responsive_useContainerBreakpoint_ts --> module_src_core_responsive_getBreakpointFromWidth_ts
+  module_src_core_responsive_useContainerBreakpoint_ts --> module_src_core_responsive_types_ts
+  module_src_core_responsive_useContainerBreakpoint_ts --> module_src_core_responsive_useBreakpoint_ts
   module_src_core_responsive_useResponsiveWidth_ts["src/core/responsive/useResponsiveWidth.ts"]
   package__ankhorage_surface -.-> module_src_core_responsive_useResponsiveWidth_ts
   module_src_divider_ts["src/divider.ts"]
@@ -130,6 +144,7 @@ graph TD
   module_src_features_accordion_adapters_inbound_AccordionItemContext_ts --> module_src_types_accordion_ts
   module_src_features_accordion_adapters_inbound_AccordionTrigger_tsx["src/features/accordion/adapters/inbound/AccordionTrigger.tsx"]
   package__ankhorage_surface -.-> module_src_features_accordion_adapters_inbound_AccordionTrigger_tsx
+  module_src_features_accordion_adapters_inbound_AccordionTrigger_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_accordion_adapters_inbound_AccordionTrigger_tsx --> module_src_features_accordion_adapters_inbound_AccordionItemContext_ts
   module_src_features_accordion_adapters_inbound_AccordionTrigger_tsx --> module_src_types_accordion_ts
   module_src_features_accordion_public_ts["src/features/accordion/public.ts"]
@@ -279,6 +294,7 @@ graph TD
   module_src_features_button_adapters_inbound_Button_web_tsx --> module_src_types_button_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx["src/features/button/adapters/inbound/ButtonPresentation.tsx"]
   package__ankhorage_surface -.-> module_src_features_button_adapters_inbound_ButtonPresentation_tsx
+  module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_features_layout_public_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_features_pressable_public_ts
   module_src_features_button_adapters_inbound_ButtonPresentation_tsx --> module_src_features_theme_runtime_ts
@@ -351,6 +367,7 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_font_utils_getRuntimeFontIdentity_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx["src/features/form/checkbox/adapters/inbound/Checkbox.tsx"]
   package__ankhorage_surface -.-> module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx
+  module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_core_interaction_useReservedTarget_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_layout_public_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_pressable_public_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_theme_runtime_ts
@@ -377,6 +394,7 @@ graph TD
   module_src_features_form_radio_adapters_inbound_RadioButton_test_ts --> module_src_features_form_radio_utils_isRadioTextContent_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx["src/features/form/radio/adapters/inbound/RadioButton.tsx"]
   package__ankhorage_surface -.-> module_src_features_form_radio_adapters_inbound_RadioButton_tsx
+  module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_core_interaction_useReservedTarget_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_features_form_radio_utils_isRadioTextContent_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_features_layout_public_ts
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_features_pressable_public_ts
@@ -393,6 +411,7 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_form_radio_utils_isRadioTextContent_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx["src/features/form/switch/adapters/inbound/Switch.tsx"]
   package__ankhorage_surface -.-> module_src_features_form_switch_adapters_inbound_Switch_tsx
+  module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_core_interaction_useReservedTarget_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_features_layout_public_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_features_pressable_public_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_features_theme_runtime_ts
@@ -420,6 +439,8 @@ graph TD
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_internal_resolvers_index_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_types_text_input_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_types_theme_ts
+  module_src_features_geometry_public_ts["src/features/geometry/public.ts"]
+  package__ankhorage_surface -.-> module_src_features_geometry_public_ts
   module_src_features_icon_adapters_inbound_Icon_tsx["src/features/icon/adapters/inbound/Icon.tsx"]
   package__ankhorage_surface -.-> module_src_features_icon_adapters_inbound_Icon_tsx
   module_src_features_icon_adapters_inbound_Icon_tsx --> module_src_features_icon_adapters_inbound_PortableIcon_tsx
@@ -515,9 +536,12 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_Divider_tsx
   module_src_features_layout_adapters_inbound_Divider_tsx --> module_src_features_layout_adapters_inbound_View_tsx
   module_src_features_layout_adapters_inbound_Divider_tsx --> module_src_types_layout_ts
+  module_src_features_layout_adapters_inbound_Grid_test_tsx["src/features/layout/adapters/inbound/Grid.test.tsx"]
+  package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_Grid_test_tsx
   module_src_features_layout_adapters_inbound_Grid_tsx["src/features/layout/adapters/inbound/Grid.tsx"]
   package__ankhorage_surface -.-> module_src_features_layout_adapters_inbound_Grid_tsx
-  module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_core_responsive_index_ts
+  module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_core_responsive_resolve_ts
+  module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_core_responsive_useContainerBreakpoint_ts
   module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_features_layout_adapters_inbound_View_tsx
   module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_features_theme_runtime_ts
   module_src_features_layout_adapters_inbound_Grid_tsx --> module_src_types_layout_ts
@@ -584,6 +608,7 @@ graph TD
   module_src_features_list_adapters_inbound_List_tsx --> module_src_types_list_ts
   module_src_features_list_adapters_inbound_ListItem_tsx["src/features/list/adapters/inbound/ListItem.tsx"]
   package__ankhorage_surface -.-> module_src_features_list_adapters_inbound_ListItem_tsx
+  module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_layout_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_pressable_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_theme_runtime_ts
@@ -610,6 +635,7 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_modal_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx["src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"]
   package__ankhorage_surface -.-> module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx
+  module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_layout_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_popover_menu_composition_usePopoverMenuController_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_popover_menu_utils_resolveNextMenuIndex_ts
@@ -619,6 +645,7 @@ graph TD
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_typography_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_internal_focus_FocusScope_tsx
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_internal_focus_useFocusManager_ts
+  module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_internal_resolvers_resolveControlSize_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_types_popoverMenu_ts
   module_src_features_popover_menu_composition_usePopoverMenuController_ts["src/features/popover-menu/composition/usePopoverMenuController.ts"]
   package__ankhorage_surface -.-> module_src_features_popover_menu_composition_usePopoverMenuController_ts
@@ -698,6 +725,7 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_surface_public_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx["src/features/tabs/adapters/inbound/Tab.tsx"]
   package__ankhorage_surface -.-> module_src_features_tabs_adapters_inbound_Tab_tsx
+  module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_features_layout_public_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_features_tabs_composition_useTabRegistration_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_features_tabs_composition_useTabsContext_ts
@@ -705,6 +733,7 @@ graph TD
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_features_typography_public_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_internal_resolvers_index_ts
   module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_types_tabs_ts
+  module_src_features_tabs_adapters_inbound_Tab_tsx --> module_src_types_theme_ts
   module_src_features_tabs_adapters_inbound_TabList_tsx["src/features/tabs/adapters/inbound/TabList.tsx"]
   package__ankhorage_surface -.-> module_src_features_tabs_adapters_inbound_TabList_tsx
   module_src_features_tabs_adapters_inbound_TabList_tsx --> module_src_features_layout_public_ts
@@ -928,6 +957,7 @@ graph TD
   module_src_features_theme_utils_resolveWeightTokenOverrides_ts --> module_src_types_theme_ts
   module_src_features_toast_adapters_inbound_Toast_tsx["src/features/toast/adapters/inbound/Toast.tsx"]
   package__ankhorage_surface -.-> module_src_features_toast_adapters_inbound_Toast_tsx
+  module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_features_layout_public_ts
   module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_features_surface_public_ts
   module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_features_theme_runtime_ts
@@ -1061,16 +1091,32 @@ graph TD
   module_src_internal_resolvePointerEvents_test_ts --> module_src_internal_resolvePointerEvents_ts
   module_src_internal_resolvePointerEvents_ts["src/internal/resolvePointerEvents.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvePointerEvents_ts
+  module_src_internal_resolvers_designGeometry_test_ts["src/internal/resolvers/designGeometry.test.ts"]
+  package__ankhorage_surface -.-> module_src_internal_resolvers_designGeometry_test_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_internal_resolvers_resolveDensityRecipe_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_internal_resolvers_resolveInteractionTarget_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_internal_resolvers_resolvePageGutter_ts
+  module_src_internal_resolvers_designGeometry_test_ts --> module_src_internal_resolvers_resolveTextStyles_ts
   module_src_internal_resolvers_index_ts["src/internal/resolvers/index.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_index_ts
   module_src_internal_resolvers_resolveControlSize_test_ts["src/internal/resolvers/resolveControlSize.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveControlSize_test_ts
   module_src_internal_resolvers_resolveControlSize_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
   module_src_internal_resolvers_resolveControlSize_test_ts --> module_src_internal_resolvers_resolveControlSize_ts
+  module_src_internal_resolvers_resolveControlSize_test_ts --> module_src_internal_resolvers_resolveTextStyles_ts
+  module_src_internal_resolvers_resolveControlSize_test_ts --> module_src_types_control_ts
   module_src_internal_resolvers_resolveControlSize_ts["src/internal/resolvers/resolveControlSize.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveControlSize_ts
+  module_src_internal_resolvers_resolveControlSize_ts --> module_src_constants_geometry_ts
+  module_src_internal_resolvers_resolveControlSize_ts --> module_src_internal_resolvers_resolveTextStyles_ts
   module_src_internal_resolvers_resolveControlSize_ts --> module_src_types_control_ts
+  module_src_internal_resolvers_resolveControlSize_ts --> module_src_types_geometry_ts
   module_src_internal_resolvers_resolveControlSize_ts --> module_src_types_theme_ts
+  module_src_internal_resolvers_resolveDensityRecipe_ts["src/internal/resolvers/resolveDensityRecipe.ts"]
+  package__ankhorage_surface -.-> module_src_internal_resolvers_resolveDensityRecipe_ts
+  module_src_internal_resolvers_resolveDensityRecipe_ts --> module_src_types_geometry_ts
+  module_src_internal_resolvers_resolveDensityRecipe_ts --> module_src_types_theme_ts
   module_src_internal_resolvers_resolveFieldPresentation_test_ts["src/internal/resolvers/resolveFieldPresentation.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveFieldPresentation_test_ts
   module_src_internal_resolvers_resolveFieldPresentation_test_ts --> module_src_internal_resolvers_resolveFieldPresentation_ts
@@ -1097,6 +1143,10 @@ graph TD
   module_src_internal_resolvers_resolveIndicatorSize_ts["src/internal/resolvers/resolveIndicatorSize.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveIndicatorSize_ts
   module_src_internal_resolvers_resolveIndicatorSize_ts --> module_src_types_control_ts
+  module_src_internal_resolvers_resolveInteractionTarget_ts["src/internal/resolvers/resolveInteractionTarget.ts"]
+  package__ankhorage_surface -.-> module_src_internal_resolvers_resolveInteractionTarget_ts
+  module_src_internal_resolvers_resolveInteractionTarget_ts --> module_src_constants_geometry_ts
+  module_src_internal_resolvers_resolveInteractionTarget_ts --> module_src_types_geometry_ts
   module_src_internal_resolvers_resolveInteractiveColors_test_ts["src/internal/resolvers/resolveInteractiveColors.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveInteractiveColors_test_ts
   module_src_internal_resolvers_resolveInteractiveColors_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
@@ -1127,6 +1177,10 @@ graph TD
   module_src_internal_resolvers_resolveOverlayZIndex_test_ts --> module_src_internal_resolvers_resolveOverlayZIndex_ts
   module_src_internal_resolvers_resolveOverlayZIndex_ts["src/internal/resolvers/resolveOverlayZIndex.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveOverlayZIndex_ts
+  module_src_internal_resolvers_resolvePageGutter_ts["src/internal/resolvers/resolvePageGutter.ts"]
+  package__ankhorage_surface -.-> module_src_internal_resolvers_resolvePageGutter_ts
+  module_src_internal_resolvers_resolvePageGutter_ts --> module_src_core_responsive_getBreakpointFromWidth_ts
+  module_src_internal_resolvers_resolvePageGutter_ts --> module_src_types_theme_ts
   module_src_internal_resolvers_resolveSelectionControlBehavior_test_ts["src/internal/resolvers/resolveSelectionControlBehavior.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveSelectionControlBehavior_test_ts
   module_src_internal_resolvers_resolveSelectionControlBehavior_test_ts --> module_src_internal_resolvers_resolveSelectionControlBehavior_ts
@@ -1329,6 +1383,9 @@ graph TD
   module_src_types_font_ts["src/types/font.ts"]
   package__ankhorage_surface -.-> module_src_types_font_ts
   module_src_types_font_ts --> module_src_types_layout_ts
+  module_src_types_geometry_ts["src/types/geometry.ts"]
+  package__ankhorage_surface -.-> module_src_types_geometry_ts
+  module_src_types_geometry_ts --> module_src_types_control_ts
   module_src_types_icon_ts["src/types/icon.ts"]
   package__ankhorage_surface -.-> module_src_types_icon_ts
   module_src_types_icon_ts --> module_src_types_image_ts

@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_getBreakpointFromWidth as getBreakpointFromWidth
+  participant participant_resolvePageGutter as resolvePageGutter
+  participant_resolvePageGutter->>participant_getBreakpointFromWidth: getBreakpointFromWidth()
+  participant_getBreakpointFromWidth-->>participant_resolvePageGutter: return

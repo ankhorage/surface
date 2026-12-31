@@ -40,7 +40,7 @@ Source: `src/types/layout.ts:26:1`
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:97:1`
+Source: `src/types/layout.ts:99:1`
 
 ### Members
 
@@ -652,7 +652,7 @@ Source: `src/types/accordion.ts:13:1`
 
 Kind: `function`
 Module: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx`
-Source: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx:9:1`
+Source: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx:10:1`
 
 Renders the accessible button that toggles its owning accordion item.
 
@@ -909,6 +909,7 @@ Source: `src/types/app-bar.ts:6:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -1171,6 +1172,7 @@ Source: `src/types/card.ts:5:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | onPress | property | `(() => void) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
@@ -1200,7 +1202,7 @@ Source: `src/types/card.ts:5:1`
 
 Kind: `function`
 Module: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx`
-Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:20:1`
+Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:22:1`
 
 Renders a controlled or uncontrolled accessible checkbox.
 
@@ -1343,6 +1345,18 @@ Source: `src/types/theme.ts:62:1`
 | subtle | property | `string` | yes |  |
 | visited | property | `string` | yes |  |
 
+## ControlContent
+
+Kind: `unknown`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:4:1`
+
+## ControlSize
+
+Kind: `unknown`
+Module: `src/types/control.ts`
+Source: `src/types/control.ts:1:1`
+
 ## createTheme
 
 Kind: `function`
@@ -1359,6 +1373,30 @@ Resolve canonical theme source into a normal or inverted Surface runtime theme.
   - inverted: `boolean` (optional)
   - mode: `"light" | "dark"` (optional)
   - returns: `SurfaceTheme`
+
+## Density
+
+Kind: `unknown`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:7:1`
+
+## DensityRecipe
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| cardPadding | property | `number` | yes |  |
+| cardRadius | property | `number` | yes |  |
+| controlSize | property | `ControlSize` | yes |  |
+| fieldSize | property | `ControlSize` | yes |  |
+| groupGap | property | `number` | yes |  |
+| relatedGap | property | `number` | yes |  |
+| sectionGap | property | `number` | yes |  |
 
 ## Divider
 
@@ -1388,7 +1426,7 @@ Renders a horizontal or vertical separator using layout tokens.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:106:1`
+Source: `src/types/layout.ts:108:1`
 
 ### Members
 
@@ -1428,6 +1466,7 @@ Source: `src/types/layout.ts:106:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | orientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
 | overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
@@ -1657,9 +1696,9 @@ Source: `src/types/background.ts:72:1`
 
 Kind: `function`
 Module: `src/features/layout/adapters/inbound/Grid.tsx`
-Source: `src/features/layout/adapters/inbound/Grid.tsx:12:1`
+Source: `src/features/layout/adapters/inbound/Grid.tsx:13:1`
 
-Lays out children in a responsive wrapping grid.
+Lays out children in a wrapping grid that responds to its own available width.
 
 ### Signatures
 
@@ -1687,7 +1726,7 @@ Lays out children in a responsive wrapping grid.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:112:1`
+Source: `src/types/layout.ts:114:1`
 
 ### Members
 
@@ -1731,6 +1770,7 @@ Source: `src/types/layout.ts:112:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -2025,6 +2065,12 @@ Source: `src/types/image.ts:14:1`
 | testID | property | `string \| undefined` | no |  |
 | width | property | `string \| number \| undefined` | no |  |
 
+## InputModality
+
+Kind: `unknown`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:21:1`
+
 ## InteractionPolicy
 
 Kind: `unknown`
@@ -2042,6 +2088,20 @@ Source: `src/types/interactionPolicy.ts:3:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+
+## InteractionTarget
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:24:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| floor | property | `number` | yes |  |
+| modality | property | `InputModality` | yes |  |
+| size | property | `number` | yes |  |
 
 ## KeyboardAvoidingView
 
@@ -2087,7 +2147,7 @@ Groups list items under one neutral Surface list boundary.
 
 Kind: `function`
 Module: `src/features/list/adapters/inbound/ListItem.tsx`
-Source: `src/features/list/adapters/inbound/ListItem.tsx:11:1`
+Source: `src/features/list/adapters/inbound/ListItem.tsx:12:1`
 
 Renders a static or interactive list item with shared row geometry and interaction states.
 
@@ -2217,7 +2277,7 @@ Source: `src/types/popover.ts:8:1`
 
 Kind: `function`
 Module: `src/features/popover-menu/adapters/inbound/PopoverMenu.tsx`
-Source: `src/features/popover-menu/adapters/inbound/PopoverMenu.tsx:16:1`
+Source: `src/features/popover-menu/adapters/inbound/PopoverMenu.tsx:18:1`
 
 Presents an anchored action menu using the shared Popover capability.
 
@@ -2433,7 +2493,7 @@ Source: `src/types/pressable.ts:11:1`
 
 Kind: `function`
 Module: `src/features/form/radio/adapters/inbound/RadioButton.tsx`
-Source: `src/features/form/radio/adapters/inbound/RadioButton.tsx:20:1`
+Source: `src/features/form/radio/adapters/inbound/RadioButton.tsx:22:1`
 
 Renders one accessible radio button with text or structured label content.
 
@@ -2556,6 +2616,100 @@ Snapshots and hoists React Native Web's stylesheet after the server-rendered Sur
 
 - `() => React.JSX.Element | null`
   - returns: `React.JSX.Element | null`
+
+## resolveControlSize
+
+Kind: `function`
+Module: `src/internal/resolvers/resolveControlSize.ts`
+Source: `src/internal/resolvers/resolveControlSize.ts:23:1`
+
+Resolves the canonical geometry of one control size. `minHeight` is the visible outer height
+including the border; vertical padding is what remains around one line of the content role.
+
+### Signatures
+
+- `(theme: SurfaceTheme, size?: ControlSize, content?: ControlContent) => ResolvedControlSize`
+  - content: `ControlContent` (optional)
+  - size: `ControlSize` (optional)
+  - theme: `SurfaceTheme`
+  - returns: `ResolvedControlSize`
+
+## ResolvedControlSize
+
+Kind: `type`
+Module: `src/internal/resolvers/resolveControlSize.ts`
+Source: `src/internal/resolvers/resolveControlSize.ts:8:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| borderRadius | property | `number` | yes |  |
+| borderWidth | property | `number` | yes |  |
+| iconGap | property | `number` | yes |  |
+| iconSize | property | `number` | yes |  |
+| minHeight | property | `number` | yes |  |
+| paddingHorizontal | property | `number` | yes |  |
+| paddingVertical | property | `number` | yes |  |
+| textVariant | property | `"body" \| "label"` | yes |  |
+
+## resolveDensityRecipe
+
+Kind: `function`
+Module: `src/internal/resolvers/resolveDensityRecipe.ts`
+Source: `src/internal/resolvers/resolveDensityRecipe.ts:8:1`
+
+Selects the size, spacing and radius roles of one density. Density picks tokens; it never scales
+them, and it leaves type roles and interaction targets unchanged.
+
+### Signatures
+
+- `(theme: SurfaceTheme, density?: Density) => DensityRecipe`
+  - density: `Density` (optional)
+  - theme: `SurfaceTheme`
+  - returns: `DensityRecipe`
+
+## resolveIconSize
+
+Kind: `function`
+Module: `src/internal/resolvers/resolveIconSize.ts`
+Source: `src/internal/resolvers/resolveIconSize.ts:6:1`
+
+### Signatures
+
+- `(theme: SurfaceTheme, size?: ControlSize) => number`
+  - size: `ControlSize` (optional)
+  - theme: `SurfaceTheme`
+  - returns: `number`
+
+## resolveInteractionTarget
+
+Kind: `function`
+Module: `src/internal/resolvers/resolveInteractionTarget.ts`
+Source: `src/internal/resolvers/resolveInteractionTarget.ts:5:1`
+
+Resolves the effective target edge length; only a positively fine pointer relaxes it.
+
+### Signatures
+
+- `(modality?: InputModality) => InteractionTarget`
+  - modality: `InputModality` (optional)
+  - returns: `InteractionTarget`
+
+## resolvePageGutter
+
+Kind: `function`
+Module: `src/internal/resolvers/resolvePageGutter.ts`
+Source: `src/internal/resolvers/resolvePageGutter.ts:5:1`
+
+Resolves the page inline gutter for the actually available page or container width.
+
+### Signatures
+
+- `(theme: SurfaceTheme, availableWidth: number) => number`
+  - availableWidth: `number`
+  - theme: `SurfaceTheme`
+  - returns: `number`
 
 ## resolveResponsive
 
@@ -2694,7 +2848,7 @@ Renders the token-aware responsive Surface adapter for React Native ScrollView.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:121:1`
+Source: `src/types/layout.ts:123:1`
 
 ### Members
 
@@ -3131,6 +3285,7 @@ Source: `src/types/surface.ts:5:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -3184,7 +3339,7 @@ Source: `src/types/surfaceColor.ts:11:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:250:1`
+Source: `src/types/theme.ts:252:1`
 
 ### Members
 
@@ -3199,7 +3354,7 @@ Source: `src/types/theme.ts:250:1`
 | roleSwatches | property | `ThemeRoleSwatches` | yes |  |
 | semantics | property | `ThemeSemantics` | yes |  |
 | shadows | property | `{ [key: string]: number; hard: number; medium: number; soft: number; }` | yes |  |
-| spacing | property | `{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }` | yes |  |
+| spacing | property | `{ [key: string]: number; l: number; m: number; none: 0; s: number; sm: number; xl: number; xs: number; xxl: number; xxs: number; }` | yes |  |
 | swatches | property | `GeneratedThemeSwatches` | yes |  |
 | typography | property | `{ fonts: { italic: Record<FontWeight, string \| undefined>; normal: Record<FontWeight, string \| undefined>; }; headings: Record<1 \| 2 \| 3 \| 4 \| 5 \| 6, { lineHeight: number; size: number; weight: "bold" \| "medium" \| "regular" \| "semiBold"; }>; sizes: { "3xl": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; l: number; m: number; s: number; xl: number; xs: number; xxl: number; [key: string]: number; }; weights: { black: FontWeight; bold: FontWeight; extraBold: FontWeight; extraLight: FontWeight; light: FontWeight; medium: FontWeight; regular: FontWeight; semiBold: FontWeight; thin: FontWeight; }; }` | yes |  |
 
@@ -3235,7 +3390,7 @@ Source: `src/types/icon.ts:25:1`
 
 Kind: `function`
 Module: `src/features/form/switch/adapters/inbound/Switch.tsx`
-Source: `src/features/form/switch/adapters/inbound/Switch.tsx:18:1`
+Source: `src/features/form/switch/adapters/inbound/Switch.tsx:20:1`
 
 Renders a controlled or uncontrolled accessible switch.
 
@@ -3350,7 +3505,7 @@ Source: `src/types/switch.ts:7:1`
 
 Kind: `function`
 Module: `src/features/tabs/adapters/inbound/Tab.tsx`
-Source: `src/features/tabs/adapters/inbound/Tab.tsx:13:1`
+Source: `src/features/tabs/adapters/inbound/Tab.tsx:15:1`
 
 Renders one accessible selectable tab inside a Tabs context.
 
@@ -3867,7 +4022,7 @@ Source: `src/types/typography.ts:24:1`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:255:1`
+Source: `src/types/theme.ts:257:1`
 
 ## ThemeProvider
 
@@ -3895,7 +4050,7 @@ Install the app-level Surface theme together with global responsive and overlay 
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:265:1`
+Source: `src/types/theme.ts:267:1`
 
 ### Members
 
@@ -3931,7 +4086,7 @@ Source: `src/types/theme.ts:141:1`
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:257:1`
+Source: `src/types/theme.ts:259:1`
 
 ### Members
 
@@ -3961,7 +4116,7 @@ Apply nested theme, mode, or inherited surface-polarity overrides without remoun
 
 Kind: `type`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:271:1`
+Source: `src/types/theme.ts:273:1`
 
 ### Members
 
@@ -4015,7 +4170,7 @@ Source: `src/types/theme.ts:155:1`
 | roleSwatches | property | `ThemeRoleSwatches` | yes |  |
 | semantics | property | `ThemeSemantics` | yes |  |
 | shadows | property | `{ [key: string]: number; hard: number; medium: number; soft: number; }` | yes |  |
-| spacing | property | `{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }` | yes |  |
+| spacing | property | `{ [key: string]: number; l: number; m: number; none: 0; s: number; sm: number; xl: number; xs: number; xxl: number; xxs: number; }` | yes |  |
 | swatches | property | `GeneratedThemeSwatches` | yes |  |
 | typography | property | `{ fonts: { italic: Record<FontWeight, string \| undefined>; normal: Record<FontWeight, string \| undefined>; }; headings: Record<1 \| 2 \| 3 \| 4 \| 5 \| 6, { lineHeight: number; size: number; weight: "bold" \| "medium" \| "regular" \| "semiBold"; }>; sizes: { "3xl": number; h1: number; h2: number; h3: number; h4: number; h5: number; h6: number; l: number; m: number; s: number; xl: number; xs: number; xxl: number; [key: string]: number; }; weights: { black: FontWeight; bold: FontWeight; extraBold: FontWeight; extraLight: FontWeight; light: FontWeight; medium: FontWeight; regular: FontWeight; semiBold: FontWeight; thin: FontWeight; }; }` | yes |  |
 
@@ -4023,7 +4178,7 @@ Source: `src/types/theme.ts:155:1`
 
 Kind: `function`
 Module: `src/features/toast/adapters/inbound/Toast.tsx`
-Source: `src/features/toast/adapters/inbound/Toast.tsx:13:1`
+Source: `src/features/toast/adapters/inbound/Toast.tsx:14:1`
 
 Renders one transient toast notification.
 
@@ -4186,6 +4341,35 @@ Returns the hydration-stable responsive breakpoint without requiring a provider.
 - `() => "base" | "lg" | "md" | "sm" | "xl"`
   - returns: `"base" | "lg" | "md" | "sm" | "xl"`
 
+## useContainerBreakpoint
+
+Kind: `function`
+Module: `src/core/responsive/useContainerBreakpoint.ts`
+Source: `src/core/responsive/useContainerBreakpoint.ts:12:1`
+
+Resolves the breakpoint from the measured width of the element receiving `onLayout`, minus
+`inset`. Until it is measured the hydration-stable window breakpoint applies.
+
+### Signatures
+
+- `(inset?: number) => ContainerBreakpoint`
+  - inset: `number` (optional)
+  - returns: `ContainerBreakpoint`
+
+## useInteractionTarget
+
+Kind: `function`
+Module: `src/core/interaction/useInteractionTarget.ts`
+Source: `src/core/interaction/useInteractionTarget.ts:13:1`
+
+Returns the effective interaction target for the available pointers. Native, server and first
+hydration renders report an unknown modality.
+
+### Signatures
+
+- `() => InteractionTarget`
+  - returns: `InteractionTarget`
+
 ## useResponsiveRuntime
 
 Kind: `function`
@@ -4282,6 +4466,7 @@ Source: `src/types/layout.ts:79:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |

@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant participant_getVariantStyle as getVariantStyle
+  participant participant_resolveControlSize as resolveControlSize
+  participant participant_resolveIconSize as resolveIconSize
+  participant participant_resolveSizeRoles as resolveSizeRoles
+  participant participant_resolveTextStyles as resolveTextStyles
+  participant participant_resolveWeight as resolveWeight
+  participant_resolveIconSize->>participant_resolveControlSize: resolveControlSize()
+  participant_resolveControlSize->>participant_resolveSizeRoles: resolveSizeRoles()
+  participant_resolveSizeRoles-->>participant_resolveControlSize: return
+  participant_resolveControlSize->>participant_resolveTextStyles: resolveTextStyles()
+  participant_resolveTextStyles->>participant_getVariantStyle: getVariantStyle()
+  participant_getVariantStyle-->>participant_resolveTextStyles: return
+  participant_resolveTextStyles->>participant_resolveWeight: resolveWeight()
+  participant_resolveWeight-->>participant_resolveTextStyles: return
+  participant_resolveTextStyles-->>participant_resolveControlSize: return
+  participant_resolveControlSize-->>participant_resolveIconSize: return

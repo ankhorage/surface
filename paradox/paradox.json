@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.2.8",
+      "value": "v17.3.0",
       "color": "cb3837"
     },
     {
@@ -71,6 +71,13 @@
   "usageEntries": [],
   "exampleCount": 1,
   "findings": [
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function resolveIconSize has no documentation description.",
+      "sourcePath": "src/internal/resolvers/resolveIconSize.ts",
+      "line": 6
+    },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
@@ -321,6 +328,15 @@
       "exports": []
     },
     {
+      "path": "src/constants/geometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CONTROL_BORDER_WIDTH",
+        "INTERACTION_TARGETS"
+      ]
+    },
+    {
       "path": "src/constants/surfaceColor.public.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -345,6 +361,27 @@
         "SURFACE_EMPHASES",
         "SURFACE_PALETTE_COLORS",
         "SURFACE_STATUS_COLORS"
+      ]
+    },
+    {
+      "path": "src/core/interaction/useInteractionTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/internal/resolvers/resolveInteractionTarget.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "useInteractionTarget"
+      ]
+    },
+    {
+      "path": "src/core/interaction/useReservedTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/core/interaction/useInteractionTarget.ts"
+      ],
+      "exports": [
+        "useReservedTarget"
       ]
     },
     {
@@ -391,6 +428,7 @@
         "Show",
         "ShowProps",
         "useBreakpoint",
+        "useContainerBreakpoint",
         "useResponsiveRuntime"
       ]
     },
@@ -476,6 +514,18 @@
       ]
     },
     {
+      "path": "src/core/responsive/useContainerBreakpoint.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/core/responsive/getBreakpointFromWidth.ts",
+        "src/core/responsive/types.ts",
+        "src/core/responsive/useBreakpoint.ts"
+      ],
+      "exports": [
+        "useContainerBreakpoint"
+      ]
+    },
+    {
       "path": "src/core/responsive/useResponsiveWidth.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -551,6 +601,7 @@
       "path": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/interaction/useInteractionTarget.ts",
         "src/features/accordion/adapters/inbound/AccordionItemContext.ts",
         "src/types/accordion.ts"
       ],
@@ -1012,6 +1063,7 @@
       "path": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/interaction/useInteractionTarget.ts",
         "src/features/layout/public.ts",
         "src/features/pressable/public.ts",
         "src/features/theme/runtime.ts",
@@ -1202,6 +1254,7 @@
       "path": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/interaction/useReservedTarget.ts",
         "src/features/layout/public.ts",
         "src/features/pressable/public.ts",
         "src/features/theme/runtime.ts",
@@ -1265,6 +1318,7 @@
       "path": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/interaction/useReservedTarget.ts",
         "src/features/form/radio/utils/isRadioTextContent.ts",
         "src/features/layout/public.ts",
         "src/features/pressable/public.ts",
@@ -1301,6 +1355,7 @@
       "path": "src/features/form/switch/adapters/inbound/Switch.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/interaction/useReservedTarget.ts",
         "src/features/layout/public.ts",
         "src/features/pressable/public.ts",
         "src/features/theme/runtime.ts",
@@ -1364,6 +1419,26 @@
       ],
       "exports": [
         "resolveTextInputPresentation"
+      ]
+    },
+    {
+      "path": "src/features/geometry/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ControlContent",
+        "ControlSize",
+        "Density",
+        "DensityRecipe",
+        "InputModality",
+        "InteractionTarget",
+        "resolveControlSize",
+        "ResolvedControlSize",
+        "resolveDensityRecipe",
+        "resolveIconSize",
+        "resolveInteractionTarget",
+        "resolvePageGutter",
+        "useInteractionTarget"
       ]
     },
     {
@@ -1630,10 +1705,17 @@
       ]
     },
     {
+      "path": "src/features/layout/adapters/inbound/Grid.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
       "path": "src/features/layout/adapters/inbound/Grid.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/core/responsive/index.ts",
+        "src/core/responsive/resolve.ts",
+        "src/core/responsive/useContainerBreakpoint.ts",
         "src/features/layout/adapters/inbound/View.tsx",
         "src/features/theme/runtime.ts",
         "src/types/layout.ts",
@@ -1818,6 +1900,7 @@
       "path": "src/features/list/adapters/inbound/ListItem.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/interaction/useInteractionTarget.ts",
         "src/features/layout/public.ts",
         "src/features/pressable/public.ts",
         "src/features/theme/runtime.ts",
@@ -1883,6 +1966,7 @@
       "path": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/interaction/useInteractionTarget.ts",
         "src/features/layout/public.ts",
         "src/features/popover-menu/composition/usePopoverMenuController.ts",
         "src/features/popover-menu/utils/resolveNextMenuIndex.ts",
@@ -1892,6 +1976,7 @@
         "src/features/typography/public.ts",
         "src/internal/focus/FocusScope.tsx",
         "src/internal/focus/useFocusManager.ts",
+        "src/internal/resolvers/resolveControlSize.ts",
         "src/types/popoverMenu.ts"
       ],
       "exports": [
@@ -2123,13 +2208,15 @@
       "path": "src/features/tabs/adapters/inbound/Tab.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/interaction/useInteractionTarget.ts",
         "src/features/layout/public.ts",
         "src/features/tabs/composition/useTabRegistration.ts",
         "src/features/tabs/composition/useTabsContext.ts",
         "src/features/theme/runtime.ts",
         "src/features/typography/public.ts",
         "src/internal/resolvers/index.ts",
-        "src/types/tabs.ts"
+        "src/types/tabs.ts",
+        "src/types/theme.ts"
       ],
       "exports": [
         "Tab"
@@ -2731,6 +2818,7 @@
       "path": "src/features/toast/adapters/inbound/Toast.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/core/interaction/useInteractionTarget.ts",
         "src/features/layout/public.ts",
         "src/features/surface/public.ts",
         "src/features/theme/runtime.ts",
@@ -3061,7 +3149,11 @@
         "CheckboxProps",
         "ColorBackgroundLayer",
         "ContentSemantics",
+        "ControlContent",
+        "ControlSize",
         "createTheme",
+        "Density",
+        "DensityRecipe",
         "Divider",
         "DividerProps",
         "Field",
@@ -3093,8 +3185,10 @@
         "ImageBackgroundLayer",
         "ImageFit",
         "ImageProps",
+        "InputModality",
         "InteractionPolicy",
         "InteractionPolicyProps",
+        "InteractionTarget",
         "KeyboardAvoidingView",
         "KeyboardAvoidingViewBehavior",
         "KeyboardAvoidingViewProps",
@@ -3119,6 +3213,12 @@
         "RadioButton",
         "RadioButtonProps",
         "ReactNativeWebStyleSheet",
+        "resolveControlSize",
+        "ResolvedControlSize",
+        "resolveDensityRecipe",
+        "resolveIconSize",
+        "resolveInteractionTarget",
+        "resolvePageGutter",
         "resolveResponsive",
         "Responsive",
         "ResponsiveProvider",
@@ -3188,6 +3288,8 @@
         "Tooltip",
         "TooltipProps",
         "useBreakpoint",
+        "useContainerBreakpoint",
+        "useInteractionTarget",
         "useResponsiveRuntime",
         "useTheme",
         "useToast",
@@ -3327,6 +3429,18 @@
       ]
     },
     {
+      "path": "src/internal/resolvers/designGeometry.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/application/use-cases/createTheme.ts",
+        "src/internal/resolvers/resolveDensityRecipe.ts",
+        "src/internal/resolvers/resolveInteractionTarget.ts",
+        "src/internal/resolvers/resolvePageGutter.ts",
+        "src/internal/resolvers/resolveTextStyles.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/internal/resolvers/index.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -3365,7 +3479,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/theme/application/use-cases/createTheme.ts",
-        "src/internal/resolvers/resolveControlSize.ts"
+        "src/internal/resolvers/resolveControlSize.ts",
+        "src/internal/resolvers/resolveTextStyles.ts",
+        "src/types/control.ts"
       ],
       "exports": []
     },
@@ -3373,12 +3489,26 @@
       "path": "src/internal/resolvers/resolveControlSize.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/geometry.ts",
+        "src/internal/resolvers/resolveTextStyles.ts",
         "src/types/control.ts",
+        "src/types/geometry.ts",
         "src/types/theme.ts"
       ],
       "exports": [
         "resolveControlSize",
         "ResolvedControlSize"
+      ]
+    },
+    {
+      "path": "src/internal/resolvers/resolveDensityRecipe.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/geometry.ts",
+        "src/types/theme.ts"
+      ],
+      "exports": [
+        "resolveDensityRecipe"
       ]
     },
     {
@@ -3456,6 +3586,17 @@
       "exports": [
         "ResolvedIndicatorSize",
         "resolveIndicatorSize"
+      ]
+    },
+    {
+      "path": "src/internal/resolvers/resolveInteractionTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/geometry.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "resolveInteractionTarget"
       ]
     },
     {
@@ -3537,6 +3678,17 @@
       "exports": [
         "OverlayLayer",
         "resolveOverlayZIndex"
+      ]
+    },
+    {
+      "path": "src/internal/resolvers/resolvePageGutter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/core/responsive/getBreakpointFromWidth.ts",
+        "src/types/theme.ts"
+      ],
+      "exports": [
+        "resolvePageGutter"
       ]
     },
     {
@@ -4194,6 +4346,20 @@
       ]
     },
     {
+      "path": "src/types/geometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/control.ts"
+      ],
+      "exports": [
+        "ControlContent",
+        "Density",
+        "DensityRecipe",
+        "InputModality",
+        "InteractionTarget"
+      ]
+    },
+    {
       "path": "src/types/icon.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -4766,7 +4932,11 @@
         "CheckboxProps",
         "ColorBackgroundLayer",
         "ContentSemantics",
+        "ControlContent",
+        "ControlSize",
         "createTheme",
+        "Density",
+        "DensityRecipe",
         "Divider",
         "DividerProps",
         "Field",
@@ -4798,8 +4968,10 @@
         "ImageBackgroundLayer",
         "ImageFit",
         "ImageProps",
+        "InputModality",
         "InteractionPolicy",
         "InteractionPolicyProps",
+        "InteractionTarget",
         "KeyboardAvoidingView",
         "KeyboardAvoidingViewBehavior",
         "KeyboardAvoidingViewProps",
@@ -4824,6 +4996,12 @@
         "RadioButton",
         "RadioButtonProps",
         "ReactNativeWebStyleSheet",
+        "resolveControlSize",
+        "ResolvedControlSize",
+        "resolveDensityRecipe",
+        "resolveIconSize",
+        "resolveInteractionTarget",
+        "resolvePageGutter",
         "resolveResponsive",
         "Responsive",
         "ResponsiveProvider",
@@ -4894,6 +5072,8 @@
         "TooltipProps",
         "useBottomSheet",
         "useBreakpoint",
+        "useContainerBreakpoint",
+        "useInteractionTarget",
         "useResponsiveRuntime",
         "useTheme",
         "useToast",
@@ -4980,7 +5160,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 97,
+        "line": 99,
         "column": 1
       },
       "exportPaths": [
@@ -8629,7 +8809,7 @@
       "modulePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
       "sourceLocation": {
         "filePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
-        "line": 9,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -9952,6 +10132,13 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "kind": "property",
           "type": "Responsive<number> | undefined",
@@ -10340,6 +10527,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "ControlSize",
         "SurfaceColorValue"
       ],
       "signatures": [],
@@ -10927,6 +11115,13 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onPress",
           "kind": "property",
           "type": "(() => void) | undefined",
@@ -11108,7 +11303,7 @@
       "modulePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 20,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -11154,6 +11349,7 @@
       ],
       "relatedSymbols": [
         "BackgroundLayer",
+        "ControlSize",
         "InteractionPolicy",
         "PressableFeedback",
         "Responsive",
@@ -11730,6 +11926,50 @@
       "structuredRows": []
     },
     {
+      "name": "ControlContent",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ControlSize",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/control.ts",
+      "sourceLocation": {
+        "filePath": "src/types/control.ts",
+        "line": 1,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "createTheme",
       "title": null,
       "description": "Resolve canonical theme source into a normal or inverted Surface runtime theme.",
@@ -11786,6 +12026,102 @@
       "structuredRows": []
     },
     {
+      "name": "Density",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DensityRecipe",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ControlSize"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "cardPadding",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "cardRadius",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "controlSize",
+          "kind": "property",
+          "type": "ControlSize",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "fieldSize",
+          "kind": "property",
+          "type": "ControlSize",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "groupGap",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "relatedGap",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sectionGap",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "Divider",
       "title": null,
       "description": "Renders a horizontal or vertical separator using layout tokens.",
@@ -11834,7 +12170,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 106,
+        "line": 108,
         "column": 1
       },
       "exportPaths": [
@@ -12082,6 +12418,13 @@
           "name": "nativeID",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
           "required": false,
           "description": null
         },
@@ -12837,7 +13180,7 @@
     {
       "name": "Grid",
       "title": null,
-      "description": "Lays out children in a responsive wrapping grid.",
+      "description": "Lays out children in a wrapping grid that responds to its own available width.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -12845,7 +13188,7 @@
       "modulePath": "src/features/layout/adapters/inbound/Grid.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Grid.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -12883,7 +13226,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 112,
+        "line": 114,
         "column": 1
       },
       "exportPaths": [
@@ -13159,6 +13502,13 @@
           "name": "nativeID",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
           "required": false,
           "description": null
         },
@@ -13563,6 +13913,7 @@
       ],
       "relatedSymbols": [
         "BackgroundLayer",
+        "ControlSize",
         "IconSource",
         "InteractionPolicy",
         "PressableFeedback",
@@ -14335,6 +14686,28 @@
       "structuredRows": []
     },
     {
+      "name": "InputModality",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "InteractionPolicy",
       "title": null,
       "description": null,
@@ -14383,6 +14756,52 @@
           "kind": "property",
           "type": "InteractionPolicy | undefined",
           "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InteractionTarget",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "InputModality"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "floor",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "modality",
+          "kind": "property",
+          "type": "InputModality",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "size",
+          "kind": "property",
+          "type": "number",
+          "required": true,
           "description": null
         }
       ],
@@ -14519,7 +14938,7 @@
       "modulePath": "src/features/list/adapters/inbound/ListItem.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -14960,7 +15379,7 @@
       "modulePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 16,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -15812,7 +16231,7 @@
       "modulePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
-        "line": 20,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -15858,6 +16277,7 @@
       ],
       "relatedSymbols": [
         "BackgroundLayer",
+        "ControlSize",
         "InteractionPolicy",
         "PressableFeedback",
         "Responsive",
@@ -16347,6 +16767,312 @@
       "structuredRows": []
     },
     {
+      "name": "resolveControlSize",
+      "title": null,
+      "description": "Resolves the canonical geometry of one control size. `minHeight` is the visible outer height\nincluding the border; vertical padding is what remains around one line of the content role.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/internal/resolvers/resolveControlSize.ts",
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveControlSize.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ControlContent",
+        "ControlSize",
+        "ResolvedControlSize",
+        "SurfaceTheme"
+      ],
+      "signatures": [
+        {
+          "label": "(theme: SurfaceTheme, size?: ControlSize, content?: ControlContent) => ResolvedControlSize",
+          "parameters": [
+            {
+              "name": "content",
+              "type": "ControlContent",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "theme",
+              "type": "SurfaceTheme",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "ResolvedControlSize",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ResolvedControlSize",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/internal/resolvers/resolveControlSize.ts",
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveControlSize.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "borderRadius",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "borderWidth",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "iconGap",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "iconSize",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minHeight",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "paddingHorizontal",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "paddingVertical",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "textVariant",
+          "kind": "property",
+          "type": "\"body\" | \"label\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "resolveDensityRecipe",
+      "title": null,
+      "description": "Selects the size, spacing and radius roles of one density. Density picks tokens; it never scales\nthem, and it leaves type roles and interaction targets unchanged.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/internal/resolvers/resolveDensityRecipe.ts",
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveDensityRecipe.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "Density",
+        "DensityRecipe",
+        "SurfaceTheme"
+      ],
+      "signatures": [
+        {
+          "label": "(theme: SurfaceTheme, density?: Density) => DensityRecipe",
+          "parameters": [
+            {
+              "name": "density",
+              "type": "Density",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "theme",
+              "type": "SurfaceTheme",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "DensityRecipe",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "resolveIconSize",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/internal/resolvers/resolveIconSize.ts",
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveIconSize.ts",
+        "line": 6,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ControlSize",
+        "SurfaceTheme"
+      ],
+      "signatures": [
+        {
+          "label": "(theme: SurfaceTheme, size?: ControlSize) => number",
+          "parameters": [
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "theme",
+              "type": "SurfaceTheme",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "number",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "resolveInteractionTarget",
+      "title": null,
+      "description": "Resolves the effective target edge length; only a positively fine pointer relaxes it.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/internal/resolvers/resolveInteractionTarget.ts",
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveInteractionTarget.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "InputModality",
+        "InteractionTarget"
+      ],
+      "signatures": [
+        {
+          "label": "(modality?: InputModality) => InteractionTarget",
+          "parameters": [
+            {
+              "name": "modality",
+              "type": "InputModality",
+              "required": false,
+              "description": null
+            }
+          ],
+          "returnType": "InteractionTarget",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "resolvePageGutter",
+      "title": null,
+      "description": "Resolves the page inline gutter for the actually available page or container width.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/internal/resolvers/resolvePageGutter.ts",
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolvePageGutter.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SurfaceTheme"
+      ],
+      "signatures": [
+        {
+          "label": "(theme: SurfaceTheme, availableWidth: number) => number",
+          "parameters": [
+            {
+              "name": "availableWidth",
+              "type": "number",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "theme",
+              "type": "SurfaceTheme",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "number",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "resolveResponsive",
       "title": null,
       "description": "Resolve a responsive value for the active breakpoint.",
@@ -16809,7 +17535,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 121,
+        "line": 123,
         "column": 1
       },
       "exportPaths": [
@@ -19204,6 +19930,13 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "kind": "property",
           "type": "Responsive<number> | undefined",
@@ -19479,7 +20212,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 250,
+        "line": 252,
         "column": 1
       },
       "exportPaths": [
@@ -19559,7 +20292,7 @@
         {
           "name": "spacing",
           "kind": "property",
-          "type": "{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }",
+          "type": "{ [key: string]: number; l: number; m: number; none: 0; s: number; sm: number; xl: number; xs: number; xxl: number; xxs: number; }",
           "required": true,
           "description": null
         },
@@ -19696,7 +20429,7 @@
       "modulePath": "src/features/form/switch/adapters/inbound/Switch.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/switch/adapters/inbound/Switch.tsx",
-        "line": 18,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -19742,6 +20475,7 @@
       ],
       "relatedSymbols": [
         "BackgroundLayer",
+        "ControlSize",
         "InteractionPolicy",
         "PressableFeedback",
         "Responsive",
@@ -20212,7 +20946,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/Tab.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 13,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -21324,6 +22058,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "ControlSize",
         "InteractionPolicy"
       ],
       "signatures": [],
@@ -22760,7 +23495,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 255,
+        "line": 257,
         "column": 1
       },
       "exportPaths": [
@@ -22820,7 +23555,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 265,
+        "line": 267,
         "column": 1
       },
       "exportPaths": [
@@ -22966,7 +23701,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 257,
+        "line": 259,
         "column": 1
       },
       "exportPaths": [
@@ -23065,7 +23800,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 271,
+        "line": 273,
         "column": 1
       },
       "exportPaths": [
@@ -23320,7 +24055,7 @@
         {
           "name": "spacing",
           "kind": "property",
-          "type": "{ [key: string]: number; l: number; m: number; none: 0; s: number; xl: number; xs: number; xxl: number; }",
+          "type": "{ [key: string]: number; l: number; m: number; none: 0; s: number; sm: number; xl: number; xs: number; xxl: number; xxs: number; }",
           "required": true,
           "description": null
         },
@@ -23352,7 +24087,7 @@
       "modulePath": "src/features/toast/adapters/inbound/Toast.tsx",
       "sourceLocation": {
         "filePath": "src/features/toast/adapters/inbound/Toast.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -23793,6 +24528,73 @@
       "structuredRows": []
     },
     {
+      "name": "useContainerBreakpoint",
+      "title": null,
+      "description": "Resolves the breakpoint from the measured width of the element receiving `onLayout`, minus\n`inset`. Until it is measured the hydration-stable window breakpoint applies.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/core/responsive/useContainerBreakpoint.ts",
+      "sourceLocation": {
+        "filePath": "src/core/responsive/useContainerBreakpoint.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "(inset?: number) => ContainerBreakpoint",
+          "parameters": [
+            {
+              "name": "inset",
+              "type": "number",
+              "required": false,
+              "description": null
+            }
+          ],
+          "returnType": "ContainerBreakpoint",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "useInteractionTarget",
+      "title": null,
+      "description": "Returns the effective interaction target for the available pointers. Native, server and first\nhydration renders report an unknown modality.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/core/interaction/useInteractionTarget.ts",
+      "sourceLocation": {
+        "filePath": "src/core/interaction/useInteractionTarget.ts",
+        "line": 13,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "InteractionTarget"
+      ],
+      "signatures": [
+        {
+          "label": "() => InteractionTarget",
+          "parameters": [],
+          "returnType": "InteractionTarget",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "useResponsiveRuntime",
       "title": null,
       "description": null,
@@ -24189,6 +24991,13 @@
           "name": "nativeID",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
           "required": false,
           "description": null
         },
@@ -26597,7 +27406,7 @@
       "modulePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
       "sourceLocation": {
         "filePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
-        "line": 9,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -27621,6 +28430,12 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "type": "ReactNativeViewProps['onLayout'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -28466,6 +29281,12 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "type": "ReactNativeViewProps['onLayout'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onPress",
           "type": "(() => void) | undefined",
           "required": false,
@@ -28621,7 +29442,7 @@
       "modulePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 20,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -29242,6 +30063,12 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "type": "ReactNativeViewProps['onLayout'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -29539,14 +30366,14 @@
     },
     {
       "name": "Grid",
-      "description": "Lays out children in a responsive wrapping grid.",
+      "description": "Lays out children in a wrapping grid that responds to its own available width.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/layout/adapters/inbound/Grid.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Grid.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -29779,6 +30606,12 @@
         {
           "name": "nativeID",
           "type": "ReactNativeViewProps['nativeID'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "type": "ReactNativeViewProps['onLayout'] | undefined",
           "required": false,
           "description": null
         },
@@ -31308,7 +32141,7 @@
       "modulePath": "src/features/list/adapters/inbound/ListItem.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -32274,7 +33107,7 @@
       "modulePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 16,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -32717,7 +33550,7 @@
       "modulePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
-        "line": 20,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -34813,6 +35646,12 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "type": "ReactNativeViewProps['onLayout'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -34963,7 +35802,7 @@
       "modulePath": "src/features/form/switch/adapters/inbound/Switch.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/switch/adapters/inbound/Switch.tsx",
-        "line": 18,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -35371,7 +36210,7 @@
       "modulePath": "src/features/tabs/adapters/inbound/Tab.tsx",
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 13,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -37406,7 +38245,7 @@
       "modulePath": "src/features/toast/adapters/inbound/Toast.tsx",
       "sourceLocation": {
         "filePath": "src/features/toast/adapters/inbound/Toast.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -37768,6 +38607,12 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "type": "ReactNativeViewProps['onLayout'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -37904,6 +38749,72 @@
   ],
   "sourceFunctions": [
     {
+      "name": "useInteractionTarget",
+      "description": "Returns the effective interaction target for the available pointers. Native, server and first\nhydration renders report an unknown modality.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/core/interaction/useInteractionTarget.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "subscribeToPointers",
+      "description": "Subscribes to pointer capability changes in browsers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/core/interaction/useInteractionTarget.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchPointer",
+      "description": "Matches one pointer media query when the platform can answer it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/core/interaction/useInteractionTarget.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "readModality",
+      "description": "Classifies the pointers the browser reports.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/core/interaction/useInteractionTarget.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "readServerModality",
+      "description": "Supplies the deterministic modality used by SSR and first hydration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/core/interaction/useInteractionTarget.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "useReservedTarget",
+      "description": "Reserves the effective target around a selection control without enlarging what it paints.\nA control without a label is centered inside the reserved box.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/core/interaction/useReservedTarget.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "getBreakpointFromWidth",
       "description": null,
       "see": [],
@@ -37977,6 +38888,17 @@
       "sourceLocation": {
         "filePath": "src/core/responsive/useBreakpoint.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "useContainerBreakpoint",
+      "description": "Resolves the breakpoint from the measured width of the element receiving `onLayout`, minus\n`inset`. Until it is measured the hydration-stable window breakpoint applies.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/core/responsive/useContainerBreakpoint.ts",
+        "line": 12,
         "column": 1
       }
     },
@@ -38086,7 +39008,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
-        "line": 9,
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTriggerStyle",
+      "description": "Reserves the effective target around the consumer's trigger content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
+        "line": 41,
         "column": 1
       }
     },
@@ -38361,7 +39294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/badge/adapters/inbound/Badge.tsx",
-        "line": 42,
+        "line": 41,
         "column": 1
       }
     },
@@ -38537,7 +39470,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 24,
+        "line": 21,
         "column": 1
       }
     },
@@ -38564,24 +39497,35 @@
       }
     },
     {
-      "name": "renderIcon",
+      "name": "renderAccessory",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 69,
+        "line": 71,
         "column": 9
       }
     },
     {
-      "name": "resolveLabelStyle",
-      "description": "Resolves the centered label style for the resolved content color.",
+      "name": "resolveSpinnerSlot",
+      "description": "Selects where the loading spinner replaces content without changing the Button's size.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 107,
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLabelStyle",
+      "description": "Resolves the centered, wrapping label style for the resolved content color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "line": 129,
         "column": 1
       }
     },
@@ -38592,18 +39536,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 112,
+        "line": 134,
         "column": 1
       }
     },
     {
       "name": "resolvePressableStyle",
-      "description": "Resolves the outer Pressable layout style.",
+      "description": "Centers the visual control inside the reserved effective target.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 123,
+        "line": 145,
         "column": 1
       }
     },
@@ -38614,18 +39558,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 128,
+        "line": 153,
         "column": 1
       }
     },
     {
       "name": "resolveAccessoryStyle",
-      "description": "Resolves spacing between a Button icon and its label for the active orientation.",
+      "description": "Reserves a fixed glyph box so icons and spinners cannot inflate the control.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 148,
+        "line": 174,
         "column": 1
       }
     },
@@ -38834,7 +39778,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 20,
+        "line": 22,
         "column": 1
       }
     },
@@ -38845,7 +39789,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 61,
+        "line": 63,
         "column": 1
       }
     },
@@ -38856,7 +39800,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 110,
+        "line": 114,
         "column": 1
       }
     },
@@ -38867,7 +39811,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 159,
+        "line": 164,
         "column": 1
       }
     },
@@ -38878,7 +39822,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
-        "line": 164,
+        "line": 169,
         "column": 1
       }
     },
@@ -38955,7 +39899,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
-        "line": 20,
+        "line": 22,
         "column": 1
       }
     },
@@ -38966,7 +39910,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
-        "line": 61,
+        "line": 63,
         "column": 1
       }
     },
@@ -38977,7 +39921,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
-        "line": 110,
+        "line": 114,
         "column": 1
       }
     },
@@ -38988,7 +39932,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
-        "line": 155,
+        "line": 160,
         "column": 1
       }
     },
@@ -38999,7 +39943,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
-        "line": 160,
+        "line": 165,
         "column": 1
       }
     },
@@ -39010,7 +39954,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
-        "line": 177,
+        "line": 183,
         "column": 1
       }
     },
@@ -39032,7 +39976,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/switch/adapters/inbound/Switch.tsx",
-        "line": 18,
+        "line": 20,
         "column": 1
       }
     },
@@ -39043,7 +39987,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/switch/adapters/inbound/Switch.tsx",
-        "line": 77,
+        "line": 81,
         "column": 1
       }
     },
@@ -39092,13 +40036,24 @@
       }
     },
     {
+      "name": "resolveContainerStyle",
+      "description": "Resolves the bordered field box around the input and its accessories.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveAccessoryStyles",
       "description": "Resolves both accessory slots; null means the slot takes no space. A slot spans the control's\nvertical padding, so an accessory gets the full control height without resizing the control.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "line": 70,
+        "line": 85,
         "column": 1
       }
     },
@@ -39109,7 +40064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "line": 83,
+        "line": 98,
         "column": 9
       }
     },
@@ -39120,7 +40075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "line": 103,
+        "line": 118,
         "column": 1
       }
     },
@@ -39577,12 +40532,12 @@
     },
     {
       "name": "Grid",
-      "description": "Lays out children in a responsive wrapping grid.",
+      "description": "Lays out children in a wrapping grid that responds to its own available width.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Grid.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -39593,7 +40548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Grid.tsx",
-        "line": 49,
+        "line": 60,
         "column": 1
       }
     },
@@ -39604,7 +40559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Grid.tsx",
-        "line": 60,
+        "line": 72,
         "column": 1
       }
     },
@@ -39813,7 +40768,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 62,
+        "line": 61,
         "column": 1
       }
     },
@@ -39824,7 +40779,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 113,
+        "line": 109,
         "column": 1
       }
     },
@@ -39835,7 +40790,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 122,
+        "line": 118,
         "column": 1
       }
     },
@@ -39846,7 +40801,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 134,
+        "line": 130,
         "column": 1
       }
     },
@@ -39857,7 +40812,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 143,
+        "line": 139,
         "column": 1
       }
     },
@@ -40044,7 +40999,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -40055,7 +41010,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 18,
+        "line": 20,
         "column": 1
       }
     },
@@ -40066,7 +41021,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 28,
+        "line": 30,
         "column": 1
       }
     },
@@ -40077,7 +41032,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 72,
+        "line": 77,
         "column": 1
       }
     },
@@ -40088,7 +41043,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 80,
+        "line": 85,
         "column": 1
       }
     },
@@ -40099,7 +41054,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 112,
+        "line": 117,
         "column": 1
       }
     },
@@ -40176,7 +41131,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 16,
+        "line": 18,
         "column": 1
       }
     },
@@ -40187,7 +41142,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 61,
+        "line": 63,
         "column": 1
       }
     },
@@ -40198,7 +41153,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 91,
+        "line": 93,
         "column": 1
       }
     },
@@ -40209,7 +41164,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 128,
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMenuItemStyle",
+      "description": "Reserves the effective target around one contiguous menu row.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
+        "line": 173,
         "column": 1
       }
     },
@@ -40220,7 +41186,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 166,
+        "line": 178,
         "column": 1
       }
     },
@@ -40704,7 +41670,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 13,
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderTabSurface",
+      "description": "Renders the painted tab at the ordinary component tab height.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTabTargetStyle",
+      "description": "Reserves the effective target while keeping the indicator on the list edge.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
+        "line": 90,
         "column": 1
       }
     },
@@ -40715,7 +41703,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 62,
+        "line": 95,
         "column": 1
       }
     },
@@ -40726,7 +41714,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tabs/adapters/inbound/Tab.tsx",
-        "line": 82,
+        "line": 115,
         "column": 1
       }
     },
@@ -41683,7 +42671,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/toast/adapters/inbound/Toast.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -41694,7 +42682,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/toast/adapters/inbound/Toast.tsx",
-        "line": 57,
+        "line": 60,
         "column": 1
       }
     },
@@ -41705,7 +42693,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/toast/adapters/inbound/Toast.tsx",
-        "line": 73,
+        "line": 76,
         "column": 1
       }
     },
@@ -42063,12 +43051,34 @@
     },
     {
       "name": "resolveControlSize",
-      "description": null,
+      "description": "Resolves the canonical geometry of one control size. `minHeight` is the visible outer height\nincluding the border; vertical padding is what remains around one line of the content role.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveControlSize.ts",
-        "line": 13,
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSizeRoles",
+      "description": "Selects the height, inline padding, glyph size and icon-label gap of one control size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveControlSize.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDensityRecipe",
+      "description": "Selects the size, spacing and radius roles of one density. Density picks tokens; it never scales\nthem, and it leaves type roles and interaction targets unchanged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveDensityRecipe.ts",
+        "line": 8,
         "column": 1
       }
     },
@@ -42124,6 +43134,17 @@
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveIndicatorSize.ts",
         "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveInteractionTarget",
+      "description": "Resolves the effective target edge length; only a positively fine pointer relaxes it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveInteractionTarget.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -42190,6 +43211,17 @@
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveOverlayZIndex.ts",
         "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePageGutter",
+      "description": "Resolves the page inline gutter for the actually available page or container width.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolvePageGutter.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -42310,7 +43342,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveTextStyles.ts",
-        "line": 64,
+        "line": 70,
         "column": 1
       }
     },
@@ -42801,7 +43833,7 @@
       "name": "Grid",
       "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx",
       "symbolName": "Grid",
-      "description": "Lays out children in a responsive wrapping grid.",
+      "description": "Lays out children in a wrapping grid that responds to its own available width.",
       "isReadme": false
     },
     {
@@ -42906,6 +43938,46 @@
       "sourcePath": "src/features/layout/adapters/inbound/ReactNativeWebStyleSheet.tsx",
       "symbolName": "ReactNativeWebStyleSheet",
       "description": "Snapshots and hoists React Native Web's stylesheet after the server-rendered Surface content.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveControlSize",
+      "sourcePath": "src/internal/resolvers/resolveControlSize.ts",
+      "symbolName": "resolveControlSize",
+      "description": "Resolves the canonical geometry of one control size. `minHeight` is the visible outer height\nincluding the border; vertical padding is what remains around one line of the content role.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveDensityRecipe",
+      "sourcePath": "src/internal/resolvers/resolveDensityRecipe.ts",
+      "symbolName": "resolveDensityRecipe",
+      "description": "Selects the size, spacing and radius roles of one density. Density picks tokens; it never scales\nthem, and it leaves type roles and interaction targets unchanged.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveIconSize",
+      "sourcePath": "src/internal/resolvers/resolveIconSize.ts",
+      "symbolName": "resolveIconSize",
+      "description": null,
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveInteractionTarget",
+      "sourcePath": "src/internal/resolvers/resolveInteractionTarget.ts",
+      "symbolName": "resolveInteractionTarget",
+      "description": "Resolves the effective target edge length; only a positively fine pointer relaxes it.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolvePageGutter",
+      "sourcePath": "src/internal/resolvers/resolvePageGutter.ts",
+      "symbolName": "resolvePageGutter",
+      "description": "Resolves the page inline gutter for the actually available page or container width.",
       "isReadme": false
     },
     {
@@ -43058,6 +44130,22 @@
       "sourcePath": "src/core/responsive/useBreakpoint.ts",
       "symbolName": "useBreakpoint",
       "description": "Returns the hydration-stable responsive breakpoint without requiring a provider.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "useContainerBreakpoint",
+      "sourcePath": "src/core/responsive/useContainerBreakpoint.ts",
+      "symbolName": "useContainerBreakpoint",
+      "description": "Resolves the breakpoint from the measured width of the element receiving `onLayout`, minus\n`inset`. Until it is measured the hydration-stable window breakpoint applies.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "useInteractionTarget",
+      "sourcePath": "src/core/interaction/useInteractionTarget.ts",
+      "symbolName": "useInteractionTarget",
+      "description": "Returns the effective interaction target for the available pointers. Native, server and first\nhydration renders report an unknown modality.",
       "isReadme": false
     },
     {
@@ -43458,6 +44546,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/form/text-input/public.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/geometry/public.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -44081,6 +45174,11 @@
         "sourcePath": "src/types/font.ts"
       },
       {
+        "fromPath": "src/types/geometry.ts",
+        "toPath": "src/types/control.ts",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
         "fromPath": "src/types/icon.ts",
         "toPath": "src/types/image.ts",
         "sourcePath": "src/types/icon.ts"
@@ -44446,6 +45544,21 @@
         "sourcePath": "src/utils/resolveViewStyles.ts"
       },
       {
+        "fromPath": "src/core/interaction/useInteractionTarget.ts",
+        "toPath": "src/internal/resolvers/resolveInteractionTarget.ts",
+        "sourcePath": "src/core/interaction/useInteractionTarget.ts"
+      },
+      {
+        "fromPath": "src/core/interaction/useInteractionTarget.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/core/interaction/useInteractionTarget.ts"
+      },
+      {
+        "fromPath": "src/core/interaction/useReservedTarget.ts",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/core/interaction/useReservedTarget.ts"
+      },
+      {
         "fromPath": "src/core/responsive/getBreakpointFromWidth.test.ts",
         "toPath": "src/core/responsive/getBreakpointFromWidth.ts",
         "sourcePath": "src/core/responsive/getBreakpointFromWidth.test.ts"
@@ -44493,6 +45606,11 @@
       {
         "fromPath": "src/core/responsive/index.ts",
         "toPath": "src/core/responsive/useBreakpoint.ts",
+        "sourcePath": "src/core/responsive/index.ts"
+      },
+      {
+        "fromPath": "src/core/responsive/index.ts",
+        "toPath": "src/core/responsive/useContainerBreakpoint.ts",
         "sourcePath": "src/core/responsive/index.ts"
       },
       {
@@ -44574,6 +45692,21 @@
         "fromPath": "src/core/responsive/useBreakpoint.ts",
         "toPath": "src/core/responsive/useResponsiveWidth.ts",
         "sourcePath": "src/core/responsive/useBreakpoint.ts"
+      },
+      {
+        "fromPath": "src/core/responsive/useContainerBreakpoint.ts",
+        "toPath": "src/core/responsive/getBreakpointFromWidth.ts",
+        "sourcePath": "src/core/responsive/useContainerBreakpoint.ts"
+      },
+      {
+        "fromPath": "src/core/responsive/useContainerBreakpoint.ts",
+        "toPath": "src/core/responsive/types.ts",
+        "sourcePath": "src/core/responsive/useContainerBreakpoint.ts"
+      },
+      {
+        "fromPath": "src/core/responsive/useContainerBreakpoint.ts",
+        "toPath": "src/core/responsive/useBreakpoint.ts",
+        "sourcePath": "src/core/responsive/useContainerBreakpoint.ts"
       },
       {
         "fromPath": "src/features/accordion/public.ts",
@@ -44794,6 +45927,46 @@
         "fromPath": "src/features/font/public.ts",
         "toPath": "src/features/font/adapters/inbound/RuntimeFontGlyph.tsx",
         "sourcePath": "src/features/font/public.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/public.ts",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/features/geometry/public.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/public.ts",
+        "toPath": "src/internal/resolvers/resolveControlSize.ts",
+        "sourcePath": "src/features/geometry/public.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/public.ts",
+        "toPath": "src/internal/resolvers/resolveDensityRecipe.ts",
+        "sourcePath": "src/features/geometry/public.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/public.ts",
+        "toPath": "src/internal/resolvers/resolveIconSize.ts",
+        "sourcePath": "src/features/geometry/public.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/public.ts",
+        "toPath": "src/internal/resolvers/resolveInteractionTarget.ts",
+        "sourcePath": "src/features/geometry/public.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/public.ts",
+        "toPath": "src/internal/resolvers/resolvePageGutter.ts",
+        "sourcePath": "src/features/geometry/public.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/public.ts",
+        "toPath": "src/types/control.ts",
+        "sourcePath": "src/features/geometry/public.ts"
+      },
+      {
+        "fromPath": "src/features/geometry/public.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/geometry/public.ts"
       },
       {
         "fromPath": "src/features/icon/constants.ts",
@@ -45181,6 +46354,31 @@
         "sourcePath": "src/internal/overlay/useOverlayStackRuntime.ts"
       },
       {
+        "fromPath": "src/internal/resolvers/designGeometry.test.ts",
+        "toPath": "src/features/theme/application/use-cases/createTheme.ts",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/designGeometry.test.ts",
+        "toPath": "src/internal/resolvers/resolveDensityRecipe.ts",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/designGeometry.test.ts",
+        "toPath": "src/internal/resolvers/resolveInteractionTarget.ts",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/designGeometry.test.ts",
+        "toPath": "src/internal/resolvers/resolvePageGutter.ts",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/designGeometry.test.ts",
+        "toPath": "src/internal/resolvers/resolveTextStyles.ts",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
         "fromPath": "src/internal/resolvers/index.ts",
         "toPath": "src/internal/resolvers/resolveControlSize.ts",
         "sourcePath": "src/internal/resolvers/index.ts"
@@ -45267,8 +46465,23 @@
       },
       {
         "fromPath": "src/internal/resolvers/resolveControlSize.test.ts",
+        "toPath": "src/types/control.ts",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.test.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveControlSize.test.ts",
         "toPath": "src/internal/resolvers/resolveControlSize.ts",
         "sourcePath": "src/internal/resolvers/resolveControlSize.test.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveControlSize.test.ts",
+        "toPath": "src/internal/resolvers/resolveTextStyles.ts",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.test.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveControlSize.ts",
+        "toPath": "src/constants/geometry.ts",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
       },
       {
         "fromPath": "src/internal/resolvers/resolveControlSize.ts",
@@ -45277,8 +46490,28 @@
       },
       {
         "fromPath": "src/internal/resolvers/resolveControlSize.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveControlSize.ts",
         "toPath": "src/types/theme.ts",
         "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveControlSize.ts",
+        "toPath": "src/internal/resolvers/resolveTextStyles.ts",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveDensityRecipe.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/internal/resolvers/resolveDensityRecipe.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveDensityRecipe.ts",
+        "toPath": "src/types/theme.ts",
+        "sourcePath": "src/internal/resolvers/resolveDensityRecipe.ts"
       },
       {
         "fromPath": "src/internal/resolvers/resolveFieldPresentation.test.ts",
@@ -45329,6 +46562,16 @@
         "fromPath": "src/internal/resolvers/resolveIndicatorSize.ts",
         "toPath": "src/types/control.ts",
         "sourcePath": "src/internal/resolvers/resolveIndicatorSize.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveInteractionTarget.ts",
+        "toPath": "src/constants/geometry.ts",
+        "sourcePath": "src/internal/resolvers/resolveInteractionTarget.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveInteractionTarget.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/internal/resolvers/resolveInteractionTarget.ts"
       },
       {
         "fromPath": "src/internal/resolvers/resolveInteractiveColors.test.ts",
@@ -45399,6 +46642,16 @@
         "fromPath": "src/internal/resolvers/resolveOverlayZIndex.test.ts",
         "toPath": "src/internal/resolvers/resolveOverlayZIndex.ts",
         "sourcePath": "src/internal/resolvers/resolveOverlayZIndex.test.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolvePageGutter.ts",
+        "toPath": "src/core/responsive/getBreakpointFromWidth.ts",
+        "sourcePath": "src/internal/resolvers/resolvePageGutter.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolvePageGutter.ts",
+        "toPath": "src/types/theme.ts",
+        "sourcePath": "src/internal/resolvers/resolvePageGutter.ts"
       },
       {
         "fromPath": "src/internal/resolvers/resolveSelectionControlBehavior.test.ts",
@@ -46332,6 +47585,11 @@
       },
       {
         "fromPath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx",
         "toPath": "src/types/accordion.ts",
         "sourcePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx"
       },
@@ -46554,6 +47812,11 @@
         "fromPath": "src/features/button/adapters/inbound/Button.web.tsx",
         "toPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
         "sourcePath": "src/features/button/adapters/inbound/Button.web.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
       {
         "fromPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
@@ -46882,7 +48145,12 @@
       },
       {
         "fromPath": "src/features/layout/adapters/inbound/Grid.tsx",
-        "toPath": "src/core/responsive/index.ts",
+        "toPath": "src/core/responsive/resolve.ts",
+        "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx"
+      },
+      {
+        "fromPath": "src/features/layout/adapters/inbound/Grid.tsx",
+        "toPath": "src/core/responsive/useContainerBreakpoint.ts",
         "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx"
       },
       {
@@ -47012,6 +48280,11 @@
       },
       {
         "fromPath": "src/features/list/adapters/inbound/ListItem.tsx",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListItem.tsx",
         "toPath": "src/types/list.ts",
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
       },
@@ -47122,12 +48395,22 @@
       },
       {
         "fromPath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
+      },
+      {
+        "fromPath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
         "toPath": "src/internal/focus/FocusScope.tsx",
         "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
       },
       {
         "fromPath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
         "toPath": "src/internal/focus/useFocusManager.ts",
+        "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
+      },
+      {
+        "fromPath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
+        "toPath": "src/internal/resolvers/resolveControlSize.ts",
         "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
       },
       {
@@ -47232,12 +48515,22 @@
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/Tab.tsx",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/Tab.tsx",
         "toPath": "src/internal/resolvers/index.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
       },
       {
         "fromPath": "src/features/tabs/adapters/inbound/Tab.tsx",
         "toPath": "src/types/tabs.ts",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
+      },
+      {
+        "fromPath": "src/features/tabs/adapters/inbound/Tab.tsx",
+        "toPath": "src/types/theme.ts",
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
       },
       {
@@ -47482,6 +48775,11 @@
       },
       {
         "fromPath": "src/features/toast/adapters/inbound/Toast.tsx",
+        "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/features/toast/adapters/inbound/Toast.tsx"
+      },
+      {
+        "fromPath": "src/features/toast/adapters/inbound/Toast.tsx",
         "toPath": "src/types/surfaceColor.ts",
         "sourcePath": "src/features/toast/adapters/inbound/Toast.tsx"
       },
@@ -47627,6 +48925,11 @@
       },
       {
         "fromPath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
+        "toPath": "src/core/interaction/useReservedTarget.ts",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx"
+      },
+      {
+        "fromPath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
         "toPath": "src/internal/resolvers/index.ts",
         "sourcePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx"
       },
@@ -47697,6 +49000,11 @@
       },
       {
         "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
+        "toPath": "src/core/interaction/useReservedTarget.ts",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
+      },
+      {
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/internal/resolvers/index.ts",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
@@ -47744,6 +49052,11 @@
         "fromPath": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toPath": "src/features/form/radio/utils/isRadioTextContent.ts",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
+      },
+      {
+        "fromPath": "src/features/form/switch/adapters/inbound/Switch.tsx",
+        "toPath": "src/core/interaction/useReservedTarget.ts",
+        "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
       },
       {
         "fromPath": "src/features/form/switch/adapters/inbound/Switch.tsx",
@@ -48636,6 +49949,30 @@
         "sourcePath": "src/utils/resolveViewStyles.ts"
       },
       {
+        "fromSymbol": "useInteractionTarget",
+        "toSymbol": "useSyncExternalStore",
+        "callExpression": "useSyncExternalStore",
+        "sourcePath": "src/core/interaction/useInteractionTarget.ts"
+      },
+      {
+        "fromSymbol": "useInteractionTarget",
+        "toSymbol": "resolveInteractionTarget",
+        "callExpression": "resolveInteractionTarget",
+        "sourcePath": "src/core/interaction/useInteractionTarget.ts"
+      },
+      {
+        "fromSymbol": "src/core/interaction/useInteractionTarget.ts",
+        "toSymbol": "matchPointer",
+        "callExpression": "matchPointer",
+        "sourcePath": "src/core/interaction/useInteractionTarget.ts"
+      },
+      {
+        "fromSymbol": "useReservedTarget",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
+        "sourcePath": "src/core/interaction/useReservedTarget.ts"
+      },
+      {
         "fromSymbol": "src/core/responsive/getBreakpointFromWidth.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -48748,6 +50085,36 @@
         "toSymbol": "getBreakpointFromWidth",
         "callExpression": "getBreakpointFromWidth",
         "sourcePath": "src/core/responsive/useBreakpoint.ts"
+      },
+      {
+        "fromSymbol": "useContainerBreakpoint",
+        "toSymbol": "useBreakpoint",
+        "callExpression": "useBreakpoint",
+        "sourcePath": "src/core/responsive/useContainerBreakpoint.ts"
+      },
+      {
+        "fromSymbol": "useContainerBreakpoint",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/core/responsive/useContainerBreakpoint.ts"
+      },
+      {
+        "fromSymbol": "useContainerBreakpoint",
+        "toSymbol": "useCallback",
+        "callExpression": "useCallback",
+        "sourcePath": "src/core/responsive/useContainerBreakpoint.ts"
+      },
+      {
+        "fromSymbol": "src/core/responsive/useContainerBreakpoint.ts",
+        "toSymbol": "setWidth",
+        "callExpression": "setWidth",
+        "sourcePath": "src/core/responsive/useContainerBreakpoint.ts"
+      },
+      {
+        "fromSymbol": "useContainerBreakpoint",
+        "toSymbol": "getBreakpointFromWidth",
+        "callExpression": "getBreakpointFromWidth",
+        "sourcePath": "src/core/responsive/useContainerBreakpoint.ts"
       },
       {
         "fromSymbol": "useResponsiveWidth",
@@ -49380,6 +50747,60 @@
         "sourcePath": "src/internal/overlay/useOverlayStackRuntime.ts"
       },
       {
+        "fromSymbol": "src/internal/resolvers/designGeometry.test.ts",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/designGeometry.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/designGeometry.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/designGeometry.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/designGeometry.test.ts",
+        "toSymbol": "resolveTextStyles",
+        "callExpression": "resolveTextStyles",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/designGeometry.test.ts",
+        "toSymbol": "resolveDensityRecipe",
+        "callExpression": "resolveDensityRecipe",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/designGeometry.test.ts",
+        "toSymbol": "resolveInteractionTarget",
+        "callExpression": "resolveInteractionTarget",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/designGeometry.test.ts",
+        "toSymbol": "resolvePageGutter",
+        "callExpression": "resolvePageGutter",
+        "sourcePath": "src/internal/resolvers/designGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/resolveControlSize.test.ts",
+        "toSymbol": "createTheme",
+        "callExpression": "createTheme",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.test.ts"
+      },
+      {
         "fromSymbol": "src/internal/resolvers/resolveControlSize.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -49393,12 +50814,6 @@
       },
       {
         "fromSymbol": "src/internal/resolvers/resolveControlSize.test.ts",
-        "toSymbol": "createTheme",
-        "callExpression": "createTheme",
-        "sourcePath": "src/internal/resolvers/resolveControlSize.test.ts"
-      },
-      {
-        "fromSymbol": "src/internal/resolvers/resolveControlSize.test.ts",
         "toSymbol": "resolveControlSize",
         "callExpression": "resolveControlSize",
         "sourcePath": "src/internal/resolvers/resolveControlSize.test.ts"
@@ -49408,6 +50823,24 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/internal/resolvers/resolveControlSize.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/resolveControlSize.test.ts",
+        "toSymbol": "resolveTextStyles",
+        "callExpression": "resolveTextStyles",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.test.ts"
+      },
+      {
+        "fromSymbol": "resolveControlSize",
+        "toSymbol": "resolveSizeRoles",
+        "callExpression": "resolveSizeRoles",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
+      },
+      {
+        "fromSymbol": "resolveControlSize",
+        "toSymbol": "resolveTextStyles",
+        "callExpression": "resolveTextStyles",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
       },
       {
         "fromSymbol": "src/internal/resolvers/resolveFieldPresentation.test.ts",
@@ -49618,6 +51051,12 @@
         "toSymbol": "resolveOverlayZIndex",
         "callExpression": "resolveOverlayZIndex",
         "sourcePath": "src/internal/resolvers/resolveOverlayZIndex.test.ts"
+      },
+      {
+        "fromSymbol": "resolvePageGutter",
+        "toSymbol": "getBreakpointFromWidth",
+        "callExpression": "getBreakpointFromWidth",
+        "sourcePath": "src/internal/resolvers/resolvePageGutter.ts"
       },
       {
         "fromSymbol": "src/internal/resolvers/resolveSelectionControlBehavior.test.ts",
@@ -51600,6 +53039,18 @@
         "sourcePath": "src/features/accordion/adapters/inbound/AccordionItem.tsx"
       },
       {
+        "fromSymbol": "AccordionTrigger",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
+        "sourcePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx"
+      },
+      {
+        "fromSymbol": "AccordionTrigger",
+        "toSymbol": "resolveTriggerStyle",
+        "callExpression": "resolveTriggerStyle",
+        "sourcePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx"
+      },
+      {
         "fromSymbol": "AppBar",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -51817,12 +53268,6 @@
       },
       {
         "fromSymbol": "Badge",
-        "toSymbol": "resolveControlSize",
-        "callExpression": "resolveControlSize",
-        "sourcePath": "src/features/badge/adapters/inbound/Badge.tsx"
-      },
-      {
-        "fromSymbol": "Badge",
         "toSymbol": "resolveButtonColors",
         "callExpression": "resolveButtonColors",
         "sourcePath": "src/features/badge/adapters/inbound/Badge.tsx"
@@ -51877,6 +53322,12 @@
       },
       {
         "fromSymbol": "ButtonPresentation",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
+        "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
+      },
+      {
+        "fromSymbol": "ButtonPresentation",
         "toSymbol": "extractPressableProps",
         "callExpression": "extractPressableProps",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
@@ -51907,12 +53358,12 @@
       },
       {
         "fromSymbol": "ButtonContent",
-        "toSymbol": "resolveIconSize",
-        "callExpression": "resolveIconSize",
+        "toSymbol": "resolveSpinnerSlot",
+        "callExpression": "resolveSpinnerSlot",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
       {
-        "fromSymbol": "renderIcon",
+        "fromSymbol": "renderAccessory",
         "toSymbol": "resolveAccessoryStyle",
         "callExpression": "resolveAccessoryStyle",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
@@ -51925,8 +53376,8 @@
       },
       {
         "fromSymbol": "ButtonContent",
-        "toSymbol": "renderIcon",
-        "callExpression": "renderIcon",
+        "toSymbol": "renderAccessory",
+        "callExpression": "renderAccessory",
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
       {
@@ -52119,6 +53570,12 @@
         "fromSymbol": "resolveTextInputPresentation",
         "toSymbol": "resolveAccessoryStyles",
         "callExpression": "resolveAccessoryStyles",
+        "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveTextInputPresentation",
+        "toSymbol": "resolveContainerStyle",
+        "callExpression": "resolveContainerStyle",
         "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts"
       },
       {
@@ -52404,6 +53861,24 @@
         "sourcePath": "src/features/layout/adapters/inbound/AbsoluteView.tsx"
       },
       {
+        "fromSymbol": "src/features/layout/adapters/inbound/Grid.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/layout/adapters/inbound/Grid.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/layout/adapters/inbound/Grid.test.tsx",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/layout/adapters/inbound/Grid.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/layout/adapters/inbound/Grid.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/layout/adapters/inbound/Grid.test.tsx"
+      },
+      {
         "fromSymbol": "Grid",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -52411,8 +53886,8 @@
       },
       {
         "fromSymbol": "Grid",
-        "toSymbol": "useResponsiveRuntime",
-        "callExpression": "useResponsiveRuntime",
+        "toSymbol": "useContainerBreakpoint",
+        "callExpression": "useContainerBreakpoint",
         "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx"
       },
       {
@@ -52429,8 +53904,26 @@
       },
       {
         "fromSymbol": "Grid",
+        "toSymbol": "setInset",
+        "callExpression": "setInset",
+        "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx"
+      },
+      {
+        "fromSymbol": "Grid",
         "toSymbol": "resolveGridStyle",
         "callExpression": "resolveGridStyle",
+        "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/layout/adapters/inbound/Grid.tsx",
+        "toSymbol": "onLayout",
+        "callExpression": "onLayout",
+        "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/layout/adapters/inbound/Grid.tsx",
+        "toSymbol": "onLayout",
+        "callExpression": "props.onLayout",
         "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx"
       },
       {
@@ -52635,6 +54128,12 @@
         "fromSymbol": "ListItem",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromSymbol": "ListItem",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
       },
       {
@@ -52854,6 +54353,24 @@
         "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
       },
       {
+        "fromSymbol": "PopoverMenuItem",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
+        "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
+      },
+      {
+        "fromSymbol": "PopoverMenuItem",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
+      },
+      {
+        "fromSymbol": "PopoverMenuItem",
+        "toSymbol": "resolveMenuItemStyle",
+        "callExpression": "resolveMenuItemStyle",
+        "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
+      },
+      {
         "fromSymbol": "src/features/pressable/adapters/inbound/Pressable.test.tsx",
         "toSymbol": "afterAll",
         "callExpression": "afterAll",
@@ -53058,6 +54575,12 @@
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
       },
       {
+        "fromSymbol": "Tab",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
+      },
+      {
         "fromSymbol": "src/features/tabs/adapters/inbound/Tab.tsx",
         "toSymbol": "setActiveValue",
         "callExpression": "setActiveValue",
@@ -53076,6 +54599,12 @@
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
       },
       {
+        "fromSymbol": "Tab",
+        "toSymbol": "resolveTabTargetStyle",
+        "callExpression": "resolveTabTargetStyle",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
+      },
+      {
         "fromSymbol": "src/features/tabs/adapters/inbound/Tab.tsx",
         "toSymbol": "setFocusedValue",
         "callExpression": "setFocusedValue",
@@ -53083,18 +54612,30 @@
       },
       {
         "fromSymbol": "Tab",
+        "toSymbol": "renderTabSurface",
+        "callExpression": "renderTabSurface",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
+      },
+      {
+        "fromSymbol": "renderTabSurface",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
+      },
+      {
+        "fromSymbol": "renderTabSurface",
         "toSymbol": "resolveTabStyle",
         "callExpression": "resolveTabStyle",
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
       },
       {
-        "fromSymbol": "Tab",
+        "fromSymbol": "renderTabSurface",
         "toSymbol": "resolveTextColor",
         "callExpression": "resolveTextColor",
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
       },
       {
-        "fromSymbol": "Tab",
+        "fromSymbol": "renderTabSurface",
         "toSymbol": "renderTabContent",
         "callExpression": "renderTabContent",
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
@@ -53466,6 +55007,12 @@
         "sourcePath": "src/features/toast/adapters/inbound/Toast.tsx"
       },
       {
+        "fromSymbol": "Toast",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
+        "sourcePath": "src/features/toast/adapters/inbound/Toast.tsx"
+      },
+      {
         "fromSymbol": "ToastProvider",
         "toSymbol": "resolveOverlayAnimation",
         "callExpression": "resolveOverlayAnimation",
@@ -53580,6 +55127,12 @@
         "sourcePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx"
       },
       {
+        "fromSymbol": "CheckboxControl",
+        "toSymbol": "useReservedTarget",
+        "callExpression": "useReservedTarget",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx"
+      },
+      {
         "fromSymbol": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx",
         "toSymbol": "setChecked",
         "callExpression": "setChecked",
@@ -53613,6 +55166,12 @@
         "fromSymbol": "renderCheckboxContent",
         "toSymbol": "resolveSurfaceColor",
         "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx"
+      },
+      {
+        "fromSymbol": "renderCheckboxContent",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
         "sourcePath": "src/features/form/checkbox/adapters/inbound/Checkbox.tsx"
       },
       {
@@ -53736,6 +55295,12 @@
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
       },
       {
+        "fromSymbol": "RadioControl",
+        "toSymbol": "useReservedTarget",
+        "callExpression": "useReservedTarget",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
+      },
+      {
         "fromSymbol": "src/features/form/radio/adapters/inbound/RadioButton.tsx",
         "toSymbol": "setChecked",
         "callExpression": "setChecked",
@@ -53773,6 +55338,12 @@
       },
       {
         "fromSymbol": "renderRadioContent",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
+      },
+      {
+        "fromSymbol": "renderRadioContent",
         "toSymbol": "isRadioTextContent",
         "callExpression": "isRadioTextContent",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioButton.tsx"
@@ -53793,6 +55364,12 @@
         "fromSymbol": "Switch",
         "toSymbol": "resolveSelectionControlNextChecked",
         "callExpression": "resolveSelectionControlNextChecked",
+        "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
+      },
+      {
+        "fromSymbol": "Switch",
+        "toSymbol": "useReservedTarget",
+        "callExpression": "useReservedTarget",
         "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
       },
       {
@@ -53823,6 +55400,12 @@
         "fromSymbol": "renderSwitchContent",
         "toSymbol": "resolveIndicatorSize",
         "callExpression": "resolveIndicatorSize",
+        "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
+      },
+      {
+        "fromSymbol": "renderSwitchContent",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
         "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
       },
       {
@@ -54649,6 +56232,11 @@
       },
       {
         "fromSymbol": "AppBarProps",
+        "toType": "LayoutChangeEvent",
+        "sourcePath": "src/types/app-bar.ts"
+      },
+      {
+        "fromSymbol": "AppBarProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/app-bar.ts"
       },
@@ -54925,6 +56513,11 @@
       {
         "fromSymbol": "CardProps",
         "toType": "BackgroundLayer",
+        "sourcePath": "src/types/card.ts"
+      },
+      {
+        "fromSymbol": "CardProps",
+        "toType": "LayoutChangeEvent",
         "sourcePath": "src/types/card.ts"
       },
       {
@@ -55508,6 +57101,81 @@
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
+        "fromSymbol": "DensityRecipe",
+        "toType": "ControlSize",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "InteractionTarget",
+        "toType": "InputModality",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "resolveControlSize",
+        "toType": "ControlContent",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
+      },
+      {
+        "fromSymbol": "resolveControlSize",
+        "toType": "ControlSize",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
+      },
+      {
+        "fromSymbol": "resolveControlSize",
+        "toType": "ResolvedControlSize",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
+      },
+      {
+        "fromSymbol": "resolveControlSize",
+        "toType": "SurfaceTheme",
+        "sourcePath": "src/internal/resolvers/resolveControlSize.ts"
+      },
+      {
+        "fromSymbol": "resolveDensityRecipe",
+        "toType": "Density",
+        "sourcePath": "src/internal/resolvers/resolveDensityRecipe.ts"
+      },
+      {
+        "fromSymbol": "resolveDensityRecipe",
+        "toType": "DensityRecipe",
+        "sourcePath": "src/internal/resolvers/resolveDensityRecipe.ts"
+      },
+      {
+        "fromSymbol": "resolveDensityRecipe",
+        "toType": "SurfaceTheme",
+        "sourcePath": "src/internal/resolvers/resolveDensityRecipe.ts"
+      },
+      {
+        "fromSymbol": "resolveIconSize",
+        "toType": "ControlSize",
+        "sourcePath": "src/internal/resolvers/resolveIconSize.ts"
+      },
+      {
+        "fromSymbol": "resolveIconSize",
+        "toType": "SurfaceTheme",
+        "sourcePath": "src/internal/resolvers/resolveIconSize.ts"
+      },
+      {
+        "fromSymbol": "resolveInteractionTarget",
+        "toType": "InputModality",
+        "sourcePath": "src/internal/resolvers/resolveInteractionTarget.ts"
+      },
+      {
+        "fromSymbol": "resolveInteractionTarget",
+        "toType": "InteractionTarget",
+        "sourcePath": "src/internal/resolvers/resolveInteractionTarget.ts"
+      },
+      {
+        "fromSymbol": "resolvePageGutter",
+        "toType": "SurfaceTheme",
+        "sourcePath": "src/internal/resolvers/resolvePageGutter.ts"
+      },
+      {
+        "fromSymbol": "useInteractionTarget",
+        "toType": "InteractionTarget",
+        "sourcePath": "src/core/interaction/useInteractionTarget.ts"
+      },
+      {
         "fromSymbol": "SvgIconSource",
         "toType": "SurfaceImageSource",
         "sourcePath": "src/types/icon.ts"
@@ -55604,6 +57272,11 @@
       },
       {
         "fromSymbol": "DividerProps",
+        "toType": "LayoutChangeEvent",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "DividerProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/layout.ts"
       },
@@ -55660,6 +57333,11 @@
       {
         "fromSymbol": "GridProps",
         "toType": "ColorValue",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "GridProps",
+        "toType": "LayoutChangeEvent",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -55885,6 +57563,11 @@
       {
         "fromSymbol": "ViewProps",
         "toType": "ColorValue",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "ViewProps",
+        "toType": "LayoutChangeEvent",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -56275,6 +57958,11 @@
       {
         "fromSymbol": "SurfaceProps",
         "toType": "BackgroundLayer",
+        "sourcePath": "src/types/surface.ts"
+      },
+      {
+        "fromSymbol": "SurfaceProps",
+        "toType": "LayoutChangeEvent",
         "sourcePath": "src/types/surface.ts"
       },
       {
@@ -56961,6 +58649,11 @@
         "fromSymbol": "ShowProps",
         "toType": "Responsive",
         "sourcePath": "src/core/responsive/Show.tsx"
+      },
+      {
+        "fromSymbol": "useContainerBreakpoint",
+        "toType": "ContainerBreakpoint",
+        "sourcePath": "src/core/responsive/useContainerBreakpoint.ts"
       }
     ],
     "componentComposition": [
@@ -57009,7 +58702,7 @@
       {
         "fromComponent": "AccordionTrigger",
         "toComponent": "Pressable",
-        "jsxElement": "<Pressable\n        {...pressableProps}\n        accessibilityRole=\"button\"\n        accessibilityState={{ disabled: resolvedDisabled, expanded: item.open }}\n        disabled={resolvedDisabled}\n        nativeID={item.triggerId}\n        onPress={resolvedInteractionPolicy === 'passive' ? undefined : item.toggle}\n      >",
+        "jsxElement": "<Pressable\n        {...pressableProps}\n        accessibilityRole=\"button\"\n        accessibilityState={{ disabled: resolvedDisabled, expanded: item.open }}\n        disabled={resolvedDisabled}\n        nativeID={item.triggerId}\n        style={resolveTriggerStyle(target.size)}\n        onPress={resolvedInteractionPolicy === 'passive' ? undefined : item.toggle}\n      >",
         "sourcePath": "src/features/accordion/adapters/inbound/AccordionTrigger.tsx"
       },
       {
@@ -57057,7 +58750,7 @@
       {
         "fromComponent": "Badge",
         "toComponent": "View",
-        "jsxElement": "<View\n      px={Math.max(theme.spacing.xs, controlSize.paddingHorizontal - 4)}\n      py={Math.max(4, controlSize.paddingVertical - 2)}\n      radius={controlSize.borderRadius}\n      style={resolveBadgeStyle(colors.backgroundColor, colors.borderColor, variant)}\n      testID={testID}\n    >",
+        "jsxElement": "<View\n      px={size === 's' ? 'xs' : size === 'm' ? 's' : 'sm'}\n      py={size === 's' ? 'xxs' : 'xs'}\n      radius=\"s\"\n      style={resolveBadgeStyle(colors.backgroundColor, colors.borderColor, variant)}\n      testID={testID}\n    >",
         "sourcePath": "src/features/badge/adapters/inbound/Badge.tsx"
       },
       {
@@ -57129,7 +58822,7 @@
       {
         "fromComponent": "Grid",
         "toComponent": "View",
-        "jsxElement": "<View {...props} style={[resolveGridStyle(rowSpacing, colSpacing), props.style]}>",
+        "jsxElement": "<View\n      {...props}\n      style={[resolveGridStyle(rowSpacing, colSpacing), props.style]}\n      onLayout={(event) => {\n        onLayout(event);\n        props.onLayout?.(event);\n      }}\n    >",
         "sourcePath": "src/features/layout/adapters/inbound/Grid.tsx"
       },
       {
@@ -57243,19 +58936,13 @@
       {
         "fromComponent": "Switch",
         "toComponent": "Pressable",
-        "jsxElement": "<Pressable\n      {...props}\n      accessibilityLabel={accessibilityLabel}\n      accessibilityRole=\"switch\"\n      accessibilityState={{ checked: isChecked }}\n      disabled={disabled}\n      testID={testID}\n      onPress={nextChecked === null ? undefined : () => setChecked(nextChecked)}\n    >",
+        "jsxElement": "<Pressable\n      {...reservation}\n      {...props}\n      accessibilityLabel={accessibilityLabel}\n      accessibilityRole=\"switch\"\n      accessibilityState={{ checked: isChecked }}\n      disabled={disabled}\n      testID={testID}\n      onPress={nextChecked === null ? undefined : () => setChecked(nextChecked)}\n    >",
         "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
       },
       {
         "fromComponent": "Tab",
         "toComponent": "Pressable",
-        "jsxElement": "<Pressable\n      accessibilityLabel={undefined}\n      accessibilityRole=\"tab\"\n      accessibilityState={{ disabled, selected }}\n      aria-controls={getPanelId(value)}\n      disabled={disabled}\n      nativeID={getTabId(value)}\n      ref={pressableRef}\n      testID={testID}\n      onBlur={() => setFocusedValue(undefined)}\n      onFocus={() => setFocusedValue(value)}\n      onPress={onPress}\n    >",
-        "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
-      },
-      {
-        "fromComponent": "Tab",
-        "toComponent": "View",
-        "jsxElement": "<View\n        px=\"m\"\n        py=\"s\"\n        style={resolveTabStyle({\n          activeBackground: theme.semantics.surface.subtle,\n          indicatorColor: resolveTextColor(theme, 'default', 'primary'),\n          disabled,\n          radius: theme.radii.s,\n          selected,\n          variant,\n        })}\n      >",
+        "jsxElement": "<Pressable\n      accessibilityLabel={undefined}\n      accessibilityRole=\"tab\"\n      accessibilityState={{ disabled, selected }}\n      aria-controls={getPanelId(value)}\n      disabled={disabled}\n      nativeID={getTabId(value)}\n      ref={pressableRef}\n      style={resolveTabTargetStyle(target.size)}\n      testID={testID}\n      onBlur={() => setFocusedValue(undefined)}\n      onFocus={() => setFocusedValue(value)}\n      onPress={onPress}\n    >",
         "sourcePath": "src/features/tabs/adapters/inbound/Tab.tsx"
       },
       {
@@ -57357,7 +59044,7 @@
       {
         "fromComponent": "Toast",
         "toComponent": "Pressable",
-        "jsxElement": "<Pressable\n            accessibilityLabel=\"Dismiss notification\"\n            accessibilityRole=\"button\"\n            testID={testID ? `${testID}-dismiss` : undefined}\n            onPress={passive ? undefined : onDismiss}\n          >",
+        "jsxElement": "<Pressable\n            accessibilityLabel=\"Dismiss notification\"\n            accessibilityRole=\"button\"\n            style={[styles.dismiss, { minHeight: target.size, minWidth: target.size }]}\n            testID={testID ? `${testID}-dismiss` : undefined}\n            onPress={passive ? undefined : onDismiss}\n          >",
         "sourcePath": "src/features/toast/adapters/inbound/Toast.tsx"
       },
       {

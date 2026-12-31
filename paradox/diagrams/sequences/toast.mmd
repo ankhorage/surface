@@ -1,8 +1,11 @@
 sequenceDiagram
+  participant participant_resolveInteractionTarget as resolveInteractionTarget
   participant participant_resolveToastStatusColor as resolveToastStatusColor
   participant participant_resolveToastStatusTextColor as resolveToastStatusTextColor
   participant participant_Toast as Toast
   participant participant_use as use
+  participant participant_useInteractionTarget as useInteractionTarget
+  participant participant_useSyncExternalStore as useSyncExternalStore
   participant participant_useTheme as useTheme
   participant_Toast->>participant_useTheme: useTheme()
   participant_useTheme->>participant_use: use()
@@ -12,3 +15,9 @@ sequenceDiagram
   participant_resolveToastStatusColor-->>participant_Toast: return
   participant_Toast->>participant_resolveToastStatusTextColor: resolveToastStatusTextColor()
   participant_resolveToastStatusTextColor-->>participant_Toast: return
+  participant_Toast->>participant_useInteractionTarget: useInteractionTarget()
+  participant_useInteractionTarget->>participant_useSyncExternalStore: useSyncExternalStore()
+  participant_useSyncExternalStore-->>participant_useInteractionTarget: return
+  participant_useInteractionTarget->>participant_resolveInteractionTarget: resolveInteractionTarget()
+  participant_resolveInteractionTarget-->>participant_useInteractionTarget: return
+  participant_useInteractionTarget-->>participant_Toast: return

@@ -406,7 +406,7 @@ Export paths: `src/index.ts`
 
 ## AccordionTrigger
 
-Source: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx:9:1`
+Source: `src/features/accordion/adapters/inbound/AccordionTrigger.tsx:10:1`
 
 Renders the accessible button that toggles its owning accordion item.
 
@@ -593,6 +593,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLayout | `ReactNativeViewProps['onLayout'] \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -761,6 +762,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLayout | `ReactNativeViewProps['onLayout'] \| undefined` | no | — |  |
 | onPress | `(() => void) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
@@ -788,7 +790,7 @@ Export paths: `src/index.ts`
 
 ## Checkbox
 
-Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:20:1`
+Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:22:1`
 
 Renders a controlled or uncontrolled accessible checkbox.
 
@@ -909,6 +911,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLayout | `ReactNativeViewProps['onLayout'] \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | orientation | `'horizontal' \| 'vertical' \| undefined` | no | `'horizontal'` |  |
 | overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
@@ -984,9 +987,9 @@ Export paths: `src/index.ts`
 
 ## Grid
 
-Source: `src/features/layout/adapters/inbound/Grid.tsx:12:1`
+Source: `src/features/layout/adapters/inbound/Grid.tsx:13:1`
 
-Lays out children in a responsive wrapping grid.
+Lays out children in a wrapping grid that responds to its own available width.
 
 Export paths: `src/index.ts`
 
@@ -1032,6 +1035,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLayout | `ReactNativeViewProps['onLayout'] \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -1337,7 +1341,7 @@ Export paths: `src/index.ts`
 
 ## ListItem
 
-Source: `src/features/list/adapters/inbound/ListItem.tsx:11:1`
+Source: `src/features/list/adapters/inbound/ListItem.tsx:12:1`
 
 Renders a static or interactive list item with shared row geometry and interaction states.
 
@@ -1524,7 +1528,7 @@ Export paths: `src/index.ts`
 
 ## PopoverMenu
 
-Source: `src/features/popover-menu/adapters/inbound/PopoverMenu.tsx:16:1`
+Source: `src/features/popover-menu/adapters/inbound/PopoverMenu.tsx:18:1`
 
 Presents an anchored action menu using the shared Popover capability.
 
@@ -1615,7 +1619,7 @@ Export paths: `src/index.ts`
 
 ## RadioButton
 
-Source: `src/features/form/radio/adapters/inbound/RadioButton.tsx:20:1`
+Source: `src/features/form/radio/adapters/inbound/RadioButton.tsx:22:1`
 
 Renders one accessible radio button with text or structured label content.
 
@@ -2025,6 +2029,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLayout | `ReactNativeViewProps['onLayout'] \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -2051,7 +2056,7 @@ Export paths: `src/index.ts`
 
 ## Switch
 
-Source: `src/features/form/switch/adapters/inbound/Switch.tsx:18:1`
+Source: `src/features/form/switch/adapters/inbound/Switch.tsx:20:1`
 
 Renders a controlled or uncontrolled accessible switch.
 
@@ -2128,7 +2133,7 @@ Export paths: `src/index.ts`
 
 ## Tab
 
-Source: `src/features/tabs/adapters/inbound/Tab.tsx:13:1`
+Source: `src/features/tabs/adapters/inbound/Tab.tsx:15:1`
 
 Renders one accessible selectable tab inside a Tabs context.
 
@@ -2537,7 +2542,7 @@ Export paths: `src/index.ts`
 
 ## Toast
 
-Source: `src/features/toast/adapters/inbound/Toast.tsx:13:1`
+Source: `src/features/toast/adapters/inbound/Toast.tsx:14:1`
 
 Renders one transient toast notification.
 
@@ -2629,6 +2634,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLayout | `ReactNativeViewProps['onLayout'] \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
