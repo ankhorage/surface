@@ -15,7 +15,7 @@ const EMPTY_FONT_MAP: Record<FontWeight, string | undefined> = {
 };
 
 const DEFAULT_TOKENS: Pick<ThemeTokens, 'radii' | 'shadows' | 'spacing' | 'typography'> = {
-  spacing: { l: 24, m: 16, none: 0, s: 8, xl: 32, xs: 4, xxl: 48 },
+  spacing: { l: 24, m: 16, none: 0, s: 8, sm: 12, xl: 32, xs: 4, xxl: 48, xxs: 2 },
   radii: { full: 9999, l: 16, m: 8, none: 0, s: 4 },
   typography: {
     headings: {
@@ -27,7 +27,7 @@ const DEFAULT_TOKENS: Pick<ThemeTokens, 'radii' | 'shadows' | 'spacing' | 'typog
       6: { size: 14, lineHeight: 20, weight: 'semiBold' },
     },
     sizes: {
-      '3xl': 30,
+      '3xl': 40,
       h1: 32,
       h2: 24,
       h3: 20,

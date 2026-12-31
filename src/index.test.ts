@@ -230,3 +230,20 @@ describe('bottom-sheet package contract', () => {
     expect(packageJson.peerDependencies['react-native-worklets']).toContain('0.13.0');
   });
 });
+
+describe('design geometry public API', () => {
+  it('exports the canonical geometry resolvers from the root barrel', async () => {
+    const source = await Bun.file(new URL('./features/geometry/public.ts', import.meta.url)).text();
+
+    for (const name of [
+      'resolveControlSize',
+      'resolveDensityRecipe',
+      'resolveIconSize',
+      'resolveInteractionTarget',
+      'resolvePageGutter',
+      'useInteractionTarget',
+    ]) {
+      expect(source).toContain(name);
+    }
+  });
+});

@@ -86,6 +86,8 @@ export interface ViewProps extends ViewStyleProps {
   backgroundLayers?: readonly BackgroundLayer[];
   children?: React.ReactNode;
   nativeID?: ReactNativeViewProps['nativeID'];
+  /** Reports the laid-out box, for example to resolve layout from the container width. */
+  onLayout?: ReactNativeViewProps['onLayout'];
   pointerEvents?: ReactNativeViewProps['pointerEvents'];
   /** Adds system safe-area insets for selected edges; a nested View skips edges already consumed by an ancestor. */
   safeArea?: readonly SafeAreaEdge[];

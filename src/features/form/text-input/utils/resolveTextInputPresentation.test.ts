@@ -39,7 +39,7 @@ describe('resolveTextInputPresentation accessory geometry', () => {
       );
       const slot = presentation.trailingAccessoryStyle;
 
-      expect(slot?.height).toBe(presentation.containerStyle.minHeight);
+      expect(slot?.height).toBe(Number(presentation.containerStyle.minHeight) - 2);
       expect(Number(slot?.height) + Number(slot?.marginVertical) * 2).toBe(
         Number(presentation.inputStyle.minHeight),
       );
@@ -51,5 +51,24 @@ describe('resolveTextInputPresentation accessory geometry', () => {
 
     expect(presentation.containerStyle.minWidth).toBe(0);
     expect(presentation.inputStyle.minWidth).toBe(0);
+  });
+});
+
+describe('resolveTextInputPresentation control geometry', () => {
+  it('keeps the bordered field at the canonical visible height', () => {
+    for (const [size, height, padding] of [
+      ['s', 32, 8],
+      ['m', 40, 12],
+      ['l', 48, 16],
+    ] as const) {
+      const { containerStyle, inputStyle } = resolveTextInputPresentation(theme, { size }, false);
+
+      expect(containerStyle.minHeight).toBe(height);
+      expect(containerStyle.paddingHorizontal).toBe(padding);
+      expect(
+        Number(inputStyle.minHeight) +
+          (Number(containerStyle.paddingVertical) + Number(containerStyle.borderWidth)) * 2,
+      ).toBe(height);
+    }
   });
 });

@@ -1,8 +1,10 @@
 import React from 'react';
 import { Pressable, type ViewStyle } from 'react-native';
 
-import { resolveTextColor } from '../../../../internal/resolvers/index.js';
+import { useInteractionTarget } from '../../../../core/interaction/useInteractionTarget.js';
+import { resolveControlSize, resolveTextColor } from '../../../../internal/resolvers/index.js';
 import type { TabProps } from '../../../../types/tabs.js';
+import type { SurfaceTheme } from '../../../../types/theme.js';
 import { View } from '../../../layout/public.js';
 import { useTheme } from '../../../theme/runtime.js';
 import { Text } from '../../../typography/public.js';
@@ -22,9 +24,10 @@ export function Tab({
   const { activeValue, getPanelId, getTabId, setActiveValue, setFocusedValue, variant } =
     useTabsContext();
   const pressableRef = useTabRegistration({ disabled, value });
+  const target = useInteractionTarget();
   const selected = activeValue === value;
-  const passive = interactionPolicy === 'passive';
-  const onPress = passive || disabled ? undefined : () => setActiveValue(value);
+  const onPress =
+    interactionPolicy === 'passive' || disabled ? undefined : () => setActiveValue(value);
 
   return (
     <Pressable
@@ -35,27 +38,57 @@ export function Tab({
       disabled={disabled}
       nativeID={getTabId(value)}
       ref={pressableRef}
+      style={resolveTabTargetStyle(target.size)}
       testID={testID}
       onBlur={() => setFocusedValue(undefined)}
       onFocus={() => setFocusedValue(value)}
       onPress={onPress}
     >
-      <View
-        px="m"
-        py="s"
-        style={resolveTabStyle({
-          activeBackground: theme.semantics.surface.subtle,
-          indicatorColor: resolveTextColor(theme, 'default', 'primary'),
-          disabled,
-          radius: theme.radii.s,
-          selected,
-          variant,
-        })}
-      >
-        {renderTabContent(children, trailing, selected)}
-      </View>
+      {renderTabSurface(theme, { children, disabled, selected, trailing, variant })}
     </Pressable>
   );
+}
+
+/*** Renders the painted tab at the ordinary component tab height. */
+function renderTabSurface(
+  theme: SurfaceTheme,
+  {
+    children,
+    disabled,
+    selected,
+    trailing,
+    variant,
+  }: Pick<TabProps, 'children' | 'trailing'> & {
+    disabled: boolean;
+    selected: boolean;
+    variant: 'attached' | 'line';
+  },
+) {
+  const controlSize = resolveControlSize(theme, 'm');
+
+  return (
+    <View
+      justify="center"
+      minHeight={controlSize.minHeight}
+      px={controlSize.paddingHorizontal}
+      py="s"
+      style={resolveTabStyle({
+        activeBackground: theme.semantics.surface.subtle,
+        indicatorColor: resolveTextColor(theme, 'default', 'primary'),
+        disabled,
+        radius: controlSize.borderRadius,
+        selected,
+        variant,
+      })}
+    >
+      {renderTabContent(children, trailing, selected)}
+    </View>
+  );
+}
+
+/*** Reserves the effective target while keeping the indicator on the list edge. */
+function resolveTabTargetStyle(size: number): ViewStyle {
+  return { justifyContent: 'flex-end', minHeight: size, minWidth: size };
 }
 
 /*** Renders the canonical tab label with optional trailing content. */

@@ -5,3 +5,4 @@ export { ResponsiveProvider, useResponsiveRuntime } from './ResponsiveProvider.j
 export { Show, type ShowProps } from './Show.js';
 export type { Breakpoint, Responsive, ResponsiveRuntime } from './types.js';
 export { useBreakpoint } from './useBreakpoint.js';
+export { useContainerBreakpoint } from './useContainerBreakpoint.js';

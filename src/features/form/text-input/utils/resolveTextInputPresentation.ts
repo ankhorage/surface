@@ -16,7 +16,7 @@ export function resolveTextInputPresentation(
   props: TextInputProps,
   focused: boolean,
 ): TextInputPresentation {
-  const controlSize = resolveControlSize(theme, props.size ?? 'm');
+  const controlSize = resolveControlSize(theme, props.size ?? 'm', 'input');
   const disabled = props.disabled ?? false;
   const readOnly = props.readOnly ?? false;
   const fieldState = resolveFieldState({
@@ -35,20 +35,13 @@ export function resolveTextInputPresentation(
   );
 
   return {
-    ...resolveAccessoryStyles(theme, props, controlSize.paddingVertical, heights.input),
-    containerStyle: {
-      alignItems: props.multiline ? 'flex-start' : 'center',
-      backgroundColor: colors.backgroundColor,
-      borderColor: colors.borderColor,
-      borderRadius: controlSize.borderRadius,
-      borderWidth: 1,
-      flexDirection: 'row',
-      minHeight: heights.container,
-      minWidth: 0,
-      opacity: colors.opacity,
-      paddingHorizontal: controlSize.paddingHorizontal,
-      paddingVertical: controlSize.paddingVertical,
-    },
+    ...resolveAccessoryStyles(
+      controlSize.iconGap,
+      props,
+      controlSize.paddingVertical,
+      heights.input,
+    ),
+    containerStyle: resolveContainerStyle(controlSize, colors, heights.container, props.multiline),
     editable: props.interactionPolicy === 'passive' ? false : !disabled && !readOnly,
     inputStyle: {
       color: colors.contentColor,
@@ -63,12 +56,34 @@ export function resolveTextInputPresentation(
   };
 }
 
+/*** Resolves the bordered field box around the input and its accessories. */
+function resolveContainerStyle(
+  controlSize: ReturnType<typeof resolveControlSize>,
+  colors: ReturnType<typeof resolveInputColors>,
+  minHeight: number,
+  multiline: boolean | undefined,
+): ViewStyle {
+  return {
+    alignItems: multiline ? 'flex-start' : 'center',
+    backgroundColor: colors.backgroundColor,
+    borderColor: colors.borderColor,
+    borderRadius: controlSize.borderRadius,
+    borderWidth: controlSize.borderWidth,
+    flexDirection: 'row',
+    minHeight,
+    minWidth: 0,
+    opacity: colors.opacity,
+    paddingHorizontal: controlSize.paddingHorizontal,
+    paddingVertical: controlSize.paddingVertical,
+  };
+}
+
 /***
  * Resolves both accessory slots; null means the slot takes no space. A slot spans the control's
  * vertical padding, so an accessory gets the full control height without resizing the control.
  */
 function resolveAccessoryStyles(
-  theme: SurfaceTheme,
+  gap: number,
   props: TextInputProps,
   paddingVertical: number,
   inputHeight: number,
@@ -91,10 +106,10 @@ function resolveAccessoryStyles(
 
   return {
     leadingAccessoryStyle: resolveSlot(props.leadingAccessory, props.leadingAccessoryWidth, {
-      marginRight: theme.spacing.s,
+      marginRight: gap,
     }),
     trailingAccessoryStyle: resolveSlot(props.trailingAccessory, props.trailingAccessoryWidth, {
-      marginLeft: theme.spacing.s,
+      marginLeft: gap,
     }),
   };
 }
@@ -106,17 +121,14 @@ function resolveTextInputHeights(
   numberOfLines: number | undefined,
   lineHeight: TextStyle['lineHeight'],
 ) {
-  const resolvedLineHeight =
-    typeof lineHeight === 'number'
-      ? lineHeight
-      : controlSize.minHeight - controlSize.paddingVertical * 2;
+  const chrome = (controlSize.paddingVertical + controlSize.borderWidth) * 2;
+  const singleLine = controlSize.minHeight - chrome;
+  const resolvedLineHeight = typeof lineHeight === 'number' ? lineHeight : singleLine;
   const lineCount = Math.max(numberOfLines ?? 1, 1);
-  const input = multiline
-    ? resolvedLineHeight * lineCount
-    : controlSize.minHeight - controlSize.paddingVertical * 2;
+  const input = multiline ? resolvedLineHeight * lineCount : singleLine;
   return {
     input,
-    container: multiline ? input + controlSize.paddingVertical * 2 : controlSize.minHeight,
+    container: multiline ? Math.max(controlSize.minHeight, input + chrome) : controlSize.minHeight,
   };
 }
 

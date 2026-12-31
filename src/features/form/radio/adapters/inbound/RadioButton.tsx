@@ -1,7 +1,9 @@
 import React from 'react';
 import type { ViewStyle } from 'react-native';
 
+import { useReservedTarget } from '../../../../../core/interaction/useReservedTarget.js';
 import {
+  resolveControlSize,
   resolveSelectionControlInteractionState,
   resolveSelectionControlNextChecked,
 } from '../../../../../internal/resolvers/index.js';
@@ -78,9 +80,11 @@ function RadioControl({
     kind: 'radio',
     readOnly,
   });
+  const reservation = useReservedTarget(Boolean(children));
 
   return (
     <Pressable
+      {...reservation}
       {...buttonProps}
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="radio"
@@ -129,6 +133,7 @@ function renderRadioContent(input: RadioContentInput) {
           colors.backgroundColor,
           colors.borderColor,
           indicatorSize.radio,
+          input.isChecked,
         )}
       >
         {input.isChecked ? (
@@ -139,7 +144,7 @@ function renderRadioContent(input: RadioContentInput) {
         ) : null}
       </View>
       {hasContent ? (
-        <View flex={1} ml="s">
+        <View flex={1} ml={resolveControlSize(input.theme, input.size).iconGap}>
           {isRadioTextContent(input.children) ? (
             <Text emphasis={labelEmphasis}>{input.children}</Text>
           ) : (
@@ -161,12 +166,13 @@ function resolveRadioIndicatorStyle(
   backgroundColor: string,
   borderColor: string,
   size: number,
+  checked: boolean,
 ): ViewStyle {
   return {
     alignItems: 'center',
     backgroundColor,
     borderColor,
-    borderWidth: 1.5,
+    borderWidth: checked ? 2 : 1,
     height: size,
     justifyContent: 'center',
     width: size,

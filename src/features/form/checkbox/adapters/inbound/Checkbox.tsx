@@ -1,7 +1,9 @@
 import React from 'react';
 import type { ViewStyle } from 'react-native';
 
+import { useReservedTarget } from '../../../../../core/interaction/useReservedTarget.js';
 import {
+  resolveControlSize,
   resolveSelectionControlInteractionState,
   resolveSelectionControlNextChecked,
   resolveSurfaceColor,
@@ -78,9 +80,11 @@ function CheckboxControl({
     kind: 'checkbox',
     readOnly,
   });
+  const reservation = useReservedTarget(Boolean(children));
 
   return (
     <Pressable
+      {...reservation}
       {...buttonProps}
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="checkbox"
@@ -129,6 +133,7 @@ function renderCheckboxContent(input: CheckboxContentInput) {
           colors.backgroundColor,
           colors.borderColor,
           indicatorSize.checkbox,
+          input.isChecked,
         )}
       >
         {input.isChecked ? (
@@ -147,7 +152,7 @@ function renderCheckboxContent(input: CheckboxContentInput) {
         ) : null}
       </View>
       {input.children ? (
-        <View ml="s">
+        <View flexShrink={1} ml={resolveControlSize(input.theme, input.size).iconGap}>
           <Text emphasis={labelEmphasis}>{input.children}</Text>
         </View>
       ) : null}
@@ -165,12 +170,13 @@ function resolveCheckboxIndicatorStyle(
   backgroundColor: string,
   borderColor: string,
   size: number,
+  checked: boolean,
 ): ViewStyle {
   return {
     alignItems: 'center',
     backgroundColor,
     borderColor,
-    borderWidth: 1.5,
+    borderWidth: checked ? 2 : 1,
     height: size,
     justifyContent: 'center',
     width: size,

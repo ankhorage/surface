@@ -39,6 +39,12 @@ function getVariantStyle(theme: SurfaceTheme, variant: TextVariant): VariantStyl
         lineHeight: 16,
         weight: 'regular',
       };
+    case 'display':
+      return {
+        fontSize: theme.typography.sizes['3xl'],
+        lineHeight: 48,
+        weight: 'bold',
+      };
     case 'label':
       return {
         fontSize: theme.typography.sizes.s,

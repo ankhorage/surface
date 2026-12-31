@@ -196,9 +196,11 @@ export interface ThemeTokens {
     m: number;
     none: 0;
     s: number;
+    sm: number;
     xl: number;
     xs: number;
     xxl: number;
+    xxs: number;
     [key: string]: number;
   };
   swatches: GeneratedThemeSwatches;

@@ -4,7 +4,7 @@ import type { TextStyle } from 'react-native';
 import type { SurfaceColorValue, SurfaceEmphasis } from './surfaceColor.js';
 import type { FontWeight, SurfaceTheme } from './theme.js';
 
-export type TextVariant = 'body' | 'bodySmall' | 'caption' | 'label' | 'mono';
+export type TextVariant = 'body' | 'bodySmall' | 'caption' | 'display' | 'label' | 'mono';
 export type TextWeight = FontWeight | keyof SurfaceTheme['typography']['weights'];
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
