@@ -77,6 +77,21 @@
       "import": "./dist/features/theme/public.js",
       "default": "./dist/features/theme/public.js"
     },
+    "./geometry": {
+      "bun": "./dist/features/geometry/public.js",
+      "react-native": "./dist/features/geometry/public.js",
+      "browser": "./dist/features/geometry/public.js",
+      "types": "./dist/features/geometry/public.d.ts",
+      "import": "./dist/features/geometry/public.js",
+      "default": "./dist/features/geometry/public.js"
+    },
+    "./geometry-hooks": {
+      "react-native": "./dist/geometry-hooks.js",
+      "browser": "./web-dist/geometry-hooks.js",
+      "types": "./dist/geometry-hooks.d.ts",
+      "import": "./web-dist/geometry-hooks.js",
+      "default": "./web-dist/geometry-hooks.js"
+    },
     "./accordion": {
       "react-native": "./dist/accordion.js",
       "browser": "./web-dist/accordion.js",
@@ -578,7 +593,7 @@
   },
   "devDependencies": {
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/devtools": "^4.0.72",
+    "@ankhorage/devtools": "^4.0.73",
     "@ankhorage/paradox": "^0.7.8",
     "@react-native-vector-icons/fontawesome": "^14.0.3",
     "@react-native-vector-icons/fontawesome5": "^14.0.3",

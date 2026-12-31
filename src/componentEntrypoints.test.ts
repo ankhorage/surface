@@ -30,6 +30,7 @@ const individualComponentEntrypoints = [
   'font-provider',
   'runtime-font-glyph',
   'gradient-renderer-provider',
+  'geometry-hooks',
   'icon',
   'image',
   'keyboard-avoiding-view',
