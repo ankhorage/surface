@@ -1,5 +1,7 @@
 import type React from 'react';
-import type { TextStyle } from 'react-native';
+import type { TextProps as NativeTextProps, StyleProp, TextStyle } from 'react-native';
+
+import type { Responsive } from '../core/responsive/types.js';
 
 import type { SurfaceColorValue, SurfaceEmphasis } from './surfaceColor.js';
 import type { FontWeight, SurfaceTheme } from './theme.js';
@@ -10,27 +12,43 @@ export type TextWeight = FontWeight | keyof SurfaceTheme['typography']['weights'
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface HeadingProps {
-  align?: 'auto' | 'center' | 'justify' | 'left' | 'right';
-  children?: React.ReactNode;
-  color?: SurfaceColorValue;
-  emphasis?: SurfaceEmphasis;
-  i18nKey?: string;
-  level?: HeadingLevel;
-  numberOfLines?: number;
-  testID?: string;
-  text?: string;
-}
-
-export interface TextProps {
-  align?: TextStyle['textAlign'];
+  accessibilityHint?: NativeTextProps['accessibilityHint'];
+  accessibilityLabel?: NativeTextProps['accessibilityLabel'];
+  align?: Responsive<TextStyle['textAlign']>;
   children?: React.ReactNode;
   color?: SurfaceColorValue;
   emphasis?: SurfaceEmphasis;
   i18nKey?: string;
   italic?: boolean;
+  level?: HeadingLevel;
+  nativeID?: string;
   numberOfLines?: number;
-  style?: TextStyle;
+  selectable?: boolean;
+  size?: Responsive<HeadingLevel>;
+  style?: StyleProp<TextStyle>;
   testID?: string;
-  variant?: TextVariant;
-  weight?: TextWeight;
+  text?: string;
+  weight?: Responsive<TextWeight>;
+}
+
+export interface TextProps {
+  accessibilityHint?: NativeTextProps['accessibilityHint'];
+  accessibilityLabel?: NativeTextProps['accessibilityLabel'];
+  accessibilityLiveRegion?: NativeTextProps['accessibilityLiveRegion'];
+  accessibilityRole?: NativeTextProps['accessibilityRole'];
+  align?: Responsive<TextStyle['textAlign']>;
+  children?: React.ReactNode;
+  color?: SurfaceColorValue;
+  emphasis?: SurfaceEmphasis;
+  i18nKey?: string;
+  inline?: boolean;
+  italic?: boolean;
+  nativeID?: string;
+  numberOfLines?: number;
+  selectable?: boolean;
+  style?: StyleProp<TextStyle>;
+  testID?: string;
+  text?: string;
+  variant?: Responsive<TextVariant>;
+  weight?: Responsive<TextWeight>;
 }
