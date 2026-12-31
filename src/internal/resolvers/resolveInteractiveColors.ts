@@ -20,10 +20,14 @@ export function resolveButtonColors(
     variant,
     color,
     state,
+    selected = false,
+    pill = false,
   }: {
     color: SurfaceColorValue;
     state: InteractionState;
     variant: ButtonVariant;
+    pill?: boolean;
+    selected?: boolean;
   },
 ): ResolvedInteractiveColors {
   if (state.disabled) {
@@ -36,6 +40,17 @@ export function resolveButtonColors(
 
   const semanticTone = resolveSurfaceColor(theme, color);
 
+  if (pill) return resolvePillColors(theme, semanticTone, state, selected);
+
+  return resolveButtonVariantColors(semanticTone, state, variant);
+}
+
+/*** Resolves standard button variants using one semantic tone. */
+function resolveButtonVariantColors(
+  semanticTone: ReturnType<typeof resolveSurfaceColor>,
+  state: InteractionState,
+  variant: ButtonVariant,
+): ResolvedInteractiveColors {
   switch (variant) {
     case 'outline':
       return {
@@ -87,6 +102,35 @@ export function resolveButtonColors(
             : semanticTone.onSolidText,
       };
   }
+}
+
+/*** Resolves neutral and selected capsule colors through shared semantic roles. */
+function resolvePillColors(
+  theme: SurfaceTheme,
+  tone: ReturnType<typeof resolveSurfaceColor>,
+  state: InteractionState,
+  selected: boolean,
+): ResolvedInteractiveColors {
+  if (selected) {
+    return {
+      backgroundColor: state.pressed
+        ? tone.softActive
+        : state.hovered
+          ? tone.softHover
+          : tone.softBg,
+      borderColor: 'transparent',
+      contentColor: tone.onSoftText,
+    };
+  }
+  return {
+    backgroundColor: state.pressed
+      ? theme.semantics.neutral.surfaceActive
+      : state.hovered
+        ? theme.semantics.neutral.surfaceHover
+        : theme.semantics.neutral.surface,
+    borderColor: theme.semantics.neutral.divider,
+    contentColor: theme.semantics.content.default,
+  };
 }
 
 /*** Pair hovered and pressed transparent controls with their own soft fill. */

@@ -88,6 +88,7 @@ function resolveNativePressableProps({
     accessibilityState: { ...accessibilityState, disabled },
     android_ripple: androidRipple,
     'aria-checked': accessibilityState?.checked,
+    'aria-pressed': accessibilityRole === 'button' ? accessibilityState?.selected : undefined,
     disabled,
     onBlur: () => setFocused(false),
     onFocus: resolveFocusHandler(isWeb, setFocused),

@@ -29,6 +29,10 @@ export function ButtonPresentation({ Icon, ...props }: ButtonPresentationProps) 
       minHeight={target.size}
       minWidth={target.size}
       {...extractPressableProps(props)}
+      accessibilityState={{
+        ...props.accessibilityState,
+        selected: props.presentation === 'pill' ? props.selected : undefined,
+      }}
       disabled={disabled || loading}
       style={resolvePressableStyle(fullWidth, iconOnly)}
       testID={testID}
@@ -44,6 +48,8 @@ function extractPressableProps(props: ButtonBaseProps): PressableProps {
   const {
     children: _children,
     orientation: _orientation,
+    presentation: _presentation,
+    selected: _selected,
     variant: _variant,
     color: _color,
     size: _size,
@@ -59,12 +65,9 @@ function extractPressableProps(props: ButtonBaseProps): PressableProps {
 
 /*** Renders Button content after interaction colors have been resolved. */
 function ButtonContent({ Icon, iconOnly, state, ...props }: ButtonContentProps) {
-  const { orientation = 'horizontal', variant = 'solid', color = 'primary', size = 'm' } = props;
-  const { fullWidth = false, loading = false, labelWeight = 'semiBold' } = props;
+  const { loading = false, labelWeight = 'semiBold' } = props;
   const { theme } = useTheme();
-  const controlSize = resolveControlSize(theme, size);
-  const colors = resolveButtonColors(theme, { variant, color, state });
-  const layout: ButtonLayout = { orientation, fullWidth, iconOnly, variant };
+  const { pill, controlSize, colors, layout } = resolveButtonVisuals(theme, props, iconOnly, state);
   // A loading Button keeps its geometry: the spinner takes an icon slot, or covers the hidden label.
   const spinnerSlot = loading ? resolveSpinnerSlot(props.leadingIcon, props.trailingIcon) : null;
   const spinner = <ActivityIndicator color={colors.contentColor} size="small" />;
@@ -83,9 +86,9 @@ function ButtonContent({ Icon, iconOnly, state, ...props }: ButtonContentProps) 
 
   return (
     <View
-      px={iconOnly ? undefined : controlSize.paddingHorizontal}
+      px={iconOnly ? undefined : pill ? theme.spacing.s : controlSize.paddingHorizontal}
       py={iconOnly ? undefined : controlSize.paddingVertical}
-      radius={controlSize.borderRadius}
+      radius={pill ? 'full' : controlSize.borderRadius}
       style={resolveButtonContentStyle(controlSize, colors, layout)}
     >
       {props.leadingIcon ? renderAccessory(props.leadingIcon, 'leading') : null}
@@ -104,6 +107,28 @@ function ButtonContent({ Icon, iconOnly, state, ...props }: ButtonContentProps) 
       ) : null}
     </View>
   );
+}
+
+/*** Resolves the shared button visual roles before rendering accessories and loading content. */
+function resolveButtonVisuals(
+  theme: ReturnType<typeof useTheme>['theme'],
+  props: ButtonBaseProps,
+  iconOnly: boolean,
+  state: InteractionState,
+) {
+  const { orientation = 'horizontal', variant = 'solid', color = 'primary', size = 'm' } = props;
+  const fullWidth = props.fullWidth ?? false;
+  const pill = props.presentation === 'pill';
+  const controlSize = resolveControlSize(theme, pill ? 's' : size);
+  const colors = resolveButtonColors(theme, {
+    variant,
+    color,
+    state,
+    pill,
+    selected: pill && props.selected === true,
+  });
+  const layout: ButtonLayout = { orientation, fullWidth, iconOnly, variant, pill };
+  return { pill, controlSize, colors, layout };
 }
 
 const spinnerOverlayStyle: ViewStyle = {
@@ -158,12 +183,12 @@ function resolveButtonContentStyle(
   return {
     alignItems: 'center',
     backgroundColor: colors.backgroundColor,
-    borderColor: layout.variant === 'solid' ? 'transparent' : colors.borderColor,
+    borderColor: layout.pill || layout.variant !== 'solid' ? colors.borderColor : 'transparent',
     borderWidth: controlSize.borderWidth,
     flexDirection: layout.orientation === 'vertical' ? 'column' : 'row',
     gap: controlSize.iconGap,
     justifyContent: 'center',
-    minHeight: controlSize.minHeight,
+    minHeight: layout.pill ? undefined : controlSize.minHeight,
     minWidth: layout.iconOnly ? controlSize.minHeight : undefined,
     opacity: colors.opacity,
     width: layout.fullWidth ? '100%' : undefined,
@@ -181,6 +206,7 @@ interface ButtonLayout {
   fullWidth: boolean;
   iconOnly: boolean;
   orientation: NonNullable<ButtonBaseProps['orientation']>;
+  pill: boolean;
   variant: NonNullable<ButtonBaseProps['variant']>;
 }
 
