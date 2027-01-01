@@ -7,6 +7,7 @@ import {
 } from '../../../../../internal/overlay/useOverlayStack.js';
 import { useControllableState } from '../../../../../internal/useControllableState.js';
 import type { PopoverProps } from '../../../../../types/popover.js';
+import { useEscapeLayer } from '../../../../overlay/public.js';
 import { resolvePopoverPosition } from '../../../utils/resolvePopoverPosition.js';
 
 const VIEWPORT_PADDING = 8;
@@ -36,6 +37,7 @@ export function BrowserPopover(props: PopoverProps) {
       contentElement={contentElement}
       layout={layout}
       offset={props.offset}
+      passive={passive}
       placement={props.placement}
       setContentElement={setContentElement}
       testID={props.testID}
@@ -59,7 +61,7 @@ export function BrowserPopover(props: PopoverProps) {
   );
 }
 
-/*** Closes the open browser overlay for a true outside pointer press or Escape. */
+/*** Closes the open browser overlay for a true outside pointer press. */
 function useBrowserPopoverDismissal(
   anchorRef: React.RefObject<HTMLDivElement | null>,
   close: () => void,
@@ -82,16 +84,9 @@ function useBrowserPopoverDismissal(
         return;
       if (closeOnOutsidePress !== false) close();
     };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      if (overlay === null || overlayActions === null || overlayActions.isTopmost(overlay.id))
-        close();
-    };
     document.addEventListener('pointerdown', closeOnPointerDown);
-    document.addEventListener('keydown', closeOnEscape);
     return () => {
       document.removeEventListener('pointerdown', closeOnPointerDown);
-      document.removeEventListener('keydown', closeOnEscape);
     };
   }, [anchorRef, close, closeOnOutsidePress, contentElement, open, overlay, overlayActions]);
 }
@@ -120,12 +115,14 @@ function BrowserPopoverContent({
   contentElement,
   layout,
   offset,
+  passive,
   placement,
   setContentElement,
   testID,
 }: BrowserPopoverContentProps) {
   const overlay = useOverlayEntry();
   useBrowserPopoverDismissal(anchorRef, close, contentElement, true, closeOnOutsidePress);
+  useEscapeLayer(!passive, close);
   return (
     <div
       data-surface-overlay-parent-id={overlay?.parentId}
@@ -145,6 +142,7 @@ interface BrowserPopoverContentProps {
   contentElement: HTMLDivElement | null;
   layout: BrowserPopoverLayout | null;
   offset: PopoverProps['offset'];
+  passive: boolean;
   placement: PopoverProps['placement'];
   setContentElement: React.Dispatch<React.SetStateAction<HTMLDivElement | null>>;
   children?: React.ReactNode;

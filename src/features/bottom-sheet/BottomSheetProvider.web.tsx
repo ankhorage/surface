@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { pushEscapeLayer } from '../../internal/overlay/pushEscapeLayer.js';
 import type { BottomSheetController, BottomSheetPresentOptions } from '../../types/bottomSheet.js';
 import { Surface } from '../surface/public.js';
 
@@ -17,17 +18,23 @@ import { BottomSheetContext } from './BottomSheetContext.js';
 export function BottomSheetProvider({ children }: { children: React.ReactNode }) {
   const activeRequestRef = React.useRef<BottomSheetPresentOptions | null>(null);
   const [activeRequest, setActiveRequest] = React.useState<BottomSheetPresentOptions | null>(null);
+  const releaseEscapeRef = React.useRef<(() => void) | null>(null);
+
+  React.useEffect(() => () => releaseEscapeRef.current?.(), []);
 
   const dismiss = React.useCallback(() => {
     const request = activeRequestRef.current;
     if (request === null) return;
 
     activeRequestRef.current = null;
+    releaseEscapeRef.current?.();
     setActiveRequest(null);
     request.onDismiss?.();
   }, []);
 
   const present = React.useCallback((options: BottomSheetPresentOptions) => {
+    // Registered before the content mounts, so overlays opened inside the sheet stay above it.
+    if (activeRequestRef.current === null) releaseEscapeRef.current = pushEscapeLayer(undefined);
     activeRequestRef.current = options;
     setActiveRequest(options);
   }, []);

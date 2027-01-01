@@ -63,6 +63,7 @@ export default createKnipConfig({
     'src/react-native-web-style-sheet.ts',
     'src/responsive-provider.ts',
     'src/use-breakpoint.ts',
+    'src/use-escape-layer.ts',
     'src/use-responsive-runtime.ts',
     'src/resolve-responsive.ts',
     'src/selection-decoration.ts',

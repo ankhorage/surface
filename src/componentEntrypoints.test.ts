@@ -47,6 +47,7 @@ const individualComponentEntrypoints = [
   'react-native-web-style-sheet',
   'responsive-provider',
   'use-breakpoint',
+  'use-escape-layer',
   'use-responsive-runtime',
   'resolve-responsive',
   'selection-decoration',

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 
-import { useOverlayEntry, useOverlayStackActions } from '../overlay/useOverlayStack.js';
+import { useEscapeLayer } from '../../features/overlay/public.js';
 
 import { useFocusManager } from './useFocusManager.js';
 
@@ -14,10 +14,10 @@ export interface FocusScopeProps {
 
 export function FocusScope({ active, children, onEscape, testID }: FocusScopeProps) {
   const containerRef = React.useRef<null | React.ElementRef<typeof View>>(null);
-  const overlay = useOverlayEntry();
-  const overlayActions = useOverlayStackActions();
   const { bindKeydown, capturePreviousFocus, cycleFocus, focusFirst, restorePreviousFocus } =
     useFocusManager();
+
+  useEscapeLayer(active && onEscape !== undefined, onEscape);
 
   React.useEffect(() => {
     if (!active) {
@@ -34,11 +34,6 @@ export function FocusScope({ active, children, onEscape, testID }: FocusScopePro
         event.preventDefault();
         cycleFocus(containerRef.current, Boolean(event.shiftKey));
       }
-
-      if (event.key === 'Escape') {
-        if (overlay === null || overlayActions === null || overlayActions.isTopmost(overlay.id))
-          onEscape?.();
-      }
     });
 
     return () => {
@@ -46,17 +41,7 @@ export function FocusScope({ active, children, onEscape, testID }: FocusScopePro
       unbind();
       restorePreviousFocus();
     };
-  }, [
-    active,
-    bindKeydown,
-    capturePreviousFocus,
-    cycleFocus,
-    focusFirst,
-    onEscape,
-    overlay,
-    overlayActions,
-    restorePreviousFocus,
-  ]);
+  }, [active, bindKeydown, capturePreviousFocus, cycleFocus, focusFirst, restorePreviousFocus]);
 
   return (
     <View collapsable={false} ref={containerRef} style={styles.fill} testID={testID}>

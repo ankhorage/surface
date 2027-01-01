@@ -55,15 +55,14 @@ export function useOverlayStackRuntime(): OverlayStackRuntimeResult {
       ? false
       : isOverlayDescendantOf(entry, ancestorId, overlaysRef.current);
   }, []);
-  const isTopmost = React.useCallback((id: string) => overlaysRef.current.at(-1)?.id === id, []);
 
   const actions = React.useMemo(
-    () => ({ dismissTopmost, isDescendantOf, isTopmost, removeOverlay, setOverlay }),
-    [dismissTopmost, isDescendantOf, isTopmost, removeOverlay, setOverlay],
+    () => ({ dismissTopmost, isDescendantOf, removeOverlay, setOverlay }),
+    [dismissTopmost, isDescendantOf, removeOverlay, setOverlay],
   );
   const value = React.useMemo(
-    () => ({ dismissTopmost, isDescendantOf, isTopmost, overlays, removeOverlay, setOverlay }),
-    [dismissTopmost, isDescendantOf, isTopmost, overlays, removeOverlay, setOverlay],
+    () => ({ dismissTopmost, isDescendantOf, overlays, removeOverlay, setOverlay }),
+    [dismissTopmost, isDescendantOf, overlays, removeOverlay, setOverlay],
   );
 
   return { actions, value };

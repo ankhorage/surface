@@ -69,7 +69,7 @@ function PopoverMenuContent({
   setActiveIndex,
   testID,
 }: PopoverMenuContentProps) {
-  usePopoverMenuKeyboard({ actions, activeIndex, activateAction, close, passive, setActiveIndex });
+  usePopoverMenuKeyboard({ actions, activeIndex, activateAction, passive, setActiveIndex });
 
   return (
     <FocusScope active onEscape={passive ? undefined : close}>
@@ -94,10 +94,9 @@ function usePopoverMenuKeyboard({
   actions,
   activeIndex,
   activateAction,
-  close,
   passive,
   setActiveIndex,
-}: Omit<PopoverMenuContentProps, 'testID'>) {
+}: Omit<PopoverMenuContentProps, 'close' | 'testID'>) {
   const { bindKeydown } = useFocusManager();
 
   React.useEffect(
@@ -115,14 +114,9 @@ function usePopoverMenuKeyboard({
           event.preventDefault();
           const action = actions.at(activeIndex);
           if (action) activateAction(action);
-          return;
-        }
-        if (key === 'Escape') {
-          event.preventDefault();
-          close();
         }
       }),
-    [actions, activeIndex, activateAction, bindKeydown, close, passive, setActiveIndex],
+    [actions, activeIndex, activateAction, bindKeydown, passive, setActiveIndex],
   );
 }
 

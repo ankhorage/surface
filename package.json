@@ -365,6 +365,13 @@
       "import": "./web-dist/use-breakpoint.js",
       "default": "./web-dist/use-breakpoint.js"
     },
+    "./use-escape-layer": {
+      "react-native": "./dist/use-escape-layer.js",
+      "browser": "./web-dist/use-escape-layer.js",
+      "types": "./dist/use-escape-layer.d.ts",
+      "import": "./web-dist/use-escape-layer.js",
+      "default": "./web-dist/use-escape-layer.js"
+    },
     "./use-responsive-runtime": {
       "react-native": "./dist/use-responsive-runtime.js",
       "browser": "./web-dist/use-responsive-runtime.js",

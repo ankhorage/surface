@@ -7,6 +7,7 @@ import { BREAKPOINT_ORDER } from '../../../../core/responsive/breakpoints.js';
 import type { ModalProps } from '../../../../types/modal.js';
 import { hasSwatchReferenceShape } from '../../../../utils/hasSwatchReferenceShape.js';
 import { resolveSwatchPaint } from '../../../../utils/resolveSwatchPaint.js';
+import { useEscapeLayer } from '../../../overlay/public.js';
 import { useTheme } from '../../../theme/adapters/inbound/useTheme.js';
 
 /***
@@ -19,6 +20,8 @@ export function Modal({
   ...props
 }: ModalProps & Pick<ComponentPropsWithRef<typeof ReactNativeModal>, 'ref'>) {
   const { theme } = useTheme();
+  // React Native Web closes the Modal itself; the layer keeps Escape from reaching what is below.
+  useEscapeLayer(props.visible !== false);
   if (isBreakpointRecord(backdropColor)) {
     throw new TypeError('[surface] Modal backdropColor does not accept a breakpoint record.');
   }
