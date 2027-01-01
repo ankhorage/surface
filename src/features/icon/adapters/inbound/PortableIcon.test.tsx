@@ -126,7 +126,9 @@ test('semantic icon roles follow polarity while raw colors remain unchanged', ()
         </ThemeRuntimeContext>,
       );
 
-    expect(renderColor(normal, 'primary')).toContain(`data-color="${normal.semantics.brand.base}"`);
+    expect(renderColor(normal, 'primary')).toContain(
+      `data-color="${normal.semantics.brand.onSurfaceText}"`,
+    );
     expect(renderColor(inverted, 'primary')).toContain(
       `data-color="${inverted.semantics.brand.onSurfaceText}"`,
     );
