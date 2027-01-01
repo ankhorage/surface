@@ -24,6 +24,7 @@ export function Pressable({
   interactionPolicy = 'enabled',
   onPress,
   onLongPress,
+  accessibilityHasPopup,
   accessibilityLabel,
   accessibilityRole = 'button',
   accessibilityState,
@@ -37,7 +38,6 @@ export function Pressable({
   const [focused, setFocused] = React.useState(false);
   const isWeb = Platform.OS === 'web';
   const feedback = interactionPolicy === 'passive' ? 'none' : configuredFeedback;
-  const resolvedViewStyles = resolveViewStyles(theme, breakpoint, props);
   const pressHandlers = resolvePressHandlers(interactionPolicy, onPress, onLongPress);
   const pressableStyle = resolvePressableStyle({
     disabled,
@@ -47,10 +47,11 @@ export function Pressable({
     highlightColor: theme.semantics.highlight.softActive,
     hovered,
     isWeb,
-    resolvedViewStyles,
+    resolvedViewStyles: resolveViewStyles(theme, breakpoint, props),
     style,
   });
   const nativeProps = resolveNativePressableProps({
+    accessibilityHasPopup,
     accessibilityLabel,
     accessibilityRole,
     accessibilityState,
@@ -69,6 +70,7 @@ export function Pressable({
 
 /*** Collects native Pressable props without changing Surface interaction semantics. */
 function resolveNativePressableProps({
+  accessibilityHasPopup,
   accessibilityLabel,
   accessibilityRole,
   accessibilityState,
@@ -88,6 +90,8 @@ function resolveNativePressableProps({
     accessibilityState: { ...accessibilityState, disabled },
     android_ripple: androidRipple,
     'aria-checked': accessibilityState?.checked,
+    'aria-expanded': accessibilityState?.expanded,
+    'aria-haspopup': isWeb ? accessibilityHasPopup : undefined,
     disabled,
     onBlur: () => setFocused(false),
     onFocus: resolveFocusHandler(isWeb, setFocused),
@@ -222,6 +226,7 @@ interface PressableStyleInput {
 }
 
 interface PressableNativePropsInput {
+  accessibilityHasPopup: PressableProps['accessibilityHasPopup'];
   accessibilityLabel: PressableProps['accessibilityLabel'];
   accessibilityRole: NonNullable<PressableProps['accessibilityRole']>;
   accessibilityState: PressableProps['accessibilityState'];

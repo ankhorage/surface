@@ -18,7 +18,7 @@ import { useTheme } from '../../../theme/runtime.js';
 import { Text } from '../../../typography/public.js';
 
 /*** Renders shared Button behavior with the platform-owned icon adapter. */
-export function ButtonPresentation({ Icon, ...props }: ButtonPresentationProps) {
+export function ButtonPresentation({ Icon, segment, ...props }: ButtonPresentationProps) {
   const { disabled = false, loading = false, fullWidth = false, onPress, testID } = props;
   const { children, leadingIcon, trailingIcon } = props;
   const iconOnly = isIconOnly(children, leadingIcon, trailingIcon);
@@ -30,11 +30,13 @@ export function ButtonPresentation({ Icon, ...props }: ButtonPresentationProps) 
       minWidth={target.size}
       {...extractPressableProps(props)}
       disabled={disabled || loading}
-      style={resolvePressableStyle(fullWidth, iconOnly)}
+      style={resolvePressableStyle(fullWidth, iconOnly, segment)}
       testID={testID}
       onPress={onPress}
     >
-      {(state) => <ButtonContent Icon={Icon} iconOnly={iconOnly} state={state} {...props} />}
+      {(state) => (
+        <ButtonContent Icon={Icon} iconOnly={iconOnly} segment={segment} state={state} {...props} />
+      )}
     </Pressable>
   );
 }
@@ -58,13 +60,13 @@ function extractPressableProps(props: ButtonBaseProps): PressableProps {
 }
 
 /*** Renders Button content after interaction colors have been resolved. */
-function ButtonContent({ Icon, iconOnly, state, ...props }: ButtonContentProps) {
+function ButtonContent({ Icon, iconOnly, segment, state, ...props }: ButtonContentProps) {
   const { orientation = 'horizontal', variant = 'solid', color = 'primary', size = 'm' } = props;
   const { fullWidth = false, loading = false, labelWeight = 'semiBold' } = props;
   const { theme } = useTheme();
   const controlSize = resolveControlSize(theme, size);
   const colors = resolveButtonColors(theme, { variant, color, state });
-  const layout: ButtonLayout = { orientation, fullWidth, iconOnly, variant };
+  const layout: ButtonLayout = { orientation, fullWidth, iconOnly, segment };
   // A loading Button keeps its geometry: the spinner takes an icon slot, or covers the hidden label.
   const spinnerSlot = loading ? resolveSpinnerSlot(props.leadingIcon, props.trailingIcon) : null;
   const spinner = <ActivityIndicator color={colors.contentColor} size="small" />;
@@ -86,7 +88,7 @@ function ButtonContent({ Icon, iconOnly, state, ...props }: ButtonContentProps) 
       px={iconOnly ? undefined : controlSize.paddingHorizontal}
       py={iconOnly ? undefined : controlSize.paddingVertical}
       radius={controlSize.borderRadius}
-      style={resolveButtonContentStyle(controlSize, colors, layout)}
+      style={resolveButtonContentStyle(controlSize, colors, layout, theme.semantics.border.subtle)}
     >
       {props.leadingIcon ? renderAccessory(props.leadingIcon, 'leading') : null}
       {iconOnly ? null : (
@@ -142,7 +144,18 @@ function isIconOnly(
 }
 
 /*** Centers the visual control inside the reserved effective target. */
-function resolvePressableStyle(fullWidth: boolean, iconOnly: boolean): ViewStyle {
+function resolvePressableStyle(
+  fullWidth: boolean,
+  iconOnly: boolean,
+  segment: ButtonSegment | undefined,
+): ViewStyle {
+  if (segment) {
+    return {
+      alignSelf: 'stretch',
+      ...(segment === 'leading' ? { flexGrow: fullWidth ? 1 : 0, flexShrink: 1 } : {}),
+      justifyContent: 'center',
+    };
+  }
   if (fullWidth) return { alignSelf: 'stretch', justifyContent: 'center' };
   return iconOnly
     ? { alignItems: 'center', justifyContent: 'center' }
@@ -154,11 +167,12 @@ function resolveButtonContentStyle(
   controlSize: ReturnType<typeof resolveControlSize>,
   colors: ReturnType<typeof resolveButtonColors>,
   layout: ButtonLayout,
+  dividerColor: string,
 ): ViewStyle {
   return {
     alignItems: 'center',
     backgroundColor: colors.backgroundColor,
-    borderColor: layout.variant === 'solid' ? 'transparent' : colors.borderColor,
+    borderColor: colors.borderColor,
     borderWidth: controlSize.borderWidth,
     flexDirection: layout.orientation === 'vertical' ? 'column' : 'row',
     gap: controlSize.iconGap,
@@ -166,8 +180,31 @@ function resolveButtonContentStyle(
     minHeight: controlSize.minHeight,
     minWidth: layout.iconOnly ? controlSize.minHeight : undefined,
     opacity: colors.opacity,
-    width: layout.fullWidth ? '100%' : undefined,
+    width: layout.fullWidth && !layout.segment ? '100%' : undefined,
+    ...resolveSegmentStyle(layout.segment, colors, dividerColor),
   };
+}
+
+/*** Joins two independent segments with one border at their shared edge. */
+function resolveSegmentStyle(
+  segment: ButtonSegment | undefined,
+  colors: ReturnType<typeof resolveButtonColors>,
+  dividerColor: string,
+): ViewStyle {
+  if (!segment) return {};
+  return segment === 'leading'
+    ? {
+        borderEndWidth: 0,
+        borderTopEndRadius: 0,
+        borderBottomEndRadius: 0,
+        flexGrow: 1,
+      }
+    : {
+        borderStartColor: colors.borderColor === 'transparent' ? dividerColor : colors.borderColor,
+        borderTopStartRadius: 0,
+        borderBottomStartRadius: 0,
+        flexGrow: 1,
+      };
 }
 
 /*** Reserves a fixed glyph box so icons and spinners cannot inflate the control. */
@@ -181,15 +218,19 @@ interface ButtonLayout {
   fullWidth: boolean;
   iconOnly: boolean;
   orientation: NonNullable<ButtonBaseProps['orientation']>;
-  variant: NonNullable<ButtonBaseProps['variant']>;
+  segment?: ButtonSegment;
 }
+
+type ButtonSegment = 'leading' | 'trailing';
 
 interface ButtonPresentationProps extends ButtonBaseProps {
   Icon: React.ComponentType<IconProps>;
+  segment?: ButtonSegment;
 }
 
 interface ButtonContentProps extends ButtonBaseProps {
   Icon: React.ComponentType<IconProps>;
   iconOnly: boolean;
   state: InteractionState;
+  segment?: ButtonSegment;
 }

@@ -20,6 +20,8 @@ const individualComponentEntrypoints = [
   'bottom-sheet-section-list',
   'bottom-sheet-virtualized-list',
   'button',
+  'menu-button',
+  'split-button',
   'icon-button',
   'card',
   'checkbox',
