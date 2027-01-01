@@ -1,5 +1,5 @@
 import React from 'react';
-import type { ViewStyle } from 'react-native';
+import type { Pressable as NativePressable, ViewStyle } from 'react-native';
 
 import { useReservedTarget } from '../../../../../core/interaction/useReservedTarget.js';
 import {
@@ -19,45 +19,55 @@ import { Text } from '../../../../typography/public.js';
 import { isRadioTextContent } from '../../utils/isRadioTextContent.js';
 
 /*** Renders one accessible radio button with text or structured label content. */
-export function RadioButton({
-  accessibilityLabel,
-  checked,
-  children,
-  color = 'primary',
-  defaultChecked = false,
-  disabled = false,
-  invalid = false,
-  onCheckedChange,
-  readOnly = false,
-  size = 'm',
-  testID,
-  ...buttonProps
-}: RadioButtonProps) {
-  const { theme } = useTheme();
-  const [isChecked, setChecked] = useControllableState<boolean>({
-    value: checked,
-    defaultValue: defaultChecked,
-    onChange: onCheckedChange,
-  });
+export const RadioButton: React.ForwardRefExoticComponent<
+  RadioButtonProps & React.RefAttributes<React.ElementRef<typeof NativePressable>>
+> = React.forwardRef<React.ElementRef<typeof NativePressable>, RadioButtonProps>(
+  function RadioButton(
+    {
+      accessibilityLabel,
+      checked,
+      children,
+      color = 'primary',
+      defaultChecked = false,
+      disabled = false,
+      invalid = false,
+      indicatorPlacement = 'leading',
+      onCheckedChange,
+      readOnly = false,
+      size = 'm',
+      testID,
+      ...buttonProps
+    },
+    ref,
+  ) {
+    const { theme } = useTheme();
+    const [isChecked, setChecked] = useControllableState<boolean>({
+      value: checked,
+      defaultValue: defaultChecked,
+      onChange: onCheckedChange,
+    });
 
-  return (
-    <RadioControl
-      accessibilityLabel={accessibilityLabel}
-      buttonProps={buttonProps}
-      color={color}
-      disabled={disabled}
-      invalid={invalid}
-      isChecked={isChecked}
-      readOnly={readOnly}
-      setChecked={setChecked}
-      size={size}
-      testID={testID}
-      theme={theme}
-    >
-      {children}
-    </RadioControl>
-  );
-}
+    return (
+      <RadioControl
+        accessibilityLabel={accessibilityLabel}
+        buttonProps={buttonProps}
+        color={color}
+        controlRef={ref}
+        disabled={disabled}
+        indicatorPlacement={indicatorPlacement}
+        invalid={invalid}
+        isChecked={isChecked}
+        readOnly={readOnly}
+        setChecked={setChecked}
+        size={size}
+        testID={testID}
+        theme={theme}
+      >
+        {children}
+      </RadioControl>
+    );
+  },
+);
 
 /*** Owns the radio interaction boundary around resolved selection content. */
 function RadioControl({
@@ -67,31 +77,27 @@ function RadioControl({
   color,
   disabled,
   invalid,
+  indicatorPlacement,
   isChecked,
   readOnly,
   setChecked,
   size,
   testID,
   theme,
+  controlRef,
 }: RadioControlProps) {
-  const nextChecked = resolveSelectionControlNextChecked({
-    checked: isChecked,
-    disabled,
-    kind: 'radio',
-    readOnly,
-  });
-  const reservation = useReservedTarget(Boolean(children));
-
+  const onPress = resolveRadioPress(isChecked, disabled, readOnly, setChecked);
   return (
     <Pressable
-      {...reservation}
+      {...useReservedTarget(Boolean(children))}
+      ref={controlRef}
       {...buttonProps}
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="radio"
       accessibilityState={{ checked: isChecked }}
       disabled={disabled}
       testID={testID}
-      onPress={nextChecked === null ? undefined : () => setChecked(nextChecked)}
+      onPress={onPress}
     >
       {(interactionState) =>
         renderRadioContent({
@@ -100,6 +106,7 @@ function RadioControl({
           disabled,
           interactionState,
           invalid,
+          indicatorPlacement,
           isChecked,
           readOnly,
           size,
@@ -108,6 +115,22 @@ function RadioControl({
       }
     </Pressable>
   );
+}
+
+/*** Resolves an enabled radio press without changing the shared selection policy. */
+function resolveRadioPress(
+  checked: boolean,
+  disabled: boolean,
+  readOnly: boolean,
+  setChecked: (checked: boolean) => void,
+) {
+  const nextChecked = resolveSelectionControlNextChecked({
+    checked,
+    disabled,
+    kind: 'radio',
+    readOnly,
+  });
+  return nextChecked === null ? undefined : () => setChecked(nextChecked);
 }
 
 /*** Renders the radio indicator and optional content for one interaction state. */
@@ -124,27 +147,18 @@ function renderRadioContent(input: RadioContentInput) {
   });
   const hasContent =
     input.children !== undefined && input.children !== null && input.children !== false;
+  const indicator = renderRadioIndicator(
+    colors,
+    indicatorSize.radio,
+    indicatorSize.radioDot,
+    input.isChecked,
+  );
 
   return (
     <View style={resolveSelectionRowStyle(colors.opacity)}>
-      <View
-        radius="full"
-        style={resolveRadioIndicatorStyle(
-          colors.backgroundColor,
-          colors.borderColor,
-          indicatorSize.radio,
-          input.isChecked,
-        )}
-      >
-        {input.isChecked ? (
-          <View
-            radius="full"
-            style={resolveRadioDotStyle(colors.indicatorColor, indicatorSize.radioDot)}
-          />
-        ) : null}
-      </View>
+      {input.indicatorPlacement === 'leading' ? indicator : null}
       {hasContent ? (
-        <View flex={1} ml={resolveControlSize(input.theme, input.size).iconGap}>
+        <View flex={1} style={resolveRadioContentGap(input)}>
           {isRadioTextContent(input.children) ? (
             <Text emphasis={labelEmphasis}>{input.children}</Text>
           ) : (
@@ -152,13 +166,48 @@ function renderRadioContent(input: RadioContentInput) {
           )}
         </View>
       ) : null}
+      {input.indicatorPlacement === 'trailing' ? indicator : null}
+      {input.indicatorPlacement === 'topEnd' ? (
+        <View style={resolveRadioOverlayStyle(input.theme)}>{indicator}</View>
+      ) : null}
     </View>
   );
 }
 
+/*** Renders the existing indicator at the selected content edge. */
+function renderRadioIndicator(
+  colors: ReturnType<typeof resolveSelectionControlInteractionState>['colors'],
+  size: number,
+  dotSize: number,
+  checked: boolean,
+) {
+  return (
+    <View
+      radius="full"
+      style={resolveRadioIndicatorStyle(colors.backgroundColor, colors.borderColor, size, checked)}
+    >
+      {checked ? (
+        <View radius="full" style={resolveRadioDotStyle(colors.indicatorColor, dotSize)} />
+      ) : null}
+    </View>
+  );
+}
+
+/*** Keeps the indicator gap on the content edge nearest the indicator. */
+function resolveRadioContentGap(input: RadioContentInput): ViewStyle {
+  const gap = resolveControlSize(input.theme, input.size).iconGap;
+  if (input.indicatorPlacement === 'leading') return { marginLeft: gap };
+  return input.indicatorPlacement === 'trailing' ? { marginRight: gap } : {};
+}
+
+/*** Anchors an overlaid indicator inside a structured radio option. */
+function resolveRadioOverlayStyle(theme: SurfaceTheme): ViewStyle {
+  return { position: 'absolute', right: theme.spacing.s, top: theme.spacing.s };
+}
+
 /*** Resolves the horizontal selection-control row style. */
 function resolveSelectionRowStyle(opacity: number | undefined): ViewStyle {
-  return { alignItems: 'center', flexDirection: 'row', opacity };
+  return { alignItems: 'center', flexDirection: 'row', opacity, position: 'relative' };
 }
 
 /*** Resolves radio indicator dimensions and interaction colors. */
@@ -189,7 +238,9 @@ interface RadioControlProps {
   buttonProps: PressableProps;
   children: RadioButtonProps['children'];
   color: NonNullable<RadioButtonProps['color']>;
+  controlRef: React.Ref<React.ElementRef<typeof NativePressable>>;
   disabled: boolean;
+  indicatorPlacement: NonNullable<RadioButtonProps['indicatorPlacement']>;
   invalid: boolean;
   isChecked: boolean;
   readOnly: boolean;
@@ -203,6 +254,7 @@ interface RadioContentInput {
   children: RadioButtonProps['children'];
   color: NonNullable<RadioButtonProps['color']>;
   disabled: boolean;
+  indicatorPlacement: NonNullable<RadioButtonProps['indicatorPlacement']>;
   interactionState: InteractionState;
   invalid: boolean;
   isChecked: boolean;
