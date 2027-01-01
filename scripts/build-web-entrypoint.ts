@@ -73,6 +73,10 @@ const sharedContextModules = new Map([
     resolve(import.meta.dir, '../src/internal/overlay/useOverlayStack.js'),
     '../dist/internal/overlay/useOverlayStack.js',
   ],
+  [
+    resolve(import.meta.dir, '../src/internal/overlay/pushEscapeLayer.js'),
+    '../dist/internal/overlay/pushEscapeLayer.js',
+  ],
 ]);
 
 const sharedOptions = {
