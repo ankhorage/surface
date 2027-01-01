@@ -3,12 +3,12 @@ import {
   type BottomSheetBackdropProps,
   BottomSheetModal,
   BottomSheetModalProvider,
-  BottomSheetView,
 } from '@gorhom/bottom-sheet';
 import React from 'react';
 
 import type { BottomSheetController, BottomSheetPresentOptions } from '../../types/bottomSheet.js';
 
+import { BottomSheetContent } from './BottomSheetContent.js';
 import { BottomSheetContext } from './BottomSheetContext.js';
 
 /*** Installs the shared bottom-sheet modal host and controller for descendant consumers. */
@@ -105,17 +105,10 @@ function BottomSheetHost({
       onChange={activeRequest.onIndexChange}
       onDismiss={handleDismiss}
     >
-      {renderBottomSheetContent(activeRequest)}
+      <BottomSheetContent mode={activeRequest.contentMode}>
+        {activeRequest.content}
+      </BottomSheetContent>
     </BottomSheetModal>
-  );
-}
-
-/*** Renders default content in BottomSheetView and direct content without an extra wrapper. */
-function renderBottomSheetContent(activeRequest: BottomSheetPresentOptions): React.ReactNode {
-  return activeRequest.contentMode === 'direct' ? (
-    activeRequest.content
-  ) : (
-    <BottomSheetView>{activeRequest.content}</BottomSheetView>
   );
 }
 
