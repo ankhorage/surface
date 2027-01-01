@@ -167,6 +167,9 @@ function renderRadioContent(input: RadioContentInput) {
         </View>
       ) : null}
       {input.indicatorPlacement === 'trailing' ? indicator : null}
+      {input.indicatorPlacement === 'topEnd' ? (
+        <View style={resolveRadioOverlayStyle(input.theme)}>{indicator}</View>
+      ) : null}
     </View>
   );
 }
@@ -193,12 +196,18 @@ function renderRadioIndicator(
 /*** Keeps the indicator gap on the content edge nearest the indicator. */
 function resolveRadioContentGap(input: RadioContentInput): ViewStyle {
   const gap = resolveControlSize(input.theme, input.size).iconGap;
-  return input.indicatorPlacement === 'leading' ? { marginLeft: gap } : { marginRight: gap };
+  if (input.indicatorPlacement === 'leading') return { marginLeft: gap };
+  return input.indicatorPlacement === 'trailing' ? { marginRight: gap } : {};
+}
+
+/*** Anchors an overlaid indicator inside a structured radio option. */
+function resolveRadioOverlayStyle(theme: SurfaceTheme): ViewStyle {
+  return { position: 'absolute', right: theme.spacing.s, top: theme.spacing.s };
 }
 
 /*** Resolves the horizontal selection-control row style. */
 function resolveSelectionRowStyle(opacity: number | undefined): ViewStyle {
-  return { alignItems: 'center', flexDirection: 'row', opacity };
+  return { alignItems: 'center', flexDirection: 'row', opacity, position: 'relative' };
 }
 
 /*** Resolves radio indicator dimensions and interaction colors. */
