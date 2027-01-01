@@ -106,3 +106,24 @@ test('keeps label and glyph geometry while loading', () => {
   expect(iconLeading).toContain('width:18px');
   expect(iconLeading).toContain('>Save<');
 });
+
+test('renders a selected compact pill with the shared accessible and loading behavior', () => {
+  const selected = render(
+    <Button selected presentation="pill" variant="outline">
+      Filter
+    </Button>,
+  );
+  const loading = render(
+    <Button loading selected presentation="pill">
+      Filter
+    </Button>,
+  );
+
+  expect(selected).toContain('aria-pressed="true"');
+  expect(selected).toContain('border-top-left-radius:9999px');
+  expect(selected).toContain('min-height:48px');
+  expect(selected).not.toContain('min-height:32px');
+  expect(loading).toContain('aria-disabled="true"');
+  expect(loading).toContain('>Filter<');
+  expect(loading).toContain('opacity:0');
+});

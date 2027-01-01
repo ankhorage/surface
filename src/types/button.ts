@@ -20,6 +20,10 @@ export interface ButtonBaseProps extends Omit<PressableProps, 'children' | 'styl
   leadingIcon?: ButtonIconSpec;
   loading?: boolean;
   orientation?: ButtonOrientation;
+  /** Uses compact capsule geometry for a selectable action. */
+  presentation?: 'pill';
+  /** Exposes the selected state to assistive technology and the visual resolver. */
+  selected?: boolean;
   size?: ControlSize;
   trailingIcon?: ButtonIconSpec;
   variant?: ButtonVariant;
