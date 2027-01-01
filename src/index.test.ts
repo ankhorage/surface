@@ -36,7 +36,7 @@ const webExport = {
 const expectedFeatureRootExports = [
   "export { AppBar } from './features/app-bar/public.js';",
   "export { Badge } from './features/badge/public.js';",
-  "export { Button, IconButton } from './features/button/public.js';",
+  "export { Button, IconButton, MenuButton, SplitButton } from './features/button/public.js';",
   "export { Card } from './features/card/public.js';",
   "export { Checkbox } from './features/form/checkbox/public.js';",
   "export { Field } from './features/form/field/public.js';",
