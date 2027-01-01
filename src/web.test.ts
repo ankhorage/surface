@@ -98,6 +98,7 @@ test('keeps ResponsiveProvider in the browser bundle while sharing its context o
 test('exports the canonical SSR-safe bottom-sheet boundary through the web facade', async () => {
   const webApi = (await import('../web-dist/web.js')) as typeof WebApi;
   const {
+    BottomSheet,
     BottomSheetFlatList,
     BottomSheetProvider,
     BottomSheetScrollView,
@@ -119,6 +120,19 @@ test('exports the canonical SSR-safe bottom-sheet boundary through the web facad
   expect(contentMode).toBe('direct');
   expect(options.snapPoints).toEqual(['50%']);
   expect(markup).toContain('data-testid="sheet-content"');
+  const embeddedMarkup = renderToString(
+    React.createElement(
+      webApi.ResponsiveProvider,
+      undefined,
+      React.createElement(BottomSheet, {
+        children: React.createElement(webApi.Text, undefined, 'Embedded sheet'),
+        snapPoints: ['50%'],
+      }),
+    ),
+  );
+  expect(embeddedMarkup).toContain('Embedded sheet');
+  expect(embeddedMarkup).not.toContain('Close bottom sheet');
+  expect(BottomSheet).toBeDefined();
   expect(BottomSheetFlatList).toBeDefined();
   expect(BottomSheetScrollView).toBeDefined();
   expect(BottomSheetSectionList).toBeDefined();

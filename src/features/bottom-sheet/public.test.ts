@@ -11,6 +11,7 @@ test('bottom-sheet boundary owns native and browser package facades with portabl
     ]);
 
   for (const name of [
+    'BottomSheet',
     'BottomSheetFlatList',
     'BottomSheetScrollView',
     'BottomSheetSectionList',
@@ -22,6 +23,7 @@ test('bottom-sheet boundary owns native and browser package facades with portabl
 
   expect(publicSource).not.toContain('@gorhom/bottom-sheet');
   for (const name of [
+    'BottomSheet',
     'BottomSheetFlatList',
     'BottomSheetProvider',
     'BottomSheetScrollView',
@@ -34,6 +36,12 @@ test('bottom-sheet boundary owns native and browser package facades with portabl
   expect(browserSource).not.toContain('@gorhom/bottom-sheet');
   expect(providerSource).toContain("from '@gorhom/bottom-sheet'");
   expect(webProviderSource).not.toContain('@gorhom/bottom-sheet');
-  expect(webProviderSource).toContain("activeRequest.contentMode === 'direct'");
+  expect(webProviderSource).toContain(
+    '<BottomSheetContent contentMode={activeRequest.contentMode}>',
+  );
+  expect(webProviderSource).toContain(
+    '<BottomSheetSurface style={resolveSheetSize(activeRequest)}>',
+  );
   expect(typeSource).toContain("export type BottomSheetContentMode = 'direct' | 'view';");
+  expect(typeSource).toContain('export interface BottomSheetProps');
 });
