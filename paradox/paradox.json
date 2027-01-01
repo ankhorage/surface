@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.5.0",
+      "value": "v17.6.0",
       "color": "cb3837"
     },
     {
@@ -894,6 +894,7 @@
       "dependencies": [
         "src/features/bottom-sheet/BottomSheetContext.ts",
         "src/features/surface/public.ts",
+        "src/internal/overlay/pushEscapeLayer.ts",
         "src/types/bottomSheet.ts"
       ],
       "exports": [
@@ -1967,6 +1968,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/core/responsive/breakpoints.ts",
+        "src/features/overlay/public.ts",
         "src/features/theme/adapters/inbound/useTheme.ts",
         "src/types/modal.ts",
         "src/utils/hasSwatchReferenceShape.ts",
@@ -1983,6 +1985,24 @@
       "exports": [
         "Modal",
         "ModalProps"
+      ]
+    },
+    {
+      "path": "src/features/overlay/composition/useEscapeLayer.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/internal/overlay/pushEscapeLayer.ts"
+      ],
+      "exports": [
+        "useEscapeLayer"
+      ]
+    },
+    {
+      "path": "src/features/overlay/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "useEscapeLayer"
       ]
     },
     {
@@ -2061,6 +2081,7 @@
       "path": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/overlay/public.ts",
         "src/features/popover/utils/resolvePopoverPosition.ts",
         "src/internal/overlay/Portal.tsx",
         "src/internal/overlay/useOverlayStack.ts",
@@ -3345,8 +3366,8 @@
       "path": "src/internal/focus/FocusScope.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/internal/focus/useFocusManager.ts",
-        "src/internal/overlay/useOverlayStack.ts"
+        "src/features/overlay/public.ts",
+        "src/internal/focus/useFocusManager.ts"
       ],
       "exports": [
         "FocusScope",
@@ -3415,6 +3436,22 @@
       "exports": [
         "Portal",
         "PortalProps"
+      ]
+    },
+    {
+      "path": "src/internal/overlay/pushEscapeLayer.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/internal/overlay/pushEscapeLayer.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/internal/overlay/pushEscapeLayer.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "pushEscapeLayer"
       ]
     },
     {
@@ -4729,6 +4766,14 @@
       "dependencies": [],
       "exports": [
         "useBreakpoint"
+      ]
+    },
+    {
+      "path": "src/use-escape-layer.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "useEscapeLayer"
       ]
     },
     {
@@ -15327,7 +15372,7 @@
       "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -32526,7 +32571,7 @@
       "modulePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -39644,7 +39689,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx",
-        "line": 17,
+        "line": 18,
         "column": 1
       }
     },
@@ -39655,7 +39700,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx",
-        "line": 59,
+        "line": 66,
         "column": 1
       }
     },
@@ -39666,7 +39711,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx",
-        "line": 84,
+        "line": 91,
         "column": 1
       }
     },
@@ -39677,7 +39722,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx",
-        "line": 99,
+        "line": 106,
         "column": 1
       }
     },
@@ -39688,7 +39733,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx",
-        "line": 106,
+        "line": 113,
         "column": 1
       }
     },
@@ -41437,7 +41482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 17,
+        "line": 18,
         "column": 1
       }
     },
@@ -41448,7 +41493,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/modal/adapters/inbound/Modal.tsx",
-        "line": 36,
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "useEscapeLayer",
+      "description": "While `active`, holds one layer of the shared Escape stack. Without `onEscape` the layer only\nshields the layers beneath it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/overlay/composition/useEscapeLayer.ts",
+        "line": 9,
         "column": 1
       }
     },
@@ -41492,7 +41548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 130,
+        "line": 124,
         "column": 1
       }
     },
@@ -41503,7 +41559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 173,
+        "line": 167,
         "column": 1
       }
     },
@@ -41514,7 +41570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 178,
+        "line": 172,
         "column": 1
       }
     },
@@ -41613,18 +41669,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
     {
       "name": "useBrowserPopoverDismissal",
-      "description": "Closes the open browser overlay for a true outside pointer press or Escape.",
+      "description": "Closes the open browser overlay for a true outside pointer press.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 63,
+        "line": 65,
         "column": 1
       }
     },
@@ -41635,18 +41691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 74,
-        "column": 11
-      }
-    },
-    {
-      "name": "closeOnEscape",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 85,
+        "line": 76,
         "column": 11
       }
     },
@@ -41657,7 +41702,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 100,
+        "line": 95,
         "column": 1
       }
     },
@@ -41668,7 +41713,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 115,
+        "line": 110,
         "column": 1
       }
     },
@@ -41679,7 +41724,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 156,
+        "line": 154,
         "column": 1
       }
     },
@@ -41690,7 +41735,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 166,
+        "line": 164,
         "column": 11
       }
     },
@@ -41701,7 +41746,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
-        "line": 198,
+        "line": 196,
         "column": 1
       }
     },
@@ -43279,13 +43324,57 @@
       }
     },
     {
+      "name": "dispatch",
+      "description": "Delivers one keyboard event to the registered listener.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "pushEscapeLayer",
+      "description": "Puts a dismissable layer above the open ones and returns its removal. Only the topmost layer\nreacts to Escape. A layer without `onEscape` leaves the key to its host, such as a React Native\nWeb `Modal`, and still shields every layer beneath it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/pushEscapeLayer.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "handleKeyDown",
+      "description": "Lets the topmost layer consume one Escape press.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/pushEscapeLayer.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "handleKeyUp",
+      "description": "Keeps the release of a consumed Escape press away from hosts that close on `keyup`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/overlay/pushEscapeLayer.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
       "name": "sortOverlayEntries",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 34,
+        "line": 33,
         "column": 1
       }
     },
@@ -43296,7 +43385,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 59,
+        "line": 58,
         "column": 1
       }
     },
@@ -43307,7 +43396,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 64,
+        "line": 63,
         "column": 1
       }
     },
@@ -43318,7 +43407,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStack.ts",
-        "line": 68,
+        "line": 67,
         "column": 1
       }
     },
@@ -43340,7 +43429,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/overlay/useOverlayStackRuntime.ts",
-        "line": 73,
+        "line": 72,
         "column": 1
       }
     },
@@ -45375,6 +45464,11 @@
         "sourcePath": "src/use-breakpoint.ts"
       },
       {
+        "fromPath": "src/use-escape-layer.ts",
+        "toPath": "src/features/overlay/public.ts",
+        "sourcePath": "src/use-escape-layer.ts"
+      },
+      {
         "fromPath": "src/use-responsive-runtime.ts",
         "toPath": "src/core/responsive/ResponsiveProvider.tsx",
         "sourcePath": "src/use-responsive-runtime.ts"
@@ -46161,6 +46255,11 @@
       },
       {
         "fromPath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx",
+        "toPath": "src/internal/overlay/pushEscapeLayer.ts",
+        "sourcePath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx"
+      },
+      {
+        "fromPath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx",
         "toPath": "src/types/bottomSheet.ts",
         "sourcePath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx"
       },
@@ -46450,6 +46549,11 @@
         "sourcePath": "src/features/modal/public.ts"
       },
       {
+        "fromPath": "src/features/overlay/public.ts",
+        "toPath": "src/features/overlay/composition/useEscapeLayer.ts",
+        "sourcePath": "src/features/overlay/public.ts"
+      },
+      {
         "fromPath": "src/features/popover/browser.ts",
         "toPath": "src/types/popover.ts",
         "sourcePath": "src/features/popover/browser.ts"
@@ -46656,7 +46760,7 @@
       },
       {
         "fromPath": "src/internal/focus/FocusScope.tsx",
-        "toPath": "src/internal/overlay/useOverlayStack.ts",
+        "toPath": "src/features/overlay/public.ts",
         "sourcePath": "src/internal/focus/FocusScope.tsx"
       },
       {
@@ -46718,6 +46822,11 @@
         "fromPath": "src/internal/overlay/Portal.tsx",
         "toPath": "src/internal/overlay/useOverlayStack.ts",
         "sourcePath": "src/internal/overlay/Portal.tsx"
+      },
+      {
+        "fromPath": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toPath": "src/internal/overlay/pushEscapeLayer.ts",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
       },
       {
         "fromPath": "src/internal/overlay/useOverlayStack.test.ts",
@@ -47508,6 +47617,11 @@
         "fromPath": "src/features/layout/utils/resolveSafeAreaInsets.web.ts",
         "toPath": "src/features/layout/utils/resolveSafeAreaEdges.ts",
         "sourcePath": "src/features/layout/utils/resolveSafeAreaInsets.web.ts"
+      },
+      {
+        "fromPath": "src/features/overlay/composition/useEscapeLayer.ts",
+        "toPath": "src/internal/overlay/pushEscapeLayer.ts",
+        "sourcePath": "src/features/overlay/composition/useEscapeLayer.ts"
       },
       {
         "fromPath": "src/features/popover/utils/resolvePopoverPosition.test.ts",
@@ -48741,6 +48855,11 @@
       },
       {
         "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
+        "toPath": "src/features/overlay/public.ts",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromPath": "src/features/modal/adapters/inbound/Modal.tsx",
         "toPath": "src/features/theme/adapters/inbound/useTheme.ts",
         "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
       },
@@ -49557,6 +49676,11 @@
       {
         "fromPath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
         "toPath": "src/types/popover.ts",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx",
+        "toPath": "src/features/overlay/public.ts",
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
       },
       {
@@ -50594,6 +50718,12 @@
       },
       {
         "fromSymbol": "src/features/bottom-sheet/BottomSheetProvider.web.tsx",
+        "toSymbol": "pushEscapeLayer",
+        "callExpression": "pushEscapeLayer",
+        "sourcePath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx"
+      },
+      {
+        "fromSymbol": "src/features/bottom-sheet/BottomSheetProvider.web.tsx",
         "toSymbol": "onIndexChange",
         "callExpression": "activeRequest.onIndexChange",
         "sourcePath": "src/features/bottom-sheet/BottomSheetProvider.web.tsx"
@@ -50936,20 +51066,14 @@
       },
       {
         "fromSymbol": "FocusScope",
-        "toSymbol": "useOverlayEntry",
-        "callExpression": "useOverlayEntry",
-        "sourcePath": "src/internal/focus/FocusScope.tsx"
-      },
-      {
-        "fromSymbol": "FocusScope",
-        "toSymbol": "useOverlayStackActions",
-        "callExpression": "useOverlayStackActions",
-        "sourcePath": "src/internal/focus/FocusScope.tsx"
-      },
-      {
-        "fromSymbol": "FocusScope",
         "toSymbol": "useFocusManager",
         "callExpression": "useFocusManager",
+        "sourcePath": "src/internal/focus/FocusScope.tsx"
+      },
+      {
+        "fromSymbol": "FocusScope",
+        "toSymbol": "useEscapeLayer",
+        "callExpression": "useEscapeLayer",
         "sourcePath": "src/internal/focus/FocusScope.tsx"
       },
       {
@@ -50980,18 +51104,6 @@
         "fromSymbol": "src/internal/focus/FocusScope.tsx",
         "toSymbol": "cycleFocus",
         "callExpression": "cycleFocus",
-        "sourcePath": "src/internal/focus/FocusScope.tsx"
-      },
-      {
-        "fromSymbol": "src/internal/focus/FocusScope.tsx",
-        "toSymbol": "isTopmost",
-        "callExpression": "overlayActions.isTopmost",
-        "sourcePath": "src/internal/focus/FocusScope.tsx"
-      },
-      {
-        "fromSymbol": "src/internal/focus/FocusScope.tsx",
-        "toSymbol": "onEscape",
-        "callExpression": "onEscape",
         "sourcePath": "src/internal/focus/FocusScope.tsx"
       },
       {
@@ -51143,6 +51255,72 @@
         "toSymbol": "setOverlay",
         "callExpression": "overlayActions.setOverlay",
         "sourcePath": "src/internal/overlay/Portal.tsx"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "beforeAll",
+        "callExpression": "beforeAll",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "afterAll",
+        "callExpression": "afterAll",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "pushEscapeLayer",
+        "callExpression": "pushEscapeLayer",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "dispatch",
+        "callExpression": "dispatch",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "releaseUpper",
+        "callExpression": "releaseUpper",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "releaseLower",
+        "callExpression": "releaseLower",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "releaseHost",
+        "callExpression": "releaseHost",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/overlay/pushEscapeLayer.test.ts",
+        "toSymbol": "release",
+        "callExpression": "release",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.test.ts"
+      },
+      {
+        "fromSymbol": "handleKeyDown",
+        "toSymbol": "onEscape",
+        "callExpression": "onEscape",
+        "sourcePath": "src/internal/overlay/pushEscapeLayer.ts"
       },
       {
         "fromSymbol": "src/internal/overlay/useOverlayStack.test.ts",
@@ -52169,6 +52347,12 @@
         "toSymbol": "resolveDirectionalPadding",
         "callExpression": "resolveDirectionalPadding",
         "sourcePath": "src/features/layout/utils/resolveSafeAreaInsets.web.ts"
+      },
+      {
+        "fromSymbol": "src/features/overlay/composition/useEscapeLayer.ts",
+        "toSymbol": "pushEscapeLayer",
+        "callExpression": "pushEscapeLayer",
+        "sourcePath": "src/features/overlay/composition/useEscapeLayer.ts"
       },
       {
         "fromSymbol": "src/features/popover/utils/resolvePopoverPosition.test.ts",
@@ -54686,6 +54870,12 @@
       },
       {
         "fromSymbol": "Modal",
+        "toSymbol": "useEscapeLayer",
+        "callExpression": "useEscapeLayer",
+        "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
+      },
+      {
+        "fromSymbol": "Modal",
         "toSymbol": "isBreakpointRecord",
         "callExpression": "isBreakpointRecord",
         "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx"
@@ -54808,12 +54998,6 @@
         "fromSymbol": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
         "toSymbol": "activateAction",
         "callExpression": "activateAction",
-        "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
-      },
-      {
-        "fromSymbol": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "toSymbol": "close",
-        "callExpression": "close",
         "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
       },
       {
@@ -56083,18 +56267,6 @@
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
       },
       {
-        "fromSymbol": "closeOnEscape",
-        "toSymbol": "isTopmost",
-        "callExpression": "overlayActions.isTopmost",
-        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
-      },
-      {
-        "fromSymbol": "closeOnEscape",
-        "toSymbol": "close",
-        "callExpression": "close",
-        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
-      },
-      {
         "fromSymbol": "isDescendantOverlayTarget",
         "toSymbol": "isDescendantOf",
         "callExpression": "overlayActions.isDescendantOf",
@@ -56110,6 +56282,12 @@
         "fromSymbol": "BrowserPopoverContent",
         "toSymbol": "useBrowserPopoverDismissal",
         "callExpression": "useBrowserPopoverDismissal",
+        "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
+      },
+      {
+        "fromSymbol": "BrowserPopoverContent",
+        "toSymbol": "useEscapeLayer",
+        "callExpression": "useEscapeLayer",
         "sourcePath": "src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"
       },
       {

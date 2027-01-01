@@ -2236,7 +2236,7 @@ Source: `src/types/list.ts:5:1`
 
 Kind: `function`
 Module: `src/features/modal/adapters/inbound/Modal.tsx`
-Source: `src/features/modal/adapters/inbound/Modal.tsx:17:1`
+Source: `src/features/modal/adapters/inbound/Modal.tsx:18:1`
 
 React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.
 Every other prop, including `ref`, and every React Native color value reaches React Native

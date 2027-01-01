@@ -248,6 +248,7 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_bottom_sheet_BottomSheetProvider_web_tsx
   module_src_features_bottom_sheet_BottomSheetProvider_web_tsx --> module_src_features_bottom_sheet_BottomSheetContext_ts
   module_src_features_bottom_sheet_BottomSheetProvider_web_tsx --> module_src_features_surface_public_ts
+  module_src_features_bottom_sheet_BottomSheetProvider_web_tsx --> module_src_internal_overlay_pushEscapeLayer_ts
   module_src_features_bottom_sheet_BottomSheetProvider_web_tsx --> module_src_types_bottomSheet_ts
   module_src_features_bottom_sheet_BottomSheetScrollView_tsx["src/features/bottom-sheet/BottomSheetScrollView.tsx"]
   package__ankhorage_surface -.-> module_src_features_bottom_sheet_BottomSheetScrollView_tsx
@@ -637,12 +638,18 @@ graph TD
   module_src_features_modal_adapters_inbound_Modal_tsx["src/features/modal/adapters/inbound/Modal.tsx"]
   package__ankhorage_surface -.-> module_src_features_modal_adapters_inbound_Modal_tsx
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_core_responsive_breakpoints_ts
+  module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_features_overlay_public_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_features_theme_adapters_inbound_useTheme_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_types_modal_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_utils_resolveSwatchPaint_ts
   module_src_features_modal_public_ts["src/features/modal/public.ts"]
   package__ankhorage_surface -.-> module_src_features_modal_public_ts
+  module_src_features_overlay_composition_useEscapeLayer_ts["src/features/overlay/composition/useEscapeLayer.ts"]
+  package__ankhorage_surface -.-> module_src_features_overlay_composition_useEscapeLayer_ts
+  module_src_features_overlay_composition_useEscapeLayer_ts --> module_src_internal_overlay_pushEscapeLayer_ts
+  module_src_features_overlay_public_ts["src/features/overlay/public.ts"]
+  package__ankhorage_surface -.-> module_src_features_overlay_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx["src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"]
   package__ankhorage_surface -.-> module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_core_interaction_useInteractionTarget_ts
@@ -674,6 +681,7 @@ graph TD
   module_src_features_popover_adapters_inbound_browser_BrowserPopover_test_tsx --> module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx
   module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx["src/features/popover/adapters/inbound/browser/BrowserPopover.tsx"]
   package__ankhorage_surface -.-> module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx
+  module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx --> module_src_features_overlay_public_ts
   module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx --> module_src_features_popover_utils_resolvePopoverPosition_ts
   module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx --> module_src_internal_overlay_Portal_tsx
   module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx --> module_src_internal_overlay_useOverlayStack_ts
@@ -1069,8 +1077,8 @@ graph TD
   module_src_index_ts["src/index.ts"]
   module_src_internal_focus_FocusScope_tsx["src/internal/focus/FocusScope.tsx"]
   package__ankhorage_surface -.-> module_src_internal_focus_FocusScope_tsx
+  module_src_internal_focus_FocusScope_tsx --> module_src_features_overlay_public_ts
   module_src_internal_focus_FocusScope_tsx --> module_src_internal_focus_useFocusManager_ts
-  module_src_internal_focus_FocusScope_tsx --> module_src_internal_overlay_useOverlayStack_ts
   module_src_internal_focus_useFocusManager_test_ts["src/internal/focus/useFocusManager.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_focus_useFocusManager_test_ts
   module_src_internal_focus_useFocusManager_test_ts --> module_src_internal_focus_useFocusManager_ts
@@ -1094,6 +1102,11 @@ graph TD
   package__ankhorage_surface -.-> module_src_internal_overlay_Portal_tsx
   module_src_internal_overlay_Portal_tsx --> module_src_internal_overlay_useOverlayStack_ts
   module_src_internal_overlay_Portal_tsx --> module_src_internal_resolvers_resolveOverlayZIndex_ts
+  module_src_internal_overlay_pushEscapeLayer_test_ts["src/internal/overlay/pushEscapeLayer.test.ts"]
+  package__ankhorage_surface -.-> module_src_internal_overlay_pushEscapeLayer_test_ts
+  module_src_internal_overlay_pushEscapeLayer_test_ts --> module_src_internal_overlay_pushEscapeLayer_ts
+  module_src_internal_overlay_pushEscapeLayer_ts["src/internal/overlay/pushEscapeLayer.ts"]
+  package__ankhorage_surface -.-> module_src_internal_overlay_pushEscapeLayer_ts
   module_src_internal_overlay_useOverlayStack_test_ts["src/internal/overlay/useOverlayStack.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_overlay_useOverlayStack_test_ts
   module_src_internal_overlay_useOverlayStack_test_ts --> module_src_internal_overlay_useOverlayStack_ts
@@ -1494,6 +1507,8 @@ graph TD
   module_src_types_typography_ts --> module_src_types_theme_ts
   module_src_use_breakpoint_ts["src/use-breakpoint.ts"]
   package__ankhorage_surface -.-> module_src_use_breakpoint_ts
+  module_src_use_escape_layer_ts["src/use-escape-layer.ts"]
+  package__ankhorage_surface -.-> module_src_use_escape_layer_ts
   module_src_use_responsive_runtime_ts["src/use-responsive-runtime.ts"]
   package__ankhorage_surface -.-> module_src_use_responsive_runtime_ts
   module_src_use_theme_ts["src/use-theme.ts"]

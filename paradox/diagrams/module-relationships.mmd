@@ -176,6 +176,8 @@ graph LR
   module_src_features_modal_adapters_inbound_Modal_test_tsx["src/features/modal/adapters/inbound/Modal.test.tsx"]
   module_src_features_modal_adapters_inbound_Modal_tsx["src/features/modal/adapters/inbound/Modal.tsx"]
   module_src_features_modal_public_ts["src/features/modal/public.ts"]
+  module_src_features_overlay_composition_useEscapeLayer_ts["src/features/overlay/composition/useEscapeLayer.ts"]
+  module_src_features_overlay_public_ts["src/features/overlay/public.ts"]
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx["src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"]
   module_src_features_popover_menu_composition_usePopoverMenuController_ts["src/features/popover-menu/composition/usePopoverMenuController.ts"]
   module_src_features_popover_menu_public_test_ts["src/features/popover-menu/public.test.ts"]
@@ -290,6 +292,8 @@ graph LR
   module_src_internal_overlay_OverlayProvider_web_tsx["src/internal/overlay/OverlayProvider.web.tsx"]
   module_src_internal_overlay_OverlayStackHost_tsx["src/internal/overlay/OverlayStackHost.tsx"]
   module_src_internal_overlay_Portal_tsx["src/internal/overlay/Portal.tsx"]
+  module_src_internal_overlay_pushEscapeLayer_test_ts["src/internal/overlay/pushEscapeLayer.test.ts"]
+  module_src_internal_overlay_pushEscapeLayer_ts["src/internal/overlay/pushEscapeLayer.ts"]
   module_src_internal_overlay_useOverlayStack_test_ts["src/internal/overlay/useOverlayStack.test.ts"]
   module_src_internal_overlay_useOverlayStack_ts["src/internal/overlay/useOverlayStack.ts"]
   module_src_internal_overlay_useOverlayStackRuntime_ts["src/internal/overlay/useOverlayStackRuntime.ts"]
@@ -408,6 +412,7 @@ graph LR
   module_src_types_tooltip_ts["src/types/tooltip.ts"]
   module_src_types_typography_ts["src/types/typography.ts"]
   module_src_use_breakpoint_ts["src/use-breakpoint.ts"]
+  module_src_use_escape_layer_ts["src/use-escape-layer.ts"]
   module_src_use_responsive_runtime_ts["src/use-responsive-runtime.ts"]
   module_src_use_theme_ts["src/use-theme.ts"]
   module_src_use_toast_ts["src/use-toast.ts"]
@@ -520,6 +525,7 @@ graph LR
   module_src_features_bottom_sheet_BottomSheetProvider_tsx --> module_src_types_bottomSheet_ts
   module_src_features_bottom_sheet_BottomSheetProvider_web_tsx --> module_src_features_bottom_sheet_BottomSheetContext_ts
   module_src_features_bottom_sheet_BottomSheetProvider_web_tsx --> module_src_features_surface_public_ts
+  module_src_features_bottom_sheet_BottomSheetProvider_web_tsx --> module_src_internal_overlay_pushEscapeLayer_ts
   module_src_features_bottom_sheet_BottomSheetProvider_web_tsx --> module_src_types_bottomSheet_ts
   module_src_features_bottom_sheet_useBottomSheet_test_tsx --> module_src_features_bottom_sheet_useBottomSheet_ts
   module_src_features_bottom_sheet_useBottomSheet_ts --> module_src_features_bottom_sheet_BottomSheetContext_ts
@@ -713,10 +719,12 @@ graph LR
   module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_features_theme_runtime_ts
   module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_types_modal_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_core_responsive_breakpoints_ts
+  module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_features_overlay_public_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_features_theme_adapters_inbound_useTheme_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_types_modal_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_utils_hasSwatchReferenceShape_ts
   module_src_features_modal_adapters_inbound_Modal_tsx --> module_src_utils_resolveSwatchPaint_ts
+  module_src_features_overlay_composition_useEscapeLayer_ts --> module_src_internal_overlay_pushEscapeLayer_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_core_interaction_useInteractionTarget_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_layout_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_popover_menu_composition_usePopoverMenuController_ts
@@ -732,6 +740,7 @@ graph LR
   module_src_features_popover_menu_composition_usePopoverMenuController_ts --> module_src_types_popoverMenu_ts
   module_src_features_popover_menu_utils_resolveNextMenuIndex_test_ts --> module_src_features_popover_menu_utils_resolveNextMenuIndex_ts
   module_src_features_popover_adapters_inbound_browser_BrowserPopover_test_tsx --> module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx
+  module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx --> module_src_features_overlay_public_ts
   module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx --> module_src_features_popover_utils_resolvePopoverPosition_ts
   module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx --> module_src_internal_overlay_Portal_tsx
   module_src_features_popover_adapters_inbound_browser_BrowserPopover_tsx --> module_src_internal_overlay_useOverlayStack_ts
@@ -928,8 +937,8 @@ graph LR
   module_src_geometry_hooks_test_ts --> module_src_core_responsive_useContainerBreakpoint_ts
   module_src_geometry_hooks_test_ts --> module_src_geometry_hooks_ts
   module_src_index_test_ts --> module_src_features_theme_public_ts
+  module_src_internal_focus_FocusScope_tsx --> module_src_features_overlay_public_ts
   module_src_internal_focus_FocusScope_tsx --> module_src_internal_focus_useFocusManager_ts
-  module_src_internal_focus_FocusScope_tsx --> module_src_internal_overlay_useOverlayStack_ts
   module_src_internal_focus_useFocusManager_test_ts --> module_src_internal_focus_useFocusManager_ts
   module_src_internal_overlay_OverlayProvider_tsx --> module_src_internal_overlay_OverlayStackHost_tsx
   module_src_internal_overlay_OverlayProvider_tsx --> module_src_internal_overlay_useOverlayStack_ts
@@ -941,6 +950,7 @@ graph LR
   module_src_internal_overlay_OverlayStackHost_tsx --> module_src_internal_resolvePointerEvents_ts
   module_src_internal_overlay_Portal_tsx --> module_src_internal_overlay_useOverlayStack_ts
   module_src_internal_overlay_Portal_tsx --> module_src_internal_resolvers_resolveOverlayZIndex_ts
+  module_src_internal_overlay_pushEscapeLayer_test_ts --> module_src_internal_overlay_pushEscapeLayer_ts
   module_src_internal_overlay_useOverlayStack_test_ts --> module_src_internal_overlay_useOverlayStack_ts
   module_src_internal_overlay_useOverlayStack_ts --> module_src_internal_resolvers_resolveOverlayZIndex_ts
   module_src_internal_overlay_useOverlayStackRuntime_ts --> module_src_internal_overlay_useOverlayStack_ts

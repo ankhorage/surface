@@ -1,5 +1,12 @@
 # @ankhorage/surface
 
+## 17.6.0
+
+### Minor Changes
+
+- f01c880: Escape now closes only the topmost overlay. Popovers, menus, modals and web bottom sheets share one
+  layer stack, and the new `@ankhorage/surface/use-escape-layer` subpath adds a layer to it.
+
 ## 17.5.0
 
 ### Minor Changes
