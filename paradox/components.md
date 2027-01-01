@@ -1351,20 +1351,44 @@ Export paths: `src/index.ts`
 
 ## List
 
-Source: `src/features/list/adapters/inbound/List.tsx:7:1`
+Source: `src/features/list/adapters/inbound/List.tsx:12:1`
 
-Groups list items under one neutral Surface list boundary.
+Renders ordered or grouped items with one Surface list API. Data lists scroll and
+virtualize by default; embedded children use the same row presentation without owning
+a scroll container. Use scrollEnabled to explicitly designate the scroll owner.
 
 Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| bounces | `boolean \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
+| contentContainerStyle | `StyleProp<ViewStyle> \| undefined` | no | — |  |
+| empty | `React.ReactNode \| undefined` | no | — |  |
+| footer | `React.ReactNode \| undefined` | no | — |  |
+| header | `React.ReactNode \| undefined` | no | — |  |
+| horizontal | `boolean \| undefined` | no | — |  |
+| initialNumToRender | `number \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| items | `never \| undefined` | no | — |  |
+| maxToRenderPerBatch | `number \| undefined` | no | — |  |
+| onEndReached | `(event: { distanceFromEnd: number }) => void \| undefined` | no | — |  |
+| onEndReachedThreshold | `number \| undefined` | no | — |  |
+| onRefresh | `() => void \| undefined` | no | — |  |
+| onVisibleItemsChange | `(event: { keys: readonly string[] }) => void \| undefined` | no | — |  |
+| refreshing | `boolean \| undefined` | no | — |  |
+| scrollEnabled | `boolean \| undefined` | no | — |  |
+| sections | `never \| undefined` | no | — |  |
+| showSeparators | `boolean \| undefined` | no | — |  |
+| showsScrollIndicator | `boolean \| undefined` | no | — |  |
+| stickySectionHeadersEnabled | `boolean \| undefined` | no | — |  |
+| style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
+| windowSize | `number \| undefined` | no | — |  |
 
 ## ListItem
 
-Source: `src/features/list/adapters/inbound/ListItem.tsx:12:1`
+Source: `src/features/list/adapters/inbound/ListItem.tsx:16:1`
 
 Renders a static or interactive list item with shared row geometry and interaction states.
 
@@ -1373,13 +1397,15 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | `string \| undefined` | no | — |  |
+| action | `React.ReactNode \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
 | compact | `boolean \| undefined` | no | — |  |
 | description | `React.ReactNode \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
-| leading | `React.ReactNode \| undefined` | no | — |  |
-| onPress | `(() => void) \| undefined` | no | — |  |
+| leading | `((size: number) => React.ReactNode) \| React.ReactNode \| undefined` | no | — |  |
+| leadingIcon | `IconSource \| undefined` | no | — |  |
+| onPress | `never \| undefined` | no | — |  |
 | selected | `boolean \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | title | `React.ReactNode \| undefined` | no | — |  |

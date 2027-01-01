@@ -9949,7 +9949,7 @@
   {
     "name": "List",
     "title": null,
-    "description": "Groups list items under one neutral Surface list boundary.",
+    "description": "Renders ordered or grouped items with one Surface list API. Data lists scroll and\nvirtualize by default; embedded children use the same row presentation without owning\na scroll container. Use scrollEnabled to explicitly designate the scroll owner.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -9957,7 +9957,7 @@
     "modulePath": "src/features/list/adapters/inbound/List.tsx",
     "sourceLocation": {
       "filePath": "src/features/list/adapters/inbound/List.tsx",
-      "line": 7,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -9968,11 +9968,11 @@
     ],
     "signatures": [
       {
-        "label": "({ children, testID }: ListProps) => React.JSX.Element",
+        "label": "(props: ListProps<T>) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{ children, testID }",
-            "type": "ListProps",
+            "name": "props",
+            "type": "ListProps<T>",
             "required": true,
             "description": null
           }
@@ -9995,7 +9995,7 @@
     "modulePath": "src/features/list/adapters/inbound/ListItem.tsx",
     "sourceLocation": {
       "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-      "line": 12,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -10029,106 +10029,19 @@
     "isReadme": false,
     "see": [],
     "security": [],
-    "kind": "type",
+    "kind": "unknown",
     "modulePath": "src/types/list.ts",
     "sourceLocation": {
       "filePath": "src/types/list.ts",
-      "line": 10,
+      "line": 75,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [
-      "InteractionPolicy"
-    ],
+    "relatedSymbols": [],
     "signatures": [],
-    "members": [
-      {
-        "name": "accessibilityLabel",
-        "kind": "property",
-        "type": "string | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "children",
-        "kind": "property",
-        "type": "React.ReactNode",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "compact",
-        "kind": "property",
-        "type": "boolean | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "description",
-        "kind": "property",
-        "type": "React.ReactNode",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "disabled",
-        "kind": "property",
-        "type": "boolean | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "interactionPolicy",
-        "kind": "property",
-        "type": "InteractionPolicy | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "leading",
-        "kind": "property",
-        "type": "React.ReactNode",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "onPress",
-        "kind": "property",
-        "type": "(() => void) | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "selected",
-        "kind": "property",
-        "type": "boolean | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "testID",
-        "kind": "property",
-        "type": "string | undefined",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "title",
-        "kind": "property",
-        "type": "React.ReactNode",
-        "required": false,
-        "description": null
-      },
-      {
-        "name": "trailing",
-        "kind": "property",
-        "type": "React.ReactNode",
-        "required": false,
-        "description": null
-      }
-    ],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -10138,11 +10051,33 @@
     "isReadme": false,
     "see": [],
     "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/list.ts",
+    "sourceLocation": {
+      "filePath": "src/types/list.ts",
+      "line": 43,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ListSection",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/list.ts",
     "sourceLocation": {
       "filePath": "src/types/list.ts",
-      "line": 5,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -10152,16 +10087,23 @@
     "signatures": [],
     "members": [
       {
-        "name": "children",
+        "name": "data",
         "kind": "property",
-        "type": "React.ReactNode",
-        "required": false,
+        "type": "readonly T[]",
+        "required": true,
         "description": null
       },
       {
-        "name": "testID",
+        "name": "key",
         "kind": "property",
-        "type": "string | undefined",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "React.ReactNode",
         "required": false,
         "description": null
       }

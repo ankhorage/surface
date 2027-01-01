@@ -169,8 +169,13 @@ graph LR
   module_src_features_layout_utils_resolveSafeAreaInsets_ts["src/features/layout/utils/resolveSafeAreaInsets.ts"]
   module_src_features_layout_utils_resolveSafeAreaInsets_web_test_ts["src/features/layout/utils/resolveSafeAreaInsets.web.test.ts"]
   module_src_features_layout_utils_resolveSafeAreaInsets_web_ts["src/features/layout/utils/resolveSafeAreaInsets.web.ts"]
+  module_src_features_list_adapters_inbound_List_test_tsx["src/features/list/adapters/inbound/List.test.tsx"]
   module_src_features_list_adapters_inbound_List_tsx["src/features/list/adapters/inbound/List.tsx"]
   module_src_features_list_adapters_inbound_ListItem_tsx["src/features/list/adapters/inbound/ListItem.tsx"]
+  module_src_features_list_adapters_inbound_ListRenderer_tsx["src/features/list/adapters/inbound/ListRenderer.tsx"]
+  module_src_features_list_adapters_inbound_ListSectionHeader_tsx["src/features/list/adapters/inbound/ListSectionHeader.tsx"]
+  module_src_features_list_adapters_inbound_StaticList_tsx["src/features/list/adapters/inbound/StaticList.tsx"]
+  module_src_features_list_adapters_inbound_useListVisibility_ts["src/features/list/adapters/inbound/useListVisibility.ts"]
   module_src_features_list_public_test_ts["src/features/list/public.test.ts"]
   module_src_features_list_public_ts["src/features/list/public.ts"]
   module_src_features_modal_adapters_inbound_Modal_test_tsx["src/features/modal/adapters/inbound/Modal.test.tsx"]
@@ -706,15 +711,29 @@ graph LR
   module_src_features_layout_utils_resolveSafeAreaInsets_web_test_ts --> module_src_features_layout_utils_resolveSafeAreaInsets_web_ts
   module_src_features_layout_utils_resolveSafeAreaInsets_web_ts --> module_src_features_layout_utils_resolveSafeAreaEdges_ts
   module_src_features_layout_utils_resolveSafeAreaInsets_web_ts --> module_src_types_layout_ts
-  module_src_features_list_adapters_inbound_List_tsx --> module_src_features_layout_public_ts
+  module_src_features_list_adapters_inbound_List_tsx --> module_src_features_list_adapters_inbound_ListRenderer_tsx
   module_src_features_list_adapters_inbound_List_tsx --> module_src_types_list_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_core_interaction_useInteractionTarget_ts
+  module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_icon_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_layout_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_pressable_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_theme_runtime_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_typography_public_ts
+  module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_internal_resolvers_resolveTextStyles_ts
+  module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_types_icon_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_types_list_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_types_theme_ts
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_features_layout_public_ts
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_features_list_adapters_inbound_ListSectionHeader_tsx
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_features_list_adapters_inbound_StaticList_tsx
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_features_list_adapters_inbound_useListVisibility_ts
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_types_list_ts
+  module_src_features_list_adapters_inbound_ListSectionHeader_tsx --> module_src_features_layout_public_ts
+  module_src_features_list_adapters_inbound_ListSectionHeader_tsx --> module_src_features_typography_public_ts
+  module_src_features_list_adapters_inbound_StaticList_tsx --> module_src_features_layout_public_ts
+  module_src_features_list_adapters_inbound_StaticList_tsx --> module_src_features_list_adapters_inbound_ListSectionHeader_tsx
+  module_src_features_list_adapters_inbound_StaticList_tsx --> module_src_types_list_ts
+  module_src_features_list_adapters_inbound_useListVisibility_ts --> module_src_types_list_ts
   module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_features_theme_application_use_cases_createTheme_ts
   module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_features_theme_runtime_ts
   module_src_features_modal_adapters_inbound_Modal_test_tsx --> module_src_types_modal_ts
@@ -1031,6 +1050,7 @@ graph LR
   module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_utils_resolveSwatch_ts
   module_src_internal_resolvers_resolveSwatchRole_ts --> module_src_utils_resolveSwatchPaint_ts
   module_src_internal_resolvers_resolveTextColor_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_internal_resolvers_resolveTextColor_test_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
   module_src_internal_resolvers_resolveTextColor_test_ts --> module_src_internal_resolvers_resolveTextColor_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
   module_src_internal_resolvers_resolveTextColor_ts --> module_src_types_surfaceColor_ts
@@ -1088,6 +1108,7 @@ graph LR
   module_src_types_layout_ts --> module_src_types_interactionPolicy_ts
   module_src_types_layout_ts --> module_src_types_selectionDecoration_ts
   module_src_types_layout_ts --> module_src_types_theme_ts
+  module_src_types_list_ts --> module_src_types_icon_ts
   module_src_types_list_ts --> module_src_types_interactionPolicy_ts
   module_src_types_popover_ts --> module_src_types_interactionPolicy_ts
   module_src_types_popoverMenu_ts --> module_src_types_interactionPolicy_ts

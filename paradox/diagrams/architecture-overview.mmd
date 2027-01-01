@@ -613,19 +613,43 @@ graph TD
   package__ankhorage_surface -.-> module_src_features_layout_utils_resolveSafeAreaInsets_web_ts
   module_src_features_layout_utils_resolveSafeAreaInsets_web_ts --> module_src_features_layout_utils_resolveSafeAreaEdges_ts
   module_src_features_layout_utils_resolveSafeAreaInsets_web_ts --> module_src_types_layout_ts
+  module_src_features_list_adapters_inbound_List_test_tsx["src/features/list/adapters/inbound/List.test.tsx"]
+  package__ankhorage_surface -.-> module_src_features_list_adapters_inbound_List_test_tsx
   module_src_features_list_adapters_inbound_List_tsx["src/features/list/adapters/inbound/List.tsx"]
   package__ankhorage_surface -.-> module_src_features_list_adapters_inbound_List_tsx
-  module_src_features_list_adapters_inbound_List_tsx --> module_src_features_layout_public_ts
+  module_src_features_list_adapters_inbound_List_tsx --> module_src_features_list_adapters_inbound_ListRenderer_tsx
   module_src_features_list_adapters_inbound_List_tsx --> module_src_types_list_ts
   module_src_features_list_adapters_inbound_ListItem_tsx["src/features/list/adapters/inbound/ListItem.tsx"]
   package__ankhorage_surface -.-> module_src_features_list_adapters_inbound_ListItem_tsx
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_core_interaction_useInteractionTarget_ts
+  module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_icon_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_layout_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_pressable_public_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_theme_runtime_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_features_typography_public_ts
+  module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_internal_resolvers_resolveTextStyles_ts
+  module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_types_icon_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_types_list_ts
   module_src_features_list_adapters_inbound_ListItem_tsx --> module_src_types_theme_ts
+  module_src_features_list_adapters_inbound_ListRenderer_tsx["src/features/list/adapters/inbound/ListRenderer.tsx"]
+  package__ankhorage_surface -.-> module_src_features_list_adapters_inbound_ListRenderer_tsx
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_features_layout_public_ts
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_features_list_adapters_inbound_ListSectionHeader_tsx
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_features_list_adapters_inbound_StaticList_tsx
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_features_list_adapters_inbound_useListVisibility_ts
+  module_src_features_list_adapters_inbound_ListRenderer_tsx --> module_src_types_list_ts
+  module_src_features_list_adapters_inbound_ListSectionHeader_tsx["src/features/list/adapters/inbound/ListSectionHeader.tsx"]
+  package__ankhorage_surface -.-> module_src_features_list_adapters_inbound_ListSectionHeader_tsx
+  module_src_features_list_adapters_inbound_ListSectionHeader_tsx --> module_src_features_layout_public_ts
+  module_src_features_list_adapters_inbound_ListSectionHeader_tsx --> module_src_features_typography_public_ts
+  module_src_features_list_adapters_inbound_StaticList_tsx["src/features/list/adapters/inbound/StaticList.tsx"]
+  package__ankhorage_surface -.-> module_src_features_list_adapters_inbound_StaticList_tsx
+  module_src_features_list_adapters_inbound_StaticList_tsx --> module_src_features_layout_public_ts
+  module_src_features_list_adapters_inbound_StaticList_tsx --> module_src_features_list_adapters_inbound_ListSectionHeader_tsx
+  module_src_features_list_adapters_inbound_StaticList_tsx --> module_src_types_list_ts
+  module_src_features_list_adapters_inbound_useListVisibility_ts["src/features/list/adapters/inbound/useListVisibility.ts"]
+  package__ankhorage_surface -.-> module_src_features_list_adapters_inbound_useListVisibility_ts
+  module_src_features_list_adapters_inbound_useListVisibility_ts --> module_src_types_list_ts
   module_src_features_list_public_test_ts["src/features/list/public.test.ts"]
   package__ankhorage_surface -.-> module_src_features_list_public_test_ts
   module_src_features_list_public_ts["src/features/list/public.ts"]
@@ -1263,6 +1287,7 @@ graph TD
   module_src_internal_resolvers_resolveTextColor_test_ts["src/internal/resolvers/resolveTextColor.test.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveTextColor_test_ts
   module_src_internal_resolvers_resolveTextColor_test_ts --> module_src_features_theme_application_use_cases_createTheme_ts
+  module_src_internal_resolvers_resolveTextColor_test_ts --> module_src_internal_resolvers_resolveSurfaceColor_ts
   module_src_internal_resolvers_resolveTextColor_test_ts --> module_src_internal_resolvers_resolveTextColor_ts
   module_src_internal_resolvers_resolveTextColor_ts["src/internal/resolvers/resolveTextColor.ts"]
   package__ankhorage_surface -.-> module_src_internal_resolvers_resolveTextColor_ts
@@ -1446,6 +1471,7 @@ graph TD
   module_src_types_layout_ts --> module_src_types_theme_ts
   module_src_types_list_ts["src/types/list.ts"]
   package__ankhorage_surface -.-> module_src_types_list_ts
+  module_src_types_list_ts --> module_src_types_icon_ts
   module_src_types_list_ts --> module_src_types_interactionPolicy_ts
   module_src_types_modal_ts["src/types/modal.ts"]
   package__ankhorage_surface -.-> module_src_types_modal_ts
