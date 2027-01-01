@@ -4,8 +4,10 @@ export type {
   BottomSheetContentMode,
   BottomSheetController,
   BottomSheetPresentOptions,
+  BottomSheetProps,
 } from './features/bottom-sheet/browser.js';
 export {
+  BottomSheet,
   BottomSheetFlatList,
   BottomSheetProvider,
   BottomSheetScrollView,

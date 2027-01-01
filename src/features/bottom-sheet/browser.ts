@@ -3,7 +3,9 @@ export type {
   BottomSheetContentMode,
   BottomSheetController,
   BottomSheetPresentOptions,
+  BottomSheetProps,
 } from '../../types/bottomSheet.js';
+export { BottomSheet } from './BottomSheet.web.js';
 export { BottomSheetFlatList } from './BottomSheetFlatList.web.js';
 export { BottomSheetProvider } from './BottomSheetProvider.web.js';
 export { BottomSheetScrollView } from './BottomSheetScrollView.web.js';
