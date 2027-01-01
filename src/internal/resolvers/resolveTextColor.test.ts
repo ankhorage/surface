@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'bun:test';
+
 import { getContrastRatio, parseHexColorOrThrow } from '@ankhorage/color-theory';
 import type { ThemeConfig } from '@ankhorage/contracts';
-import { describe, expect, it } from 'bun:test';
 
 import { createTheme } from '../../features/theme/application/use-cases/createTheme';
 
@@ -38,28 +39,6 @@ describe('resolveTextColor', () => {
     expect(resolveTextColor(theme, 'default', 'info')).toBe(theme.semantics.info.onSurfaceText);
   });
 
-  it('uses contrast-selected named foregrounds on the header surface in both modes and polarities', () => {
-    const config: ThemeConfig = {
-      id: 'violet',
-      name: 'Violet',
-      light: { primaryColor: '#6D28D9', harmony: 'analogous' },
-      dark: { primaryColor: '#6D28D9', harmony: 'analogous' },
-    };
-    for (const mode of ['light', 'dark'] as const) {
-      for (const inverted of [false, true]) {
-        const theme = createTheme(config, mode, undefined, inverted);
-        const background = parseHexColorOrThrow(theme.semantics.surface.default);
-        for (const color of ['primary', 'secondary', 'neutral'] as const) {
-          const foreground = resolveTextColor(theme, 'default', color);
-          expect(foreground).toBe(resolveSurfaceColor(theme, color).onSurfaceText);
-          expect(
-            getContrastRatio(parseHexColorOrThrow(foreground), background),
-          ).toBeGreaterThanOrEqual(4.5);
-        }
-      }
-    }
-  });
-
   it('maps inverse emphasis with a semantic color to role foreground text', () => {
     const theme = createTheme();
 
@@ -68,4 +47,26 @@ describe('resolveTextColor', () => {
     );
     expect(resolveTextColor(theme, 'inverse', 'error')).toBe(theme.semantics.error.onSolidText);
   });
+});
+
+it('uses contrast-selected named foregrounds on the header surface in both modes and polarities', () => {
+  const config: ThemeConfig = {
+    id: 'violet',
+    name: 'Violet',
+    light: { harmony: 'analogous', primaryColor: '#6D28D9' },
+    dark: { harmony: 'analogous', primaryColor: '#6D28D9' },
+  };
+  for (const mode of ['light', 'dark'] as const) {
+    for (const inverted of [false, true]) {
+      const theme = createTheme(config, mode, undefined, inverted);
+      const background = parseHexColorOrThrow(theme.semantics.surface.default);
+      for (const color of ['primary', 'secondary', 'neutral'] as const) {
+        const foreground = resolveTextColor(theme, 'default', color);
+        expect(foreground).toBe(resolveSurfaceColor(theme, color).onSurfaceText);
+        expect(
+          getContrastRatio(parseHexColorOrThrow(foreground), background),
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  }
 });
