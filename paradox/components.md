@@ -956,6 +956,29 @@ Export paths: `src/index.ts`
 | required | `boolean \| undefined` | no | `false` |  |
 | testID | `string \| undefined` | no | — |  |
 
+## FieldFrame
+
+Source: `src/features/form/text-input/adapters/inbound/FieldFrame.tsx:9:1`
+
+Renders the shared field chrome and accessory slots around a supplied control.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| children | `React.ReactNode \| undefined` | no | — |  |
+| disabled | `boolean \| undefined` | no | — |  |
+| focused | `boolean \| undefined` | no | — |  |
+| invalid | `boolean \| undefined` | no | — |  |
+| leadingAccessory | `React.ReactNode \| undefined` | no | — |  |
+| leadingAccessoryWidth | `number \| undefined` | no | — |  |
+| multiline | `boolean \| undefined` | no | — |  |
+| numberOfLines | `number \| undefined` | no | — |  |
+| readOnly | `boolean \| undefined` | no | — |  |
+| size | `ControlSize \| undefined` | no | — |  |
+| trailingAccessory | `React.ReactNode \| undefined` | no | — |  |
+| trailingAccessoryWidth | `number \| undefined` | no | — |  |
+
 ## FontProvider
 
 Source: `src/features/font/adapters/inbound/FontProvider.tsx:8:1`
@@ -2311,7 +2334,7 @@ Export paths: `src/index.ts`
 
 ## TextInput
 
-Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:17:1`
+Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:12:1`
 
 Renders a token-aware text input with controlled interaction policy.
 

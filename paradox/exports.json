@@ -7541,6 +7541,153 @@
     "structuredRows": []
   },
   {
+    "name": "FieldFrame",
+    "title": null,
+    "description": "Renders the shared field chrome and accessory slots around a supplied control.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "FieldFrameProps"
+    ],
+    "signatures": [
+      {
+        "label": "(props: FieldFrameProps) => import(\"react\").JSX.Element",
+        "parameters": [
+          {
+            "name": "props",
+            "type": "FieldFrameProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "import(\"react\").JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "FieldFrameProps",
+    "title": null,
+    "description": "Presentation contract for the shared input and selection field frame.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/field-frame.ts",
+    "sourceLocation": {
+      "filePath": "src/types/field-frame.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ControlSize"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "children",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "disabled",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "focused",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "invalid",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "leadingAccessory",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "leadingAccessoryWidth",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "multiline",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "numberOfLines",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "readOnly",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "size",
+        "kind": "property",
+        "type": "ControlSize | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "trailingAccessory",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "trailingAccessoryWidth",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "FieldProps",
     "title": null,
     "description": null,
@@ -16923,7 +17070,7 @@
     "modulePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-      "line": 17,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [

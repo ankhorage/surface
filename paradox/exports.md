@@ -1525,6 +1525,45 @@ Composes a control with its label and helper or error message.
 }: `FieldProps`
   - returns: `React.JSX.Element`
 
+## FieldFrame
+
+Kind: `function`
+Module: `src/features/form/text-input/adapters/inbound/FieldFrame.tsx`
+Source: `src/features/form/text-input/adapters/inbound/FieldFrame.tsx:9:1`
+
+Renders the shared field chrome and accessory slots around a supplied control.
+
+### Signatures
+
+- `(props: FieldFrameProps) => import("react").JSX.Element`
+  - props: `FieldFrameProps`
+  - returns: `import("react").JSX.Element`
+
+## FieldFrameProps
+
+Kind: `type`
+Module: `src/types/field-frame.ts`
+Source: `src/types/field-frame.ts:6:1`
+
+Presentation contract for the shared input and selection field frame.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| children | property | `React.ReactNode` | yes |  |
+| disabled | property | `boolean \| undefined` | no |  |
+| focused | property | `boolean \| undefined` | no |  |
+| invalid | property | `boolean \| undefined` | no |  |
+| leadingAccessory | property | `React.ReactNode` | no |  |
+| leadingAccessoryWidth | property | `number \| undefined` | no |  |
+| multiline | property | `boolean \| undefined` | no |  |
+| numberOfLines | property | `number \| undefined` | no |  |
+| readOnly | property | `boolean \| undefined` | no |  |
+| size | property | `ControlSize \| undefined` | no |  |
+| trailingAccessory | property | `React.ReactNode` | no |  |
+| trailingAccessoryWidth | property | `number \| undefined` | no |  |
+
 ## FieldProps
 
 Kind: `type`
@@ -3787,7 +3826,7 @@ Renders body text using Surface semantic typography.
 
 Kind: `function`
 Module: `src/features/form/text-input/adapters/inbound/TextInput.tsx`
-Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:17:1`
+Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:12:1`
 
 Renders a token-aware text input with controlled interaction policy.
 

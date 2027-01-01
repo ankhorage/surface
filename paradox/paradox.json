@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.4.5",
+      "value": "v17.5.0",
       "color": "cb3837"
     },
     {
@@ -1379,12 +1379,26 @@
       ]
     },
     {
-      "path": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+      "path": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
         "src/features/theme/runtime.ts",
         "src/internal/resolvers/index.ts",
+        "src/types/field-frame.ts"
+      ],
+      "exports": [
+        "FieldFrame"
+      ]
+    },
+    {
+      "path": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+        "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
+        "src/features/theme/runtime.ts",
+        "src/types/field-frame.ts",
         "src/types/text-input.ts"
       ],
       "exports": [
@@ -1396,6 +1410,8 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "FieldFrame",
+        "FieldFrameProps",
         "TextInput",
         "TextInputProps"
       ]
@@ -1414,7 +1430,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/internal/resolvers/index.ts",
-        "src/types/text-input.ts",
+        "src/types/field-frame.ts",
         "src/types/theme.ts"
       ],
       "exports": [
@@ -3183,6 +3199,8 @@
         "Divider",
         "DividerProps",
         "Field",
+        "FieldFrame",
+        "FieldFrameProps",
         "FieldProps",
         "FontIconSource",
         "FontProvider",
@@ -4133,6 +4151,8 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "FieldFrame",
+        "FieldFrameProps",
         "TextInput",
         "TextInputProps"
       ]
@@ -4348,6 +4368,16 @@
       "dependencies": [],
       "exports": [
         "ControlSize"
+      ]
+    },
+    {
+      "path": "src/types/field-frame.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/control.ts"
+      ],
+      "exports": [
+        "FieldFrameProps"
       ]
     },
     {
@@ -4966,6 +4996,8 @@
         "Divider",
         "DividerProps",
         "Field",
+        "FieldFrame",
+        "FieldFrameProps",
         "FieldProps",
         "FontIconSource",
         "FontProvider",
@@ -12654,6 +12686,153 @@
         }
       ],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "FieldFrame",
+      "title": null,
+      "description": "Renders the shared field chrome and accessory slots around a supplied control.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "FieldFrameProps"
+      ],
+      "signatures": [
+        {
+          "label": "(props: FieldFrameProps) => import(\"react\").JSX.Element",
+          "parameters": [
+            {
+              "name": "props",
+              "type": "FieldFrameProps",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "import(\"react\").JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "FieldFrameProps",
+      "title": null,
+      "description": "Presentation contract for the shared input and selection field frame.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/field-frame.ts",
+      "sourceLocation": {
+        "filePath": "src/types/field-frame.ts",
+        "line": 6,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ControlSize"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "children",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "disabled",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "focused",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "invalid",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "leadingAccessory",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "leadingAccessoryWidth",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "multiline",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "numberOfLines",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "readOnly",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "size",
+          "kind": "property",
+          "type": "ControlSize | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailingAccessory",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailingAccessoryWidth",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -22039,7 +22218,7 @@
       "modulePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 17,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -30313,6 +30492,96 @@
       ]
     },
     {
+      "name": "FieldFrame",
+      "description": "Renders the shared field chrome and accessory slots around a supplied control.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "focused",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "invalid",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "leadingAccessory",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "leadingAccessoryWidth",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "multiline",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "numberOfLines",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "size",
+          "type": "ControlSize | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailingAccessory",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailingAccessoryWidth",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
       "name": "FontProvider",
       "description": "Provide loaded-font state and the active font id to Surface theme composition.",
       "isReadme": false,
@@ -37046,7 +37315,7 @@
       "modulePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 17,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -40018,13 +40287,35 @@
       }
     },
     {
+      "name": "FieldFrame",
+      "description": "Renders the shared field chrome and accessory slots around a supplied control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderAccessory",
+      "description": "Renders a present or reserved field accessory slot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
       "name": "TextInput",
       "description": "Renders a token-aware text input with controlled interaction policy.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 17,
+        "line": 12,
         "column": 1
       }
     },
@@ -40035,18 +40326,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 69,
+        "line": 57,
         "column": 1
       }
     },
     {
-      "name": "renderAccessory",
-      "description": "Renders one TextInput accessory slot; a reserved empty slot holds space only.",
+      "name": "resolveFrameProps",
+      "description": "Selects frame presentation props without forwarding native input props.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 78,
+        "line": 66,
         "column": 1
       }
     },
@@ -40068,7 +40359,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "line": 60,
+        "line": 59,
         "column": 1
       }
     },
@@ -40079,7 +40370,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "line": 85,
+        "line": 84,
         "column": 1
       }
     },
@@ -40090,7 +40381,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "line": 98,
+        "line": 97,
         "column": 9
       }
     },
@@ -40101,7 +40392,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "line": 118,
+        "line": 117,
         "column": 1
       }
     },
@@ -43843,6 +44134,14 @@
     },
     {
       "kind": "export",
+      "name": "FieldFrame",
+      "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+      "symbolName": "FieldFrame",
+      "description": "Renders the shared field chrome and accessory slots around a supplied control.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "FontProvider",
       "sourcePath": "src/features/font/adapters/inbound/FontProvider.tsx",
       "symbolName": "FontProvider",
@@ -44947,7 +45246,17 @@
       },
       {
         "fromPath": "src/text-input.ts",
+        "toPath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+        "sourcePath": "src/text-input.ts"
+      },
+      {
+        "fromPath": "src/text-input.ts",
         "toPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "sourcePath": "src/text-input.ts"
+      },
+      {
+        "fromPath": "src/text-input.ts",
+        "toPath": "src/types/field-frame.ts",
         "sourcePath": "src/text-input.ts"
       },
       {
@@ -45234,6 +45543,11 @@
         "fromPath": "src/types/checkbox.ts",
         "toPath": "src/types/surfaceColor.ts",
         "sourcePath": "src/types/checkbox.ts"
+      },
+      {
+        "fromPath": "src/types/field-frame.ts",
+        "toPath": "src/types/control.ts",
+        "sourcePath": "src/types/field-frame.ts"
       },
       {
         "fromPath": "src/types/font.ts",
@@ -47037,7 +47351,17 @@
       },
       {
         "fromPath": "src/features/form/text-input/public.ts",
+        "toPath": "src/types/field-frame.ts",
+        "sourcePath": "src/features/form/text-input/public.ts"
+      },
+      {
+        "fromPath": "src/features/form/text-input/public.ts",
         "toPath": "src/types/text-input.ts",
+        "sourcePath": "src/features/form/text-input/public.ts"
+      },
+      {
+        "fromPath": "src/features/form/text-input/public.ts",
+        "toPath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
         "sourcePath": "src/features/form/text-input/public.ts"
       },
       {
@@ -48077,7 +48401,7 @@
       },
       {
         "fromPath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
-        "toPath": "src/types/text-input.ts",
+        "toPath": "src/types/field-frame.ts",
         "sourcePath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts"
       },
       {
@@ -49166,8 +49490,28 @@
         "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
       },
       {
-        "fromPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "fromPath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
         "toPath": "src/internal/resolvers/index.ts",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+        "toPath": "src/types/field-frame.ts",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+        "toPath": "src/features/theme/runtime.ts",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
+        "toPath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "toPath": "src/types/field-frame.ts",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
@@ -49183,6 +49527,11 @@
       {
         "fromPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
         "toPath": "src/features/form/text-input/utils/resolveTextInputPresentation.ts",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "toPath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
@@ -55530,6 +55879,30 @@
         "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
       },
       {
+        "fromSymbol": "FieldFrame",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
+        "fromSymbol": "FieldFrame",
+        "toSymbol": "resolveTextInputPresentation",
+        "callExpression": "resolveTextInputPresentation",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
+        "fromSymbol": "FieldFrame",
+        "toSymbol": "resolveFocusRingStyles",
+        "callExpression": "resolveFocusRingStyles",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
+        "fromSymbol": "FieldFrame",
+        "toSymbol": "renderAccessory",
+        "callExpression": "renderAccessory",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
         "fromSymbol": "TextInput",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -55543,14 +55916,8 @@
       },
       {
         "fromSymbol": "TextInput",
-        "toSymbol": "resolveFocusRingStyles",
-        "callExpression": "resolveFocusRingStyles",
-        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
-      },
-      {
-        "fromSymbol": "TextInput",
-        "toSymbol": "renderAccessory",
-        "callExpression": "renderAccessory",
+        "toSymbol": "resolveFrameProps",
+        "callExpression": "resolveFrameProps",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
@@ -57225,6 +57592,26 @@
         "fromSymbol": "TextInput",
         "toType": "TextInputProps",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "FieldFrame",
+        "toType": "FieldFrameProps",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
+        "fromSymbol": "FieldFrameProps",
+        "toType": "ControlSize",
+        "sourcePath": "src/types/field-frame.ts"
+      },
+      {
+        "fromSymbol": "FieldFrameProps",
+        "toType": "React",
+        "sourcePath": "src/types/field-frame.ts"
+      },
+      {
+        "fromSymbol": "FieldFrameProps",
+        "toType": "ReactNode",
+        "sourcePath": "src/types/field-frame.ts"
       },
       {
         "fromSymbol": "DensityRecipe",
@@ -58929,6 +59316,12 @@
         "sourcePath": "src/features/form/field/adapters/inbound/Field.tsx"
       },
       {
+        "fromComponent": "FieldFrame",
+        "toComponent": "View",
+        "jsxElement": "<View\n      style={[\n        presentation.containerStyle,\n        resolveFocusRingStyles(\n          theme.semantics.border.focus,\n          props.focused ?? false,\n          Platform.OS === 'web',\n        ),\n      ]}\n    >",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/FieldFrame.tsx"
+      },
+      {
         "fromComponent": "FontProvider",
         "toComponent": "FontRuntimeContext",
         "jsxElement": "<FontRuntimeContext value={value}>",
@@ -59098,14 +59491,14 @@
       },
       {
         "fromComponent": "TextInput",
-        "toComponent": "View",
-        "jsxElement": "<View\n      style={[\n        presentation.containerStyle,\n        resolveFocusRingStyles(theme.semantics.border.focus, focused, Platform.OS === 'web'),\n      ]}\n    >",
+        "toComponent": "FieldFrame",
+        "jsxElement": "<FieldFrame {...resolveFrameProps(props, focused)}>",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
         "fromComponent": "TextInput",
         "toComponent": "ReactNativeTextInput",
-        "jsxElement": "<ReactNativeTextInput\n        {...nativeProps}\n        editable={presentation.editable}\n        numberOfLines={presentation.numberOfLines}\n        placeholderTextColor={presentation.placeholderColor}\n        readOnly={readOnly}\n        style={resolveInputStyle(presentation.inputStyle, nativeProps.multiline, nativeProps.style)}\n        onBlur={(event) => {\n          setFocused(false);\n          nativeProps.onBlur?.(event);\n        }}\n        onChangeText={(nextValue) => {\n          if (interactionPolicy !== 'passive') nativeProps.onChangeText?.(nextValue);\n        }}\n        onFocus={(event) => {\n          setFocused(true);\n          nativeProps.onFocus?.(event);\n        }}\n      />",
+        "jsxElement": "<ReactNativeTextInput\n        {...nativeProps}\n        editable={interactionPolicy !== 'passive' && !props.disabled && !readOnly}\n        numberOfLines={presentation.numberOfLines}\n        placeholderTextColor={presentation.placeholderColor}\n        readOnly={readOnly}\n        style={resolveInputStyle(presentation.inputStyle, nativeProps.multiline, nativeProps.style)}\n        onBlur={(event) => {\n          setFocused(false);\n          nativeProps.onBlur?.(event);\n        }}\n        onChangeText={(nextValue) => {\n          if (interactionPolicy !== 'passive') nativeProps.onChangeText?.(nextValue);\n        }}\n        onFocus={(event) => {\n          setFocused(true);\n          nativeProps.onFocus?.(event);\n        }}\n      />",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {

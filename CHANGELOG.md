@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.5.0
+
+### Minor Changes
+
+- ad07027: Expose the existing TextInput field frame as FieldFrame for selection triggers, sharing geometry, interaction states, and accessory slots.
+
 ## 17.4.5
 
 ### Patch Changes

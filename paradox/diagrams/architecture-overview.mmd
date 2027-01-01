@@ -422,11 +422,18 @@ graph TD
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_types_switch_ts
   module_src_features_form_switch_public_ts["src/features/form/switch/public.ts"]
   package__ankhorage_surface -.-> module_src_features_form_switch_public_ts
+  module_src_features_form_text_input_adapters_inbound_FieldFrame_tsx["src/features/form/text-input/adapters/inbound/FieldFrame.tsx"]
+  package__ankhorage_surface -.-> module_src_features_form_text_input_adapters_inbound_FieldFrame_tsx
+  module_src_features_form_text_input_adapters_inbound_FieldFrame_tsx --> module_src_features_form_text_input_utils_resolveTextInputPresentation_ts
+  module_src_features_form_text_input_adapters_inbound_FieldFrame_tsx --> module_src_features_theme_runtime_ts
+  module_src_features_form_text_input_adapters_inbound_FieldFrame_tsx --> module_src_internal_resolvers_index_ts
+  module_src_features_form_text_input_adapters_inbound_FieldFrame_tsx --> module_src_types_field_frame_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx["src/features/form/text-input/adapters/inbound/TextInput.tsx"]
   package__ankhorage_surface -.-> module_src_features_form_text_input_adapters_inbound_TextInput_tsx
+  module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_form_text_input_adapters_inbound_FieldFrame_tsx
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_form_text_input_utils_resolveTextInputPresentation_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_theme_runtime_ts
-  module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_internal_resolvers_index_ts
+  module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_types_field_frame_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_types_text_input_ts
   module_src_features_form_text_input_public_ts["src/features/form/text-input/public.ts"]
   package__ankhorage_surface -.-> module_src_features_form_text_input_public_ts
@@ -437,7 +444,7 @@ graph TD
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts["src/features/form/text-input/utils/resolveTextInputPresentation.ts"]
   package__ankhorage_surface -.-> module_src_features_form_text_input_utils_resolveTextInputPresentation_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_internal_resolvers_index_ts
-  module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_types_text_input_ts
+  module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_types_field_frame_ts
   module_src_features_form_text_input_utils_resolveTextInputPresentation_ts --> module_src_types_theme_ts
   module_src_features_geometry_public_test_ts["src/features/geometry/public.test.ts"]
   package__ankhorage_surface -.-> module_src_features_geometry_public_test_ts
@@ -1388,6 +1395,9 @@ graph TD
   module_src_types_checkbox_ts --> module_src_types_surfaceColor_ts
   module_src_types_control_ts["src/types/control.ts"]
   package__ankhorage_surface -.-> module_src_types_control_ts
+  module_src_types_field_frame_ts["src/types/field-frame.ts"]
+  package__ankhorage_surface -.-> module_src_types_field_frame_ts
+  module_src_types_field_frame_ts --> module_src_types_control_ts
   module_src_types_field_ts["src/types/field.ts"]
   package__ankhorage_surface -.-> module_src_types_field_ts
   module_src_types_font_ts["src/types/font.ts"]
