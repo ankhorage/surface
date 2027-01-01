@@ -21,12 +21,12 @@ test('embedded rows use one ordered list without creating a scrolling viewport',
   const markup = renderToStaticMarkup(
     <ThemeProvider>
       <List
+        showSeparators
         footer={<Text>Footer</Text>}
         header={<Text>Header</Text>}
         items={items}
         keyExtractor={(item) => item.id}
         renderItem={(item) => <ListItem title={item.title} />}
-        showSeparators
         scrollEnabled={false}
         testID="embedded"
       />
