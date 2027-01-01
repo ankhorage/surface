@@ -26,6 +26,7 @@ export function Image({
   style,
   testID,
   onError,
+  onLoad,
 }: ImageProps) {
   const { theme } = useTheme();
   const primaryKey = React.useMemo(() => getSourceKey(source), [source]);
@@ -50,6 +51,7 @@ export function Image({
         onError?.(event);
         if (!showFallback && normalizedFallback) setFailedPrimaryKey(primaryKey);
       }}
+      onLoad={onLoad}
     />
   );
 }

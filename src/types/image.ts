@@ -19,6 +19,7 @@ export interface ImageProps {
   fit?: ImageFit;
   height?: number | string;
   onError?: ReactNativeImageProps['onError'];
+  onLoad?: ReactNativeImageProps['onLoad'];
   radius?: keyof SurfaceTheme['radii'] | number;
   resizeMode?: ImageResizeMode;
   source?: null | SurfaceImageSource;
