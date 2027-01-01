@@ -68,6 +68,8 @@ export type { SwitchProps } from './features/form/switch/public.js';
 export { Switch } from './features/form/switch/public.js';
 export type { TextInputProps } from './features/form/text-input/public.js';
 export { TextInput } from './features/form/text-input/public.js';
+export { FieldFrame } from './features/form/text-input/public.js';
+export type { FieldFrameProps } from './features/form/text-input/public.js';
 export type {
   ControlContent,
   ControlSize,
@@ -183,6 +185,7 @@ export type { TooltipProps } from './features/tooltip/public.js';
 export { Tooltip } from './features/tooltip/public.js';
 export type { HeadingLevel, HeadingProps, TextProps } from './features/typography/public.js';
 export { Heading, Text } from './features/typography/public.js';
+
 export type { InteractionPolicy, InteractionPolicyProps } from './types/interactionPolicy.js';
 export type {
   SurfaceColor,

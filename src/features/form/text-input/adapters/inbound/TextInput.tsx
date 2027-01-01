@@ -1,17 +1,12 @@
 import React from 'react';
-import {
-  Platform,
-  TextInput as ReactNativeTextInput,
-  type StyleProp,
-  type TextStyle,
-  View,
-  type ViewStyle,
-} from 'react-native';
+import { TextInput as ReactNativeTextInput, type StyleProp, type TextStyle } from 'react-native';
 
-import { resolveFocusRingStyles } from '../../../../../internal/resolvers/index.js';
+import type { FieldFrameProps } from '../../../../../types/field-frame.js';
 import type { TextInputProps } from '../../../../../types/text-input.js';
 import { useTheme } from '../../../../theme/runtime.js';
 import { resolveTextInputPresentation } from '../../utils/resolveTextInputPresentation.js';
+
+import { FieldFrame } from './FieldFrame.js';
 
 /*** Renders a token-aware text input with controlled interaction policy. */
 export function TextInput(props: TextInputProps) {
@@ -21,27 +16,21 @@ export function TextInput(props: TextInputProps) {
     disabled: _disabled,
     interactionPolicy = 'enabled',
     invalid: _invalid,
-    leadingAccessory,
+    leadingAccessory: _leadingAccessory,
     leadingAccessoryWidth: _leadingAccessoryWidth,
     readOnly = false,
     size: _size,
-    trailingAccessory,
+    trailingAccessory: _trailingAccessory,
     trailingAccessoryWidth: _trailingAccessoryWidth,
     ...nativeProps
   } = props;
   const presentation = resolveTextInputPresentation(theme, props, focused);
 
   return (
-    <View
-      style={[
-        presentation.containerStyle,
-        resolveFocusRingStyles(theme.semantics.border.focus, focused, Platform.OS === 'web'),
-      ]}
-    >
-      {renderAccessory(leadingAccessory, presentation.leadingAccessoryStyle)}
+    <FieldFrame {...resolveFrameProps(props, focused)}>
       <ReactNativeTextInput
         {...nativeProps}
-        editable={presentation.editable}
+        editable={interactionPolicy !== 'passive' && !props.disabled && !readOnly}
         numberOfLines={presentation.numberOfLines}
         placeholderTextColor={presentation.placeholderColor}
         readOnly={readOnly}
@@ -58,8 +47,7 @@ export function TextInput(props: TextInputProps) {
           nativeProps.onFocus?.(event);
         }}
       />
-      {renderAccessory(trailingAccessory, presentation.trailingAccessoryStyle)}
-    </View>
+    </FieldFrame>
   );
 }
 
@@ -74,7 +62,22 @@ function resolveInputStyle(
   return [presentationStyle, multiline ? multilineInputStyle : undefined, style];
 }
 
-/*** Renders one TextInput accessory slot; a reserved empty slot holds space only. */
-function renderAccessory(accessory: React.ReactNode, style: null | ViewStyle) {
-  return style ? <View style={style}>{accessory}</View> : null;
+/*** Selects frame presentation props without forwarding native input props. */
+function resolveFrameProps(
+  props: TextInputProps,
+  focused: boolean,
+): Omit<FieldFrameProps, 'children'> {
+  return {
+    disabled: props.disabled,
+    focused,
+    invalid: props.invalid,
+    leadingAccessory: props.leadingAccessory,
+    leadingAccessoryWidth: props.leadingAccessoryWidth,
+    multiline: props.multiline,
+    numberOfLines: props.numberOfLines,
+    readOnly: props.readOnly,
+    size: props.size,
+    trailingAccessory: props.trailingAccessory,
+    trailingAccessoryWidth: props.trailingAccessoryWidth,
+  };
 }

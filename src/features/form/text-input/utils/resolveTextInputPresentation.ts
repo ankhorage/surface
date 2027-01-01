@@ -7,13 +7,13 @@ import {
   resolveInputColors,
   resolveTextStyles,
 } from '../../../../internal/resolvers/index.js';
-import type { TextInputProps } from '../../../../types/text-input.js';
+import type { FieldFrameProps } from '../../../../types/field-frame.js';
 import type { SurfaceTheme } from '../../../../types/theme.js';
 
 /*** Resolves layout, colors, and editability for one TextInput state. */
 export function resolveTextInputPresentation(
   theme: SurfaceTheme,
-  props: TextInputProps,
+  props: Omit<FieldFrameProps, 'children'>,
   focused: boolean,
 ): TextInputPresentation {
   const controlSize = resolveControlSize(theme, props.size ?? 'm', 'input');
@@ -42,7 +42,6 @@ export function resolveTextInputPresentation(
       heights.input,
     ),
     containerStyle: resolveContainerStyle(controlSize, colors, heights.container, props.multiline),
-    editable: props.interactionPolicy === 'passive' ? false : !disabled && !readOnly,
     inputStyle: {
       color: colors.contentColor,
       flex: 1,
@@ -84,7 +83,7 @@ function resolveContainerStyle(
  */
 function resolveAccessoryStyles(
   gap: number,
-  props: TextInputProps,
+  props: Omit<FieldFrameProps, 'children'>,
   paddingVertical: number,
   inputHeight: number,
 ) {
@@ -134,7 +133,6 @@ function resolveTextInputHeights(
 
 interface TextInputPresentation {
   containerStyle: ViewStyle;
-  editable: boolean;
   inputStyle: TextStyle;
   leadingAccessoryStyle: null | ViewStyle;
   numberOfLines: number | undefined;
