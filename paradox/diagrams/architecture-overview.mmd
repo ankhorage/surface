@@ -315,6 +315,26 @@ graph TD
   module_src_features_button_adapters_inbound_IconButton_web_tsx --> module_src_features_button_adapters_inbound_ButtonPresentation_tsx
   module_src_features_button_adapters_inbound_IconButton_web_tsx --> module_src_features_icon_adapters_inbound_Icon_web_tsx
   module_src_features_button_adapters_inbound_IconButton_web_tsx --> module_src_types_button_ts
+  module_src_features_button_adapters_inbound_MenuButton_tsx["src/features/button/adapters/inbound/MenuButton.tsx"]
+  package__ankhorage_surface -.-> module_src_features_button_adapters_inbound_MenuButton_tsx
+  module_src_features_button_adapters_inbound_MenuButton_tsx --> module_src_features_button_adapters_inbound_Button_tsx
+  module_src_features_button_adapters_inbound_MenuButton_tsx --> module_src_features_popover_menu_public_ts
+  module_src_features_button_adapters_inbound_MenuButton_tsx --> module_src_types_button_ts
+  module_src_features_button_adapters_inbound_MenuSplitButton_test_tsx["src/features/button/adapters/inbound/MenuSplitButton.test.tsx"]
+  package__ankhorage_surface -.-> module_src_features_button_adapters_inbound_MenuSplitButton_test_tsx
+  module_src_features_button_adapters_inbound_MenuSplitButton_test_tsx --> module_src_menu_button_ts
+  module_src_features_button_adapters_inbound_MenuSplitButton_test_tsx --> module_src_split_button_ts
+  module_src_features_button_adapters_inbound_MenuSplitButton_test_tsx --> module_src_types_button_ts
+  module_src_features_button_adapters_inbound_MenuSplitButton_test_tsx --> module_src_types_layout_ts
+  module_src_features_button_adapters_inbound_MenuSplitButton_test_tsx --> module_src_types_popoverMenu_ts
+  module_src_features_button_adapters_inbound_SplitButton_tsx["src/features/button/adapters/inbound/SplitButton.tsx"]
+  package__ankhorage_surface -.-> module_src_features_button_adapters_inbound_SplitButton_tsx
+  module_src_features_button_adapters_inbound_SplitButton_tsx --> module_src_features_button_adapters_inbound_ButtonPresentation_tsx
+  module_src_features_button_adapters_inbound_SplitButton_tsx --> module_src_features_icon_public_ts
+  module_src_features_button_adapters_inbound_SplitButton_tsx --> module_src_features_layout_public_ts
+  module_src_features_button_adapters_inbound_SplitButton_tsx --> module_src_features_popover_menu_public_ts
+  module_src_features_button_adapters_inbound_SplitButton_tsx --> module_src_types_button_ts
+  module_src_features_button_adapters_inbound_SplitButton_tsx --> module_src_types_popover_ts
   module_src_features_button_public_ts["src/features/button/public.ts"]
   package__ankhorage_surface -.-> module_src_features_button_public_ts
   module_src_features_card_adapters_inbound_Card_tsx["src/features/card/adapters/inbound/Card.tsx"]
@@ -1318,6 +1338,8 @@ graph TD
   package__ankhorage_surface -.-> module_src_list_item_ts
   module_src_list_ts["src/list.ts"]
   package__ankhorage_surface -.-> module_src_list_ts
+  module_src_menu_button_ts["src/menu-button.ts"]
+  package__ankhorage_surface -.-> module_src_menu_button_ts
   module_src_metadata_repository_json["src/metadata/repository.json"]
   package__ankhorage_surface -.-> module_src_metadata_repository_json
   module_src_metadata_repository_test_ts["src/metadata/repository.test.ts"]
@@ -1354,6 +1376,8 @@ graph TD
   package__ankhorage_surface -.-> module_src_selection_decoration_ts
   module_src_show_ts["src/show.ts"]
   package__ankhorage_surface -.-> module_src_show_ts
+  module_src_split_button_ts["src/split-button.ts"]
+  package__ankhorage_surface -.-> module_src_split_button_ts
   module_src_structureOwnership_test_ts["src/structureOwnership.test.ts"]
   package__ankhorage_surface -.-> module_src_structureOwnership_test_ts
   module_src_surface_ts["src/surface.ts"]
@@ -1418,6 +1442,7 @@ graph TD
   module_src_types_button_ts --> module_src_types_buttonVariant_ts
   module_src_types_button_ts --> module_src_types_control_ts
   module_src_types_button_ts --> module_src_types_icon_ts
+  module_src_types_button_ts --> module_src_types_popoverMenu_ts
   module_src_types_button_ts --> module_src_types_pressable_ts
   module_src_types_button_ts --> module_src_types_surfaceColor_ts
   module_src_types_button_ts --> module_src_types_typography_ts

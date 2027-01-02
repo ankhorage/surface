@@ -5653,7 +5653,7 @@
     "modulePath": "src/types/button.ts",
     "sourceLocation": {
       "filePath": "src/types/button.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -5675,7 +5675,7 @@
     "modulePath": "src/types/button.ts",
     "sourceLocation": {
       "filePath": "src/types/button.ts",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -5697,7 +5697,7 @@
     "modulePath": "src/types/button.ts",
     "sourceLocation": {
       "filePath": "src/types/button.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -5719,7 +5719,7 @@
     "modulePath": "src/types/button.ts",
     "sourceLocation": {
       "filePath": "src/types/button.ts",
-      "line": 40,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -6268,6 +6268,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "accessibilityHasPopup",
+        "kind": "property",
+        "type": "\"menu\" | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "accessibilityLabel",
         "kind": "property",
@@ -8962,7 +8969,7 @@
     "modulePath": "src/types/button.ts",
     "sourceLocation": {
       "filePath": "src/types/button.ts",
-      "line": 42,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -8980,6 +8987,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "accessibilityHasPopup",
+        "kind": "property",
+        "type": "\"menu\" | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "accessibilityLabel",
         "kind": "property",
@@ -10111,6 +10125,66 @@
     "structuredRows": []
   },
   {
+    "name": "MenuButton",
+    "title": null,
+    "description": "Opens a related action menu through a single canonical Button.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/button/adapters/inbound/MenuButton.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/button/adapters/inbound/MenuButton.tsx",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MenuButtonProps"
+    ],
+    "signatures": [
+      {
+        "label": "({\n  actions,\n  closeOnSelect,\n  dismiss,\n  interactionPolicy,\n  ...props\n}: MenuButtonProps) => React.JSX.Element",
+        "parameters": [
+          {
+            "name": "{\n  actions,\n  closeOnSelect,\n  dismiss,\n  interactionPolicy,\n  ...props\n}",
+            "type": "MenuButtonProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "React.JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "MenuButtonProps",
+    "title": null,
+    "description": "Button whose sole action is to open a menu.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/button.ts",
+    "sourceLocation": {
+      "filePath": "src/types/button.ts",
+      "line": 61,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "Modal",
     "title": null,
     "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
@@ -10725,10 +10799,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}: PressableProps) => React.JSX.Element",
+        "label": "({\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityHasPopup,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}: PressableProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}",
+            "name": "{\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityHasPopup,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}",
             "type": "PressableProps",
             "required": true,
             "description": null
@@ -10789,6 +10863,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "accessibilityHasPopup",
+        "kind": "property",
+        "type": "\"menu\" | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "accessibilityLabel",
         "kind": "property",
@@ -11285,6 +11366,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "accessibilityHasPopup",
+        "kind": "property",
+        "type": "\"menu\" | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "accessibilityLabel",
         "kind": "property",
@@ -14245,6 +14333,66 @@
     "structuredRows": []
   },
   {
+    "name": "SplitButton",
+    "title": null,
+    "description": "Combines a direct primary action with a distinct trigger for related menu actions.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/button/adapters/inbound/SplitButton.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/button/adapters/inbound/SplitButton.tsx",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SplitButtonProps"
+    ],
+    "signatures": [
+      {
+        "label": "({ actions, closeOnSelect, dismiss, ...props }: SplitButtonProps) => React.JSX.Element",
+        "parameters": [
+          {
+            "name": "{ actions, closeOnSelect, dismiss, ...props }",
+            "type": "SplitButtonProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "React.JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SplitButtonProps",
+    "title": null,
+    "description": "Button with separate primary action and related menu trigger.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/button.ts",
+    "sourceLocation": {
+      "filePath": "src/types/button.ts",
+      "line": 68,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "SUPPORTED_ICON_PROVIDERS",
     "title": null,
     "description": null,
@@ -15483,6 +15631,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "accessibilityHasPopup",
+        "kind": "property",
+        "type": "\"menu\" | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "accessibilityLabel",
         "kind": "property",

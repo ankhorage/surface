@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.7.0",
+      "value": "v17.8.0",
       "color": "cb3837"
     },
     {
@@ -1104,6 +1104,45 @@
       ]
     },
     {
+      "path": "src/features/button/adapters/inbound/MenuButton.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/adapters/inbound/Button.tsx",
+        "src/features/popover-menu/public.ts",
+        "src/types/button.ts"
+      ],
+      "exports": [
+        "MenuButton"
+      ]
+    },
+    {
+      "path": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/menu-button.ts",
+        "src/split-button.ts",
+        "src/types/button.ts",
+        "src/types/layout.ts",
+        "src/types/popoverMenu.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/button/adapters/inbound/SplitButton.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "src/features/icon/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/popover-menu/public.ts",
+        "src/types/button.ts",
+        "src/types/popover.ts"
+      ],
+      "exports": [
+        "SplitButton"
+      ]
+    },
+    {
       "path": "src/features/button/public.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1114,7 +1153,11 @@
         "ButtonOrientation",
         "ButtonProps",
         "IconButton",
-        "IconButtonProps"
+        "IconButtonProps",
+        "MenuButton",
+        "MenuButtonProps",
+        "SplitButton",
+        "SplitButtonProps"
       ]
     },
     {
@@ -3319,6 +3362,8 @@
         "ListItemProps",
         "ListProps",
         "ListSection",
+        "MenuButton",
+        "MenuButtonProps",
         "Modal",
         "ModalProps",
         "NeutralSemantics",
@@ -3356,6 +3401,8 @@
         "SelectionSemantics",
         "Show",
         "ShowProps",
+        "SplitButton",
+        "SplitButtonProps",
         "SUPPORTED_ICON_PROVIDERS",
         "Surface",
         "SURFACE_COLORS",
@@ -4029,6 +4076,15 @@
       ]
     },
     {
+      "path": "src/menu-button.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "MenuButton",
+        "MenuButtonProps"
+      ]
+    },
+    {
       "path": "src/metadata/repository.json",
       "isEntrypoint": false,
       "dependencies": [],
@@ -4179,6 +4235,15 @@
       "exports": [
         "Show",
         "ShowProps"
+      ]
+    },
+    {
+      "path": "src/split-button.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "SplitButton",
+        "SplitButtonProps"
       ]
     },
     {
@@ -4416,6 +4481,7 @@
         "src/types/buttonVariant.ts",
         "src/types/control.ts",
         "src/types/icon.ts",
+        "src/types/popoverMenu.ts",
         "src/types/pressable.ts",
         "src/types/surfaceColor.ts",
         "src/types/typography.ts"
@@ -4426,7 +4492,9 @@
         "ButtonLabelWeight",
         "ButtonOrientation",
         "ButtonProps",
-        "IconButtonProps"
+        "IconButtonProps",
+        "MenuButtonProps",
+        "SplitButtonProps"
       ]
     },
     {
@@ -5147,6 +5215,8 @@
         "ListItemProps",
         "ListProps",
         "ListSection",
+        "MenuButton",
+        "MenuButtonProps",
         "Modal",
         "ModalProps",
         "NeutralSemantics",
@@ -5184,6 +5254,8 @@
         "SelectionSemantics",
         "Show",
         "ShowProps",
+        "SplitButton",
+        "SplitButtonProps",
         "SUPPORTED_ICON_PROVIDERS",
         "Surface",
         "SURFACE_COLORS",
@@ -10911,7 +10983,7 @@
       "modulePath": "src/types/button.ts",
       "sourceLocation": {
         "filePath": "src/types/button.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -10933,7 +11005,7 @@
       "modulePath": "src/types/button.ts",
       "sourceLocation": {
         "filePath": "src/types/button.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -10955,7 +11027,7 @@
       "modulePath": "src/types/button.ts",
       "sourceLocation": {
         "filePath": "src/types/button.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -10977,7 +11049,7 @@
       "modulePath": "src/types/button.ts",
       "sourceLocation": {
         "filePath": "src/types/button.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -11526,6 +11598,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "accessibilityHasPopup",
+          "kind": "property",
+          "type": "\"menu\" | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "accessibilityLabel",
           "kind": "property",
@@ -14220,7 +14299,7 @@
       "modulePath": "src/types/button.ts",
       "sourceLocation": {
         "filePath": "src/types/button.ts",
-        "line": 42,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -14238,6 +14317,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "accessibilityHasPopup",
+          "kind": "property",
+          "type": "\"menu\" | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "accessibilityLabel",
           "kind": "property",
@@ -15369,6 +15455,66 @@
       "structuredRows": []
     },
     {
+      "name": "MenuButton",
+      "title": null,
+      "description": "Opens a related action menu through a single canonical Button.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/button/adapters/inbound/MenuButton.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/MenuButton.tsx",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MenuButtonProps"
+      ],
+      "signatures": [
+        {
+          "label": "({\n  actions,\n  closeOnSelect,\n  dismiss,\n  interactionPolicy,\n  ...props\n}: MenuButtonProps) => React.JSX.Element",
+          "parameters": [
+            {
+              "name": "{\n  actions,\n  closeOnSelect,\n  dismiss,\n  interactionPolicy,\n  ...props\n}",
+              "type": "MenuButtonProps",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "React.JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "MenuButtonProps",
+      "title": null,
+      "description": "Button whose sole action is to open a menu.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/button.ts",
+      "sourceLocation": {
+        "filePath": "src/types/button.ts",
+        "line": 61,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "Modal",
       "title": null,
       "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
@@ -15983,10 +16129,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}: PressableProps) => React.JSX.Element",
+          "label": "({\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityHasPopup,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}: PressableProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}",
+              "name": "{\n  children,\n  disabled = false,\n  feedback: configuredFeedback = 'auto',\n  interactionPolicy = 'enabled',\n  onPress,\n  onLongPress,\n  accessibilityHasPopup,\n  accessibilityLabel,\n  accessibilityRole = 'button',\n  accessibilityState,\n  style,\n  testID,\n  ...props\n}",
               "type": "PressableProps",
               "required": true,
               "description": null
@@ -16047,6 +16193,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "accessibilityHasPopup",
+          "kind": "property",
+          "type": "\"menu\" | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "accessibilityLabel",
           "kind": "property",
@@ -16543,6 +16696,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "accessibilityHasPopup",
+          "kind": "property",
+          "type": "\"menu\" | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "accessibilityLabel",
           "kind": "property",
@@ -19503,6 +19663,66 @@
       "structuredRows": []
     },
     {
+      "name": "SplitButton",
+      "title": null,
+      "description": "Combines a direct primary action with a distinct trigger for related menu actions.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/button/adapters/inbound/SplitButton.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SplitButtonProps"
+      ],
+      "signatures": [
+        {
+          "label": "({ actions, closeOnSelect, dismiss, ...props }: SplitButtonProps) => React.JSX.Element",
+          "parameters": [
+            {
+              "name": "{ actions, closeOnSelect, dismiss, ...props }",
+              "type": "SplitButtonProps",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "React.JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SplitButtonProps",
+      "title": null,
+      "description": "Button with separate primary action and related menu trigger.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/button.ts",
+      "sourceLocation": {
+        "filePath": "src/types/button.ts",
+        "line": 68,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "SUPPORTED_ICON_PROVIDERS",
       "title": null,
       "description": null,
@@ -20741,6 +20961,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "accessibilityHasPopup",
+          "kind": "property",
+          "type": "\"menu\" | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "accessibilityLabel",
           "kind": "property",
@@ -28907,6 +29134,12 @@
       ],
       "props": [
         {
+          "name": "accessibilityHasPopup",
+          "type": "'menu' | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "accessibilityLabel",
           "type": "string | undefined",
           "required": false,
@@ -29706,6 +29939,12 @@
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "accessibilityHasPopup",
+          "type": "'menu' | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "accessibilityLabel",
           "type": "string | undefined",
@@ -31247,6 +31486,12 @@
       ],
       "props": [
         {
+          "name": "accessibilityHasPopup",
+          "type": "'menu' | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "accessibilityLabel",
           "type": "string",
           "required": true,
@@ -32714,6 +32959,462 @@
       ]
     },
     {
+      "name": "MenuButton",
+      "description": "Opens a related action menu through a single canonical Button.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/button/adapters/inbound/MenuButton.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/MenuButton.tsx",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "accessibilityHasPopup",
+          "type": "'menu' | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLabelledBy",
+          "type": "ReactNativeViewProps['accessibilityLabelledBy'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "AccessibilityRole | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityState",
+          "type": "AccessibilityState | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessible",
+          "type": "ReactNativeViewProps['accessible'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "actions",
+          "type": "readonly PopoverMenuAction[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "align",
+          "type": "Responsive<'baseline' | 'center' | 'flex-end' | 'flex-start' | 'stretch'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "alignSelf",
+          "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bg",
+          "type": "ColorValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "borderColor",
+          "type": "ColorValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "borderWidth",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bottom",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "color",
+          "type": "SurfaceColorValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "columnGap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "direction",
+          "type": "Responsive<'column' | 'row'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "dismiss",
+          "type": "() => void | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flex",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexBasis",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexGrow",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexShrink",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "gap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "height",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "justify",
+          "type": "Responsive<\n    'center' | 'flex-end' | 'flex-start' | 'space-around' | 'space-between' | 'space-evenly'\n  > | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "labelWeight",
+          "type": "ButtonLabelWeight | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ButtonIconSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "left",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "m",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxWidth",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mb",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "minHeight",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "minWidth",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "ml",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mr",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mt",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mx",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "my",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nativeID",
+          "type": "ReactNativeViewProps['nativeID'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLongPress",
+          "type": "((event: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPress",
+          "type": "((event: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "opacity",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "orientation",
+          "type": "ButtonOrientation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "overflow",
+          "type": "Responsive<ViewStyle['overflow']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "p",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pb",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pl",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "position",
+          "type": "Responsive<ViewStyle['position']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pr",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pt",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "px",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "py",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "radius",
+          "type": "Responsive<RadiusValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "right",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rowGap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "safeArea",
+          "type": "readonly SafeAreaEdge[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "size",
+          "type": "ControlSize | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "top",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailingIcon",
+          "type": "ButtonIconSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "variant",
+          "type": "ButtonVariant | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "width",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "wrap",
+          "type": "Responsive<'nowrap' | 'wrap'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "zIndex",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
       "name": "Modal",
       "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
       "isReadme": false,
@@ -33662,6 +34363,12 @@
       ],
       "props": [
         {
+          "name": "accessibilityHasPopup",
+          "type": "'menu' | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "accessibilityLabel",
           "type": "string | undefined",
           "required": false,
@@ -34048,6 +34755,12 @@
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "accessibilityHasPopup",
+          "type": "'menu' | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "accessibilityLabel",
           "type": "string | undefined",
@@ -35929,6 +36642,468 @@
       ]
     },
     {
+      "name": "SplitButton",
+      "description": "Combines a direct primary action with a distinct trigger for related menu actions.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/button/adapters/inbound/SplitButton.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "accessibilityHasPopup",
+          "type": "'menu' | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLabelledBy",
+          "type": "ReactNativeViewProps['accessibilityLabelledBy'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "AccessibilityRole | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityState",
+          "type": "AccessibilityState | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessible",
+          "type": "ReactNativeViewProps['accessible'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "actions",
+          "type": "readonly PopoverMenuAction[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "align",
+          "type": "Responsive<'baseline' | 'center' | 'flex-end' | 'flex-start' | 'stretch'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "alignSelf",
+          "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bg",
+          "type": "ColorValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "borderColor",
+          "type": "ColorValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "borderWidth",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bottom",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "color",
+          "type": "SurfaceColorValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "columnGap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "direction",
+          "type": "Responsive<'column' | 'row'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "dismiss",
+          "type": "() => void | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flex",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexBasis",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexGrow",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexShrink",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "gap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "height",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "justify",
+          "type": "Responsive<\n    'center' | 'flex-end' | 'flex-start' | 'space-around' | 'space-between' | 'space-evenly'\n  > | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "labelWeight",
+          "type": "ButtonLabelWeight | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ButtonIconSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "left",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "m",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxWidth",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mb",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "menuAccessibilityLabel",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minHeight",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "minWidth",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "ml",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mr",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mt",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mx",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "my",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nativeID",
+          "type": "ReactNativeViewProps['nativeID'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLongPress",
+          "type": "((event: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPress",
+          "type": "((event: GestureResponderEvent) => void) | undefined",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "opacity",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "orientation",
+          "type": "ButtonOrientation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "overflow",
+          "type": "Responsive<ViewStyle['overflow']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "p",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pb",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pl",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "position",
+          "type": "Responsive<ViewStyle['position']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pr",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pt",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "px",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "py",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "radius",
+          "type": "Responsive<RadiusValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "right",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rowGap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "safeArea",
+          "type": "readonly SafeAreaEdge[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "size",
+          "type": "ControlSize | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "top",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailingIcon",
+          "type": "ButtonIconSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "variant",
+          "type": "ButtonVariant | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "width",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "wrap",
+          "type": "Responsive<'nowrap' | 'wrap'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "zIndex",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
       "name": "Surface",
       "description": "Renders a themed content surface with semantic elevation and border variants.",
       "isReadme": false,
@@ -36300,6 +37475,12 @@
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "accessibilityHasPopup",
+          "type": "'menu' | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "accessibilityLabel",
           "type": "string | undefined",
@@ -39972,7 +41153,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 43,
+        "line": 45,
         "column": 1
       }
     },
@@ -39983,7 +41164,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 61,
+        "line": 63,
         "column": 1
       }
     },
@@ -39994,7 +41175,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 71,
+        "line": 73,
         "column": 9
       }
     },
@@ -40005,7 +41186,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 120,
+        "line": 122,
         "column": 1
       }
     },
@@ -40016,7 +41197,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 129,
+        "line": 131,
         "column": 1
       }
     },
@@ -40027,7 +41208,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 134,
+        "line": 136,
         "column": 1
       }
     },
@@ -40038,7 +41219,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 145,
+        "line": 147,
         "column": 1
       }
     },
@@ -40049,7 +41230,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 153,
+        "line": 166,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSegmentStyle",
+      "description": "Joins two independent segments with one border at their shared edge.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "line": 189,
         "column": 1
       }
     },
@@ -40060,7 +41252,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
-        "line": 174,
+        "line": 211,
         "column": 1
       }
     },
@@ -40083,6 +41275,61 @@
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/IconButton.web.tsx",
         "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "MenuButton",
+      "description": "Opens a related action menu through a single canonical Button.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/MenuButton.tsx",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "render",
+      "description": "Renders a public control through React Native Web.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "menuTrigger",
+      "description": "Extracts the menu trigger supplied to the canonical PopoverMenu boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "SplitButton",
+      "description": "Combines a direct primary action with a distinct trigger for related menu actions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderSplitTrigger",
+      "description": "Renders the joined action targets and keeps primary activation separate from menu activation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "line": 27,
         "column": 1
       }
     },
@@ -42139,7 +43386,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 71,
+        "line": 72,
         "column": 1
       }
     },
@@ -42150,7 +43397,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 103,
+        "line": 107,
         "column": 1
       }
     },
@@ -42161,7 +43408,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 118,
+        "line": 122,
         "column": 1
       }
     },
@@ -42172,7 +43419,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 129,
+        "line": 133,
         "column": 1
       }
     },
@@ -42183,7 +43430,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 136,
+        "line": 140,
         "column": 9
       }
     },
@@ -42194,7 +43441,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 145,
+        "line": 149,
         "column": 1
       }
     },
@@ -42205,7 +43452,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 158,
+        "line": 162,
         "column": 1
       }
     },
@@ -42216,7 +43463,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 168,
+        "line": 172,
         "column": 1
       }
     },
@@ -42227,7 +43474,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pressable/adapters/inbound/Pressable.tsx",
-        "line": 198,
+        "line": 202,
         "column": 1
       }
     },
@@ -43860,13 +45107,24 @@
       }
     },
     {
+      "name": "resolveSolidButtonColors",
+      "description": "Resolves a filled control and its contrasting role border for the interaction state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/internal/resolvers/resolveInteractiveColors.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveTransparentContentColor",
       "description": "Pair hovered and pressed transparent controls with their own soft fill.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveInteractiveColors.ts",
-        "line": 93,
+        "line": 101,
         "column": 1
       }
     },
@@ -43877,7 +45135,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/internal/resolvers/resolveInteractiveColors.ts",
-        "line": 102,
+        "line": 110,
         "column": 1
       }
     },
@@ -44602,6 +45860,14 @@
     },
     {
       "kind": "export",
+      "name": "MenuButton",
+      "sourcePath": "src/features/button/adapters/inbound/MenuButton.tsx",
+      "symbolName": "MenuButton",
+      "description": "Opens a related action menu through a single canonical Button.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "Modal",
       "sourcePath": "src/features/modal/adapters/inbound/Modal.tsx",
       "symbolName": "Modal",
@@ -44726,6 +45992,14 @@
       "sourcePath": "src/core/responsive/Show.tsx",
       "symbolName": "Show",
       "description": "Conditionally renders one responsive subtree or its fallback.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "SplitButton",
+      "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx",
+      "symbolName": "SplitButton",
+      "description": "Combines a direct primary action with a distinct trigger for related menu actions.",
       "isReadme": false
     },
     {
@@ -45427,6 +46701,16 @@
         "sourcePath": "src/list.ts"
       },
       {
+        "fromPath": "src/menu-button.ts",
+        "toPath": "src/features/button/adapters/inbound/MenuButton.tsx",
+        "sourcePath": "src/menu-button.ts"
+      },
+      {
+        "fromPath": "src/menu-button.ts",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/menu-button.ts"
+      },
+      {
         "fromPath": "src/modal.ts",
         "toPath": "src/features/modal/adapters/inbound/Modal.tsx",
         "sourcePath": "src/modal.ts"
@@ -45555,6 +46839,16 @@
         "fromPath": "src/show.ts",
         "toPath": "src/core/responsive/Show.tsx",
         "sourcePath": "src/show.ts"
+      },
+      {
+        "fromPath": "src/split-button.ts",
+        "toPath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "sourcePath": "src/split-button.ts"
+      },
+      {
+        "fromPath": "src/split-button.ts",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/split-button.ts"
       },
       {
         "fromPath": "src/surface.ts",
@@ -45884,6 +47178,11 @@
       {
         "fromPath": "src/types/button.ts",
         "toPath": "src/types/icon.ts",
+        "sourcePath": "src/types/button.ts"
+      },
+      {
+        "fromPath": "src/types/button.ts",
+        "toPath": "src/types/popoverMenu.ts",
         "sourcePath": "src/types/button.ts"
       },
       {
@@ -46669,6 +47968,16 @@
       {
         "fromPath": "src/features/button/public.ts",
         "toPath": "src/features/button/adapters/inbound/IconButton.tsx",
+        "sourcePath": "src/features/button/public.ts"
+      },
+      {
+        "fromPath": "src/features/button/public.ts",
+        "toPath": "src/features/button/adapters/inbound/MenuButton.tsx",
+        "sourcePath": "src/features/button/public.ts"
+      },
+      {
+        "fromPath": "src/features/button/public.ts",
+        "toPath": "src/features/button/adapters/inbound/SplitButton.tsx",
         "sourcePath": "src/features/button/public.ts"
       },
       {
@@ -48690,6 +49999,76 @@
         "fromPath": "src/features/button/adapters/inbound/IconButton.web.tsx",
         "toPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
         "sourcePath": "src/features/button/adapters/inbound/IconButton.web.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/MenuButton.tsx",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/features/button/adapters/inbound/MenuButton.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/MenuButton.tsx",
+        "toPath": "src/features/popover-menu/public.ts",
+        "sourcePath": "src/features/button/adapters/inbound/MenuButton.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/MenuButton.tsx",
+        "toPath": "src/features/button/adapters/inbound/Button.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/MenuButton.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toPath": "src/menu-button.ts",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toPath": "src/split-button.ts",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toPath": "src/types/popoverMenu.ts",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "toPath": "src/types/popover.ts",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "toPath": "src/features/icon/public.ts",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "toPath": "src/features/popover-menu/public.ts",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "toPath": "src/features/button/adapters/inbound/ButtonPresentation.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
       },
       {
         "fromPath": "src/features/card/adapters/inbound/Card.tsx",
@@ -51992,6 +53371,12 @@
         "sourcePath": "src/internal/resolvers/resolveInteractiveColors.ts"
       },
       {
+        "fromSymbol": "resolveButtonColors",
+        "toSymbol": "resolveSolidButtonColors",
+        "callExpression": "resolveSolidButtonColors",
+        "sourcePath": "src/internal/resolvers/resolveInteractiveColors.ts"
+      },
+      {
         "fromSymbol": "src/internal/resolvers/resolveInteractiveState.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -54422,6 +55807,102 @@
         "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
       },
       {
+        "fromSymbol": "resolveButtonContentStyle",
+        "toSymbol": "resolveSegmentStyle",
+        "callExpression": "resolveSegmentStyle",
+        "sourcePath": "src/features/button/adapters/inbound/ButtonPresentation.tsx"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "menuTrigger",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "menuTrigger",
+        "toSymbol": "trigger",
+        "callExpression": "element.props.trigger",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toSymbol": "menuTrigger",
+        "callExpression": "menuTrigger",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toSymbol": "MenuButton",
+        "callExpression": "MenuButton",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toSymbol": "SplitButton",
+        "callExpression": "SplitButton",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toSymbol": "onPress",
+        "callExpression": "first.props.onPress",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx",
+        "toSymbol": "onPress",
+        "callExpression": "second.props.onPress",
+        "sourcePath": "src/features/button/adapters/inbound/MenuSplitButton.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "toSymbol": "renderSplitTrigger",
+        "callExpression": "renderSplitTrigger",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "toSymbol": "close",
+        "callExpression": "close",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
+      },
+      {
+        "fromSymbol": "src/features/button/adapters/inbound/SplitButton.tsx",
+        "toSymbol": "onPress",
+        "callExpression": "props.onPress",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
+      },
+      {
         "fromSymbol": "Card",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -55569,12 +57050,6 @@
       },
       {
         "fromSymbol": "Pressable",
-        "toSymbol": "resolveViewStyles",
-        "callExpression": "resolveViewStyles",
-        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
-      },
-      {
-        "fromSymbol": "Pressable",
         "toSymbol": "resolvePressHandlers",
         "callExpression": "resolvePressHandlers",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
@@ -55583,6 +57058,12 @@
         "fromSymbol": "Pressable",
         "toSymbol": "resolvePressableStyle",
         "callExpression": "resolvePressableStyle",
+        "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
+      },
+      {
+        "fromSymbol": "Pressable",
+        "toSymbol": "resolveViewStyles",
+        "callExpression": "resolveViewStyles",
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
@@ -57664,6 +59145,26 @@
         "fromSymbol": "IconButton",
         "toType": "React",
         "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
+      },
+      {
+        "fromSymbol": "MenuButton",
+        "toType": "MenuButtonProps",
+        "sourcePath": "src/features/button/adapters/inbound/MenuButton.tsx"
+      },
+      {
+        "fromSymbol": "MenuButton",
+        "toType": "React",
+        "sourcePath": "src/features/button/adapters/inbound/MenuButton.tsx"
+      },
+      {
+        "fromSymbol": "SplitButton",
+        "toType": "React",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
+      },
+      {
+        "fromSymbol": "SplitButton",
+        "toType": "SplitButtonProps",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
       },
       {
         "fromSymbol": "CardProps",
@@ -60056,6 +61557,18 @@
         "sourcePath": "src/features/list/adapters/inbound/List.tsx"
       },
       {
+        "fromComponent": "MenuButton",
+        "toComponent": "PopoverMenu",
+        "jsxElement": "<PopoverMenu\n      actions={actions}\n      closeOnSelect={closeOnSelect}\n      dismiss={dismiss}\n      interactionPolicy={disabled ? 'passive' : interactionPolicy}\n      testID={props.testID ? `${props.testID}-menu` : undefined}\n      trigger={({ open, toggle }) => (\n        <Button\n          {...props}\n          accessibilityHasPopup=\"menu\"\n          accessibilityState={{ ...props.accessibilityState, expanded: open }}\n          disabled={disabled}\n          interactionPolicy={interactionPolicy}\n          trailingIcon={{ name: 'chevron-down' }}\n          onPress={toggle}\n        />\n      )}\n    />",
+        "sourcePath": "src/features/button/adapters/inbound/MenuButton.tsx"
+      },
+      {
+        "fromComponent": "MenuButton",
+        "toComponent": "Button",
+        "jsxElement": "<Button\n          {...props}\n          accessibilityHasPopup=\"menu\"\n          accessibilityState={{ ...props.accessibilityState, expanded: open }}\n          disabled={disabled}\n          interactionPolicy={interactionPolicy}\n          trailingIcon={{ name: 'chevron-down' }}\n          onPress={toggle}\n        />",
+        "sourcePath": "src/features/button/adapters/inbound/MenuButton.tsx"
+      },
+      {
         "fromComponent": "Modal",
         "toComponent": "ReactNativeModal",
         "jsxElement": "<ReactNativeModal {...props} {...(paint === undefined ? {} : { backdropColor: paint })} />",
@@ -60114,6 +61627,12 @@
         "toComponent": "ReactNativeScrollView",
         "jsxElement": "<ReactNativeScrollView\n      {...scrollProps}\n      contentContainerStyle={contentContainerStyle}\n      refreshControl={resolveRefreshControl({ nativeRefreshControl, onRefresh, refreshing })}\n      style={[resolved, style]}\n    >",
         "sourcePath": "src/features/layout/adapters/inbound/ScrollView.tsx"
+      },
+      {
+        "fromComponent": "SplitButton",
+        "toComponent": "PopoverMenu",
+        "jsxElement": "<PopoverMenu\n      actions={actions}\n      closeOnSelect={closeOnSelect}\n      dismiss={dismiss}\n      interactionPolicy={menuDisabled ? 'passive' : props.interactionPolicy}\n      testID={props.testID ? `${props.testID}-menu` : undefined}\n      trigger={(controls) => renderSplitTrigger(props, controls, menuDisabled)}\n    />",
+        "sourcePath": "src/features/button/adapters/inbound/SplitButton.tsx"
       },
       {
         "fromComponent": "Surface",

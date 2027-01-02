@@ -645,6 +645,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | `'menu' \| undefined` | no | — |  |
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
 | accessibilityRole | `AccessibilityRole \| undefined` | no | — |  |
@@ -798,6 +799,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | `'menu' \| undefined` | no | — |  |
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
@@ -1130,6 +1132,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | `'menu' \| undefined` | no | — |  |
 | accessibilityLabel | `string` | yes | — |  |
 | accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
 | accessibilityRole | `AccessibilityRole \| undefined` | no | — |  |
@@ -1411,6 +1414,92 @@ Export paths: `src/index.ts`
 | title | `React.ReactNode \| undefined` | no | — |  |
 | trailing | `React.ReactNode \| undefined` | no | — |  |
 
+## MenuButton
+
+Source: `src/features/button/adapters/inbound/MenuButton.tsx:9:1`
+
+Opens a related action menu through a single canonical Button.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityHasPopup | `'menu' \| undefined` | no | — |  |
+| accessibilityLabel | `string \| undefined` | no | — |  |
+| accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
+| accessibilityRole | `AccessibilityRole \| undefined` | no | — |  |
+| accessibilityState | `AccessibilityState \| undefined` | no | — |  |
+| accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
+| actions | `readonly PopoverMenuAction[]` | yes | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
+| alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
+| backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
+| borderWidth | `Responsive<number> \| undefined` | no | — |  |
+| bottom | `Responsive<number> \| undefined` | no | — |  |
+| children | `React.ReactNode \| undefined` | no | — |  |
+| closeOnSelect | `boolean \| undefined` | no | — |  |
+| color | `SurfaceColorValue \| undefined` | no | — |  |
+| columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
+| disabled | `boolean \| undefined` | no | — |  |
+| dismiss | `() => void \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
+| flex | `Responsive<number> \| undefined` | no | — |  |
+| flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
+| flexGrow | `Responsive<number> \| undefined` | no | — |  |
+| flexShrink | `Responsive<number> \| undefined` | no | — |  |
+| fullWidth | `boolean \| undefined` | no | — |  |
+| gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| height | `Responsive<number \| string> \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| justify | `Responsive<
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
+  > \| undefined` | no | — |  |
+| labelWeight | `ButtonLabelWeight \| undefined` | no | — |  |
+| leadingIcon | `ButtonIconSpec \| undefined` | no | — |  |
+| left | `Responsive<number> \| undefined` | no | — |  |
+| loading | `boolean \| undefined` | no | — |  |
+| m | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| maxHeight | `Responsive<number \| string> \| undefined` | no | — |  |
+| maxWidth | `Responsive<number \| string> \| undefined` | no | — |  |
+| mb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| minHeight | `Responsive<number \| string> \| undefined` | no | — |  |
+| minWidth | `Responsive<number \| string> \| undefined` | no | — |  |
+| ml | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| my | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLongPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| opacity | `Responsive<number> \| undefined` | no | — |  |
+| orientation | `ButtonOrientation \| undefined` | no | — |  |
+| overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
+| p | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| position | `Responsive<ViewStyle['position']> \| undefined` | no | — |  |
+| pr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| px | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| py | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
+| right | `Responsive<number> \| undefined` | no | — |  |
+| rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
+| size | `ControlSize \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| top | `Responsive<number> \| undefined` | no | — |  |
+| trailingIcon | `ButtonIconSpec \| undefined` | no | — |  |
+| variant | `ButtonVariant \| undefined` | no | — |  |
+| width | `Responsive<number \| string> \| undefined` | no | — |  |
+| wrap | `Responsive<'nowrap' \| 'wrap'> \| undefined` | no | — |  |
+| zIndex | `Responsive<number> \| undefined` | no | — |  |
+
 ## Modal
 
 Source: `src/features/modal/adapters/inbound/Modal.tsx:18:1`
@@ -1602,6 +1691,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | `'menu' \| undefined` | no | — |  |
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
 | accessibilityRole | `AccessibilityRole \| undefined` | no | `'button'` |  |
@@ -1676,6 +1766,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | `'menu' \| undefined` | no | — |  |
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
@@ -2034,6 +2125,93 @@ Export paths: `src/index.ts`
 | fallback | `React.ReactNode \| undefined` | no | `null` |  |
 | when | `Responsive<boolean>` | yes | — |  |
 
+## SplitButton
+
+Source: `src/features/button/adapters/inbound/SplitButton.tsx:12:1`
+
+Combines a direct primary action with a distinct trigger for related menu actions.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityHasPopup | `'menu' \| undefined` | no | — |  |
+| accessibilityLabel | `string \| undefined` | no | — |  |
+| accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
+| accessibilityRole | `AccessibilityRole \| undefined` | no | — |  |
+| accessibilityState | `AccessibilityState \| undefined` | no | — |  |
+| accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
+| actions | `readonly PopoverMenuAction[]` | yes | — |  |
+| align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
+| alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
+| backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
+| borderWidth | `Responsive<number> \| undefined` | no | — |  |
+| bottom | `Responsive<number> \| undefined` | no | — |  |
+| children | `React.ReactNode \| undefined` | no | — |  |
+| closeOnSelect | `boolean \| undefined` | no | — |  |
+| color | `SurfaceColorValue \| undefined` | no | — |  |
+| columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| direction | `Responsive<'column' \| 'row'> \| undefined` | no | — |  |
+| disabled | `boolean \| undefined` | no | — |  |
+| dismiss | `() => void \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
+| flex | `Responsive<number> \| undefined` | no | — |  |
+| flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
+| flexGrow | `Responsive<number> \| undefined` | no | — |  |
+| flexShrink | `Responsive<number> \| undefined` | no | — |  |
+| fullWidth | `boolean \| undefined` | no | — |  |
+| gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| height | `Responsive<number \| string> \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| justify | `Responsive<
+    'center' \| 'flex-end' \| 'flex-start' \| 'space-around' \| 'space-between' \| 'space-evenly'
+  > \| undefined` | no | — |  |
+| labelWeight | `ButtonLabelWeight \| undefined` | no | — |  |
+| leadingIcon | `ButtonIconSpec \| undefined` | no | — |  |
+| left | `Responsive<number> \| undefined` | no | — |  |
+| loading | `boolean \| undefined` | no | — |  |
+| m | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| maxHeight | `Responsive<number \| string> \| undefined` | no | — |  |
+| maxWidth | `Responsive<number \| string> \| undefined` | no | — |  |
+| mb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| menuAccessibilityLabel | `string` | yes | — |  |
+| minHeight | `Responsive<number \| string> \| undefined` | no | — |  |
+| minWidth | `Responsive<number \| string> \| undefined` | no | — |  |
+| ml | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| my | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLongPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onPress | `((event: GestureResponderEvent) => void) \| undefined` | yes | — |  |
+| opacity | `Responsive<number> \| undefined` | no | — |  |
+| orientation | `ButtonOrientation \| undefined` | no | — |  |
+| overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
+| p | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| position | `Responsive<ViewStyle['position']> \| undefined` | no | — |  |
+| pr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| px | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| py | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
+| right | `Responsive<number> \| undefined` | no | — |  |
+| rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| safeArea | `readonly SafeAreaEdge[] \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
+| size | `ControlSize \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| top | `Responsive<number> \| undefined` | no | — |  |
+| trailingIcon | `ButtonIconSpec \| undefined` | no | — |  |
+| variant | `ButtonVariant \| undefined` | no | — |  |
+| width | `Responsive<number \| string> \| undefined` | no | — |  |
+| wrap | `Responsive<'nowrap' \| 'wrap'> \| undefined` | no | — |  |
+| zIndex | `Responsive<number> \| undefined` | no | — |  |
+
 ## Surface
 
 Source: `src/features/surface/adapters/inbound/Surface.tsx:9:1`
@@ -2113,6 +2291,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | `'menu' \| undefined` | no | — |  |
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
 | accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |

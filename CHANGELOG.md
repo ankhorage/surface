@@ -1,5 +1,11 @@
 # @ankhorage/surface
 
+## 17.8.0
+
+### Minor Changes
+
+- 1fab14b: Add MenuButton and SplitButton with independently accessible actions, shared menu behavior and joined semantic border styling. Render solid Button borders from the canonical semantic role states.
+
 ## 17.7.0
 
 ### Minor Changes

@@ -1079,25 +1079,25 @@ Renders the primary Surface action control with semantic visual states.
 
 Kind: `unknown`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:10:1`
+Source: `src/types/button.ts:11:1`
 
 ## ButtonLabelWeight
 
 Kind: `unknown`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:11:1`
+Source: `src/types/button.ts:12:1`
 
 ## ButtonOrientation
 
 Kind: `unknown`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:12:1`
+Source: `src/types/button.ts:13:1`
 
 ## ButtonProps
 
 Kind: `unknown`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:40:1`
+Source: `src/types/button.ts:41:1`
 
 ## Card
 
@@ -1248,6 +1248,7 @@ Source: `src/types/checkbox.ts:7:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | property | `"menu" \| undefined` | no |  |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
@@ -1923,12 +1924,13 @@ Renders a compact accessible icon-only action control through the canonical Butt
 
 Kind: `type`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:42:1`
+Source: `src/types/button.ts:43:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | property | `"menu" \| undefined` | no |  |
 | accessibilityLabel | property | `string` | yes |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessibilityRole | property | `string \| undefined` | no |  |
@@ -2224,6 +2226,40 @@ Source: `src/types/list.ts:31:1`
 | key | property | `string` | yes |  |
 | title | property | `React.ReactNode` | no |  |
 
+## MenuButton
+
+Kind: `function`
+Module: `src/features/button/adapters/inbound/MenuButton.tsx`
+Source: `src/features/button/adapters/inbound/MenuButton.tsx:9:1`
+
+Opens a related action menu through a single canonical Button.
+
+### Signatures
+
+- `({
+  actions,
+  closeOnSelect,
+  dismiss,
+  interactionPolicy,
+  ...props
+}: MenuButtonProps) => React.JSX.Element`
+  - {
+  actions,
+  closeOnSelect,
+  dismiss,
+  interactionPolicy,
+  ...props
+}: `MenuButtonProps`
+  - returns: `React.JSX.Element`
+
+## MenuButtonProps
+
+Kind: `unknown`
+Module: `src/types/button.ts`
+Source: `src/types/button.ts:61:1`
+
+Button whose sole action is to open a menu.
+
 ## Modal
 
 Kind: `function`
@@ -2419,6 +2455,7 @@ Renders the token-aware Surface adapter for React Native Pressable.
   interactionPolicy = 'enabled',
   onPress,
   onLongPress,
+  accessibilityHasPopup,
   accessibilityLabel,
   accessibilityRole = 'button',
   accessibilityState,
@@ -2433,6 +2470,7 @@ Renders the token-aware Surface adapter for React Native Pressable.
   interactionPolicy = 'enabled',
   onPress,
   onLongPress,
+  accessibilityHasPopup,
   accessibilityLabel,
   accessibilityRole = 'button',
   accessibilityState,
@@ -2458,6 +2496,7 @@ Source: `src/types/pressable.ts:11:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | property | `"menu" \| undefined` | no |  |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessibilityRole | property | `string \| undefined` | no |  |
@@ -2570,6 +2609,7 @@ Source: `src/types/radioButton.ts:7:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | property | `"menu" \| undefined` | no |  |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
@@ -3152,6 +3192,28 @@ Source: `src/core/responsive/Show.tsx:7:1`
 | fallback | property | `React.ReactNode` | no |  |
 | when | property | `Responsive<boolean>` | yes |  |
 
+## SplitButton
+
+Kind: `function`
+Module: `src/features/button/adapters/inbound/SplitButton.tsx`
+Source: `src/features/button/adapters/inbound/SplitButton.tsx:12:1`
+
+Combines a direct primary action with a distinct trigger for related menu actions.
+
+### Signatures
+
+- `({ actions, closeOnSelect, dismiss, ...props }: SplitButtonProps) => React.JSX.Element`
+  - { actions, closeOnSelect, dismiss, ...props }: `SplitButtonProps`
+  - returns: `React.JSX.Element`
+
+## SplitButtonProps
+
+Kind: `unknown`
+Module: `src/types/button.ts`
+Source: `src/types/button.ts:68:1`
+
+Button with separate primary action and related menu trigger.
+
 ## SUPPORTED_ICON_PROVIDERS
 
 Kind: `value`
@@ -3467,6 +3529,7 @@ Source: `src/types/switch.ts:7:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityHasPopup | property | `"menu" \| undefined` | no |  |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
