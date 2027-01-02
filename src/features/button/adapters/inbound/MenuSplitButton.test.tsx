@@ -12,10 +12,7 @@ import type { ViewProps } from '../../../../types/layout.js';
 import type { PopoverMenuProps } from '../../../../types/popoverMenu.js';
 
 await mock.module('react-native', () => ReactNativeWeb);
-await mock.module(
-  '../../../icon/adapters/inbound/Icon.js',
-  () => import('../../../icon/adapters/inbound/Icon.web.js'),
-);
+await mock.module('react-native-svg', () => ({ SvgUri: () => null }));
 
 const { MenuButton } = await import('../../../../menu-button.js');
 const { SplitButton } = await import('../../../../split-button.js');
@@ -23,7 +20,7 @@ const { ThemeProvider } = await import('../../../theme/runtime.js');
 
 const menuAction = { id: 'other', title: 'Other action' };
 
-/*** Renders a public control with the same web adapter used by the Button tests. */
+/*** Renders a public control through React Native Web. */
 function render(node: React.ReactNode) {
   return renderToStaticMarkup(<ThemeProvider>{node}</ThemeProvider>);
 }
