@@ -1,5 +1,15 @@
 # @ankhorage/surface
 
+## 17.7.0
+
+### Minor Changes
+
+- 77c7ed5: Unify ordered, sectioned, and embedded list presentation behind Surface List, using native virtualized renderers for scroll-owning data lists. Preserve keyed row events and list chrome, support independent ListItem actions, and derive spacing and leading visual size from the shared theme typography and geometry.
+
+### Patch Changes
+
+- 1d4a927: Resolve named text and icon roles to the contrast-selected surface foreground in both normal and inverted scopes, preserving exact swatch references and inverse emphasis.
+
 ## 17.6.0
 
 ### Minor Changes

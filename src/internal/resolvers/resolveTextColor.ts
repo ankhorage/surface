@@ -6,7 +6,7 @@ import { resolveSwatchPaint } from '../../utils/resolveSwatchPaint.js';
 
 import { resolveSurfaceColor } from './resolveSurfaceColor.js';
 
-/*** Resolve text paint; a swatch reference is exact and ignores emphasis. */
+/*** Resolve semantic surface foregrounds; an explicit swatch reference is exact and ignores emphasis. */
 export function resolveTextColor(
   theme: SurfaceTheme,
   emphasis: SurfaceEmphasis = 'default',
@@ -20,8 +20,7 @@ export function resolveTextColor(
       return resolveSurfaceColor(theme, color).onSolidText;
     }
 
-    const role = resolveSurfaceColor(theme, color);
-    return theme.inverted ? role.onSurfaceText : role.base;
+    return resolveSurfaceColor(theme, color).onSurfaceText;
   }
 
   switch (emphasis) {

@@ -122,7 +122,7 @@ export {
   ScrollView,
   View,
 } from './features/layout/public.js';
-export type { ListItemProps, ListProps } from './features/list/public.js';
+export type { ListItemProps, ListProps, ListSection } from './features/list/public.js';
 export { List, ListItem } from './features/list/public.js';
 export type { ModalProps } from './features/modal/public.js';
 export { Modal } from './features/modal/public.js';

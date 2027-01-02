@@ -169,8 +169,13 @@ graph LR
   module_src_features_layout_utils_resolveSafeAreaInsets_ts["src/features/layout/utils/resolveSafeAreaInsets.ts"]
   module_src_features_layout_utils_resolveSafeAreaInsets_web_test_ts["src/features/layout/utils/resolveSafeAreaInsets.web.test.ts"]
   module_src_features_layout_utils_resolveSafeAreaInsets_web_ts["src/features/layout/utils/resolveSafeAreaInsets.web.ts"]
+  module_src_features_list_adapters_inbound_List_test_tsx["src/features/list/adapters/inbound/List.test.tsx"]
   module_src_features_list_adapters_inbound_List_tsx["src/features/list/adapters/inbound/List.tsx"]
   module_src_features_list_adapters_inbound_ListItem_tsx["src/features/list/adapters/inbound/ListItem.tsx"]
+  module_src_features_list_adapters_inbound_ListRenderer_tsx["src/features/list/adapters/inbound/ListRenderer.tsx"]
+  module_src_features_list_adapters_inbound_ListSectionHeader_tsx["src/features/list/adapters/inbound/ListSectionHeader.tsx"]
+  module_src_features_list_adapters_inbound_StaticList_tsx["src/features/list/adapters/inbound/StaticList.tsx"]
+  module_src_features_list_adapters_inbound_useListVisibility_ts["src/features/list/adapters/inbound/useListVisibility.ts"]
   module_src_features_list_public_test_ts["src/features/list/public.test.ts"]
   module_src_features_list_public_ts["src/features/list/public.ts"]
   module_src_features_modal_adapters_inbound_Modal_test_tsx["src/features/modal/adapters/inbound/Modal.test.tsx"]
@@ -690,9 +695,10 @@ graph LR
   export_ListItem -.-> export_ListItemProps
   export_ListItemProps["ListItemProps"]
   module_src_types_list_ts --> export_ListItemProps
-  export_ListItemProps -.-> export_InteractionPolicy
   export_ListProps["ListProps"]
   module_src_types_list_ts --> export_ListProps
+  export_ListSection["ListSection"]
+  module_src_types_list_ts --> export_ListSection
   export_Modal["Modal"]
   module_src_features_modal_adapters_inbound_Modal_tsx --> export_Modal
   export_Modal -.-> export_ModalProps

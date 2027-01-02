@@ -18,6 +18,12 @@ describe('resolveHeadingTextStyle', () => {
     const style = resolveHeadingTextStyle(createTheme(undefined, 'light', 'space grotesk'), 1);
     expect(style.fontFamily).toBe('SpaceGrotesk_700Regular');
   });
+  it('uses the readable neutral foreground for a named heading color', () => {
+    const theme = createTheme();
+    expect(resolveHeadingTextStyle(theme, 5, undefined, 'default', 'neutral').color).toBe(
+      theme.semantics.action.neutral.onSurfaceText,
+    );
+  });
   it('shares the default content emphasis with Text', () => {
     const theme = createTheme();
     expect(resolveHeadingTextStyle(theme, 2).color).toBe(theme.semantics.content.default);

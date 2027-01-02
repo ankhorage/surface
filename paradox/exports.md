@@ -2172,21 +2172,23 @@ Source: `src/types/keyboard-avoiding-view.ts:6:1`
 
 Kind: `function`
 Module: `src/features/list/adapters/inbound/List.tsx`
-Source: `src/features/list/adapters/inbound/List.tsx:7:1`
+Source: `src/features/list/adapters/inbound/List.tsx:12:1`
 
-Groups list items under one neutral Surface list boundary.
+Renders ordered or grouped items with one Surface list API. Data lists scroll and
+virtualize by default; embedded children use the same row presentation without owning
+a scroll container. Use scrollEnabled to explicitly designate the scroll owner.
 
 ### Signatures
 
-- `({ children, testID }: ListProps) => React.JSX.Element`
-  - { children, testID }: `ListProps`
+- `(props: ListProps<T>) => React.JSX.Element`
+  - props: `ListProps<T>`
   - returns: `React.JSX.Element`
 
 ## ListItem
 
 Kind: `function`
 Module: `src/features/list/adapters/inbound/ListItem.tsx`
-Source: `src/features/list/adapters/inbound/ListItem.tsx:12:1`
+Source: `src/features/list/adapters/inbound/ListItem.tsx:16:1`
 
 Renders a static or interactive list item with shared row geometry and interaction states.
 
@@ -2198,39 +2200,29 @@ Renders a static or interactive list item with shared row geometry and interacti
 
 ## ListItemProps
 
-Kind: `type`
+Kind: `unknown`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:10:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabel | property | `string \| undefined` | no |  |
-| children | property | `React.ReactNode` | no |  |
-| compact | property | `boolean \| undefined` | no |  |
-| description | property | `React.ReactNode` | no |  |
-| disabled | property | `boolean \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| leading | property | `React.ReactNode` | no |  |
-| onPress | property | `(() => void) \| undefined` | no |  |
-| selected | property | `boolean \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| title | property | `React.ReactNode` | no |  |
-| trailing | property | `React.ReactNode` | no |  |
+Source: `src/types/list.ts:75:1`
 
 ## ListProps
 
+Kind: `unknown`
+Module: `src/types/list.ts`
+Source: `src/types/list.ts:43:1`
+
+## ListSection
+
 Kind: `type`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:5:1`
+Source: `src/types/list.ts:31:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| children | property | `React.ReactNode` | no |  |
-| testID | property | `string \| undefined` | no |  |
+| data | property | `readonly T[]` | yes |  |
+| key | property | `string` | yes |  |
+| title | property | `React.ReactNode` | no |  |
 
 ## Modal
 

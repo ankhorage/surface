@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v17.6.0",
+      "value": "v17.7.0",
       "color": "cb3837"
     },
     {
@@ -1910,10 +1910,16 @@
       ]
     },
     {
+      "path": "src/features/list/adapters/inbound/List.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
       "path": "src/features/list/adapters/inbound/List.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/layout/public.ts",
+        "src/features/list/adapters/inbound/ListRenderer.tsx",
         "src/types/list.ts"
       ],
       "exports": [
@@ -1925,15 +1931,65 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/core/interaction/useInteractionTarget.ts",
+        "src/features/icon/public.ts",
         "src/features/layout/public.ts",
         "src/features/pressable/public.ts",
         "src/features/theme/runtime.ts",
         "src/features/typography/public.ts",
+        "src/internal/resolvers/resolveTextStyles.ts",
+        "src/types/icon.ts",
         "src/types/list.ts",
         "src/types/theme.ts"
       ],
       "exports": [
         "ListItem"
+      ]
+    },
+    {
+      "path": "src/features/list/adapters/inbound/ListRenderer.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/public.ts",
+        "src/features/list/adapters/inbound/ListSectionHeader.tsx",
+        "src/features/list/adapters/inbound/StaticList.tsx",
+        "src/features/list/adapters/inbound/useListVisibility.ts",
+        "src/types/list.ts"
+      ],
+      "exports": [
+        "ListRenderer"
+      ]
+    },
+    {
+      "path": "src/features/list/adapters/inbound/ListSectionHeader.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/public.ts",
+        "src/features/typography/public.ts"
+      ],
+      "exports": [
+        "ListSectionHeader"
+      ]
+    },
+    {
+      "path": "src/features/list/adapters/inbound/StaticList.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/public.ts",
+        "src/features/list/adapters/inbound/ListSectionHeader.tsx",
+        "src/types/list.ts"
+      ],
+      "exports": [
+        "StaticList"
+      ]
+    },
+    {
+      "path": "src/features/list/adapters/inbound/useListVisibility.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/list.ts"
+      ],
+      "exports": [
+        "useListVisibility"
       ]
     },
     {
@@ -1950,7 +2006,8 @@
         "List",
         "ListItem",
         "ListItemProps",
-        "ListProps"
+        "ListProps",
+        "ListSection"
       ]
     },
     {
@@ -3261,6 +3318,7 @@
         "ListItem",
         "ListItemProps",
         "ListProps",
+        "ListSection",
         "Modal",
         "ModalProps",
         "NeutralSemantics",
@@ -3882,6 +3940,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/theme/application/use-cases/createTheme.ts",
+        "src/internal/resolvers/resolveSurfaceColor.ts",
         "src/internal/resolvers/resolveTextColor.ts"
       ],
       "exports": []
@@ -3965,7 +4024,8 @@
       "dependencies": [],
       "exports": [
         "List",
-        "ListProps"
+        "ListProps",
+        "ListSection"
       ]
     },
     {
@@ -4544,11 +4604,15 @@
       "path": "src/types/list.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/types/icon.ts",
         "src/types/interactionPolicy.ts"
       ],
       "exports": [
         "ListItemProps",
-        "ListProps"
+        "ListOptions",
+        "ListProps",
+        "ListRendererProps",
+        "ListSection"
       ]
     },
     {
@@ -5082,6 +5146,7 @@
         "ListItem",
         "ListItemProps",
         "ListProps",
+        "ListSection",
         "Modal",
         "ModalProps",
         "NeutralSemantics",
@@ -15142,7 +15207,7 @@
     {
       "name": "List",
       "title": null,
-      "description": "Groups list items under one neutral Surface list boundary.",
+      "description": "Renders ordered or grouped items with one Surface list API. Data lists scroll and\nvirtualize by default; embedded children use the same row presentation without owning\na scroll container. Use scrollEnabled to explicitly designate the scroll owner.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -15150,7 +15215,7 @@
       "modulePath": "src/features/list/adapters/inbound/List.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/List.tsx",
-        "line": 7,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -15161,11 +15226,11 @@
       ],
       "signatures": [
         {
-          "label": "({ children, testID }: ListProps) => React.JSX.Element",
+          "label": "(props: ListProps<T>) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{ children, testID }",
-              "type": "ListProps",
+              "name": "props",
+              "type": "ListProps<T>",
               "required": true,
               "description": null
             }
@@ -15188,7 +15253,7 @@
       "modulePath": "src/features/list/adapters/inbound/ListItem.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 12,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -15222,106 +15287,19 @@
       "isReadme": false,
       "see": [],
       "security": [],
-      "kind": "type",
+      "kind": "unknown",
       "modulePath": "src/types/list.ts",
       "sourceLocation": {
         "filePath": "src/types/list.ts",
-        "line": 10,
+        "line": 75,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [
-        "InteractionPolicy"
-      ],
+      "relatedSymbols": [],
       "signatures": [],
-      "members": [
-        {
-          "name": "accessibilityLabel",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "children",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "compact",
-          "kind": "property",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "description",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "disabled",
-          "kind": "property",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "interactionPolicy",
-          "kind": "property",
-          "type": "InteractionPolicy | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "leading",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onPress",
-          "kind": "property",
-          "type": "(() => void) | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "selected",
-          "kind": "property",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "testID",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "title",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "trailing",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        }
-      ],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -15331,11 +15309,33 @@
       "isReadme": false,
       "see": [],
       "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/list.ts",
+      "sourceLocation": {
+        "filePath": "src/types/list.ts",
+        "line": 43,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ListSection",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/types/list.ts",
       "sourceLocation": {
         "filePath": "src/types/list.ts",
-        "line": 5,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -15345,16 +15345,23 @@
       "signatures": [],
       "members": [
         {
-          "name": "children",
+          "name": "data",
           "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
+          "type": "readonly T[]",
+          "required": true,
           "description": null
         },
         {
-          "name": "testID",
+          "name": "key",
           "kind": "property",
-          "type": "string | undefined",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "type": "React.ReactNode",
           "required": false,
           "description": null
         }
@@ -32444,14 +32451,14 @@
     },
     {
       "name": "List",
-      "description": "Groups list items under one neutral Surface list boundary.",
+      "description": "Renders ordered or grouped items with one Surface list API. Data lists scroll and\nvirtualize by default; embedded children use the same row presentation without owning\na scroll container. Use scrollEnabled to explicitly designate the scroll owner.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/list/adapters/inbound/List.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/List.tsx",
-        "line": 7,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -32459,14 +32466,146 @@
       ],
       "props": [
         {
+          "name": "bounces",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "children",
           "type": "React.ReactNode | undefined",
           "required": false,
           "description": null
         },
         {
+          "name": "contentContainerStyle",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "empty",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "footer",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "header",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "horizontal",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "initialNumToRender",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "items",
+          "type": "never | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxToRenderPerBatch",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onEndReached",
+          "type": "(event: { distanceFromEnd: number }) => void | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onEndReachedThreshold",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onRefresh",
+          "type": "() => void | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onVisibleItemsChange",
+          "type": "(event: { keys: readonly string[] }) => void | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "refreshing",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "scrollEnabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "sections",
+          "type": "never | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showSeparators",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showsScrollIndicator",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "stickySectionHeadersEnabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "testID",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "windowSize",
+          "type": "number | undefined",
           "required": false,
           "description": null
         }
@@ -32481,7 +32620,7 @@
       "modulePath": "src/features/list/adapters/inbound/ListItem.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 12,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -32491,6 +32630,12 @@
         {
           "name": "accessibilityLabel",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "action",
+          "type": "React.ReactNode | undefined",
           "required": false,
           "description": null
         },
@@ -32526,13 +32671,19 @@
         },
         {
           "name": "leading",
-          "type": "React.ReactNode | undefined",
+          "type": "((size: number) => React.ReactNode) | React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "leadingIcon",
+          "type": "IconSource | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "onPress",
-          "type": "(() => void) | undefined",
+          "type": "never | undefined",
           "required": false,
           "description": null
         },
@@ -41355,13 +41506,35 @@
       }
     },
     {
+      "name": "renderRow",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/List.test.tsx",
+        "line": 160,
+        "column": 9
+      }
+    },
+    {
       "name": "List",
-      "description": "Groups list items under one neutral Surface list boundary.",
+      "description": "Renders ordered or grouped items with one Surface list API. Data lists scroll and\nvirtualize by default; embedded children use the same row presentation without owning\na scroll container. Use scrollEnabled to explicitly designate the scroll owner.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/List.tsx",
-        "line": 7,
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "getChildKey",
+      "description": "Uses authored React child identities for native list keys, including Runtime repeats.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/List.tsx",
+        "line": 34,
         "column": 1
       }
     },
@@ -41372,7 +41545,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 12,
+        "line": 16,
         "column": 1
       }
     },
@@ -41383,7 +41556,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 20,
+        "line": 24,
         "column": 1
       }
     },
@@ -41394,7 +41567,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 30,
+        "line": 34,
         "column": 1
       }
     },
@@ -41405,7 +41578,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 77,
+        "line": 81,
         "column": 1
       }
     },
@@ -41416,7 +41589,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 85,
+        "line": 89,
         "column": 1
       }
     },
@@ -41427,7 +41600,117 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 117,
+        "line": 137,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLeadingSize",
+      "description": "Derives the leading slot from the effective title/supporting line metrics and system text scale.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
+        "line": 160,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderLeadingSlot",
+      "description": "Renders a canonical icon or custom visual within the shared leading slot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
+        "line": 171,
+        "column": 1
+      }
+    },
+    {
+      "name": "ListRenderer",
+      "description": "Chooses the native virtualized renderer or embedded presentation for one ordered list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/ListRenderer.tsx",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNativeListProps",
+      "description": "Maps semantic list options to the common React Native virtualized-list props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/ListRenderer.tsx",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "HorizontalSeparator",
+      "description": "Renders a subtle separator between horizontally arranged items.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/ListRenderer.tsx",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "VerticalSeparator",
+      "description": "Renders a subtle separator between vertically arranged items.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/ListRenderer.tsx",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "ListSectionHeader",
+      "description": "Presents section titles in the shared neutral, token-spaced list presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/ListSectionHeader.tsx",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "StaticList",
+      "description": "Renders the same list without a scroll viewport when its enclosing screen owns scrolling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/StaticList.tsx",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderRows",
+      "description": "Renders an ordered list of keyed rows with optional between-item separators.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/StaticList.tsx",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "name": "useListVisibility",
+      "description": "Keeps native visibility callbacks stable and emits only serializable item keys.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/useListVisibility.ts",
+        "line": 11,
         "column": 1
       }
     },
@@ -43721,7 +44004,7 @@
     },
     {
       "name": "resolveTextColor",
-      "description": "Resolve text paint; a swatch reference is exact and ignores emphasis.",
+      "description": "Resolve semantic surface foregrounds; an explicit swatch reference is exact and ignores emphasis.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -44306,7 +44589,7 @@
       "name": "List",
       "sourcePath": "src/features/list/adapters/inbound/List.tsx",
       "symbolName": "List",
-      "description": "Groups list items under one neutral Surface list boundary.",
+      "description": "Renders ordered or grouped items with one Surface list API. Data lists scroll and\nvirtualize by default; embedded children use the same row presentation without owning\na scroll container. Use scrollEnabled to explicitly designate the scroll owner.",
       "isReadme": false
     },
     {
@@ -45707,6 +45990,11 @@
         "fromPath": "src/types/layout.ts",
         "toPath": "src/types/theme.ts",
         "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromPath": "src/types/list.ts",
+        "toPath": "src/types/icon.ts",
+        "sourcePath": "src/types/list.ts"
       },
       {
         "fromPath": "src/types/list.ts",
@@ -47305,6 +47593,11 @@
       },
       {
         "fromPath": "src/internal/resolvers/resolveTextColor.test.ts",
+        "toPath": "src/internal/resolvers/resolveSurfaceColor.ts",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.test.ts"
+      },
+      {
+        "fromPath": "src/internal/resolvers/resolveTextColor.test.ts",
         "toPath": "src/internal/resolvers/resolveTextColor.ts",
         "sourcePath": "src/internal/resolvers/resolveTextColor.test.ts"
       },
@@ -48780,12 +49073,22 @@
       },
       {
         "fromPath": "src/features/list/adapters/inbound/List.tsx",
-        "toPath": "src/features/layout/public.ts",
+        "toPath": "src/features/list/adapters/inbound/ListRenderer.tsx",
         "sourcePath": "src/features/list/adapters/inbound/List.tsx"
       },
       {
         "fromPath": "src/features/list/adapters/inbound/ListItem.tsx",
         "toPath": "src/core/interaction/useInteractionTarget.ts",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListItem.tsx",
+        "toPath": "src/internal/resolvers/resolveTextStyles.ts",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListItem.tsx",
+        "toPath": "src/types/icon.ts",
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
       },
       {
@@ -48796,6 +49099,11 @@
       {
         "fromPath": "src/features/list/adapters/inbound/ListItem.tsx",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListItem.tsx",
+        "toPath": "src/features/icon/public.ts",
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
       },
       {
@@ -48817,6 +49125,61 @@
         "fromPath": "src/features/list/adapters/inbound/ListItem.tsx",
         "toPath": "src/features/typography/public.ts",
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListRenderer.tsx",
+        "toPath": "src/types/list.ts",
+        "sourcePath": "src/features/list/adapters/inbound/ListRenderer.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListRenderer.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/list/adapters/inbound/ListRenderer.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListRenderer.tsx",
+        "toPath": "src/features/list/adapters/inbound/ListSectionHeader.tsx",
+        "sourcePath": "src/features/list/adapters/inbound/ListRenderer.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListRenderer.tsx",
+        "toPath": "src/features/list/adapters/inbound/StaticList.tsx",
+        "sourcePath": "src/features/list/adapters/inbound/ListRenderer.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListRenderer.tsx",
+        "toPath": "src/features/list/adapters/inbound/useListVisibility.ts",
+        "sourcePath": "src/features/list/adapters/inbound/ListRenderer.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListSectionHeader.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/list/adapters/inbound/ListSectionHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/ListSectionHeader.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/list/adapters/inbound/ListSectionHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/StaticList.tsx",
+        "toPath": "src/types/list.ts",
+        "sourcePath": "src/features/list/adapters/inbound/StaticList.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/StaticList.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/list/adapters/inbound/StaticList.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/StaticList.tsx",
+        "toPath": "src/features/list/adapters/inbound/ListSectionHeader.tsx",
+        "sourcePath": "src/features/list/adapters/inbound/StaticList.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/useListVisibility.ts",
+        "toPath": "src/types/list.ts",
+        "sourcePath": "src/features/list/adapters/inbound/useListVisibility.ts"
       },
       {
         "fromPath": "src/features/modal/adapters/inbound/Modal.test.tsx",
@@ -51953,6 +52316,24 @@
         "sourcePath": "src/internal/resolvers/resolveTextColor.test.ts"
       },
       {
+        "fromSymbol": "src/internal/resolvers/resolveTextColor.test.ts",
+        "toSymbol": "parseHexColorOrThrow",
+        "callExpression": "parseHexColorOrThrow",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/resolveTextColor.test.ts",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.test.ts"
+      },
+      {
+        "fromSymbol": "src/internal/resolvers/resolveTextColor.test.ts",
+        "toSymbol": "getContrastRatio",
+        "callExpression": "getContrastRatio",
+        "sourcePath": "src/internal/resolvers/resolveTextColor.test.ts"
+      },
+      {
         "fromSymbol": "resolveTextColor",
         "toSymbol": "assertColorInput",
         "callExpression": "assertColorInput",
@@ -54779,6 +55160,36 @@
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       },
       {
+        "fromSymbol": "src/features/list/adapters/inbound/List.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/list/adapters/inbound/List.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/list/adapters/inbound/List.test.tsx",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/list/adapters/inbound/List.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/list/adapters/inbound/List.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/list/adapters/inbound/List.test.tsx"
+      },
+      {
+        "fromSymbol": "renderRow",
+        "toSymbol": "renderToStaticMarkup",
+        "callExpression": "renderToStaticMarkup",
+        "sourcePath": "src/features/list/adapters/inbound/List.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/list/adapters/inbound/List.test.tsx",
+        "toSymbol": "renderRow",
+        "callExpression": "renderRow",
+        "sourcePath": "src/features/list/adapters/inbound/List.test.tsx"
+      },
+      {
         "fromSymbol": "ListItem",
         "toSymbol": "useTheme",
         "callExpression": "useTheme",
@@ -54810,9 +55221,87 @@
       },
       {
         "fromSymbol": "ListItemContent",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromSymbol": "ListItemContent",
+        "toSymbol": "useWindowDimensions",
+        "callExpression": "useWindowDimensions",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromSymbol": "ListItemContent",
+        "toSymbol": "resolveLeadingSize",
+        "callExpression": "resolveLeadingSize",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromSymbol": "ListItemContent",
         "toSymbol": "renderDefaultContent",
         "callExpression": "renderDefaultContent",
         "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromSymbol": "ListItemContent",
+        "toSymbol": "renderLeadingSlot",
+        "callExpression": "renderLeadingSlot",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromSymbol": "resolveLeadingSize",
+        "toSymbol": "resolveTextStyles",
+        "callExpression": "resolveTextStyles",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromSymbol": "renderLeadingSlot",
+        "toSymbol": "leading",
+        "callExpression": "leading",
+        "sourcePath": "src/features/list/adapters/inbound/ListItem.tsx"
+      },
+      {
+        "fromSymbol": "ListRenderer",
+        "toSymbol": "useListVisibility",
+        "callExpression": "useListVisibility",
+        "sourcePath": "src/features/list/adapters/inbound/ListRenderer.tsx"
+      },
+      {
+        "fromSymbol": "ListRenderer",
+        "toSymbol": "createNativeListProps",
+        "callExpression": "createNativeListProps",
+        "sourcePath": "src/features/list/adapters/inbound/ListRenderer.tsx"
+      },
+      {
+        "fromSymbol": "renderItem",
+        "toSymbol": "renderItem",
+        "callExpression": "props.renderItem",
+        "sourcePath": "src/features/list/adapters/inbound/ListRenderer.tsx"
+      },
+      {
+        "fromSymbol": "src/features/list/adapters/inbound/StaticList.tsx",
+        "toSymbol": "renderRows",
+        "callExpression": "renderRows",
+        "sourcePath": "src/features/list/adapters/inbound/StaticList.tsx"
+      },
+      {
+        "fromSymbol": "StaticList",
+        "toSymbol": "renderRows",
+        "callExpression": "renderRows",
+        "sourcePath": "src/features/list/adapters/inbound/StaticList.tsx"
+      },
+      {
+        "fromSymbol": "src/features/list/adapters/inbound/StaticList.tsx",
+        "toSymbol": "keyExtractor",
+        "callExpression": "props.keyExtractor",
+        "sourcePath": "src/features/list/adapters/inbound/StaticList.tsx"
+      },
+      {
+        "fromSymbol": "src/features/list/adapters/inbound/StaticList.tsx",
+        "toSymbol": "renderItem",
+        "callExpression": "props.renderItem",
+        "sourcePath": "src/features/list/adapters/inbound/StaticList.tsx"
       },
       {
         "fromSymbol": "src/features/modal/adapters/inbound/Modal.test.tsx",
@@ -58357,28 +58846,18 @@
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       },
       {
-        "fromSymbol": "ListItemProps",
-        "toType": "InteractionPolicy",
-        "sourcePath": "src/types/list.ts"
-      },
-      {
-        "fromSymbol": "ListItemProps",
+        "fromSymbol": "ListSection",
         "toType": "React",
         "sourcePath": "src/types/list.ts"
       },
       {
-        "fromSymbol": "ListItemProps",
+        "fromSymbol": "ListSection",
         "toType": "ReactNode",
         "sourcePath": "src/types/list.ts"
       },
       {
-        "fromSymbol": "ListProps",
-        "toType": "React",
-        "sourcePath": "src/types/list.ts"
-      },
-      {
-        "fromSymbol": "ListProps",
-        "toType": "ReactNode",
+        "fromSymbol": "ListSection",
+        "toType": "T",
         "sourcePath": "src/types/list.ts"
       },
       {
@@ -58389,6 +58868,11 @@
       {
         "fromSymbol": "List",
         "toType": "React",
+        "sourcePath": "src/features/list/adapters/inbound/List.tsx"
+      },
+      {
+        "fromSymbol": "List",
+        "toType": "T",
         "sourcePath": "src/features/list/adapters/inbound/List.tsx"
       },
       {
@@ -59555,8 +60039,20 @@
       },
       {
         "fromComponent": "List",
-        "toComponent": "View",
-        "jsxElement": "<View testID={testID}>",
+        "toComponent": "ListRenderer",
+        "jsxElement": "<ListRenderer {...props} data={props.items} scrollEnabled={props.scrollEnabled ?? true} />",
+        "sourcePath": "src/features/list/adapters/inbound/List.tsx"
+      },
+      {
+        "fromComponent": "List",
+        "toComponent": "ListRenderer",
+        "jsxElement": "<ListRenderer {...props} scrollEnabled={props.scrollEnabled ?? true} />",
+        "sourcePath": "src/features/list/adapters/inbound/List.tsx"
+      },
+      {
+        "fromComponent": "List",
+        "toComponent": "ListRenderer",
+        "jsxElement": "<ListRenderer\n      {...props}\n      data={React.Children.toArray(props.children)}\n      keyExtractor={getChildKey}\n      renderItem={(item) => item}\n      scrollEnabled={props.scrollEnabled ?? false}\n    />",
         "sourcePath": "src/features/list/adapters/inbound/List.tsx"
       },
       {
