@@ -36,8 +36,8 @@ const paint = (backgroundColor: string, borderColor: string, contentColor: strin
 function expectedFilledColors(role: ReturnType<typeof resolveSurfaceColor>) {
   return {
     solid: [
-      paint(role.base, role.base, role.onSolidText),
-      paint(role.hover, role.base, role.onHoverText),
+      paint(role.base, role.strong, role.onSolidText),
+      paint(role.hover, role.strong, role.onHoverText),
       paint(role.strong, role.base, role.onStrongText),
     ],
     soft: [

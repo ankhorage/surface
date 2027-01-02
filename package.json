@@ -190,6 +190,20 @@
       "import": "./web-dist/button.js",
       "default": "./web-dist/button.js"
     },
+    "./menu-button": {
+      "react-native": "./dist/menu-button.js",
+      "browser": "./web-dist/menu-button.js",
+      "types": "./dist/menu-button.d.ts",
+      "import": "./web-dist/menu-button.js",
+      "default": "./web-dist/menu-button.js"
+    },
+    "./split-button": {
+      "react-native": "./dist/split-button.js",
+      "browser": "./web-dist/split-button.js",
+      "types": "./dist/split-button.d.ts",
+      "import": "./web-dist/split-button.js",
+      "default": "./web-dist/split-button.js"
+    },
     "./icon-button": {
       "react-native": "./dist/icon-button.js",
       "browser": "./web-dist/icon-button.js",

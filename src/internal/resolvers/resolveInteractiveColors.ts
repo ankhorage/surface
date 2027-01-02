@@ -73,20 +73,28 @@ export function resolveButtonColors(
       };
     case 'solid':
     default:
-      return {
-        backgroundColor: state.pressed
-          ? semanticTone.strong
-          : state.hovered
-            ? semanticTone.hover
-            : semanticTone.base,
-        borderColor: semanticTone.base,
-        contentColor: state.pressed
-          ? semanticTone.onStrongText
-          : state.hovered
-            ? semanticTone.onHoverText
-            : semanticTone.onSolidText,
-      };
+      return resolveSolidButtonColors(semanticTone, state);
   }
+}
+
+/*** Resolves a filled control and its contrasting role border for the interaction state. */
+function resolveSolidButtonColors(
+  semanticTone: ReturnType<typeof resolveSurfaceColor>,
+  state: InteractionState,
+): ResolvedInteractiveColors {
+  return {
+    backgroundColor: state.pressed
+      ? semanticTone.strong
+      : state.hovered
+        ? semanticTone.hover
+        : semanticTone.base,
+    borderColor: state.pressed ? semanticTone.base : semanticTone.strong,
+    contentColor: state.pressed
+      ? semanticTone.onStrongText
+      : state.hovered
+        ? semanticTone.onHoverText
+        : semanticTone.onSolidText,
+  };
 }
 
 /*** Pair hovered and pressed transparent controls with their own soft fill. */

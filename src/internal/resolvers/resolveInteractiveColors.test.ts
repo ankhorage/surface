@@ -31,6 +31,7 @@ describe('resolveInteractiveColors', () => {
 
     expect(solid.backgroundColor).toBe(theme.semantics.action.primary.base);
     expect(solid.contentColor).toBe(theme.semantics.action.primary.onSolidText);
+    expect(solid.borderColor).toBe(theme.semantics.action.primary.strong);
     expect(outline.borderColor).toBe(theme.semantics.action.danger.outline);
     expect(outline.backgroundColor).toBe(theme.semantics.action.danger.softHover);
     expect(outline.contentColor).toBe(theme.semantics.action.danger.onSoftHoverText);

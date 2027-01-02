@@ -46,8 +46,10 @@ export type {
   ButtonOrientation,
   ButtonProps,
   IconButtonProps,
+  MenuButtonProps,
+  SplitButtonProps,
 } from './features/button/public.js';
-export { Button, IconButton } from './features/button/public.js';
+export { Button, IconButton, MenuButton, SplitButton } from './features/button/public.js';
 export type { CardProps } from './features/card/public.js';
 export { Card } from './features/card/public.js';
 export type {

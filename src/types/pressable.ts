@@ -10,6 +10,7 @@ export type PressableFeedback = 'auto' | 'highlight' | 'none' | 'opacity' | 'rip
 
 export interface PressableProps
   extends Omit<ViewProps, 'children' | 'onLayout' | 'pointerEvents'>, InteractionPolicyProps {
+  accessibilityHasPopup?: 'menu';
   accessibilityLabel?: string;
   accessibilityRole?: AccessibilityRole;
   accessibilityState?: AccessibilityState;
